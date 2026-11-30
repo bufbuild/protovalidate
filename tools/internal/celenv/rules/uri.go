@@ -27,7 +27,7 @@ type uri struct {
 //	URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
 func (u *uri) uri() bool {
 	start := u.index
-	if !(u.scheme() && u.take(':') && u.hierPart()) {
+	if !u.scheme() || !u.take(':') || !u.hierPart() {
 		u.index = start
 		return false
 	}

@@ -326,9 +326,9 @@ var File_buf_validate_conformance_cases_annotated_special_proto protoreflect.Fil
 
 const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"\n" +
-	"6buf/validate/conformance/cases/annotated/special.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x9a\x0e\n" +
+	"6buf/validate/conformance/cases/annotated/special.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x9e\x0e\n" +
 	"\x14StringHttpHeaderName\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x01R\x03val:\xe5\r\x82\xa6\x1d\xe0\r\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x01R\x03val:\xe9\r\x82\xa6\x1d\xe4\r\n" +
 	"b\n" +
 	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\r\n" +
 	"\vclustername\n" +
@@ -344,9 +344,10 @@ const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"\x06!+#&.%\n" +
 	"^\n" +
 	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\t\n" +
-	"\aFOO.BAR\x12\x87\x01\n" +
-	"S\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x120\n" +
+	"\aFOO.BAR\x12\x8b\x01\n" +
+	"W\n" +
+	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\x02\n" +
+	"\x00\x120\n" +
 	")string.well_known_regex.header_name_empty\x12\x03val\x12\x86\x01\n" +
 	"X\n" +
 	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\x03\n" +
@@ -380,9 +381,9 @@ const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"^\n" +
 	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\t\n" +
 	"\afoo/bar\x12*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\"\x8d\a\n" +
+	"#string.well_known_regex.header_name\x12\x03val\"\x91\a\n" +
 	"\x19StringHttpHeaderNameLoose\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val:\xd0\x06\x82\xa6\x1d\xcb\x06\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val:\xd4\x06\x82\xa6\x1d\xcf\x06\n" +
 	"c\n" +
 	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
 	"\aFOO/BAR\n" +
@@ -394,9 +395,10 @@ const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"\aFOO BAR\n" +
 	"c\n" +
 	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
-	"\aFOO\aBAR\x12\x8c\x01\n" +
-	"X\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x120\n" +
+	"\aFOO\aBAR\x12\x90\x01\n" +
+	"\\\n" +
+	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\x02\n" +
+	"\x00\x120\n" +
 	")string.well_known_regex.header_name_empty\x12\x03val\x12\x91\x01\n" +
 	"c\n" +
 	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
@@ -406,11 +408,12 @@ const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
 	"\afoo\n" +
 	"bar\x12*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\"\xd0\t\n" +
+	"#string.well_known_regex.header_name\x12\x03val\"\xd4\t\n" +
 	"\x15StringHttpHeaderValue\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val:\x9a\t\x82\xa6\x1d\x95\t\n" +
-	"T\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val:\x9e\t\x82\xa6\x1d\x99\t\n" +
+	"X\n" +
+	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\x02\n" +
+	"\x00\n" +
 	"c\n" +
 	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\r\n" +
 	"\vfoo.bar.baz\n" +
