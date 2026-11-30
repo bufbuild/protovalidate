@@ -28,11 +28,12 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
+	"cel.dev/cel-go/cel"
 	"github.com/bufbuild/protovalidate/tools/internal/celenv"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
-	"cel.dev/cel-go/cel"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
@@ -46,6 +47,8 @@ var ErrNotDerivable = errors.New("oracle: rule message not derivable")
 // Oracle resolves the violation message a runtime would emit for a rule_id.
 type Oracle struct {
 	schema *validateschema.Schema
+	// now supplies the CEL `now` variable; tests replace it with a fixed clock.
+	now func() time.Time
 }
 
 // New constructs an oracle from a resolved validate.proto schema.
@@ -53,7 +56,7 @@ func New(schema *validateschema.Schema) (*Oracle, error) {
 	if schema == nil {
 		return nil, errors.New("oracle: schema is required")
 	}
-	return &Oracle{schema: schema}, nil
+	return &Oracle{schema: schema, now: time.Now}, nil
 }
 
 // MessageFor derives the violation message for ruleID applied to host at
@@ -98,7 +101,7 @@ func (o *Oracle) MessageFor(host proto.Message, ruleID, fieldPath string) (strin
 	if err != nil {
 		return "", err
 	}
-	fired, msg, err := o.evalPredefined(rule, celenv.TypeForField(fieldDesc), fieldVal, rulesMsg)
+	fired, msg, err := o.evalPredefined(rule, celenv.TypeForField(fieldDesc), fieldVal, rulesMsg, o.now())
 	if err != nil {
 		return "", fmt.Errorf("oracle: eval rule %q: %w", rule.Parent.Desc.FullName(), err)
 	}
@@ -188,7 +191,7 @@ func toCEL(value protoreflect.Value) any {
 	case protoreflect.Map:
 		out := make(map[any]any, native.Len())
 		native.Range(func(key protoreflect.MapKey, mapVal protoreflect.Value) bool {
-			out[key.Interface()] = toCEL(mapVal)
+			out[mapKeyToCEL(key)] = toCEL(mapVal)
 			return true
 		})
 		return out
@@ -203,14 +206,34 @@ func toCEL(value protoreflect.Value) any {
 	}
 }
 
+// mapKeyToCEL widens 32-bit integer map keys to the 64-bit types CEL uses, so
+// that lookups such as `this[1]` find them in the Go map.
+func mapKeyToCEL(key protoreflect.MapKey) any {
+	switch native := key.Interface().(type) {
+	case int32:
+		return int64(native)
+	case uint32:
+		return uint64(native)
+	default:
+		return native
+	}
+}
+
 // evalPredefined compiles and evaluates one predefined rule's CEL expression
-// with `this`, `rules`, and `rule` bound the way runtimes bind them. Returns:
+// with `this`, `rules`, `rule`, and `now` bound the way runtimes bind them.
+// Returns:
 //   - (false, "", nil) when the rule passes.
 //   - (true, message, nil) when it fires; message is what the runtime emits
 //     (the CEL string return for ternary-style expressions, or the rule's
 //     static .message for boolean expressions).
 //   - (false, "", err) on compile/runtime/type errors.
-func (o *Oracle) evalPredefined(rule *validateschema.Rule, thisType *cel.Type, val protoreflect.Value, rulesMsg protoreflect.Message) (bool, string, error) {
+func (o *Oracle) evalPredefined(
+	rule *validateschema.Rule,
+	thisType *cel.Type,
+	val protoreflect.Value,
+	rulesMsg protoreflect.Message,
+	now time.Time,
+) (bool, string, error) {
 	env, err := celenv.New(o.schema.Files, thisType, rule.Parent.Parent.RulesCELType, rule.Parent.RuleCELType)
 	if err != nil {
 		return false, "", err
@@ -220,5 +243,6 @@ func (o *Oracle) evalPredefined(rule *validateschema.Rule, thisType *cel.Type, v
 		"this":  toCEL(val),
 		"rules": rulesMsg.Interface(),
 		"rule":  toCEL(ruleVal),
+		"now":   now,
 	})
 }

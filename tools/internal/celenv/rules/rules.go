@@ -136,14 +136,9 @@ func IsIPPrefix(
 //
 //nolint:mnd
 func IsHostname(val string) bool {
-	if len(val) > 253 {
+	str := strings.TrimSuffix(val, ".")
+	if len(str) > 253 {
 		return false
-	}
-	var str string
-	if strings.HasSuffix(val, ".") {
-		str = val[0 : len(val)-1]
-	} else {
-		str = val
 	}
 
 	allDigits := false

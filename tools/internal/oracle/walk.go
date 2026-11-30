@@ -21,10 +21,11 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
+	"cel.dev/cel-go/cel"
 	"github.com/bufbuild/protovalidate/tools/internal/celenv"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
-	"cel.dev/cel-go/cel"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
@@ -53,6 +54,8 @@ var ErrMessageRequired = errors.New("oracle: host message is required")
 //   - Field-level user CEL on each field with (buf.validate.field).cel.
 //   - Field-level predefined CEL for the *Rules type set on each field.
 //   - Nested rules under repeated.items, map.keys, and map.values.
+//   - Field presence and the `ignore` option, on fields and on list items,
+//     map keys, and map values.
 //
 // Recursive submessage validation (a field whose type is itself a message
 // carrying its own protovalidate options) is not yet implemented.
@@ -61,12 +64,13 @@ func (o *Oracle) Violations(msg proto.Message) ([]Violation, error) {
 		return nil, ErrMessageRequired
 	}
 	msgReflection := msg.ProtoReflect()
+	now := o.now()
 	var out []Violation
 
 	msgRules, _ := proto.GetExtension(msgReflection.Descriptor().Options(), validate.E_Message).(*validate.MessageRules)
 	if msgRules != nil {
 		for _, celRule := range msgRules.GetCel() {
-			fired, msg, err := o.evalUserMessageCEL(celRule.GetExpression(), celRule.GetMessage(), msgReflection)
+			fired, msg, err := o.evalUserMessageCEL(celRule.GetExpression(), celRule.GetMessage(), msgReflection, now)
 			if err != nil {
 				return nil, fmt.Errorf("eval message-level CEL %q on %s: %w",
 					celRule.GetId(), msgReflection.Descriptor().FullName(), err)
@@ -77,6 +81,13 @@ func (o *Oracle) Violations(msg proto.Message) ([]Violation, error) {
 		}
 	}
 
+	oneofFields := map[string]bool{}
+	for _, oneofRule := range msgRules.GetOneof() {
+		for _, name := range oneofRule.GetFields() {
+			oneofFields[name] = true
+		}
+	}
+
 	fields := msgReflection.Descriptor().Fields()
 	for i := range fields.Len() {
 		fieldDescriptor := fields.Get(i)
@@ -84,11 +95,21 @@ func (o *Oracle) Violations(msg proto.Message) ([]Violation, error) {
 		if fieldRules == nil {
 			continue
 		}
+		ignore := fieldRules.GetIgnore()
+		if fieldRules.Ignore == nil && oneofFields[string(fieldDescriptor.Name())] {
+			// Fields named in a message-level oneof rule default to
+			// IGNORE_IF_ZERO_VALUE, per MessageRules.oneof in validate.proto.
+			ignore = validate.Ignore_IGNORE_IF_ZERO_VALUE
+		}
+		if ignoreField(msgReflection, fieldDescriptor, fieldRules, ignore) {
+			continue
+		}
 		val := msgReflection.Get(fieldDescriptor)
 		ctx := walkCtx{
 			fieldPath:      string(fieldDescriptor.Name()),
 			rulePathPrefix: "",
 			thisType:       celenv.TypeForField(fieldDescriptor),
+			now:            now,
 		}
 		if err := o.evalFieldRules(&out, fieldRules, fieldDescriptor, val, ctx); err != nil {
 			return nil, err
@@ -115,6 +136,69 @@ type walkCtx struct {
 	rulePathPrefix string    // "" or "repeated.items."/"map.keys."/"map.values."
 	thisType       *cel.Type // CEL type to bind `this` to
 	forKey         bool      // ForKey on emitted violations (true under map.keys)
+	now            time.Time // CEL `now`, fixed for one Violations call
+}
+
+// ignoreField reports whether a runtime skips every CEL-expressible rule on
+// field, based on its effective ignore setting, `required`, and whether the
+// field tracks presence.
+func ignoreField(
+	msg protoreflect.Message,
+	field protoreflect.FieldDescriptor,
+	rules *validate.FieldRules,
+	ignore validate.Ignore,
+) bool {
+	if ignore == validate.Ignore_IGNORE_ALWAYS {
+		return true
+	}
+	if !msg.Has(field) && rules.GetRequired() {
+		// Runtimes report only the `required` violation, which has no CEL.
+		return true
+	}
+	if ignore == validate.Ignore_IGNORE_IF_ZERO_VALUE {
+		// For fields that track presence this is the same as the default.
+		return !msg.Has(field)
+	}
+	return field.HasPresence() && !msg.Has(field)
+}
+
+// ignoreElement reports whether a runtime skips the rules for one list item,
+// map key, or map value. element describes the element's type.
+func ignoreElement(rules *validate.FieldRules, val protoreflect.Value, element protoreflect.FieldDescriptor) bool {
+	switch rules.GetIgnore() {
+	case validate.Ignore_IGNORE_ALWAYS:
+		return true
+	case validate.Ignore_IGNORE_IF_ZERO_VALUE:
+		return isZeroValue(val, element)
+	default:
+		return false
+	}
+}
+
+// isZeroValue reports whether val is the zero value for element's kind, as
+// defined by the IGNORE_IF_ZERO_VALUE documentation in validate.proto.
+func isZeroValue(val protoreflect.Value, element protoreflect.FieldDescriptor) bool {
+	switch element.Kind() {
+	case protoreflect.BoolKind:
+		return !val.Bool()
+	case protoreflect.StringKind:
+		return val.String() == ""
+	case protoreflect.BytesKind:
+		return len(val.Bytes()) == 0
+	case protoreflect.EnumKind:
+		return val.Enum() == element.Enum().Values().Get(0).Number()
+	case protoreflect.Int32Kind, protoreflect.Int64Kind,
+		protoreflect.Sint32Kind, protoreflect.Sint64Kind,
+		protoreflect.Sfixed32Kind, protoreflect.Sfixed64Kind:
+		return val.Int() == 0
+	case protoreflect.Uint32Kind, protoreflect.Uint64Kind,
+		protoreflect.Fixed32Kind, protoreflect.Fixed64Kind:
+		return val.Uint() == 0
+	case protoreflect.FloatKind, protoreflect.DoubleKind:
+		return val.Float() == 0
+	default:
+		return false
+	}
 }
 
 // evalFieldRules evaluates one FieldRules against a top-level field value,
@@ -163,7 +247,7 @@ func (o *Oracle) evalLeafRules(
 	ctx walkCtx,
 ) error {
 	for i, celRule := range fieldRules.GetCel() {
-		fired, msg, err := o.evalUserFieldCEL(celRule.GetExpression(), celRule.GetMessage(), ctx.thisType, val)
+		fired, msg, err := o.evalUserFieldCEL(celRule.GetExpression(), celRule.GetMessage(), ctx.thisType, val, ctx.now)
 		if err != nil {
 			return fmt.Errorf("eval field CEL %q on %s: %w", celRule.GetId(), ctx.fieldPath, err)
 		}
@@ -196,7 +280,7 @@ func (o *Oracle) evalLeafRules(
 		}
 		for ruleIdx := range ruleField.Rules {
 			rule := &ruleField.Rules[ruleIdx]
-			fired, msg, err := o.evalPredefined(rule, ctx.thisType, val, rulesMsg)
+			fired, msg, err := o.evalPredefined(rule, ctx.thisType, val, rulesMsg, ctx.now)
 			if err != nil {
 				return fmt.Errorf("eval predefined %q on %s: %w", rule.ID, ctx.fieldPath, err)
 			}
@@ -233,12 +317,17 @@ func (o *Oracle) recurseRepeatedItems(
 	itemThisType := celenv.KindToType(fieldDescriptor.Kind(), celenv.MessageOrEnumName(fieldDescriptor))
 	list := val.List()
 	for i := range list.Len() {
+		item := list.Get(i)
+		if ignoreElement(itemsFr, item, fieldDescriptor) {
+			continue
+		}
 		itemCtx := walkCtx{
 			fieldPath:      ctx.fieldPath + "[" + strconv.Itoa(i) + "]",
 			rulePathPrefix: ctx.rulePathPrefix + "repeated.items.",
 			thisType:       itemThisType,
+			now:            ctx.now,
 		}
-		if err := o.evalLeafRules(out, itemsFr, list.Get(i), itemCtx); err != nil {
+		if err := o.evalLeafRules(out, itemsFr, item, itemCtx); err != nil {
 			return err
 		}
 	}
@@ -288,22 +377,25 @@ func (o *Oracle) recurseMap(
 	for _, singleEntry := range entries {
 		entryPath := ctx.fieldPath + "[" + formatMapKey(singleEntry.key, keyDesc.Kind()) + "]"
 
-		if keysFr != nil {
+		keyVal := protoreflect.ValueOf(singleEntry.key.Interface())
+		if keysFr != nil && !ignoreElement(keysFr, keyVal, keyDesc) {
 			keyCtx := walkCtx{
 				fieldPath:      entryPath,
 				rulePathPrefix: ctx.rulePathPrefix + "map.keys.",
 				thisType:       keyThisType,
 				forKey:         true,
+				now:            ctx.now,
 			}
-			if err := o.evalLeafRules(out, keysFr, protoreflect.ValueOf(singleEntry.key.Interface()), keyCtx); err != nil {
+			if err := o.evalLeafRules(out, keysFr, keyVal, keyCtx); err != nil {
 				return err
 			}
 		}
-		if valuesFr != nil {
+		if valuesFr != nil && !ignoreElement(valuesFr, singleEntry.value, valueDesc) {
 			valueCtx := walkCtx{
 				fieldPath:      entryPath,
 				rulePathPrefix: ctx.rulePathPrefix + "map.values.",
 				thisType:       valueThisType,
+				now:            ctx.now,
 			}
 			if err := o.evalLeafRules(out, valuesFr, singleEntry.value, valueCtx); err != nil {
 				return err
@@ -338,7 +430,7 @@ func formatMapKey(mapKey protoreflect.MapKey, kind protoreflect.Kind) string {
 // the env (so the compiler accepts references to them) but user CEL almost
 // never touches them, and nil keeps a stray reference from raising a runtime
 // "no such attribute" error.
-func (o *Oracle) evalUserMessageCEL(expression, staticMsg string, host protoreflect.Message) (bool, string, error) {
+func (o *Oracle) evalUserMessageCEL(expression, staticMsg string, host protoreflect.Message, now time.Time) (bool, string, error) {
 	thisType := cel.ObjectType(string(host.Descriptor().FullName()))
 	env, err := celenv.New(o.schema.Files, thisType, cel.DynType, cel.DynType)
 	if err != nil {
@@ -348,13 +440,19 @@ func (o *Oracle) evalUserMessageCEL(expression, staticMsg string, host protorefl
 		"this":  host.Interface(),
 		"rules": nil,
 		"rule":  nil,
+		"now":   now,
 	})
 }
 
 // evalUserFieldCEL evaluates a field-level user CEL expression with `this` bound
 // to val and the given thisType. `rules`/`rule` are bound to nil — see
 // evalUserMessageCEL for the rationale.
-func (o *Oracle) evalUserFieldCEL(expression, staticMsg string, thisType *cel.Type, val protoreflect.Value) (bool, string, error) {
+func (o *Oracle) evalUserFieldCEL(
+	expression, staticMsg string,
+	thisType *cel.Type,
+	val protoreflect.Value,
+	now time.Time,
+) (bool, string, error) {
 	env, err := celenv.New(o.schema.Files, thisType, cel.DynType, cel.DynType)
 	if err != nil {
 		return false, "", err
@@ -363,6 +461,7 @@ func (o *Oracle) evalUserFieldCEL(expression, staticMsg string, thisType *cel.Ty
 		"this":  toCEL(val),
 		"rules": nil,
 		"rule":  nil,
+		"now":   now,
 	})
 }
 

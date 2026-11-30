@@ -15,6 +15,7 @@
 package rules
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -30,6 +31,13 @@ func TestIsHostname(t *testing.T) {
 	require.True(t, IsHostname("foo.example.com"))
 	require.True(t, IsHostname("A.ISI.EDU"))
 	require.False(t, IsHostname("İ"))
+
+	name253 := strings.Repeat("123456789.", 25) + "abc"
+	require.Len(t, name253, 253)
+	require.True(t, IsHostname(name253))
+	require.True(t, IsHostname(name253+"."), "the 253-character limit excludes the trailing dot")
+	require.False(t, IsHostname(name253+"d"))
+	require.False(t, IsHostname(name253+"d."))
 }
 
 func TestIsHostAndPort(t *testing.T) {
