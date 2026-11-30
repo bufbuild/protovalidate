@@ -25,9 +25,9 @@ import (
 	"maps"
 	"strings"
 
+	"cel.dev/cel-go/cel"
 	"github.com/bufbuild/protovalidate/tools/internal/celenv"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
-	"cel.dev/cel-go/cel"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protodesc"
 	"google.golang.org/protobuf/reflect/protoreflect"

@@ -20,7 +20,6 @@ import (
 	"math"
 	"strings"
 
-	"github.com/bufbuild/protovalidate/tools/internal/celenv/rules"
 	"cel.dev/cel-go/cel"
 	celast "cel.dev/cel-go/common/ast"
 	"cel.dev/cel-go/common/operators"
@@ -29,6 +28,7 @@ import (
 	"cel.dev/cel-go/common/types/ref"
 	"cel.dev/cel-go/common/types/traits"
 	"cel.dev/cel-go/ext"
+	"github.com/bufbuild/protovalidate/tools/internal/celenv/rules"
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
 

@@ -19,8 +19,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/bufbuild/protovalidate/tools/internal/celenv"
 	"cel.dev/cel-go/cel"
+	"github.com/bufbuild/protovalidate/tools/internal/celenv"
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
