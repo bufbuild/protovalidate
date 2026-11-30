@@ -22,7 +22,7 @@ import (
 // run against implementation targets. The source proto messages used for the
 // tests can be found in /protos/testing/buf/validate/conformance/cases.
 func GlobalSuites() suites.Suites {
-	return suites.Suites{
+	globalSuites := suites.Suites{
 		"custom_rules":                               customSuite(),
 		"predefined_rules":                           predefinedSuite(),
 		"kitchen_sink":                               kitchenSinkSuite(),
@@ -63,6 +63,7 @@ func GlobalSuites() suites.Suites {
 		"library/is_email":                           isEmailSuite(),
 		"library/is_uri":                             isURISuite(),
 		"library/is_uri_ref":                         isURIRefSuite(),
-		"annotated":                                  annotatedSuite(),
 	}
+	mergeSuites(globalSuites, annotatedSuites())
+	return globalSuites
 }

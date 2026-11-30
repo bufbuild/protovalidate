@@ -96,22 +96,22 @@ var File_buf_validate_conformance_cases_annotated_messages_proto protoreflect.Fi
 
 const file_buf_validate_conformance_cases_annotated_messages_proto_rawDesc = "" +
 	"\n" +
-	"7buf/validate/conformance/cases/annotated/messages.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xbc\x04\n" +
+	"7buf/validate/conformance/cases/annotated/messages.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x99\x05\n" +
 	"\vPersonNames\x12&\n" +
 	"\n" +
 	"first_name\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@R\tfirstName\x12$\n" +
-	"\tlast_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\blastName:\xde\x03\xbaH\x84\x01\x1a\x81\x01\n" +
-	"\x1dfirst_name_requires_last_name\x122last_name must be present if first_name is present\x1a,!has(this.first_name) || has(this.last_name)\x82\xa6\x1d\xd1\x02\n" +
-	"J\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames\n" +
-	"Y\n" +
+	"\tlast_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\blastName:\xbb\x04\xbaH\x84\x01\x1a\x81\x01\n" +
+	"\x1dfirst_name_requires_last_name\x122last_name must be present if first_name is present\x1a,!has(this.first_name) || has(this.last_name)\x82\xa6\x1d\xae\x03\x12b\n" +
+	"\x12PersonNames/good/0\x12J\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames\x18\x01\x12q\n" +
+	"\x12PersonNames/good/1\x12Y\n" +
 	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames\x12\r\n" +
-	"\x03Jon\x12\x06Bodner\n" +
-	"S\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames\x12\a\x12\x05Smith\x12S\n" +
-	"Q\n" +
+	"\x03Jon\x12\x06Bodner\x18\x01\x12k\n" +
+	"\x12PersonNames/good/2\x12S\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames\x12\a\x12\x05Smith\x18\x01\x12h\n" +
+	"\x11PersonNames/bad/0\x12Q\n" +
 	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames\x12\x05\n" +
-	"\x03JonB\xe2\x02\n" +
+	"\x03Jon\"\x00B\xef\x02\x8a\xa6\x1d\tannotated\n" +
 	",com.buf.validate.conformance.cases.annotatedB\rMessagesProtoP\x01Z]github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated\xa2\x02\x05BVCCA\xaa\x02(Buf.Validate.Conformance.Cases.Annotated\xca\x02(Buf\\Validate\\Conformance\\Cases\\Annotated\xe2\x024Buf\\Validate\\Conformance\\Cases\\Annotated\\GPBMetadata\xea\x02,Buf::Validate::Conformance::Cases::Annotatedb\x06proto3"
 
 var (

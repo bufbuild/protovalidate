@@ -37,18 +37,20 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// TestCases declares conformance test vectors for the host message.
+// TestCases declares conformance test cases for the host message, which is
+// the message the option is set on.
 //
-// Each entry in `good` is a complete instance of the host message that must
-// produce zero violations. Each entry in `bad` is a complete instance paired
-// with the violations it must produce.
-//
-// The host message itself carries the protovalidate rules; this annotation
-// only carries the values to test against those rules.
+// The host message carries the protovalidate rules. Each case supplies a
+// complete instance of the host message and the result an implementation
+// must produce when it validates that instance.
 type TestCases struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Good          []*anypb.Any           `protobuf:"bytes,1,rep,name=good,proto3" json:"good,omitempty"`
-	Bad           []*BadCase             `protobuf:"bytes,2,rep,name=bad,proto3" json:"bad,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The conformance suite these cases belong to. When empty, the file's
+	// (buf.validate.conformance.suite) option applies. One of the two must be
+	// set.
+	Suite string `protobuf:"bytes,1,opt,name=suite,proto3" json:"suite,omitempty"`
+	// The test cases, in the order they are reported.
+	Cases         []*Case `protobuf:"bytes,2,rep,name=cases,proto3" json:"cases,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -83,45 +85,56 @@ func (*TestCases) Descriptor() ([]byte, []int) {
 	return file_buf_validate_conformance_test_cases_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *TestCases) GetGood() []*anypb.Any {
+func (x *TestCases) GetSuite() string {
 	if x != nil {
-		return x.Good
+		return x.Suite
+	}
+	return ""
+}
+
+func (x *TestCases) GetCases() []*Case {
+	if x != nil {
+		return x.Cases
 	}
 	return nil
 }
 
-func (x *TestCases) GetBad() []*BadCase {
-	if x != nil {
-		return x.Bad
-	}
-	return nil
-}
-
-// BadCase pairs a message instance with the exhaustive set of violations it
-// must produce. An implementation that emits more or fewer violations than
-// listed here fails the case.
-type BadCase struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *anypb.Any             `protobuf:"bytes,1,opt,name=value,proto3" json:"value,omitempty"`
-	Violations    []*ExpectedViolation   `protobuf:"bytes,2,rep,name=violations,proto3" json:"violations,omitempty"`
+// Case is one conformance test case: a value and its expected result.
+type Case struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The case's name, unique within its suite. Downstream expected-failure
+	// files refer to cases by suite and name, so a name must not change once
+	// it is published.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// The value to validate. It must be an instance of the host message.
+	Value *anypb.Any `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	// The result an implementation must produce. Exactly one must be set.
+	//
+	// Types that are valid to be assigned to Expected:
+	//
+	//	*Case_Valid
+	//	*Case_Violations
+	//	*Case_CompilationError
+	//	*Case_RuntimeError
+	Expected      isCase_Expected `protobuf_oneof:"expected"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *BadCase) Reset() {
-	*x = BadCase{}
+func (x *Case) Reset() {
+	*x = Case{}
 	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *BadCase) String() string {
+func (x *Case) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*BadCase) ProtoMessage() {}
+func (*Case) ProtoMessage() {}
 
-func (x *BadCase) ProtoReflect() protoreflect.Message {
+func (x *Case) ProtoReflect() protoreflect.Message {
 	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -133,19 +146,144 @@ func (x *BadCase) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use BadCase.ProtoReflect.Descriptor instead.
-func (*BadCase) Descriptor() ([]byte, []int) {
+// Deprecated: Use Case.ProtoReflect.Descriptor instead.
+func (*Case) Descriptor() ([]byte, []int) {
 	return file_buf_validate_conformance_test_cases_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *BadCase) GetValue() *anypb.Any {
+func (x *Case) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Case) GetValue() *anypb.Any {
 	if x != nil {
 		return x.Value
 	}
 	return nil
 }
 
-func (x *BadCase) GetViolations() []*ExpectedViolation {
+func (x *Case) GetExpected() isCase_Expected {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
+}
+
+func (x *Case) GetValid() bool {
+	if x != nil {
+		if x, ok := x.Expected.(*Case_Valid); ok {
+			return x.Valid
+		}
+	}
+	return false
+}
+
+func (x *Case) GetViolations() *ExpectedViolations {
+	if x != nil {
+		if x, ok := x.Expected.(*Case_Violations); ok {
+			return x.Violations
+		}
+	}
+	return nil
+}
+
+func (x *Case) GetCompilationError() string {
+	if x != nil {
+		if x, ok := x.Expected.(*Case_CompilationError); ok {
+			return x.CompilationError
+		}
+	}
+	return ""
+}
+
+func (x *Case) GetRuntimeError() string {
+	if x != nil {
+		if x, ok := x.Expected.(*Case_RuntimeError); ok {
+			return x.RuntimeError
+		}
+	}
+	return ""
+}
+
+type isCase_Expected interface {
+	isCase_Expected()
+}
+
+type Case_Valid struct {
+	// The value must pass validation. Only true is allowed.
+	Valid bool `protobuf:"varint,3,opt,name=valid,proto3,oneof"`
+}
+
+type Case_Violations struct {
+	// The value must produce exactly these violations.
+	Violations *ExpectedViolations `protobuf:"bytes,4,opt,name=violations,proto3,oneof"`
+}
+
+type Case_CompilationError struct {
+	// The host message's rules must fail to compile. The text describes why
+	// and is not compared with the implementation's error.
+	CompilationError string `protobuf:"bytes,5,opt,name=compilation_error,json=compilationError,proto3,oneof"`
+}
+
+type Case_RuntimeError struct {
+	// Validation must fail with a runtime error. The text describes why and
+	// is not compared with the implementation's error.
+	RuntimeError string `protobuf:"bytes,6,opt,name=runtime_error,json=runtimeError,proto3,oneof"`
+}
+
+func (*Case_Valid) isCase_Expected() {}
+
+func (*Case_Violations) isCase_Expected() {}
+
+func (*Case_CompilationError) isCase_Expected() {}
+
+func (*Case_RuntimeError) isCase_Expected() {}
+
+// ExpectedViolations is the exhaustive set of violations a value must produce.
+// An implementation that reports more or fewer violations fails the case.
+type ExpectedViolations struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The expected violations. When empty, the harness takes the violations
+	// derived by evaluating the host message's CEL rules against the value.
+	Violations    []*ExpectedViolation `protobuf:"bytes,1,rep,name=violations,proto3" json:"violations,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExpectedViolations) Reset() {
+	*x = ExpectedViolations{}
+	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExpectedViolations) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExpectedViolations) ProtoMessage() {}
+
+func (x *ExpectedViolations) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExpectedViolations.ProtoReflect.Descriptor instead.
+func (*ExpectedViolations) Descriptor() ([]byte, []int) {
+	return file_buf_validate_conformance_test_cases_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ExpectedViolations) GetViolations() []*ExpectedViolation {
 	if x != nil {
 		return x.Violations
 	}
@@ -156,24 +294,34 @@ func (x *BadCase) GetViolations() []*ExpectedViolation {
 // It carries only the fields a test author needs to write by hand.
 type ExpectedViolation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Matches Violation.rule_id.
+	// The rule that is violated. Matches Violation.rule_id and must not be
+	// empty.
 	RuleId string `protobuf:"bytes,1,opt,name=rule_id,json=ruleId,proto3" json:"rule_id,omitempty"`
-	// Optional. The unmarshaled field path of the violation, in the harness's
-	// existing string syntax (e.g. "val", "stock[\"apples\"]"). Empty means the
-	// violation is at the message level.
+	// The path of the violating field, in the harness's string syntax, for
+	// example "val" or "stock[\"apples\"]". When empty or unset, the violation
+	// is at the message level.
 	FieldPath *string `protobuf:"bytes,2,opt,name=field_path,json=fieldPath,proto3,oneof" json:"field_path,omitempty"`
-	// Optional. The expected violation message.
-	// for non-exempt rules the harness will derive the message by
-	// evaluating the rule's (predefined).cel annotation against the bad value,
-	// and this field is left unset.
-	Message       *string `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	// The expected violation message. Leave it unset for rules with a CEL
+	// expression: the harness derives the message by evaluating the rule
+	// against the value. Set it for rules without CEL, such as `required`.
+	Message *string `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	// The path of the violated rule, in the same syntax as field_path, for
+	// example "repeated.items.enum.defined_only". When unset, the harness uses
+	// the path it derives from the rule's CEL, or rule_id if it derives none.
+	// An empty string means the violation has no rule path, as for a oneof's
+	// `required` rule.
+	RulePath *string `protobuf:"bytes,4,opt,name=rule_path,json=rulePath,proto3,oneof" json:"rule_path,omitempty"`
+	// Whether the violation is for a map key rather than its value. When
+	// unset, the harness uses the value it derives from the rule's CEL, or
+	// false.
+	ForKey        *bool `protobuf:"varint,5,opt,name=for_key,json=forKey,proto3,oneof" json:"for_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ExpectedViolation) Reset() {
 	*x = ExpectedViolation{}
-	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[2]
+	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -185,7 +333,7 @@ func (x *ExpectedViolation) String() string {
 func (*ExpectedViolation) ProtoMessage() {}
 
 func (x *ExpectedViolation) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[2]
+	mi := &file_buf_validate_conformance_test_cases_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -198,7 +346,7 @@ func (x *ExpectedViolation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpectedViolation.ProtoReflect.Descriptor instead.
 func (*ExpectedViolation) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_test_cases_proto_rawDescGZIP(), []int{2}
+	return file_buf_validate_conformance_test_cases_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ExpectedViolation) GetRuleId() string {
@@ -222,7 +370,29 @@ func (x *ExpectedViolation) GetMessage() string {
 	return ""
 }
 
+func (x *ExpectedViolation) GetRulePath() string {
+	if x != nil && x.RulePath != nil {
+		return *x.RulePath
+	}
+	return ""
+}
+
+func (x *ExpectedViolation) GetForKey() bool {
+	if x != nil && x.ForKey != nil {
+		return *x.ForKey
+	}
+	return false
+}
+
 var file_buf_validate_conformance_test_cases_proto_extTypes = []protoimpl.ExtensionInfo{
+	{
+		ExtendedType:  (*descriptorpb.FileOptions)(nil),
+		ExtensionType: (*string)(nil),
+		Field:         60001,
+		Name:          "buf.validate.conformance.suite",
+		Tag:           "bytes,60001,opt,name=suite",
+		Filename:      "buf/validate/conformance/test_cases.proto",
+	},
 	{
 		ExtendedType:  (*descriptorpb.MessageOptions)(nil),
 		ExtensionType: (*TestCases)(nil),
@@ -233,33 +403,62 @@ var file_buf_validate_conformance_test_cases_proto_extTypes = []protoimpl.Extens
 	},
 }
 
+// Extension fields to descriptorpb.FileOptions.
+var (
+	// The conformance suite that every test case in this file belongs to,
+	// for example "standard_rules/string". A message can override it with
+	// TestCases.suite.
+	//
+	// optional string suite = 60001;
+	E_Suite = &file_buf_validate_conformance_test_cases_proto_extTypes[0]
+)
+
 // Extension fields to descriptorpb.MessageOptions.
 var (
+	// The conformance test cases for the message this option is set on.
+	//
 	// optional buf.validate.conformance.TestCases test_cases = 60000;
-	E_TestCases = &file_buf_validate_conformance_test_cases_proto_extTypes[0]
+	E_TestCases = &file_buf_validate_conformance_test_cases_proto_extTypes[1]
 )
 
 var File_buf_validate_conformance_test_cases_proto protoreflect.FileDescriptor
 
 const file_buf_validate_conformance_test_cases_proto_rawDesc = "" +
 	"\n" +
-	")buf/validate/conformance/test_cases.proto\x12\x18buf.validate.conformance\x1a\x19google/protobuf/any.proto\x1a google/protobuf/descriptor.proto\"j\n" +
-	"\tTestCases\x12(\n" +
-	"\x04good\x18\x01 \x03(\v2\x14.google.protobuf.AnyR\x04good\x123\n" +
-	"\x03bad\x18\x02 \x03(\v2!.buf.validate.conformance.BadCaseR\x03bad\"\x82\x01\n" +
-	"\aBadCase\x12*\n" +
-	"\x05value\x18\x01 \x01(\v2\x14.google.protobuf.AnyR\x05value\x12K\n" +
+	")buf/validate/conformance/test_cases.proto\x12\x18buf.validate.conformance\x1a\x19google/protobuf/any.proto\x1a google/protobuf/descriptor.proto\"W\n" +
+	"\tTestCases\x12\x14\n" +
+	"\x05suite\x18\x01 \x01(\tR\x05suite\x124\n" +
+	"\x05cases\x18\x02 \x03(\v2\x1e.buf.validate.conformance.CaseR\x05cases\"\x90\x02\n" +
+	"\x04Case\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12*\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value\x12\x16\n" +
+	"\x05valid\x18\x03 \x01(\bH\x00R\x05valid\x12N\n" +
 	"\n" +
-	"violations\x18\x02 \x03(\v2+.buf.validate.conformance.ExpectedViolationR\n" +
-	"violations\"\x8a\x01\n" +
+	"violations\x18\x04 \x01(\v2,.buf.validate.conformance.ExpectedViolationsH\x00R\n" +
+	"violations\x12-\n" +
+	"\x11compilation_error\x18\x05 \x01(\tH\x00R\x10compilationError\x12%\n" +
+	"\rruntime_error\x18\x06 \x01(\tH\x00R\fruntimeErrorB\n" +
+	"\n" +
+	"\bexpected\"a\n" +
+	"\x12ExpectedViolations\x12K\n" +
+	"\n" +
+	"violations\x18\x01 \x03(\v2+.buf.validate.conformance.ExpectedViolationR\n" +
+	"violations\"\xe4\x01\n" +
 	"\x11ExpectedViolation\x12\x17\n" +
 	"\arule_id\x18\x01 \x01(\tR\x06ruleId\x12\"\n" +
 	"\n" +
 	"field_path\x18\x02 \x01(\tH\x00R\tfieldPath\x88\x01\x01\x12\x1d\n" +
-	"\amessage\x18\x03 \x01(\tH\x01R\amessage\x88\x01\x01B\r\n" +
+	"\amessage\x18\x03 \x01(\tH\x01R\amessage\x88\x01\x01\x12 \n" +
+	"\trule_path\x18\x04 \x01(\tH\x02R\brulePath\x88\x01\x01\x12\x1c\n" +
+	"\afor_key\x18\x05 \x01(\bH\x03R\x06forKey\x88\x01\x01B\r\n" +
 	"\v_field_pathB\n" +
 	"\n" +
-	"\b_message:h\n" +
+	"\b_messageB\f\n" +
+	"\n" +
+	"_rule_pathB\n" +
+	"\n" +
+	"\b_for_key:7\n" +
+	"\x05suite\x12\x1c.google.protobuf.FileOptions\x18\xe1\xd4\x03 \x01(\tR\x05suite\x88\x01\x01:h\n" +
 	"\n" +
 	"test_cases\x12\x1f.google.protobuf.MessageOptions\x18\xe0\xd4\x03 \x01(\v2#.buf.validate.conformance.TestCasesR\ttestCases\x88\x01\x01B\xff\x01\n" +
 	"\x1ccom.buf.validate.conformanceB\x0eTestCasesProtoP\x01ZMgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance\xa2\x02\x03BVC\xaa\x02\x18Buf.Validate.Conformance\xca\x02\x18Buf\\Validate\\Conformance\xe2\x02$Buf\\Validate\\Conformance\\GPBMetadata\xea\x02\x1aBuf::Validate::Conformanceb\x06proto3"
@@ -276,25 +475,28 @@ func file_buf_validate_conformance_test_cases_proto_rawDescGZIP() []byte {
 	return file_buf_validate_conformance_test_cases_proto_rawDescData
 }
 
-var file_buf_validate_conformance_test_cases_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_buf_validate_conformance_test_cases_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_buf_validate_conformance_test_cases_proto_goTypes = []any{
 	(*TestCases)(nil),                   // 0: buf.validate.conformance.TestCases
-	(*BadCase)(nil),                     // 1: buf.validate.conformance.BadCase
-	(*ExpectedViolation)(nil),           // 2: buf.validate.conformance.ExpectedViolation
-	(*anypb.Any)(nil),                   // 3: google.protobuf.Any
-	(*descriptorpb.MessageOptions)(nil), // 4: google.protobuf.MessageOptions
+	(*Case)(nil),                        // 1: buf.validate.conformance.Case
+	(*ExpectedViolations)(nil),          // 2: buf.validate.conformance.ExpectedViolations
+	(*ExpectedViolation)(nil),           // 3: buf.validate.conformance.ExpectedViolation
+	(*anypb.Any)(nil),                   // 4: google.protobuf.Any
+	(*descriptorpb.FileOptions)(nil),    // 5: google.protobuf.FileOptions
+	(*descriptorpb.MessageOptions)(nil), // 6: google.protobuf.MessageOptions
 }
 var file_buf_validate_conformance_test_cases_proto_depIdxs = []int32{
-	3, // 0: buf.validate.conformance.TestCases.good:type_name -> google.protobuf.Any
-	1, // 1: buf.validate.conformance.TestCases.bad:type_name -> buf.validate.conformance.BadCase
-	3, // 2: buf.validate.conformance.BadCase.value:type_name -> google.protobuf.Any
-	2, // 3: buf.validate.conformance.BadCase.violations:type_name -> buf.validate.conformance.ExpectedViolation
-	4, // 4: buf.validate.conformance.test_cases:extendee -> google.protobuf.MessageOptions
-	0, // 5: buf.validate.conformance.test_cases:type_name -> buf.validate.conformance.TestCases
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	5, // [5:6] is the sub-list for extension type_name
-	4, // [4:5] is the sub-list for extension extendee
+	1, // 0: buf.validate.conformance.TestCases.cases:type_name -> buf.validate.conformance.Case
+	4, // 1: buf.validate.conformance.Case.value:type_name -> google.protobuf.Any
+	2, // 2: buf.validate.conformance.Case.violations:type_name -> buf.validate.conformance.ExpectedViolations
+	3, // 3: buf.validate.conformance.ExpectedViolations.violations:type_name -> buf.validate.conformance.ExpectedViolation
+	5, // 4: buf.validate.conformance.suite:extendee -> google.protobuf.FileOptions
+	6, // 5: buf.validate.conformance.test_cases:extendee -> google.protobuf.MessageOptions
+	0, // 6: buf.validate.conformance.test_cases:type_name -> buf.validate.conformance.TestCases
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	6, // [6:7] is the sub-list for extension type_name
+	4, // [4:6] is the sub-list for extension extendee
 	0, // [0:4] is the sub-list for field type_name
 }
 
@@ -303,15 +505,21 @@ func file_buf_validate_conformance_test_cases_proto_init() {
 	if File_buf_validate_conformance_test_cases_proto != nil {
 		return
 	}
-	file_buf_validate_conformance_test_cases_proto_msgTypes[2].OneofWrappers = []any{}
+	file_buf_validate_conformance_test_cases_proto_msgTypes[1].OneofWrappers = []any{
+		(*Case_Valid)(nil),
+		(*Case_Violations)(nil),
+		(*Case_CompilationError)(nil),
+		(*Case_RuntimeError)(nil),
+	}
+	file_buf_validate_conformance_test_cases_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_buf_validate_conformance_test_cases_proto_rawDesc), len(file_buf_validate_conformance_test_cases_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
-			NumExtensions: 1,
+			NumMessages:   4,
+			NumExtensions: 2,
 			NumServices:   0,
 		},
 		GoTypes:           file_buf_validate_conformance_test_cases_proto_goTypes,

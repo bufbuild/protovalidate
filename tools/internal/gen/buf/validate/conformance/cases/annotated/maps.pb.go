@@ -140,41 +140,45 @@ var File_buf_validate_conformance_cases_annotated_maps_proto protoreflect.FileDe
 
 const file_buf_validate_conformance_cases_annotated_maps_proto_rawDesc = "" +
 	"\n" +
-	"3buf/validate/conformance/cases/annotated/maps.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xa9\x04\n" +
+	"3buf/validate/conformance/cases/annotated/maps.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xf4\x04\n" +
 	"\x0eInventoryStock\x12o\n" +
 	"\x05stock\x18\x01 \x03(\v2C.buf.validate.conformance.cases.annotated.InventoryStock.StockEntryB\x14\xbaH\x11\x9a\x01\x0e\b\x01\"\x04r\x02\x10\x01*\x04\x1a\x02(\x00R\x05stock\x1a8\n" +
 	"\n" +
 	"StockEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xeb\x02\x82\xa6\x1d\xe6\x02\n" +
-	"[\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xb6\x03\x82\xa6\x1d\xb1\x03\x12v\n" +
+	"\x15InventoryStock/good/0\x12[\n" +
 	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock\x12\f\n" +
 	"\n" +
 	"\n" +
-	"\x06apples\x10\x05\x12g\n" +
-	"M\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock\x12\x16\n" +
-	"\rmap.min_pairs\x12\x05stock\x12\x9d\x01\n" +
-	"e\n" +
+	"\x06apples\x10\x05\x18\x01\x12\x7f\n" +
+	"\x14InventoryStock/bad/0\x12M\n" +
+	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock\"\x18\n" +
+	"\x16\n" +
+	"\rmap.min_pairs\x12\x05stock\x12\xb5\x01\n" +
+	"\x14InventoryStock/bad/1\x12e\n" +
 	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock\x12\x16\n" +
 	"\x04\n" +
 	"\x00\x10\x05\n" +
 	"\x0e\n" +
-	"\x01x\x10\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01\x12\x1b\n" +
-	"\x0estring.min_len\x12\tstock[\"\"]\x12\x17\n" +
+	"\x01x\x10\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01\"6\n" +
+	"\x1b\n" +
+	"\x0estring.min_len\x12\tstock[\"\"]\n" +
+	"\x17\n" +
 	"\tint32.gte\x12\n" +
-	"stock[\"x\"]\"\xc3\x02\n" +
+	"stock[\"x\"]\"\xfd\x02\n" +
 	"\x11RepeatedItemEmail\x12\x1e\n" +
-	"\x03val\x18\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02`\x01R\x03val:\x8d\x02\x82\xa6\x1d\x88\x02\n" +
-	"v\n" +
+	"\x03val\x18\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02`\x01R\x03val:\xc7\x02\x82\xa6\x1d\xc2\x02\x12\x94\x01\n" +
+	"\x18RepeatedItemEmail/good/0\x12v\n" +
 	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail\x12$\n" +
 	"\x11alice@example.com\n" +
-	"\x0fbob@example.com\x12\x8d\x01\n" +
-	"s\n" +
+	"\x0fbob@example.com\x18\x01\x12\xa8\x01\n" +
+	"\x17RepeatedItemEmail/bad/0\x12s\n" +
 	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail\x12!\n" +
 	"\x11alice@example.com\n" +
-	"\fnot-an-email\x12\x16\n" +
-	"\fstring.email\x12\x06val[1]B\xde\x02\n" +
+	"\fnot-an-email\"\x18\n" +
+	"\x16\n" +
+	"\fstring.email\x12\x06val[1]B\xeb\x02\x8a\xa6\x1d\tannotated\n" +
 	",com.buf.validate.conformance.cases.annotatedB\tMapsProtoP\x01Z]github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated\xa2\x02\x05BVCCA\xaa\x02(Buf.Validate.Conformance.Cases.Annotated\xca\x02(Buf\\Validate\\Conformance\\Cases\\Annotated\xe2\x024Buf\\Validate\\Conformance\\Cases\\Annotated\\GPBMetadata\xea\x02,Buf::Validate::Conformance::Cases::Annotatedb\x06proto3"
 
 var (

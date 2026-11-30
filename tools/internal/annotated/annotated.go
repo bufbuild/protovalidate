@@ -15,6 +15,8 @@
 package annotated
 
 import (
+	"errors"
+	"fmt"
 	"slices"
 	"strings"
 
@@ -23,6 +25,46 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
+
+// Case is one test case declared with the buf.validate.conformance.test_cases
+// option, with its suite resolved and its value unmarshaled.
+type Case struct {
+	// Host is the message the test_cases option is set on.
+	Host protoreflect.MessageDescriptor
+	// Index is the case's position in the host's cases list.
+	Index int
+	// Suite is the conformance suite the case belongs to.
+	Suite string
+	// Spec is the case as declared.
+	Spec *conformancepb.Case
+	// Value is Spec.value unmarshaled as an instance of Host.
+	Value proto.Message
+}
+
+// Location identifies the case in error messages.
+func (c *Case) Location() string {
+	return location(c.Host, c.Index, c.Spec.GetName())
+}
+
+// Load returns every valid test case declared in the global registry, in a
+// deterministic order, and an error for each case that is declared
+// incorrectly. Invalid cases are left out of the returned cases.
+func Load() ([]*Case, []error) {
+	var cases []*Case
+	var problems []error
+	seen := map[string]bool{}
+	for _, host := range CollectMessageDescriptors() {
+		testCases, ok := proto.GetExtension(host.Options(), conformancepb.E_TestCases).(*conformancepb.TestCases)
+		if !ok || testCases == nil {
+			continue
+		}
+		fileSuite, _ := proto.GetExtension(host.ParentFile().Options(), conformancepb.E_Suite).(string)
+		hostCases, hostProblems := loadHost(host, testCases, fileSuite, seen)
+		cases = append(cases, hostCases...)
+		problems = append(problems, hostProblems...)
+	}
+	return cases, problems
+}
 
 // CollectMessageDescriptors returns every message descriptor in the global
 // registry that carries a TestCases option, in deterministic order.
@@ -40,6 +82,80 @@ func CollectMessageDescriptors() []protoreflect.MessageDescriptor {
 		return strings.Compare(string(h1.FullName()), string(h2.FullName()))
 	})
 	return messageDescriptors
+}
+
+// loadHost validates and unmarshals the cases declared on one host message.
+// fileSuite is the host file's suite option. seen holds the suite and name
+// of every case loaded so far, so that duplicates across hosts are caught.
+func loadHost(
+	host protoreflect.MessageDescriptor,
+	testCases *conformancepb.TestCases,
+	fileSuite string,
+	seen map[string]bool,
+) ([]*Case, []error) {
+	suite := testCases.GetSuite()
+	if suite == "" {
+		suite = fileSuite
+	}
+	if suite == "" {
+		return nil, []error{fmt.Errorf(
+			"%s: no suite: set TestCases.suite or the file's (buf.validate.conformance.suite) option",
+			host.FullName())}
+	}
+	var cases []*Case
+	var problems []error
+	for index, spec := range testCases.GetCases() {
+		value, err := checkCase(host, spec)
+		if err != nil {
+			problems = append(problems, fmt.Errorf("%s: %w", location(host, index, spec.GetName()), err))
+			continue
+		}
+		key := suite + "\x00" + spec.GetName()
+		if seen[key] {
+			problems = append(problems, fmt.Errorf("%s: duplicate case name in suite %q",
+				location(host, index, spec.GetName()), suite))
+			continue
+		}
+		seen[key] = true
+		cases = append(cases, &Case{Host: host, Index: index, Suite: suite, Spec: spec, Value: value})
+	}
+	return cases, problems
+}
+
+// checkCase validates one declared case and returns its unmarshaled value.
+func checkCase(host protoreflect.MessageDescriptor, spec *conformancepb.Case) (proto.Message, error) {
+	if spec.GetName() == "" {
+		return nil, errors.New("name must not be empty")
+	}
+	switch expected := spec.GetExpected().(type) {
+	case nil:
+		return nil, errors.New("one of valid, violations, compilation_error, or runtime_error must be set")
+	case *conformancepb.Case_Valid:
+		if !expected.Valid {
+			return nil, errors.New("valid must be true; use violations for a value that fails")
+		}
+	case *conformancepb.Case_Violations:
+		for index, violation := range expected.Violations.GetViolations() {
+			if violation.GetRuleId() == "" {
+				return nil, fmt.Errorf("violations[%d]: rule_id must not be empty", index)
+			}
+		}
+	}
+	if spec.GetValue() == nil {
+		return nil, errors.New("value must be set")
+	}
+	value, err := spec.GetValue().UnmarshalNew()
+	if err != nil {
+		return nil, fmt.Errorf("unmarshal value: %w", err)
+	}
+	if got := value.ProtoReflect().Descriptor().FullName(); got != host.FullName() {
+		return nil, fmt.Errorf("value type %q does not match the host message", got)
+	}
+	return value, nil
+}
+
+func location(host protoreflect.MessageDescriptor, index int, name string) string {
+	return fmt.Sprintf("%s cases[%d] %q", host.FullName(), index, name)
 }
 
 // visitMessages walks msgs and any nested messages, calling fn for each.

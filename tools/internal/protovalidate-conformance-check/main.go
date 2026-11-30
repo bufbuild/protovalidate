@@ -13,12 +13,13 @@
 // limitations under the License.
 
 // protovalidate-conformance-check verifies that every annotated conformance
-// test case agrees with the in-repo CEL oracle: each `good` value produces
-// zero violations, and each `bad` value produces exactly the declared set.
+// test case is well formed and agrees with the in-repo CEL oracle: each
+// valid case produces zero violations, and each violations case produces
+// exactly the declared set.
 //
-// This catches typos in test annotations (wrong rule_id, wrong field_path,
-// missing or extra violations) in this repo, before they fan out to five
-// downstream conformance runs.
+// This catches mistakes in test annotations (missing or duplicate names,
+// wrong rule_id, wrong field_path, missing or extra violations) in this
+// repo, before they fan out to five downstream conformance runs.
 package main
 
 import (
@@ -33,7 +34,6 @@ import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
@@ -55,11 +55,16 @@ func run() error {
 		return fmt.Errorf("oracle init: %w", err)
 	}
 	exempt := buildExemptRuleIDs(schema)
-	hosts := annotated.CollectMessageDescriptors()
+	declaredCases, loadProblems := annotated.Load()
 
-	var problems []string
-	for _, host := range hosts {
-		problems = append(problems, checkHost(orcl, host, exempt)...)
+	problems := make([]string, 0, len(loadProblems))
+	for _, problem := range loadProblems {
+		problems = append(problems, problem.Error())
+	}
+	suiteNames := map[string]bool{}
+	for _, declaredCase := range declaredCases {
+		suiteNames[declaredCase.Suite] = true
+		problems = append(problems, checkCase(orcl, declaredCase, exempt)...)
 	}
 
 	if len(problems) > 0 {
@@ -68,77 +73,46 @@ func run() error {
 		}
 		return fmt.Errorf("%d problem(s) in annotated test cases", len(problems))
 	}
-	fmt.Printf("ok: %d annotated host message(s)\n", len(hosts))
+	fmt.Printf("ok: %d annotated case(s) in %d suite(s)\n", len(declaredCases), len(suiteNames))
 	return nil
 }
 
-func checkHost(orcl *oracle.Oracle, host protoreflect.MessageDescriptor, exempt map[string]bool) []string {
-	hostName := string(host.FullName())
-	testCases, ok := proto.GetExtension(host.Options(), conformancepb.E_TestCases).(*conformancepb.TestCases)
-	if !ok || testCases == nil {
-		return nil
-	}
-	var problems []string
-
-	for i, good := range testCases.GetGood() {
-		msg, err := good.UnmarshalNew()
+// checkCase compares one declared case with the oracle. Compilation-error and
+// runtime-error cases are not checked yet: the oracle can't predict them.
+func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case, exempt map[string]bool) []string {
+	location := declaredCase.Location()
+	switch expected := declaredCase.Spec.GetExpected().(type) {
+	case *conformancepb.Case_Valid:
+		got, err := orcl.Violations(declaredCase.Value)
 		if err != nil {
-			problems = append(problems, fmt.Sprintf("%s good[%d]: unmarshal: %v", hostName, i, err))
-			continue
+			return []string{fmt.Sprintf("%s: oracle walk: %v", location, err)}
 		}
-		if got := string(msg.ProtoReflect().Descriptor().FullName()); got != hostName {
-			problems = append(problems, fmt.Sprintf(
-				"%s good[%d]: type %q does not match host", hostName, i, got))
-			continue
+		if len(got) > 0 {
+			return []string{fmt.Sprintf("%s: declared valid but oracle fired: %s", location, formatViolations(got))}
 		}
-		violations, err := orcl.Violations(msg)
+	case *conformancepb.Case_Violations:
+		got, err := orcl.Violations(declaredCase.Value)
 		if err != nil {
-			problems = append(problems, fmt.Sprintf("%s good[%d]: oracle walk: %v", hostName, i, err))
-			continue
+			return []string{fmt.Sprintf("%s: oracle walk: %v", location, err)}
 		}
-		if len(violations) > 0 {
-			problems = append(problems, fmt.Sprintf(
-				"%s good[%d]: declared as good but oracle fired: %s",
-				hostName, i, formatViolations(violations)))
-		}
-	}
-
-	for i, bad := range testCases.GetBad() {
-		msg, err := bad.GetValue().UnmarshalNew()
-		if err != nil {
-			problems = append(problems, fmt.Sprintf("%s bad[%d]: unmarshal: %v", hostName, i, err))
-			continue
-		}
-		if got := string(msg.ProtoReflect().Descriptor().FullName()); got != hostName {
-			problems = append(problems, fmt.Sprintf(
-				"%s bad[%d]: type %q does not match host", hostName, i, got))
-			continue
-		}
-		got, err := orcl.Violations(msg)
-		if err != nil {
-			problems = append(problems, fmt.Sprintf("%s bad[%d]: oracle walk: %v", hostName, i, err))
-			continue
-		}
-		declared := bad.GetViolations()
+		declared := expected.Violations.GetViolations()
 		if len(declared) == 0 {
-			// Empty-declaration mode: the loader will take the oracle output
-			// as-is. The only thing to verify is that the value actually
-			// produces some violations — otherwise it isn't a "bad" case.
+			// Empty-declaration mode: the loader takes the oracle output
+			// as-is, so the value only has to produce some violations.
 			if len(got) == 0 {
-				problems = append(problems, fmt.Sprintf(
-					"%s bad[%d]: no declared violations and oracle fired none (value is not actually bad; either fix the value or declare exempt-rule violations explicitly)",
-					hostName, i))
+				return []string{fmt.Sprintf(
+					"%s: no declared violations and oracle fired none (value is not actually bad; either fix the value or declare violations for rules without CEL)",
+					location)}
 			}
-			continue
+			return nil
 		}
-		problems = append(problems, diffBad(hostName, i, declared, got, exempt)...)
+		return diffBad(location, declared, got, exempt)
 	}
-	return problems
+	return nil
 }
 
 // violationKey is the (rule_id, field_path) tuple lint compares on. The
-// walker emits richer Violation structs, but identity is by these two fields:
-// rule_path / message / for_key are downstream concerns derived from these.
+// walker emits richer Violation structs, but identity is by these two fields.
 type violationKey struct {
 	RuleID    string
 	FieldPath string
@@ -148,36 +122,45 @@ func keyFor(v oracle.Violation) violationKey {
 	return violationKey{RuleID: v.RuleID, FieldPath: v.FieldPath}
 }
 
-// diffBad compares the declared violation set for one bad case to what the
-// oracle produced. Reports unknown rule_ids (typos) and missing/extra
-// violations.
-func diffBad(hostName string, idx int, declared []*conformancepb.ExpectedViolation, got []oracle.Violation, exempt map[string]bool) []string {
-	gotSet := make(map[violationKey]bool, len(got))
+// diffBad compares the declared violation set for one case to what the
+// oracle produced. Reports unknown rule_ids (typos), missing and extra
+// violations, and explicit rule_path or for_key values that disagree with
+// the oracle.
+func diffBad(location string, declared []*conformancepb.ExpectedViolation, got []oracle.Violation, exempt map[string]bool) []string {
+	gotByKey := make(map[violationKey]oracle.Violation, len(got))
 	for _, v := range got {
-		gotSet[keyFor(v)] = true
+		gotByKey[keyFor(v)] = v
 	}
 	declaredSet := make(map[violationKey]bool, len(declared))
 	problems := make([]string, 0, len(declared)+len(got))
 	for _, violation := range declared {
 		key := violationKey{RuleID: violation.GetRuleId(), FieldPath: violation.GetFieldPath()}
 		declaredSet[key] = true
-		if gotSet[key] {
+		discovered, found := gotByKey[key]
+		if !found {
+			if !exempt[violation.GetRuleId()] {
+				problems = append(problems, fmt.Sprintf(
+					"%s: declared violation %s not produced by oracle (typo, wrong field_path, or value doesn't actually trip this rule)",
+					location, formatKey(key)))
+			}
 			continue
 		}
-		if exempt[violation.GetRuleId()] {
-			continue
+		if violation.RulePath != nil && violation.GetRulePath() != discovered.RulePath {
+			problems = append(problems, fmt.Sprintf("%s: declared violation %s has rule_path %q, oracle derived %q",
+				location, formatKey(key), violation.GetRulePath(), discovered.RulePath))
 		}
-		problems = append(problems, fmt.Sprintf(
-			"%s bad[%d]: declared violation %s not produced by oracle (typo, wrong field_path, or value doesn't actually trip this rule)",
-			hostName, idx, formatKey(key)))
+		if violation.ForKey != nil && violation.GetForKey() != discovered.ForKey {
+			problems = append(problems, fmt.Sprintf("%s: declared violation %s has for_key %t, oracle derived %t",
+				location, formatKey(key), violation.GetForKey(), discovered.ForKey))
+		}
 	}
-	for violation := range gotSet {
-		if declaredSet[violation] {
+	for key := range gotByKey {
+		if declaredSet[key] {
 			continue
 		}
 		problems = append(problems, fmt.Sprintf(
-			"%s bad[%d]: oracle fired %s but case did not declare it",
-			hostName, idx, formatKey(violation)))
+			"%s: oracle fired %s but case did not declare it",
+			location, formatKey(key)))
 	}
 	return problems
 }

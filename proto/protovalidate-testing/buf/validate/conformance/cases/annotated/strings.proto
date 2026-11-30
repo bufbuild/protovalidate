@@ -19,16 +19,20 @@ package buf.validate.conformance.cases.annotated;
 import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
+option (buf.validate.conformance.suite) = "annotated";
+
 // StringNone has no rules. Any value passes.
 message StringNone {
   string val = 1;
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNone] {
-          val: "foobar"
+        name: "StringNone/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNone]: {val: "foobar"}
         }
+        valid: true
       }
     ]
   };
@@ -39,20 +43,20 @@ message StringConst {
   string val = 1 [(buf.validate.field).string.const = "foo"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst] {
-          val: "foo"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringConst/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst] {
-            val: "bar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst]: {val: "foo"}
         }
+        valid: true
+      },
+      {
+        name: "StringConst/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst]: {val: "bar"}
+        }
+        violations: {}
       }
     ]
   };
@@ -63,26 +67,27 @@ message StringConstDeclared {
   string val = 1 [(buf.validate.field).string.const = "foo"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared] {
-          val: "foo"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringConstDeclared/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared] {
-            val: "bar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared]: {val: "foo"}
         }
-        violations: [
-          {
-            rule_id: "string.const"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringConstDeclared/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared]: {val: "bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -93,57 +98,62 @@ message StringConstDeclared {
 //  string val = 1 [(buf.validate.field).string.const = "foo"];
 //
 //  option (buf.validate.conformance.test_cases) = {
-//    good: [
+//    cases: [
 //      {
-//        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken] {
-//          val: "bar"
+//        name: "StringConstBroken/good/0"
+//        value: {
+//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken]: {val: "bar"}
+//        }
+//        valid: true
+//      },
+//      {
+//        name: "StringConstBroken/good/1"
+//        value: {
+//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst]: {val: "foo"}
+//        }
+//        valid: true
+//      },
+//      {
+//        name: "StringConstBroken/bad/0"
+//        value: {
+//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken]: {val: "foo"}
+//        }
+//        violations: {
+//          violations: [
+//            {
+//              rule_id: "string.const"
+//              field_path: "val"
+//            }
+//          ]
 //        }
 //      },
 //      {
-//        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst] {
-//          val: "foo"
-//        }
-//      }
-//    ]
-//    bad: [
-//      {
+//        name: "StringConstBroken/bad/1"
 //        value: {
-//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken] {
-//            val: "foo"
-//          }
+//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken]: {val: "baz"}
 //        }
-//        violations: [
-//          {
-//            rule_id: "string.const"
-//            field_path: "val"
-//          }
-//        ]
+//        violations: {
+//          violations: [
+//            {
+//              rule_id: "string.len"
+//              field_path: "val"
+//            }
+//          ]
+//        }
 //      },
 //      {
+//        name: "StringConstBroken/bad/1"
 //        value: {
-//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken] {
-//            val: "baz"
-//          }
+//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken]: {val: "baz"}
 //        }
-//        violations: [
-//          {
-//            rule_id: "string.len"
-//            field_path: "val"
-//          }
-//        ]
-//      },
-//      {
-//        value: {
-//          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstBroken] {
-//            val: "baz"
-//          }
+//        violations: {
+//          violations: [
+//            {
+//              rule_id: "string.const"
+//              field_path: "not_val"
+//            }
+//          ]
 //        }
-//        violations: [
-//          {
-//            rule_id: "string.const"
-//            field_path: "not_val"
-//          }
-//        ]
 //      }
 //    ]
 //  };
@@ -159,26 +169,27 @@ message StringIn {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIn] {
-          val: "baz"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringIn/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIn] {
-            val: "foo"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIn]: {val: "baz"}
         }
-        violations: [
-          {
-            rule_id: "string.in"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringIn/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIn]: {val: "foo"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.in"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -194,26 +205,27 @@ message StringNotIn {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn] {
-          val: "bar"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringNotIn/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn] {
-            val: "fizz"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn]: {val: "bar"}
         }
-        violations: [
-          {
-            rule_id: "string.not_in"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringNotIn/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn]: {val: "fizz"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.not_in"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -226,49 +238,55 @@ message StringLen {
   string val = 1 [(buf.validate.field).string.len = 3];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen] {
-          val: "foo"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen] {
-          val: "ʙǻɹ"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen] {
-          val: "😅😄👾"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringLen/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen] {
-            val: "fizz"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "foo"}
         }
-        violations: [
-          {
-            rule_id: "string.len"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringLen/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen] {
-            val: "👩🏽‍💻🧑🏾‍💻👨🏼‍💻"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "ʙǻɹ"}
         }
-        violations: [
-          {
-            rule_id: "string.len"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringLen/good/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "😅😄👾"}
+        }
+        valid: true
+      },
+      {
+        name: "StringLen/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "fizz"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.len"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringLen/bad/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "👩🏽‍💻🧑🏾‍💻👨🏼‍💻"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.len"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -279,31 +297,34 @@ message StringMinLen {
   string val = 1 [(buf.validate.field).string.min_len = 3];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen] {
-          val: "foo"
+        name: "StringMinLen/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen]: {val: "foo"}
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen] {
-          val: "foobar"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringMinLen/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen] {
-            val: "pb"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen]: {val: "foobar"}
         }
-        violations: [
-          {
-            rule_id: "string.min_len"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringMinLen/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen]: {val: "pb"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_len"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -314,31 +335,34 @@ message StringMaxLen {
   string val = 1 [(buf.validate.field).string.max_len = 5];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen] {
-          val: "proto"
+        name: "StringMaxLen/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen]: {val: "proto"}
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen] {
-          val: "buf"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringMaxLen/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen] {
-            val: "validate"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen]: {val: "buf"}
         }
-        violations: [
-          {
-            rule_id: "string.max_len"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringMaxLen/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen]: {val: "validate"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -353,49 +377,55 @@ message StringMinMaxLen {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen] {
-          val: "quux"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen] {
-          val: "foo"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen] {
-          val: "proto"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringMinMaxLen/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen] {
-            val: "pb"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "quux"}
         }
-        violations: [
-          {
-            rule_id: "string.min_len"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringMinMaxLen/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen] {
-            val: "validate"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "foo"}
         }
-        violations: [
-          {
-            rule_id: "string.max_len"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringMinMaxLen/good/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "proto"}
+        }
+        valid: true
+      },
+      {
+        name: "StringMinMaxLen/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "pb"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_len"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringMinMaxLen/bad/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "validate"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -410,26 +440,27 @@ message StringEqualMinMaxLen {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen] {
-          val: "proto"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringEqualMinMaxLen/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen] {
-            val: "validate"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen]: {val: "proto"}
         }
-        violations: [
-          {
-            rule_id: "string.max_len"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringEqualMinMaxLen/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen]: {val: "validate"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -441,36 +472,41 @@ message StringLenBytes {
   string val = 1 [(buf.validate.field).string.len_bytes = 4];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes] {
-          val: "fizz"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes] {
-          val: "Ƥƥ"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes] {
-          val: "😄"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringLenBytes/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes] {
-            val: "foo"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "fizz"}
         }
-        violations: [
-          {
-            rule_id: "string.len_bytes"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringLenBytes/good/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "Ƥƥ"}
+        }
+        valid: true
+      },
+      {
+        name: "StringLenBytes/good/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "😄"}
+        }
+        valid: true
+      },
+      {
+        name: "StringLenBytes/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "foo"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.len_bytes"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -481,31 +517,34 @@ message StringMinBytes {
   string val = 1 [(buf.validate.field).string.min_bytes = 4];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes] {
-          val: "fizz"
+        name: "StringMinBytes/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes]: {val: "fizz"}
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes] {
-          val: "proto"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringMinBytes/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes] {
-            val: "foo"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes]: {val: "proto"}
         }
-        violations: [
-          {
-            rule_id: "string.min_bytes"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringMinBytes/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes]: {val: "foo"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_bytes"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -516,31 +555,34 @@ message StringMaxBytes {
   string val = 1 [(buf.validate.field).string.max_bytes = 8];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes] {
-          val: "validate"
+        name: "StringMaxBytes/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes]: {val: "validate"}
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes] {
-          val: "proto"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringMaxBytes/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes] {
-            val: "validation"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes]: {val: "proto"}
         }
-        violations: [
-          {
-            rule_id: "string.max_bytes"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringMaxBytes/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes]: {val: "validation"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_bytes"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -554,49 +596,55 @@ message StringMinMaxBytes {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes] {
-          val: "quux"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes] {
-          val: "fizz"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes] {
-          val: "validate"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringMinMaxBytes/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes] {
-            val: "pb"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "quux"}
         }
-        violations: [
-          {
-            rule_id: "string.min_bytes"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringMinMaxBytes/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes] {
-            val: "validation"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "fizz"}
         }
-        violations: [
-          {
-            rule_id: "string.max_bytes"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringMinMaxBytes/good/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "validate"}
+        }
+        valid: true
+      },
+      {
+        name: "StringMinMaxBytes/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "pb"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_bytes"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringMinMaxBytes/bad/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "validation"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_bytes"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -611,26 +659,27 @@ message StringEqualMinMaxBytes {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes] {
-          val: "fizz"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringEqualMinMaxBytes/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes] {
-            val: "foo"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes]: {val: "fizz"}
         }
-        violations: [
-          {
-            rule_id: "string.min_bytes"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringEqualMinMaxBytes/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes]: {val: "foo"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_bytes"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -641,26 +690,27 @@ message StringPattern {
   string val = 1 [(buf.validate.field).string.pattern = "(?i)^[a-z0-9]+$"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern] {
-          val: "Foo123"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringPattern/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern] {
-            val: "!#@$#$%"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern]: {val: "Foo123"}
         }
-        violations: [
-          {
-            rule_id: "string.pattern"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringPattern/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern]: {val: "!#@$#$%"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -671,26 +721,27 @@ message StringPatternEscapes {
   string val = 1 [(buf.validate.field).string.pattern = "\\* \\\\ \\w"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPatternEscapes] {
-          val: "* \\ x"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringPatternEscapes/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPatternEscapes] {
-            val: "invalid"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPatternEscapes]: {val: "* \\ x"}
         }
-        violations: [
-          {
-            rule_id: "string.pattern"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringPatternEscapes/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPatternEscapes]: {val: "invalid"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -701,31 +752,34 @@ message StringPrefix {
   string val = 1 [(buf.validate.field).string.prefix = "foo"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix] {
-          val: "foo"
+        name: "StringPrefix/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix]: {val: "foo"}
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix] {
-          val: "foobar"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringPrefix/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix] {
-            val: "fizz"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix]: {val: "foobar"}
         }
-        violations: [
-          {
-            rule_id: "string.prefix"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringPrefix/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix]: {val: "fizz"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.prefix"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -736,41 +790,48 @@ message StringContains {
   string val = 1 [(buf.validate.field).string.contains = "bar"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains] {
-          val: "bar"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains] {
-          val: "barfoo"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains] {
-          val: "foobar"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains] {
-          val: "foobarbaz"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringContains/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains] {
-            val: "fizzbuzz"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "bar"}
         }
-        violations: [
-          {
-            rule_id: "string.contains"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringContains/good/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "barfoo"}
+        }
+        valid: true
+      },
+      {
+        name: "StringContains/good/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "foobar"}
+        }
+        valid: true
+      },
+      {
+        name: "StringContains/good/3"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "foobarbaz"}
+        }
+        valid: true
+      },
+      {
+        name: "StringContains/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "fizzbuzz"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.contains"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -781,26 +842,27 @@ message StringNotContains {
   string val = 1 [(buf.validate.field).string.not_contains = "bar"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains] {
-          val: "fizzbuzz"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringNotContains/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains] {
-            val: "foobarbaz"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains]: {val: "fizzbuzz"}
         }
-        violations: [
-          {
-            rule_id: "string.not_contains"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringNotContains/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains]: {val: "foobarbaz"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.not_contains"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -811,31 +873,34 @@ message StringSuffix {
   string val = 1 [(buf.validate.field).string.suffix = "baz"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix] {
-          val: "baz"
+        name: "StringSuffix/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix]: {val: "baz"}
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix] {
-          val: "foobarbaz"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringSuffix/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix] {
-            val: "bazbarfoo"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix]: {val: "foobarbaz"}
         }
-        violations: [
-          {
-            rule_id: "string.suffix"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringSuffix/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix]: {val: "bazbarfoo"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.suffix"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -851,56 +916,59 @@ message StringEmailMaxLen {
   ];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen] {
-          val: "alice@example.com"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringEmailMaxLen/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen] {
-            val: "not-an-email"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "alice@example.com"}
         }
-        violations: [
-          {
-            rule_id: "string.email"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringEmailMaxLen/bad/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen] {
-            val: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "not-an-email"}
         }
-        violations: [
-          {
-            rule_id: "string.email"
-            field_path: "val"
-          },
-          {
-            rule_id: "string.max_len"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
       },
       {
+        name: "StringEmailMaxLen/bad/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen] {
-            val: "flux@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
         }
-        violations: [
-          {
-            rule_id: "string.max_len"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            },
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringEmailMaxLen/bad/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "flux@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };

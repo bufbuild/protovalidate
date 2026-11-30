@@ -27,19 +27,19 @@ import (
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
-// TestCheckHostAllAnnotated drives the full checkHost path — Any unmarshal,
-// oracle walker, diffBad — against every annotated host registered in the
+// TestCheckAllAnnotatedCases drives the full path — loading, Any unmarshal,
+// oracle walker, diffBad — against every annotated case registered in the
 // global file registry. It is the integration counterpart to
 // TestDiffBadDetectsTypoAndMissing, which only tests diffBad in isolation
 // against synthetic violation slices.
 //
 // All cases shipped in proto/protovalidate-testing/buf/validate/conformance/
 // cases/annotated/ are expected to be self-consistent, so a passing run
-// means: every declared good produces zero violations; every declared bad
-// produces exactly the listed violations. A failure here indicates either a
-// regression in the oracle/check pipeline or drift between an annotated
-// host's rules and its declared cases.
-func TestCheckHostAllAnnotated(t *testing.T) {
+// means: every case is well formed; every valid case produces zero
+// violations; every violations case produces exactly the listed violations.
+// A failure here indicates either a regression in the oracle/check pipeline
+// or drift between an annotated host's rules and its declared cases.
+func TestCheckAllAnnotatedCases(t *testing.T) {
 	t.Parallel()
 	schema, err := validateschema.ResolveFromFiles(protoregistry.GlobalFiles)
 	if err != nil {
@@ -51,15 +51,18 @@ func TestCheckHostAllAnnotated(t *testing.T) {
 	}
 	exempt := buildExemptRuleIDs(schema)
 
-	hosts := annotated.CollectMessageDescriptors()
-	if len(hosts) == 0 {
-		t.Fatal("expected at least one annotated host to be registered; blank-import of generated annotated package may be missing")
+	declaredCases, loadProblems := annotated.Load()
+	for _, problem := range loadProblems {
+		t.Errorf("load: %v", problem)
 	}
-	for _, host := range hosts {
-		problems := checkHost(orcl, host, exempt)
+	if len(declaredCases) == 0 {
+		t.Fatal("expected at least one annotated case to be registered; blank-import of generated annotated package may be missing")
+	}
+	for _, declaredCase := range declaredCases {
+		problems := checkCase(orcl, declaredCase, exempt)
 		if len(problems) > 0 {
-			t.Errorf("host %s reported %d problem(s):\n  %s",
-				host.FullName(), len(problems), strings.Join(problems, "\n  "))
+			t.Errorf("%s reported %d problem(s):\n  %s",
+				declaredCase.Location(), len(problems), strings.Join(problems, "\n  "))
 		}
 	}
 }
@@ -168,11 +171,50 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 				`field_path="val"`,
 			},
 		},
+		{
+			name: "matching explicit rule_path and for_key: no problems",
+			declared: []*conformancepb.ExpectedViolation{
+				{
+					RuleId:    "string.min_len",
+					FieldPath: proto.String(`stock[""]`),
+					RulePath:  proto.String("map.keys.string.min_len"),
+					ForKey:    proto.Bool(true),
+				},
+			},
+			got: []oracle.Violation{
+				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.keys.string.min_len", ForKey: true},
+			},
+			wantSubs: nil,
+		},
+		{
+			name: "rule_path that disagrees with the oracle reported",
+			declared: []*conformancepb.ExpectedViolation{
+				{RuleId: "int32.gt", FieldPath: proto.String("val[0]"), RulePath: proto.String("int32.gt")},
+			},
+			got: []oracle.Violation{
+				{RuleID: "int32.gt", FieldPath: "val[0]", RulePath: "repeated.items.int32.gt"},
+			},
+			wantSubs: []string{
+				`has rule_path "int32.gt", oracle derived "repeated.items.int32.gt"`,
+			},
+		},
+		{
+			name: "for_key that disagrees with the oracle reported",
+			declared: []*conformancepb.ExpectedViolation{
+				{RuleId: "int32.gte", FieldPath: proto.String(`stock["x"]`), ForKey: proto.Bool(true)},
+			},
+			got: []oracle.Violation{
+				{RuleID: "int32.gte", FieldPath: `stock["x"]`, RulePath: "map.values.int32.gte"},
+			},
+			wantSubs: []string{
+				`has for_key true, oracle derived false`,
+			},
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			problems := diffBad("Host", 0, tc.declared, tc.got, tc.exempt)
+			problems := diffBad("Host cases[0]", tc.declared, tc.got, tc.exempt)
 			joined := strings.Join(problems, "\n")
 			if len(tc.wantSubs) == 0 {
 				if len(problems) != 0 {

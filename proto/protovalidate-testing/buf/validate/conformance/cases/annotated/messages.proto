@@ -19,6 +19,8 @@ package buf.validate.conformance.cases.annotated;
 import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
+option (buf.validate.conformance.suite) = "annotated";
+
 // PersonNames exercises a message-level CEL rule. The same extension shape
 // covers field-level and message-level rules; the test vector is a complete
 // message instance either way.
@@ -33,35 +35,37 @@ message PersonNames {
   };
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames] {}
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames] {
-          first_name: "Jon"
-          last_name: "Bodner"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames] {
-          last_name: "Smith"
-        }
-      }
-    ]
-    // Demonstrates empty-violations mode: the only firing rule is the
-    // message-level CEL above, which is CEL-derived. The loader takes the
-    // oracle walker's output as the Expected set, so no `violations` block
-    // is needed here. If a future bad case on this host trips an exempt
-    // rule (e.g. `required`), that case must declare its violations
-    // explicitly — the oracle can't see exempt rules.
-    bad: [
-      {
+        name: "PersonNames/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames] {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {}
+        }
+        valid: true
+      },
+      {
+        name: "PersonNames/good/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {
             first_name: "Jon"
+            last_name: "Bodner"
           }
         }
+        valid: true
+      },
+      {
+        name: "PersonNames/good/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {last_name: "Smith"}
+        }
+        valid: true
+      },
+      {
+        name: "PersonNames/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {first_name: "Jon"}
+        }
+        violations: {}
       }
     ]
   };

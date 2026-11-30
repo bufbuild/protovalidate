@@ -19,46 +19,90 @@ package buf.validate.conformance;
 import "google/protobuf/any.proto";
 import "google/protobuf/descriptor.proto";
 
-// Internal: this extension exists solely to drive protovalidate's own
-// conformance suite generation. It is not part of any general-release surface
-// and the extension number is not registered for external use.
+// Internal: these extensions exist solely to drive protovalidate's own
+// conformance suite generation. They are not part of any general-release
+// surface. Their numbers sit in the private range (50,000 and up) described
+// in docs/extensions.md and are deliberately not registered.
+extend google.protobuf.FileOptions {
+  // The conformance suite that every test case in this file belongs to,
+  // for example "standard_rules/string". A message can override it with
+  // TestCases.suite.
+  optional string suite = 60001;
+}
+
 extend google.protobuf.MessageOptions {
+  // The conformance test cases for the message this option is set on.
   optional TestCases test_cases = 60000;
 }
 
-// TestCases declares conformance test vectors for the host message.
+// TestCases declares conformance test cases for the host message, which is
+// the message the option is set on.
 //
-// Each entry in `good` is a complete instance of the host message that must
-// produce zero violations. Each entry in `bad` is a complete instance paired
-// with the violations it must produce.
-//
-// The host message itself carries the protovalidate rules; this annotation
-// only carries the values to test against those rules.
+// The host message carries the protovalidate rules. Each case supplies a
+// complete instance of the host message and the result an implementation
+// must produce when it validates that instance.
 message TestCases {
-  repeated google.protobuf.Any good = 1;
-  repeated BadCase bad = 2;
+  // The conformance suite these cases belong to. When empty, the file's
+  // (buf.validate.conformance.suite) option applies. One of the two must be
+  // set.
+  string suite = 1;
+  // The test cases, in the order they are reported.
+  repeated Case cases = 2;
 }
 
-// BadCase pairs a message instance with the exhaustive set of violations it
-// must produce. An implementation that emits more or fewer violations than
-// listed here fails the case.
-message BadCase {
-  google.protobuf.Any value = 1;
-  repeated ExpectedViolation violations = 2;
+// Case is one conformance test case: a value and its expected result.
+message Case {
+  // The case's name, unique within its suite. Downstream expected-failure
+  // files refer to cases by suite and name, so a name must not change once
+  // it is published.
+  string name = 1;
+  // The value to validate. It must be an instance of the host message.
+  google.protobuf.Any value = 2;
+  // The result an implementation must produce. Exactly one must be set.
+  oneof expected {
+    // The value must pass validation. Only true is allowed.
+    bool valid = 3;
+    // The value must produce exactly these violations.
+    ExpectedViolations violations = 4;
+    // The host message's rules must fail to compile. The text describes why
+    // and is not compared with the implementation's error.
+    string compilation_error = 5;
+    // Validation must fail with a runtime error. The text describes why and
+    // is not compared with the implementation's error.
+    string runtime_error = 6;
+  }
+}
+
+// ExpectedViolations is the exhaustive set of violations a value must produce.
+// An implementation that reports more or fewer violations fails the case.
+message ExpectedViolations {
+  // The expected violations. When empty, the harness takes the violations
+  // derived by evaluating the host message's CEL rules against the value.
+  repeated ExpectedViolation violations = 1;
 }
 
 // ExpectedViolation is the declarative counterpart to buf.validate.Violation.
 // It carries only the fields a test author needs to write by hand.
 message ExpectedViolation {
-  // Required. Matches Violation.rule_id.
+  // The rule that is violated. Matches Violation.rule_id and must not be
+  // empty.
   string rule_id = 1;
-  // Optional. The unmarshaled field path of the violation, in the harness's
-  // existing string syntax (e.g. "val", "stock[\"apples\"]"). Empty means the
-  // violation is at the message level.
+  // The path of the violating field, in the harness's string syntax, for
+  // example "val" or "stock[\"apples\"]". When empty or unset, the violation
+  // is at the message level.
   optional string field_path = 2;
-  // Optional. The expected violation message.
-  // for non-exempt rules the harness will derive the message by
-  // evaluating the rule's (predefined).cel annotation against the bad value,
-  // and this field is left unset.
+  // The expected violation message. Leave it unset for rules with a CEL
+  // expression: the harness derives the message by evaluating the rule
+  // against the value. Set it for rules without CEL, such as `required`.
   optional string message = 3;
+  // The path of the violated rule, in the same syntax as field_path, for
+  // example "repeated.items.enum.defined_only". When unset, the harness uses
+  // the path it derives from the rule's CEL, or rule_id if it derives none.
+  // An empty string means the violation has no rule path, as for a oneof's
+  // `required` rule.
+  optional string rule_path = 4;
+  // Whether the violation is for a map key rather than its value. When
+  // unset, the harness uses the value it derives from the rule's CEL, or
+  // false.
+  optional bool for_key = 5;
 }

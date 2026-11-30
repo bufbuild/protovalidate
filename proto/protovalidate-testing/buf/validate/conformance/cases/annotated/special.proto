@@ -23,6 +23,8 @@ package buf.validate.conformance.cases.annotated;
 import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
+option (buf.validate.conformance.suite) = "annotated";
+
 // StringHttpHeaderName validates an HTTP header name with strict mode (the
 // default). Three predefined CEL rules live on `well_known_regex`:
 // header_name, header_name_empty, header_value — but only header_name and
@@ -31,150 +33,167 @@ message StringHttpHeaderName {
   string val = 1 [(buf.validate.field).string.well_known_regex = KNOWN_REGEX_HTTP_HEADER_NAME];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-          val: "clustername"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-          val: ":authority"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-          val: "abc-123"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-          val: "!+#&.%"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-          val: "FOO.BAR"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringHttpHeaderName/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: ""
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "clustername"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name_empty"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderName/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: ":"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ":authority"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderName/good/2"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: ":foo:"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "abc-123"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderName/good/3"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: "foo bar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "!+#&.%"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderName/good/4"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: "foo\rbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "FOO.BAR"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderName/bad/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: "foo\nbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ""}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name_empty"
+              field_path: "val"
+            }
+          ]
+        }
       },
       {
+        name: "StringHttpHeaderName/bad/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: "foo\tbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ":"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
       },
       {
+        name: "StringHttpHeaderName/bad/2"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: "foo\000bar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ":foo:"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
       },
       {
+        name: "StringHttpHeaderName/bad/3"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName] {
-            val: "foo/bar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo bar"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderName/bad/4"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo\rbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderName/bad/5"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo\nbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderName/bad/6"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo\tbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderName/bad/7"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo\000bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderName/bad/8"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo/bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -188,67 +207,76 @@ message StringHttpHeaderNameLoose {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose] {
-          val: "FOO/BAR"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose] {
-          val: "FOO\tBAR"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose] {
-          val: "FOO BAR"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose] {
-          val: "FOO\007BAR"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringHttpHeaderNameLoose/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose] {
-            val: ""
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "FOO/BAR"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name_empty"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderNameLoose/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose] {
-            val: "foo\rbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "FOO\tBAR"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderNameLoose/good/2"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose] {
-            val: "foo\nbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "FOO BAR"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_name"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringHttpHeaderNameLoose/good/3"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "FOO\007BAR"}
+        }
+        valid: true
+      },
+      {
+        name: "StringHttpHeaderNameLoose/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: ""}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderNameLoose/bad/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "foo\rbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderNameLoose/bad/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "foo\nbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -261,90 +289,104 @@ message StringHttpHeaderValue {
   string val = 1 [(buf.validate.field).string.well_known_regex = KNOWN_REGEX_HTTP_HEADER_VALUE];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-          val: ""
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-          val: "foo.bar.baz"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-          val: "/TEST/SOME/PATH"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-          val: "cluster name"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-          val: "cluster\tname"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-          val: "!#%&./+"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringHttpHeaderValue/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-            val: "foo\000bar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: ""}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_value"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderValue/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-            val: "foo\007bar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "foo.bar.baz"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_value"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderValue/good/2"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-            val: "foo\rbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "/TEST/SOME/PATH"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_value"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHttpHeaderValue/good/3"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue] {
-            val: "foo\nbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "cluster name"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_value"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringHttpHeaderValue/good/4"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "cluster\tname"}
+        }
+        valid: true
+      },
+      {
+        name: "StringHttpHeaderValue/good/5"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "!#%&./+"}
+        }
+        valid: true
+      },
+      {
+        name: "StringHttpHeaderValue/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "foo\000bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderValue/bad/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "foo\007bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderValue/bad/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "foo\rbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHttpHeaderValue/bad/3"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "foo\nbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -359,45 +401,48 @@ message StringHttpHeaderValueLoose {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    bad: [
+    cases: [
       {
+        name: "StringHttpHeaderValueLoose/bad/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValueLoose] {
-            val: "\000"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValueLoose]: {val: "\000"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_value"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
       },
       {
+        name: "StringHttpHeaderValueLoose/bad/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValueLoose] {
-            val: "foo\rbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValueLoose]: {val: "foo\rbar"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_value"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
       },
       {
+        name: "StringHttpHeaderValueLoose/bad/2"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValueLoose] {
-            val: "foo\nbar"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValueLoose]: {val: "foo\nbar"}
         }
-        violations: [
-          {
-            rule_id: "string.well_known_regex.header_value"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
@@ -410,11 +455,13 @@ message StringExample {
   string val = 1 [(buf.validate.field).string.example = "foo"];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringExample] {
-          val: "foobar"
+        name: "StringExample/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringExample]: {val: "foobar"}
         }
+        valid: true
       }
     ]
   };
@@ -432,77 +479,90 @@ message StringHostAndOptionalPort {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-          val: "localhost"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-          val: "192.168.0.1"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-          val: "[838e:3861:529f:0e68:2c40:906a:d7b6:4006]"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-          val: "localhost:1234"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-          val: "127.0.0.1:12345"
-        }
-      },
-      {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-          val: "[::1]:8080"
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "StringHostAndOptionalPort/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-            val: "abc#123"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "localhost"}
         }
-        violations: [
-          {
-            rule_id: "string.host_and_port.optional_port"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHostAndOptionalPort/good/1"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-            val: "123.456.789.100"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "192.168.0.1"}
         }
-        violations: [
-          {
-            rule_id: "string.host_and_port.optional_port"
-            field_path: "val"
-          }
-        ]
+        valid: true
       },
       {
+        name: "StringHostAndOptionalPort/good/2"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort] {
-            val: "[1::jk::3]"
-          }
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "[838e:3861:529f:0e68:2c40:906a:d7b6:4006]"}
         }
-        violations: [
-          {
-            rule_id: "string.host_and_port.optional_port"
-            field_path: "val"
-          }
-        ]
+        valid: true
+      },
+      {
+        name: "StringHostAndOptionalPort/good/3"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "localhost:1234"}
+        }
+        valid: true
+      },
+      {
+        name: "StringHostAndOptionalPort/good/4"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "127.0.0.1:12345"}
+        }
+        valid: true
+      },
+      {
+        name: "StringHostAndOptionalPort/good/5"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "[::1]:8080"}
+        }
+        valid: true
+      },
+      {
+        name: "StringHostAndOptionalPort/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "abc#123"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port.optional_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHostAndOptionalPort/bad/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "123.456.789.100"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port.optional_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringHostAndOptionalPort/bad/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "[1::jk::3]"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port.optional_port"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };

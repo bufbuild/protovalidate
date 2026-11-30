@@ -19,6 +19,8 @@ package buf.validate.conformance.cases.annotated;
 import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
+option (buf.validate.conformance.suite) = "annotated";
+
 // InventoryStock exercises rule composition on a map: container-level
 // (min_pairs), key-level (string.min_len), and value-level (int32.gte) rules
 // fire together against a single message instance.
@@ -35,44 +37,63 @@ message InventoryStock {
   ];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock] {
-          stock: [{key: "apples", value: 5}]
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "InventoryStock/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock] {}
-        }
-        violations: [
-          {
-            rule_id: "map.min_pairs"
-            field_path: "stock"
-          }
-        ]
-      },
-      {
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock] {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock]: {
             stock: [
-              {key: "", value: 5},
-              {key: "x", value: -1}
+              {
+                key: "apples"
+                value: 5
+              }
             ]
           }
         }
-        violations: [
-          {
-            rule_id: "string.min_len"
-            field_path: "stock[\"\"]"
-          },
-          {
-            rule_id: "int32.gte"
-            field_path: "stock[\"x\"]"
+        valid: true
+      },
+      {
+        name: "InventoryStock/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock]: {}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "stock"
+            }
+          ]
+        }
+      },
+      {
+        name: "InventoryStock/bad/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock]: {
+            stock: [
+              {
+                key: ""
+                value: 5
+              },
+              {
+                key: "x"
+                value: -1
+              }
+            ]
           }
-        ]
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_len"
+              field_path: "stock[\"\"]"
+            },
+            {
+              rule_id: "int32.gte"
+              field_path: "stock[\"x\"]"
+            }
+          ]
+        }
       }
     ]
   };
@@ -85,26 +106,37 @@ message RepeatedItemEmail {
   repeated string val = 1 [(buf.validate.field).repeated.items.string.email = true];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail] {
-          val: ["alice@example.com", "bob@example.com"]
-        }
-      }
-    ]
-    bad: [
-      {
+        name: "RepeatedItemEmail/good/0"
         value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail] {
-            val: ["alice@example.com", "not-an-email"]
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail]: {
+            val: [
+              "alice@example.com",
+              "bob@example.com"
+            ]
           }
         }
-        violations: [
-          {
-            rule_id: "string.email"
-            field_path: "val[1]"
+        valid: true
+      },
+      {
+        name: "RepeatedItemEmail/bad/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail]: {
+            val: [
+              "alice@example.com",
+              "not-an-email"
+            ]
           }
-        ]
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val[1]"
+            }
+          ]
+        }
       }
     ]
   };

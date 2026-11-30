@@ -29,129 +29,129 @@ import (
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/results"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/suites"
 	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
-// annotatedSuite walks every registered proto file and collects test cases
-// declared via the buf.validate.conformance.test_cases option.
+// annotatedLoadErrorSuite holds cases that report annotations the loader
+// could not use. The protovalidate-conformance-check lint rejects such
+// annotations, so this suite is normally absent.
+const annotatedLoadErrorSuite = "annotated_load_errors"
+
+// annotatedSuites builds conformance suites from every test case declared
+// with the buf.validate.conformance.test_cases option, keyed by each case's
+// suite name.
 //
 // Violation messages are derived from each rule's (predefined).cel
-// annotation (or the host's user-defined message-level CEL) by an oracle
-// that evaluates the rule expression against the bad value, mirroring what
-// runtimes emit. Annotations only need to set Violation.message for rules
-// whose semantics aren't expressible in CEL — the exempt set in
-// tools/internal/validateschema/exempt.go.
-func annotatedSuite() suites.Suite {
-	suite := suites.Suite{}
+// annotation (or the host's user-defined CEL) by an oracle that evaluates
+// the rule against the value, mirroring what runtimes emit. Annotations only
+// need to set ExpectedViolation.message for rules without CEL.
+func annotatedSuites() suites.Suites {
+	out := suites.Suites{}
+	declaredCases, problems := annotated.Load()
+	for index, problem := range problems {
+		addAnnotatedCase(out, annotatedLoadErrorSuite, fmt.Sprintf("load_error/%d", index), errorCase(problem))
+	}
 	schema, err := validateschema.ResolveFromFiles(protoregistry.GlobalFiles)
 	if err != nil {
-		suite["annotated/schema_resolve"] = errorCase(fmt.Errorf("schema resolve: %w", err))
-		return suite
+		addAnnotatedCase(out, annotatedLoadErrorSuite, "schema_resolve", errorCase(fmt.Errorf("schema resolve: %w", err)))
+		return out
 	}
 	oracleInstance, err := oracle.New(schema)
 	if err != nil {
-		suite["annotated/oracle_init"] = errorCase(fmt.Errorf("oracle init: %w", err))
-		return suite
+		addAnnotatedCase(out, annotatedLoadErrorSuite, "oracle_init", errorCase(fmt.Errorf("oracle init: %w", err)))
+		return out
 	}
-	for _, messageDescriptor := range annotated.CollectMessageDescriptors() {
-		addMessageCases(suite, messageDescriptor, oracleInstance)
+	for _, declaredCase := range declaredCases {
+		addAnnotatedCase(out, declaredCase.Suite, declaredCase.Spec.GetName(), buildCase(declaredCase, oracleInstance))
 	}
-	return suite
+	return out
 }
 
-func addMessageCases(suite suites.Suite, host protoreflect.MessageDescriptor, oracleInstance *oracle.Oracle) {
-	testCases, ok := proto.GetExtension(host.Options(), conformancepb.E_TestCases).(*conformancepb.TestCases)
-	if !ok || testCases == nil {
-		return
-	}
-	hostName := string(host.FullName())
-
-	for i, good := range testCases.GetGood() {
-		caseName := fmt.Sprintf("%s/good/%d", hostName, i)
-		msg, err := good.UnmarshalNew()
-		if err != nil {
-			suite[caseName] = errorCase(fmt.Errorf("unmarshal good[%d]: %w", i, err))
+// mergeSuites adds every annotated case to the hand-written suites. A case
+// whose name is already taken in its suite is reported as an error case
+// instead, so neither definition silently wins.
+func mergeSuites(globalSuites suites.Suites, annotatedSuites suites.Suites) {
+	for suiteName, suite := range annotatedSuites {
+		existing, ok := globalSuites[suiteName]
+		if !ok {
+			globalSuites[suiteName] = suite
 			continue
 		}
-		if got := string(msg.ProtoReflect().Descriptor().FullName()); got != hostName {
-			suite[caseName] = errorCase(fmt.Errorf(
-				"good[%d] type %q does not match host %q", i, got, hostName))
-			continue
-		}
-		suite[caseName] = suites.Case{
-			Message:  msg,
-			Expected: results.Success(true),
-		}
-	}
-
-	for i, bad := range testCases.GetBad() {
-		caseName := fmt.Sprintf("%s/bad/%d", hostName, i)
-		msg, err := bad.GetValue().UnmarshalNew()
-		if err != nil {
-			suite[caseName] = errorCase(fmt.Errorf("unmarshal bad[%d]: %w", i, err))
-			continue
-		}
-		if got := string(msg.ProtoReflect().Descriptor().FullName()); got != hostName {
-			suite[caseName] = errorCase(fmt.Errorf(
-				"bad[%d] type %q does not match host %q", i, got, hostName))
-			continue
-		}
-		discoveredViolations, err := oracleInstance.Violations(msg)
-		if err != nil {
-			suite[caseName] = errorCase(fmt.Errorf("oracle walk bad[%d]: %w", i, err))
-			continue
-		}
-
-		// Two authoring modes:
-		//
-		//   1. No declared violations — trust the oracle. Expected is the
-		//      walker's output verbatim. Use this when every violation the
-		//      value produces is CEL-derived; the oracle is the source of
-		//      truth and the contributor doesn't have to enumerate them.
-		//
-		//   2. Declared violations — strict cross-check. The contributor's
-		//      list is the expected set; the walker fills in rule_path /
-		//      message / for_key for entries it matches, and declared
-		//      entries with no walker match must carry a literal message
-		//      (exempt rules whose semantics aren't expressible in CEL).
-		//
-		// Mode 1 doesn't see exempt-rule violations (the oracle can't fire
-		// them), so if the value also trips one, the contributor must use
-		// mode 2 and declare it explicitly.
-		var violations []*validate.Violation
-		if len(bad.GetViolations()) == 0 {
-			violations = make([]*validate.Violation, 0, len(discoveredViolations))
-			for _, v := range discoveredViolations {
-				violations = append(violations, walkerToViolation(v))
-			}
-		} else {
-			indexed := indexByKey(discoveredViolations)
-			violations = make([]*validate.Violation, 0, len(bad.GetViolations()))
-			var loadErr error
-			for vi, expected := range bad.GetViolations() {
-				violation, err := expectedToViolation(indexed, expected)
-				if err != nil {
-					loadErr = fmt.Errorf("bad[%d].violations[%d] (rule %q): %w",
-						i, vi, expected.GetRuleId(), err)
-					break
-				}
-				violations = append(violations, violation)
-			}
-			if loadErr != nil {
-				suite[caseName] = errorCase(loadErr)
+		for caseName, testCase := range suite {
+			if _, taken := existing[caseName]; taken {
+				existing[caseName+" (annotated duplicate)"] = errorCase(fmt.Errorf(
+					"case %q in suite %q is declared both in Go and with the test_cases option", caseName, suiteName))
 				continue
 			}
-		}
-		suite[caseName] = suites.Case{
-			Message:  msg,
-			Expected: results.Violations(violations...),
+			existing[caseName] = testCase
 		}
 	}
+}
+
+func addAnnotatedCase(out suites.Suites, suiteName, caseName string, testCase suites.Case) {
+	if out[suiteName] == nil {
+		out[suiteName] = suites.Suite{}
+	}
+	out[suiteName][caseName] = testCase
+}
+
+func buildCase(declaredCase *annotated.Case, oracleInstance *oracle.Oracle) suites.Case {
+	switch expected := declaredCase.Spec.GetExpected().(type) {
+	case *conformancepb.Case_Valid:
+		return suites.Case{Message: declaredCase.Value, Expected: results.Success(true)}
+	case *conformancepb.Case_CompilationError:
+		return suites.Case{Message: declaredCase.Value, Expected: results.CompilationError(expected.CompilationError)}
+	case *conformancepb.Case_RuntimeError:
+		return suites.Case{Message: declaredCase.Value, Expected: results.RuntimeError(expected.RuntimeError)}
+	case *conformancepb.Case_Violations:
+		violations, err := buildViolations(declaredCase, expected.Violations.GetViolations(), oracleInstance)
+		if err != nil {
+			return errorCase(fmt.Errorf("%s: %w", declaredCase.Location(), err))
+		}
+		return suites.Case{Message: declaredCase.Value, Expected: results.Violations(violations...)}
+	default:
+		return errorCase(fmt.Errorf("%s: no expected result", declaredCase.Location()))
+	}
+}
+
+// buildViolations supports two authoring modes:
+//
+//  1. No declared violations: the oracle's output is the expected set. Use
+//     this when every violation the value produces has CEL.
+//  2. Declared violations: the declared list is the expected set. The oracle
+//     fills in rule_path, message, and for_key for entries it matches, and a
+//     declared entry the oracle can't match must carry a literal message (a
+//     rule without CEL).
+func buildViolations(
+	declaredCase *annotated.Case,
+	declared []*conformancepb.ExpectedViolation,
+	oracleInstance *oracle.Oracle,
+) ([]*validate.Violation, error) {
+	discoveredViolations, err := oracleInstance.Violations(declaredCase.Value)
+	if err != nil {
+		return nil, fmt.Errorf("oracle walk: %w", err)
+	}
+	if len(declared) == 0 {
+		violations := make([]*validate.Violation, 0, len(discoveredViolations))
+		for _, discovered := range discoveredViolations {
+			violations = append(violations, walkerToViolation(discovered))
+		}
+		return violations, nil
+	}
+	indexed := indexByKey(discoveredViolations)
+	violations := make([]*validate.Violation, 0, len(declared))
+	for index, expected := range declared {
+		violation, err := expectedToViolation(indexed, expected)
+		if err != nil {
+			return nil, fmt.Errorf("violations[%d] (rule %q): %w", index, expected.GetRuleId(), err)
+		}
+		violations = append(violations, violation)
+	}
+	return violations, nil
 }
 
 // violationKey is the (rule_id, field_path) tuple used to match a declared
-// ExpectedViolation against the walker's emissions for the same bad value.
+// ExpectedViolation against the walker's emissions for the same value.
 type violationKey struct {
 	RuleID    string
 	FieldPath string
@@ -172,8 +172,7 @@ func indexByKey(violations []oracle.Violation) map[violationKey][]oracle.Violati
 }
 
 // walkerToViolation converts an oracle walker emission into the runtime
-// Violation shape, mirroring the field-population logic in
-// expectedToViolation for the case where the contributor declared no
+// Violation shape, for the case where the contributor declared no
 // violations and the walker output is taken as-is.
 func walkerToViolation(walked oracle.Violation) *validate.Violation {
 	out := &validate.Violation{
@@ -195,11 +194,11 @@ func walkerToViolation(walked oracle.Violation) *validate.Violation {
 }
 
 // expectedToViolation builds a runtime Violation from a declared
-// ExpectedViolation. The walker's output (indexed by violationKey) supplies
-// rule_path, message, and for_key. If a declared violation isn't in the
-// walker's output (an exempt rule, or one runtimes-only handle), the loader
-// requires the contributor to supply the message and uses the rule_id as the
-// rule_path.
+// ExpectedViolation. Explicit rule_path and for_key values win; otherwise
+// the walker's output (indexed by violationKey) supplies them, along with
+// the message. If a declared violation isn't in the walker's output (a rule
+// without CEL), the contributor must supply the message, and a field-level
+// violation uses its rule_id as the rule path.
 func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violation, expected *conformancepb.ExpectedViolation) (*validate.Violation, error) {
 	out := &validate.Violation{
 		RuleId: proto.String(expected.GetRuleId()),
@@ -216,18 +215,28 @@ func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violatio
 		foundViolation = true
 	}
 
-	// Only populate Field/Rule for field-level violations. Message-level
-	// rules (custom message CEL, message.oneof, etc.) leave both unset and
-	// only carry RuleId, matching the pattern in cases_message.go.
 	if path := expected.GetFieldPath(); path != "" {
 		out.Field = results.FieldPath(path)
-		rulePath := expected.GetRuleId()
-		if foundViolation && discoveredViolation.RulePath != "" {
-			rulePath = discoveredViolation.RulePath
-		}
+	}
+	var rulePath string
+	switch {
+	case expected.RulePath != nil:
+		rulePath = expected.GetRulePath()
+	case foundViolation && discoveredViolation.RulePath != "":
+		rulePath = discoveredViolation.RulePath
+	case expected.GetFieldPath() != "":
+		// Message-level rules (custom message CEL, message.oneof, etc.) have
+		// no rule path, matching the pattern in cases_message.go.
+		rulePath = expected.GetRuleId()
+	}
+	if rulePath != "" {
 		out.Rule = results.FieldPath(rulePath)
 	}
-	if foundViolation && discoveredViolation.ForKey {
+	forKey := foundViolation && discoveredViolation.ForKey
+	if expected.ForKey != nil {
+		forKey = expected.GetForKey()
+	}
+	if forKey {
 		out.ForKey = proto.Bool(true)
 	}
 
@@ -238,7 +247,7 @@ func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violatio
 		out.Message = proto.String(discoveredViolation.Message)
 	default:
 		return nil, fmt.Errorf(
-			"%w (supply ExpectedViolation.message for exempt rules)",
+			"%w (supply ExpectedViolation.message for rules without CEL)",
 			oracle.ErrNotDerivable)
 	}
 	return out, nil

@@ -19,6 +19,8 @@ package buf.validate.conformance.cases.annotated;
 import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
+option (buf.validate.conformance.suite) = "annotated";
+
 message FloatBounds {
   float val = 1 [(buf.validate.field).float = {
     in: [
@@ -48,74 +50,107 @@ message FloatBounds {
   }];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: 5
-          dval: 5
+        name: "FloatBounds/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: 5
+            dval: 5
+          }
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: inf
-          dval: inf
+        name: "FloatBounds/good/1"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: inf
+            dval: inf
+          }
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: -inf
-          dval: inf
+        name: "FloatBounds/good/2"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: -inf
+            dval: inf
+          }
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: 10
-          dval: 10
+        name: "FloatBounds/good/3"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: 10
+            dval: 10
+          }
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: 0.1
-          dval: 0.1
+        name: "FloatBounds/good/4"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: 0.1
+            dval: 0.1
+          }
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: 0.5
-          dval: 0.5
+        name: "FloatBounds/good/5"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: 0.5
+            dval: 0.5
+          }
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: 1.1
-          dval: 1.1
+        name: "FloatBounds/good/6"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: 1.1
+            dval: 1.1
+          }
         }
+        valid: true
       },
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
-          val: 2147483648
-          dval: 9007199254740993
+        name: "FloatBounds/good/7"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
+            val: 2147483648
+            dval: 9007199254740993
+          }
         }
-      }
-    ]
-    bad: [
+        valid: true
+      },
       {
+        name: "FloatBounds/bad/0"
         value: {
           [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatBounds]: {
             val: nan
             dval: nan
           }
         }
-        violations: [
-          {
-            rule_id: "float.in"
-            field_path: "val"
-          },
-          {
-            rule_id: "double.in"
-            field_path: "dval"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "float.in"
+              field_path: "val"
+            },
+            {
+              rule_id: "double.in"
+              field_path: "dval"
+            }
+          ]
+        }
       }
     ]
   };
@@ -126,12 +161,22 @@ message FloatNaNUnique {
   repeated double dval = 2 [(buf.validate.field).repeated.unique = true];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatNaNUnique]:{
-          val: [nan, nan],
-          dval: [nan, nan]
+        name: "FloatNaNUnique/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatNaNUnique]: {
+            val: [
+              nan,
+              nan
+            ]
+            dval: [
+              nan,
+              nan
+            ]
+          }
         }
+        valid: true
       }
     ]
   };
@@ -141,22 +186,27 @@ message FloatNaN {
   float val = 1 [(buf.validate.field).float.const = 10];
 
   option (buf.validate.conformance.test_cases) = {
-    good: [
+    cases: [
       {
-        [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatNaN]: {val: 10}
-      }
-    ]
-    bad: [
+        name: "FloatNaN/good/0"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatNaN]: {val: 10}
+        }
+        valid: true
+      },
       {
+        name: "FloatNaN/bad/0"
         value: {
           [type.googleapis.com/buf.validate.conformance.cases.annotated.FloatNaN]: {val: nan}
         }
-        violations: [
-          {
-            rule_id: "float.const"
-            field_path: "val"
-          }
-        ]
+        violations: {
+          violations: [
+            {
+              rule_id: "float.const"
+              field_path: "val"
+            }
+          ]
+        }
       }
     ]
   };
