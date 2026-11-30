@@ -19,7 +19,7 @@ import (
 
 	"github.com/bufbuild/protovalidate/tools/internal/celenv"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
-	"github.com/google/cel-go/cel"
+	"cel.dev/cel-go/cel"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 )

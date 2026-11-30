@@ -20,7 +20,7 @@ import (
 	"strings"
 
 	"github.com/bufbuild/protovalidate/tools/internal/celenv"
-	"github.com/google/cel-go/cel"
+	"cel.dev/cel-go/cel"
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )

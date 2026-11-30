@@ -44,7 +44,7 @@
 // [Go](https://github.com/bufbuild/protovalidate-go),
 // [JavaScript/TypeScript](https://github.com/bufbuild/protovalidate-es),
 // [Java](https://github.com/bufbuild/protovalidate-java),
-// [Python](https://github.com/bufbuild/protovalidate-python),
+// [Python](https://github.com/bufbuild/protovalidate-py),
 // or [C++](https://github.com/bufbuild/protovalidate-cc).
 
 package validate
@@ -277,7 +277,7 @@ func (KnownRegex) EnumDescriptor() ([]byte, []int) {
 // `Rule` represents a validation rule written in the Common Expression
 // Language (CEL) syntax. Each Rule includes a unique identifier, an
 // optional error message, and the CEL expression to evaluate. For more
-// information, [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).
+// information, [see our documentation](https://protovalidate.com/schemas/custom-rules/).
 //
 // ```proto
 //
@@ -372,7 +372,7 @@ type MessageRules struct {
 	// simpler syntax when defining CEL Rules where `id` and `message` derived from the `expression`. `id` will
 	// be same as the `expression`.
 	//
-	// For more information, [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).
+	// For more information, [see our documentation](https://protovalidate.com/schemas/custom-rules/).
 	//
 	// ```proto
 	//
@@ -388,7 +388,7 @@ type MessageRules struct {
 	CelExpression []string `protobuf:"bytes,5,rep,name=cel_expression,json=celExpression" json:"cel_expression,omitempty"`
 	// `cel` is a repeated field of type Rule. Each Rule specifies a validation rule to be applied to this message.
 	// These rules are written in Common Expression Language (CEL) syntax. For more information,
-	// [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).
+	// [see our documentation](https://protovalidate.com/schemas/custom-rules/).
 	//
 	// ```proto
 	//
@@ -627,7 +627,7 @@ type FieldRules struct {
 	// simpler syntax when defining CEL Rules where `id` and `message` derived from the `expression`. `id` will
 	// be same as the `expression`.
 	//
-	// For more information, [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).
+	// For more information, [see our documentation](https://protovalidate.com/schemas/custom-rules/).
 	//
 	// ```proto
 	//
@@ -640,7 +640,7 @@ type FieldRules struct {
 	CelExpression []string `protobuf:"bytes,29,rep,name=cel_expression,json=celExpression" json:"cel_expression,omitempty"`
 	// `cel` is a repeated field used to represent a textual expression
 	// in the Common Expression Language (CEL) syntax. For more information,
-	// [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).
+	// [see our documentation](https://protovalidate.com/schemas/custom-rules/).
 	//
 	// ```proto
 	//
@@ -1166,7 +1166,7 @@ type PredefinedRules struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// `cel` is a repeated field used to represent a textual expression
 	// in the Common Expression Language (CEL) syntax. For more information,
-	// [see our documentation](https://buf.build/docs/protovalidate/schemas/predefined-rules/).
+	// [see our documentation](https://protovalidate.com/schemas/predefined-rules/).
 	//
 	// ```proto
 	//
@@ -2683,7 +2683,7 @@ type UInt64Rules struct {
 	//	message MyUInt64 {
 	//	  uint64 value = 1 [
 	//	    (buf.validate.field).uint64.example = 1,
-	//	    (buf.validate.field).uint64.example = -10
+	//	    (buf.validate.field).uint64.example = 10
 	//	  ];
 	//	}
 	//
@@ -4572,8 +4572,8 @@ type BoolRules struct {
 	//
 	//	message MyBool {
 	//	  bool value = 1 [
-	//	    (buf.validate.field).bool.example = 1,
-	//	    (buf.validate.field).bool.example = 2
+	//	    (buf.validate.field).bool.example = true,
+	//	    (buf.validate.field).bool.example = false
 	//	  ];
 	//	}
 	//
@@ -4800,7 +4800,7 @@ type StringRules struct {
 	//
 	//	message MyString {
 	//	  // must be in list ["apple", "banana"]
-	//	  string value = 1 [(buf.validate.field).string.in = "apple", (buf.validate.field).string.in = "banana"];
+	//	  string value = 1 [(buf.validate.field).string = { in: ["apple", "banana"] }];
 	//	}
 	//
 	// ```
@@ -4812,7 +4812,7 @@ type StringRules struct {
 	//
 	//	message MyString {
 	//	  // value must not be in list ["orange", "grape"]
-	//	  string value = 1 [(buf.validate.field).string.not_in = "orange", (buf.validate.field).string.not_in = "grape"];
+	//	  string value = 1 [(buf.validate.field).string = { not_in: ["orange", "grape"] }];
 	//	}
 	//
 	// ```
@@ -5385,9 +5385,13 @@ type StringRules_Address struct {
 }
 
 type StringRules_Uuid struct {
-	// `uuid` specifies that the field value must be a valid UUID as defined by
-	// [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2). If the
-	// field value isn't a valid UUID, an error message will be generated.
+	// `uuid` specifies that the field value must have the textual shape of a
+	// UUID as defined by
+	// [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-4): 32
+	// hexadecimal digits in five dash-separated groups. Only the shape is
+	// enforced, so that UUID versions defined in the future are not rejected:
+	// the version and variant fields are not checked. If the field value isn't
+	// shaped like a UUID, an error message will be generated.
 	//
 	// ```proto
 	//
@@ -5401,10 +5405,13 @@ type StringRules_Uuid struct {
 }
 
 type StringRules_Tuuid struct {
-	// `tuuid` (trimmed UUID) specifies that the field value must be a valid UUID as
-	// defined by [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2) with all dashes
-	// omitted. If the field value isn't a valid UUID without dashes, an error message
-	// will be generated.
+	// `tuuid` (trimmed UUID) specifies that the field value must have the
+	// textual shape of a UUID as defined by
+	// [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-4) with all
+	// dashes omitted: 32 hexadecimal digits. Only the shape is enforced, so
+	// that UUID versions defined in the future are not rejected: the version
+	// and variant fields are not checked. If the field value isn't shaped like
+	// a UUID without dashes, an error message will be generated.
 	//
 	// ```proto
 	//
@@ -5808,7 +5815,7 @@ type BytesRules struct {
 	//
 	//	message MyBytes {
 	//	  // value must in ["\x01\x02", "\x02\x03", "\x03\x04"]
-	//	  optional bytes value = 1 [(buf.validate.field).bytes.in = {"\x01\x02", "\x02\x03", "\x03\x04"}];
+	//	  optional bytes value = 1 [(buf.validate.field).bytes = { in: ["\x01\x02", "\x02\x03", "\x03\x04"] }];
 	//	}
 	//
 	// ```
@@ -5822,7 +5829,7 @@ type BytesRules struct {
 	//
 	//	message MyBytes {
 	//	  // value must not in ["\x01\x02", "\x02\x03", "\x03\x04"]
-	//	  optional bytes value = 1 [(buf.validate.field).bytes.not_in = {"\x01\x02", "\x02\x03", "\x03\x04"}];
+	//	  optional bytes value = 1 [(buf.validate.field).bytes = { not_in: ["\x01\x02", "\x02\x03", "\x03\x04"] }];
 	//	}
 	//
 	// ```
@@ -6056,10 +6063,12 @@ type BytesRules_Ipv6 struct {
 }
 
 type BytesRules_Uuid struct {
-	// `uuid` ensures that the field value encodes 128-bit UUID data as defined
-	// by [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2).
-	// The field must contain exactly 16 bytes representing the UUID. If the
-	// field value isn't a valid UUID, an error message will be generated.
+	// `uuid` ensures that the field `value` is exactly 16 bytes long,
+	// the size of a UUID in binary form as defined by
+	// [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-4).
+	// Only the length is enforced: the version and variant fields
+	// are not checked, and any 16 bytes are accepted.
+	// If the field value doesn't meet this rule, an error message is generated.
 	//
 	// ```proto
 	//
@@ -6170,8 +6179,10 @@ type EnumRules struct {
 	//	}
 	//
 	//	message MyMessage {
+	//	  MyEnum value = 1 [
 	//	    (buf.validate.field).enum.example = 1,
 	//	    (buf.validate.field).enum.example = 2
+	//	  ];
 	//	}
 	//
 	// ```
@@ -6591,7 +6602,7 @@ type DurationRules struct {
 	//
 	//	message MyDuration {
 	//	  // value must equal 5s
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.const = "5s"];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.const = { seconds: 5 }];
 	//	}
 	//
 	// ```
@@ -6614,7 +6625,9 @@ type DurationRules struct {
 	//
 	//	message MyDuration {
 	//	  // must be in list [1s, 2s, 3s]
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.in = ["1s", "2s", "3s"]];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration = {
+	//	    in: [{ seconds: 1 }, { seconds: 2 }, { seconds: 3 }]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -6628,7 +6641,9 @@ type DurationRules struct {
 	//
 	//	message MyDuration {
 	//	  // value must not be in list [1s, 2s, 3s]
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.not_in = ["1s", "2s", "3s"]];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration = {
+	//	    not_in: [{ seconds: 1 }, { seconds: 2 }, { seconds: 3 }]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -6642,7 +6657,7 @@ type DurationRules struct {
 	//	message MyDuration {
 	//	  google.protobuf.Duration value = 1 [
 	//	    (buf.validate.field).duration.example = { seconds: 1 },
-	//	    (buf.validate.field).duration.example = { seconds: 2 },
+	//	    (buf.validate.field).duration.example = { seconds: 2 }
 	//	  ];
 	//	}
 	//
@@ -6774,7 +6789,7 @@ type DurationRules_Lt struct {
 	//
 	//	message MyDuration {
 	//	  // must be less than 5s
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lt = "5s"];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lt = { seconds: 5 }];
 	//	}
 	//
 	// ```
@@ -6790,7 +6805,7 @@ type DurationRules_Lte struct {
 	//
 	//	message MyDuration {
 	//	  // must be less than or equal to 10s
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lte = "10s"];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lte = { seconds: 10 }];
 	//	}
 	//
 	// ```
@@ -6918,7 +6933,7 @@ type FieldMaskRules struct {
 	//	message MyFieldMask {
 	//	  google.protobuf.FieldMask value = 1 [
 	//	    (buf.validate.field).field_mask.example = { paths: ["a", "b"] },
-	//	    (buf.validate.field).field_mask.example = { paths: ["c.a", "d"] },
+	//	    (buf.validate.field).field_mask.example = { paths: ["c.a", "d"] }
 	//	  ];
 	//	}
 	//
@@ -7033,7 +7048,7 @@ type TimestampRules struct {
 	//	message MyTimestamp {
 	//	  google.protobuf.Timestamp value = 1 [
 	//	    (buf.validate.field).timestamp.example = { seconds: 1672444800 },
-	//	    (buf.validate.field).timestamp.example = { seconds: 1672531200 },
+	//	    (buf.validate.field).timestamp.example = { seconds: 1672531200 }
 	//	  ];
 	//	}
 	//
@@ -7421,7 +7436,7 @@ type Violation struct {
 	//	  bool b = 2 [(buf.validate.field).cel = {
 	//	    id: "custom_rule",
 	//	    expression: "!this ? 'b must be true': ''"
-	//	  }]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -7834,7 +7849,7 @@ var (
 	// ```proto
 	//
 	//	extend buf.validate.Int32Rules {
-	//	  bool is_zero [(buf.validate.predefined).cel = {
+	//	  bool is_zero = 1001 [(buf.validate.predefined).cel = {
 	//	    id: "int32.is_zero",
 	//	    message: "must be zero",
 	//	    expression: "!rule || this == 0",
@@ -8603,7 +8618,7 @@ const file_buf_validate_validate_proto_rawDesc = "" +
 	"\x1dstring.protobuf_dot_fqn_empty\x12Uvalue is empty, which is not a valid fully-qualified Protobuf name with a leading dot\x1a%!rules.protobuf_dot_fqn || this != ''H\x00R\x0eprotobufDotFqn\x12\xac\x05\n" +
 	"\x10well_known_regex\x18\x18 \x01(\x0e2\x18.buf.validate.KnownRegexB\xe5\x04\xc2H\xe1\x04\n" +
 	"\xea\x01\n" +
-	"#string.well_known_regex.header_name\x12 must be a valid HTTP header name\x1a\xa0\x01rules.well_known_regex != 1 || this == '' || this.matches(!has(rules.strict) || rules.strict ?'^:?[0-9a-zA-Z!#$%&\\'*+-.^_|~\\x60]+$' :'^[^\\u0000\\u000A\\u000D]+$')\n" +
+	"#string.well_known_regex.header_name\x12 must be a valid HTTP header name\x1a\xa0\x01rules.well_known_regex != 1 || this == '' || this.matches(!has(rules.strict) || rules.strict ?'^:?[0-9a-zA-Z!#$%&\\'*+.^_|~\\x60-]+$' :'^[^\\u0000\\u000A\\u000D]+$')\n" +
 	"\x8d\x01\n" +
 	")string.well_known_regex.header_name_empty\x125value is empty, which is not a valid HTTP header name\x1a)rules.well_known_regex != 1 || this != ''\n" +
 	"\xe1\x01\n" +
