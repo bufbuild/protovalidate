@@ -31,6 +31,7 @@ import (
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	// Blank imports register descriptors for every annotated cases package.
 	// Mirrors the list in tools/protovalidate-conformance/internal/cases/annotated.go.
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
@@ -83,7 +84,7 @@ func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case, exempt map[str
 	location := declaredCase.Location()
 	switch expected := declaredCase.Spec.GetExpected().(type) {
 	case *conformancepb.Case_Valid:
-		got, err := orcl.Violations(declaredCase.Value)
+		got, err := declaredCase.Violations(orcl)
 		if err != nil {
 			return []string{fmt.Sprintf("%s: oracle walk: %v", location, err)}
 		}
@@ -91,7 +92,7 @@ func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case, exempt map[str
 			return []string{fmt.Sprintf("%s: declared valid but oracle fired: %s", location, formatViolations(got))}
 		}
 	case *conformancepb.Case_Violations:
-		got, err := orcl.Violations(declaredCase.Value)
+		got, err := declaredCase.Violations(orcl)
 		if err != nil {
 			return []string{fmt.Sprintf("%s: oracle walk: %v", location, err)}
 		}

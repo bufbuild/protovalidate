@@ -16,10 +16,13 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/wrappers.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/well_known_types/timestamp";
 
 message TimestampNone {
   google.protobuf.Timestamp val = 1;
@@ -83,6 +86,40 @@ message TimestampNotGTNow {
 
 message TimestampWithin {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.within.seconds = 3600];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "within/valid"
+        relative_to_now: true
+        // val is now.
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.TimestampWithin]: {
+            val: {}
+          }
+        }
+        valid: true
+      },
+      {
+        name: "within/invalid/above"
+        relative_to_now: true
+        // val is two hours from now.
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.TimestampWithin]: {
+            val: {seconds: 7200}
+          }
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.within"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message TimestampLTNowWithin {
@@ -90,6 +127,40 @@ message TimestampLTNowWithin {
     lt_now: true
     within: {seconds: 3600}
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "lt_now/within/valid"
+        relative_to_now: true
+        // val is 30 minutes ago.
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin]: {
+            val: {seconds: -1800}
+          }
+        }
+        valid: true
+      },
+      {
+        name: "lt_now/within/invalid/lt"
+        relative_to_now: true
+        // val is 30 minutes from now.
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin]: {
+            val: {seconds: 1800}
+          }
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.lt_now"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampGTNowWithin {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp = {

@@ -19,8 +19,10 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
+	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"
@@ -44,6 +46,28 @@ type Case struct {
 // Location identifies the case in error messages.
 func (c *Case) Location() string {
 	return location(c.Host, c.Index, c.Spec.GetName())
+}
+
+// ValueAt returns the value to validate when the current time is now. For a
+// case with relative_to_now set, it is a copy of Value with now added to
+// every google.protobuf.Timestamp. Otherwise it is Value itself.
+func (c *Case) ValueAt(now time.Time) proto.Message {
+	if !c.Spec.GetRelativeToNow() {
+		return c.Value
+	}
+	shifted := proto.CloneOf(c.Value)
+	shiftTimestamps(shifted.ProtoReflect(), now)
+	return shifted
+}
+
+// Violations returns the oracle's violations for the case's value. A case
+// with relative_to_now set is evaluated unshifted, with the Unix epoch as
+// the current time, so the result never depends on the clock.
+func (c *Case) Violations(oracleInstance *oracle.Oracle) ([]oracle.Violation, error) {
+	if c.Spec.GetRelativeToNow() {
+		return oracleInstance.ViolationsAt(c.Value, time.Unix(0, 0).UTC())
+	}
+	return oracleInstance.Violations(c.Value)
 }
 
 // Load returns every valid test case declared in the global registry, in a

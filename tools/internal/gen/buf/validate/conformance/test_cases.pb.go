@@ -116,7 +116,14 @@ type Case struct {
 	//	*Case_Violations
 	//	*Case_CompilationError
 	//	*Case_RuntimeError
-	Expected      isCase_Expected `protobuf_oneof:"expected"`
+	Expected isCase_Expected `protobuf_oneof:"expected"`
+	// Whether every google.protobuf.Timestamp in value is an offset from the
+	// current time instead of an absolute time: { seconds: 7200 } means two
+	// hours from now, and { seconds: -1800 } means 30 minutes ago. The
+	// harness adds the current time to each one before the case runs, and the
+	// checker evaluates the value with the Unix epoch as the current time.
+	// Timestamps packed inside a google.protobuf.Any are not shifted.
+	RelativeToNow bool `protobuf:"varint,7,opt,name=relative_to_now,json=relativeToNow,proto3" json:"relative_to_now,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -206,6 +213,13 @@ func (x *Case) GetRuntimeError() string {
 		}
 	}
 	return ""
+}
+
+func (x *Case) GetRelativeToNow() bool {
+	if x != nil {
+		return x.RelativeToNow
+	}
+	return false
 }
 
 type isCase_Expected interface {
@@ -428,7 +442,7 @@ const file_buf_validate_conformance_test_cases_proto_rawDesc = "" +
 	")buf/validate/conformance/test_cases.proto\x12\x18buf.validate.conformance\x1a\x19google/protobuf/any.proto\x1a google/protobuf/descriptor.proto\"W\n" +
 	"\tTestCases\x12\x14\n" +
 	"\x05suite\x18\x01 \x01(\tR\x05suite\x124\n" +
-	"\x05cases\x18\x02 \x03(\v2\x1e.buf.validate.conformance.CaseR\x05cases\"\x90\x02\n" +
+	"\x05cases\x18\x02 \x03(\v2\x1e.buf.validate.conformance.CaseR\x05cases\"\xb8\x02\n" +
 	"\x04Case\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12*\n" +
 	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value\x12\x16\n" +
@@ -437,7 +451,8 @@ const file_buf_validate_conformance_test_cases_proto_rawDesc = "" +
 	"violations\x18\x04 \x01(\v2,.buf.validate.conformance.ExpectedViolationsH\x00R\n" +
 	"violations\x12-\n" +
 	"\x11compilation_error\x18\x05 \x01(\tH\x00R\x10compilationError\x12%\n" +
-	"\rruntime_error\x18\x06 \x01(\tH\x00R\fruntimeErrorB\n" +
+	"\rruntime_error\x18\x06 \x01(\tH\x00R\fruntimeError\x12&\n" +
+	"\x0frelative_to_now\x18\a \x01(\bR\rrelativeToNowB\n" +
 	"\n" +
 	"\bexpected\"a\n" +
 	"\x12ExpectedViolations\x12K\n" +

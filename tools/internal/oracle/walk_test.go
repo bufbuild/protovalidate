@@ -190,7 +190,6 @@ func TestViolationsBindsNow(t *testing.T) {
 		t.Fatalf("New: %v", err)
 	}
 	fixedNow := time.Date(2030, time.January, 2, 3, 4, 5, 0, time.UTC)
-	o.now = func() time.Time { return fixedNow }
 	tests := []struct {
 		name string
 		val  time.Time
@@ -210,13 +209,31 @@ func TestViolationsBindsNow(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			got, err := o.Violations(&cases.TimestampLTNow{Val: timestamppb.New(tc.val)})
+			got, err := o.ViolationsAt(&cases.TimestampLTNow{Val: timestamppb.New(tc.val)}, fixedNow)
 			if err != nil {
-				t.Fatalf("Violations: %v", err)
+				t.Fatalf("ViolationsAt: %v", err)
 			}
 			if !equalViolations(got, tc.want) {
-				t.Errorf("Violations:\n  got:  %+v\n  want: %+v", got, tc.want)
+				t.Errorf("ViolationsAt:\n  got:  %+v\n  want: %+v", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestViolationsUsesOracleClock(t *testing.T) {
+	t.Parallel()
+	o, err := newForTest(t)
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	fixedNow := time.Date(2030, time.January, 2, 3, 4, 5, 0, time.UTC)
+	o.now = func() time.Time { return fixedNow }
+	got, err := o.Violations(&cases.TimestampLTNow{Val: timestamppb.New(fixedNow.Add(time.Hour))})
+	if err != nil {
+		t.Fatalf("Violations: %v", err)
+	}
+	want := []Violation{{RuleID: "timestamp.lt_now", FieldPath: "val", RulePath: "timestamp.lt_now"}}
+	if !equalViolations(got, want) {
+		t.Errorf("Violations:\n  got:  %+v\n  want: %+v", got, want)
 	}
 }

@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -1100,7 +1101,7 @@ var File_buf_validate_conformance_cases_wkt_timestamp_proto protoreflect.FileDes
 
 const file_buf_validate_conformance_cases_wkt_timestamp_proto_rawDesc = "" +
 	"\n" +
-	"2buf/validate/conformance/cases/wkt_timestamp.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"=\n" +
+	"2buf/validate/conformance/cases/wkt_timestamp.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"=\n" +
 	"\rTimestampNone\x12,\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x03val\"I\n" +
 	"\x11TimestampRequired\x124\n" +
@@ -1132,12 +1133,28 @@ const file_buf_validate_conformance_cases_wkt_timestamp_proto_rawDesc = "" +
 	"\x0eTimestampGTNow\x126\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x01R\x03val\"K\n" +
 	"\x11TimestampNotGTNow\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x00R\x03val\"L\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x00R\x03val\"\xb5\x02\n" +
 	"\x0fTimestampWithin\x129\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05J\x03\b\x90\x1cR\x03val\"S\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05J\x03\b\x90\x1cR\x03val:\xe6\x01\x82\xa6\x1d\xe1\x01\x12\\\n" +
+	"\fwithin/valid\x12H\n" +
+	"Btype.googleapis.com/buf.validate.conformance.cases.TimestampWithin\x12\x02\n" +
+	"\x008\x01\x18\x01\x12\x80\x01\n" +
+	"\x14within/invalid/above\x12K\n" +
+	"Btype.googleapis.com/buf.validate.conformance.cases.TimestampWithin\x12\x05\n" +
+	"\x03\b\xa088\x01\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.within\x12\x03val\"\xdc\x02\n" +
 	"\x14TimestampLTNowWithin\x12;\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\r\xbaH\n" +
-	"\xb2\x01\aJ\x03\b\x90\x1c8\x01R\x03val\"S\n" +
+	"\xb2\x01\aJ\x03\b\x90\x1c8\x01R\x03val:\x86\x02\x82\xa6\x1d\x81\x02\x12s\n" +
+	"\x13lt_now/within/valid\x12X\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin\x12\r\n" +
+	"\v\b\xf8\xf1\xff\xff\xff\xff\xff\xff\xff\x018\x01\x18\x01\x12\x89\x01\n" +
+	"\x18lt_now/within/invalid/lt\x12P\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin\x12\x05\n" +
+	"\x03\b\x88\x0e8\x01\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.lt_now\x12\x03val\"S\n" +
 	"\x14TimestampGTNowWithin\x12;\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\r\xbaH\n" +
 	"\xb2\x01\aJ\x03\b\x90\x1c@\x01R\x03val\"L\n" +
@@ -1153,7 +1170,7 @@ const file_buf_validate_conformance_cases_wkt_timestamp_proto_rawDesc = "" +
 	"\x19TimestampWrongTypeWrapper\x127\n" +
 	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\b\xbaH\x05\xb2\x01\x028\x01R\x03val\"N\n" +
 	"\x15TimestampWrongTypeWKT\x125\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xb2\x01\x028\x01R\x03valB\xa8\x02\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xb2\x01\x028\x01R\x03valB\xd5\x02\x8a\xa6\x1d)standard_rules/well_known_types/timestamp\n" +
 	"\"com.buf.validate.conformance.casesB\x11WktTimestampProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

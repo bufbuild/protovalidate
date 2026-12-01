@@ -71,6 +71,13 @@ message Case {
     // is not compared with the implementation's error.
     string runtime_error = 6;
   }
+  // Whether every google.protobuf.Timestamp in value is an offset from the
+  // current time instead of an absolute time: { seconds: 7200 } means two
+  // hours from now, and { seconds: -1800 } means 30 minutes ago. The
+  // harness adds the current time to each one before the case runs, and the
+  // checker evaluates the value with the Unix epoch as the current time.
+  // Timestamps packed inside a google.protobuf.Any are not shifted.
+  bool relative_to_now = 7;
 }
 
 // ExpectedViolations is the exhaustive set of violations a value must produce.

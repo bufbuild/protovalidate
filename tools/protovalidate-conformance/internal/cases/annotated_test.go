@@ -16,8 +16,11 @@ package cases
 
 import (
 	"testing"
+	"time"
 
+	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
+	casespb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/results"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/suites"
@@ -103,4 +106,30 @@ func TestMergeSuitesReportsDuplicateNames(t *testing.T) {
 	require.Contains(t, stringSuite, "const/valid (annotated duplicate)")
 	require.Contains(t, stringSuite, "const/new")
 	require.Contains(t, globalSuites, "new_suite")
+}
+
+func TestGlobalSuitesRunsRelativeToNowCasesBesideGoCases(t *testing.T) {
+	t.Parallel()
+	before := time.Now()
+	timestampCases := GlobalSuites()["standard_rules/well_known_types/timestamp"]
+	require.NotNil(t, timestampCases)
+	for _, name := range []string{"within/valid", "within/invalid/above", "lt_now/within/valid", "lt_now/within/invalid/lt"} {
+		require.Contains(t, timestampCases, name, "the Go case must still run")
+		require.Contains(t, timestampCases, annotatedCaseNamePrefix+name)
+	}
+
+	above := timestampCases[annotatedCaseNamePrefix+"within/invalid/above"]
+	value, ok := above.Message.(*casespb.TimestampWithin)
+	require.True(t, ok)
+	require.WithinDuration(t, before.Add(2*time.Hour), value.GetVal().AsTime(), time.Minute)
+	violations := above.Expected.ToProto().GetValidationError().GetViolations()
+	require.Len(t, violations, 1)
+	require.NotEmpty(t, violations[0].GetMessage())
+	violations[0].Message = nil
+	want := &validate.Violation{
+		Field:  results.FieldPath("val"),
+		Rule:   results.FieldPath("timestamp.within"),
+		RuleId: proto.String("timestamp.within"),
+	}
+	require.True(t, proto.Equal(want, violations[0]), "got %v", violations[0])
 }

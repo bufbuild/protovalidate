@@ -30,7 +30,7 @@ func TestLoadShippedCases(t *testing.T) {
 	require.Empty(t, problems)
 	require.NotEmpty(t, cases)
 	for _, loadedCase := range cases {
-		require.Equal(t, "annotated", loadedCase.Suite, loadedCase.Location())
+		require.NotEmpty(t, loadedCase.Suite, loadedCase.Location())
 	}
 }
 

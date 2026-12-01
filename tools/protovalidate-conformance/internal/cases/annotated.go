@@ -16,6 +16,7 @@ package cases
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/bufbuild/protovalidate/tools/internal/annotated"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
@@ -23,6 +24,7 @@ import (
 	// Blank imports register the generated descriptors of every annotated
 	// cases package with protoregistry.GlobalFiles, so the loader can find
 	// them. Add a new line for each new annotated package.
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
@@ -32,14 +34,20 @@ import (
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
-// annotatedLoadErrorSuite holds cases that report annotations the loader
-// could not use. The protovalidate-conformance-check lint rejects such
-// annotations, so this suite is normally absent.
-const annotatedLoadErrorSuite = "annotated_load_errors"
+const (
+	// annotatedLoadErrorSuite holds cases that report annotations the loader
+	// could not use. The protovalidate-conformance-check lint rejects such
+	// annotations, so this suite is normally absent.
+	annotatedLoadErrorSuite = "annotated_load_errors"
+	// annotatedCaseNamePrefix is added to every annotated case name while
+	// cases are migrated, so a migrated case runs beside the hand-written Go
+	// case of the same name. Set it to "" once the Go cases are deleted.
+	annotatedCaseNamePrefix = "annotated/"
+)
 
 // annotatedSuites builds conformance suites from every test case declared
 // with the buf.validate.conformance.test_cases option, keyed by each case's
-// suite name.
+// suite name. Case names get annotatedCaseNamePrefix.
 //
 // Violation messages are derived from each rule's (predefined).cel
 // annotation (or the host's user-defined CEL) by an oracle that evaluates
@@ -61,8 +69,10 @@ func annotatedSuites() suites.Suites {
 		addAnnotatedCase(out, annotatedLoadErrorSuite, "oracle_init", errorCase(fmt.Errorf("oracle init: %w", err)))
 		return out
 	}
+	now := time.Now()
 	for _, declaredCase := range declaredCases {
-		addAnnotatedCase(out, declaredCase.Suite, declaredCase.Spec.GetName(), buildCase(declaredCase, oracleInstance))
+		caseName := annotatedCaseNamePrefix + declaredCase.Spec.GetName()
+		addAnnotatedCase(out, declaredCase.Suite, caseName, buildCase(declaredCase, oracleInstance, now))
 	}
 	return out
 }
@@ -95,20 +105,23 @@ func addAnnotatedCase(out suites.Suites, suiteName, caseName string, testCase su
 	out[suiteName][caseName] = testCase
 }
 
-func buildCase(declaredCase *annotated.Case, oracleInstance *oracle.Oracle) suites.Case {
+// buildCase converts one declared case into a harness case. now is the
+// current time used for cases with relative_to_now set.
+func buildCase(declaredCase *annotated.Case, oracleInstance *oracle.Oracle, now time.Time) suites.Case {
+	value := declaredCase.ValueAt(now)
 	switch expected := declaredCase.Spec.GetExpected().(type) {
 	case *conformancepb.Case_Valid:
-		return suites.Case{Message: declaredCase.Value, Expected: results.Success(true)}
+		return suites.Case{Message: value, Expected: results.Success(true)}
 	case *conformancepb.Case_CompilationError:
-		return suites.Case{Message: declaredCase.Value, Expected: results.CompilationError(expected.CompilationError)}
+		return suites.Case{Message: value, Expected: results.CompilationError(expected.CompilationError)}
 	case *conformancepb.Case_RuntimeError:
-		return suites.Case{Message: declaredCase.Value, Expected: results.RuntimeError(expected.RuntimeError)}
+		return suites.Case{Message: value, Expected: results.RuntimeError(expected.RuntimeError)}
 	case *conformancepb.Case_Violations:
 		violations, err := buildViolations(declaredCase, expected.Violations.GetViolations(), oracleInstance)
 		if err != nil {
 			return errorCase(fmt.Errorf("%s: %w", declaredCase.Location(), err))
 		}
-		return suites.Case{Message: declaredCase.Value, Expected: results.Violations(violations...)}
+		return suites.Case{Message: value, Expected: results.Violations(violations...)}
 	default:
 		return errorCase(fmt.Errorf("%s: no expected result", declaredCase.Location()))
 	}
@@ -127,7 +140,7 @@ func buildViolations(
 	declared []*conformancepb.ExpectedViolation,
 	oracleInstance *oracle.Oracle,
 ) ([]*validate.Violation, error) {
-	discoveredViolations, err := oracleInstance.Violations(declaredCase.Value)
+	discoveredViolations, err := declaredCase.Violations(oracleInstance)
 	if err != nil {
 		return nil, fmt.Errorf("oracle walk: %w", err)
 	}

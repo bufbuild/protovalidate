@@ -60,11 +60,16 @@ var ErrMessageRequired = errors.New("oracle: host message is required")
 // Recursive submessage validation (a field whose type is itself a message
 // carrying its own protovalidate options) is not yet implemented.
 func (o *Oracle) Violations(msg proto.Message) ([]Violation, error) {
+	return o.ViolationsAt(msg, o.now())
+}
+
+// ViolationsAt is Violations with the CEL `now` variable bound to now
+// instead of the current time.
+func (o *Oracle) ViolationsAt(msg proto.Message, now time.Time) ([]Violation, error) {
 	if msg == nil {
 		return nil, ErrMessageRequired
 	}
 	msgReflection := msg.ProtoReflect()
-	now := o.now()
 	var out []Violation
 
 	msgRules, _ := proto.GetExtension(msgReflection.Descriptor().Options(), validate.E_Message).(*validate.MessageRules)
