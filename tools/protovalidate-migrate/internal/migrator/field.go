@@ -101,6 +101,42 @@ func (v *FieldVisitor) HandleOption(
 	if done {
 		return wrote, nil
 	}
+
+	valMsg, ok := val.(*ast.MessageLiteralNode)
+	if !ok {
+		wrote = true
+		if needsComma {
+			if err = v.printComma(false, nextComma, prevComma); err != nil {
+				return wrote, err
+			}
+		}
+		if err = v.PrintNodes(!needsComma, append(nameParts, node.Equals)...); err != nil {
+			return wrote, err
+		}
+		return wrote, v.PrintNodes(!needsComma, val)
+	}
+
+	// Rules lifted out of the literal belong to the rules containing it, so
+	// `(validate.rules).repeated.items.any = {required: true}` lifts to
+	// `(buf.validate.field).repeated.items.required`.
+	parent := v.rawText(nameParts[len(nameParts)-1])
+	liftPrefix := v.rawText(nameParts[:len(nameParts)-1]...)
+	if len(nameParts) == 1 {
+		liftPrefix = parent + "."
+		if len(node.Name.Parts) > 1 {
+			// `(validate.rules).message = {...}` lost its `message` element.
+			// Lift its rules into options of their own: setting the whole
+			// extension conflicts with any other rule set on the field.
+			parent = "message"
+		}
+	}
+	literal, err := renderMessageLiteral(v.PrinterVisitor, parent, valMsg)
+	if err != nil {
+		return wrote, err
+	}
+	if literal.isOmitted() {
+		return wrote, nil
+	}
 	wrote = true
 
 	if needsComma {
@@ -109,22 +145,17 @@ func (v *FieldVisitor) HandleOption(
 		}
 	}
 
+	if literal.isReplacedByLifted() {
+		return wrote, literal.printLiftedInPlace(v.PrinterVisitor, !needsComma, node.Name.Parts[0], liftPrefix, node.Equals)
+	}
+
 	if err = v.PrintNodes(!needsComma, append(nameParts, node.Equals)...); err != nil {
 		return wrote, err
 	}
-
-	if valMsg, ok := val.(*ast.MessageLiteralNode); ok {
-		return wrote, HandleMessageLiteral(
-			v.PrinterVisitor,
-			v.file.NodeInfo(nameParts[len(nameParts)-1]).RawText(),
-			node.Name,
-			node.Equals,
-			true,
-			valMsg,
-		)
+	if _, err = v.w.Write(literal.body); err != nil {
+		return wrote, err
 	}
-
-	return wrote, v.PrintNodes(!needsComma, val)
+	return wrote, literal.printLiftedAfter(v.PrinterVisitor, node.Name, liftPrefix, node.Equals)
 }
 
 func (v *FieldVisitor) printComma(printComments bool, commas ...ast.Node) error {
@@ -166,6 +197,9 @@ func (v *FieldVisitor) buildNameParts(node *ast.OptionNode) (nameParts []ast.Nod
 			// merged with ignore
 			nameParts = append(nameParts, dot, v.replaceNode(part, "ignore"))
 			value = v.replaceNode(value, validate.Ignore_IGNORE_ALWAYS.String())
+		case "well_known_regex":
+			nameParts = append(nameParts, dot, part)
+			value = v.replaceKnownRegex(value)
 		default:
 			nameParts = append(nameParts, dot, part)
 		}
@@ -173,61 +207,141 @@ func (v *FieldVisitor) buildNameParts(node *ast.OptionNode) (nameParts []ast.Nod
 	return nameParts, value, false
 }
 
-type MessageLiteralVisitor struct {
-	parent         string
-	wroteItem      bool
-	requiredNeeded ast.ValueNode
-	ignoreNeeded   ast.Node
-	PrinterVisitor
+// messageLiteral is a protoc-gen-validate message literal rewritten as
+// protovalidate rules.
+type messageLiteral struct {
+	// body is the rewritten literal, including its braces.
+	body []byte
+	// hasItems reports whether body sets any rule.
+	hasItems bool
+	// keepEmpty reports whether the literal was empty in the source, such as
+	// the zero google.protobuf.Duration in `gt {}`, and is printed as is.
+	keepEmpty bool
+	// liftedRules are rules protovalidate defines on the rules containing the
+	// literal, such as `required` for google.protobuf.Any rules.
+	liftedRules []liftedRule
 }
 
-func HandleMessageLiteral(
+// liftedRule is a rule moved out of a message literal into its parent.
+type liftedRule struct {
+	name  string
+	value ast.Node
+}
+
+// renderMessageLiteral rewrites a message literal whose rules are of the
+// parent type, without printing it.
+func renderMessageLiteral(
 	printer PrinterVisitor,
 	parent string,
-	name, equals ast.Node,
-	prefixed bool,
 	valMsg *ast.MessageLiteralNode,
-) error {
+) (*messageLiteral, error) {
+	body := &bytes.Buffer{}
+	printer.w = body
 	msgLitVisitor := &MessageLiteralVisitor{
 		parent:         parent,
 		PrinterVisitor: printer,
 	}
 	if err := ast.VisitChildren(valMsg, msgLitVisitor); err != nil {
-		return err
+		return nil, err
 	}
 
+	literal := &messageLiteral{
+		body:     body.Bytes(),
+		hasItems: msgLitVisitor.itemCount > 0,
+		// Message rules are never a value, and are lifted out of the literal.
+		keepEmpty: len(valMsg.Elements) == 0 && parent != "message",
+	}
 	if msgLitVisitor.requiredNeeded != nil {
-		nodeName := ", required"
-		if prefixed {
-			nodeName = ", (buf.validate.field).required"
-		}
+		literal.liftedRules = append(literal.liftedRules, liftedRule{
+			name:  "required",
+			value: msgLitVisitor.requiredNeeded,
+		})
+	}
+	ignore := msgLitVisitor.ignoreNeeded
+	if ignore == nil && msgLitVisitor.acceptsEmptyHeaderName() {
+		// protoc-gen-validate's non-strict header name pattern accepts an
+		// empty string, and protovalidate always rejects one.
+		ignore = printer.replaceNode(msgLitVisitor.headerNameRegex, validate.Ignore_IGNORE_IF_ZERO_VALUE.String())
+	}
+	if ignore != nil {
+		literal.liftedRules = append(literal.liftedRules, liftedRule{
+			name:  "ignore",
+			value: ignore,
+		})
+	}
+	return literal, nil
+}
 
-		if err := printer.PrintNodes(false,
-			printer.replaceNode(name, nodeName),
-			equals,
-			msgLitVisitor.requiredNeeded,
-		); err != nil {
+// isOmitted reports whether the literal is left with nothing to print, after
+// dropping rules protovalidate doesn't have and lifting the rest out.
+func (l *messageLiteral) isOmitted() bool {
+	return !l.hasItems && !l.keepEmpty && len(l.liftedRules) == 0
+}
+
+// isReplacedByLifted reports whether the lifted rules print in place of the
+// literal, because none of its own rules are left. An empty literal sets no
+// rules, but still requires the field to be of the literal's type, such as
+// google.protobuf.Any.
+func (l *messageLiteral) isReplacedByLifted() bool {
+	return !l.hasItems && !l.keepEmpty && len(l.liftedRules) > 0
+}
+
+// printLiftedAfter prints the lifted rules after the printed literal, each
+// prefixed by a comma.
+func (l *messageLiteral) printLiftedAfter(
+	printer PrinterVisitor,
+	lead ast.Node,
+	prefix string,
+	equals *ast.RuneNode,
+) error {
+	for _, rule := range l.liftedRules {
+		if err := printer.PrintNodes(false, printer.replaceNode(lead, ", "+prefix+rule.name)); err != nil {
+			return err
+		}
+		if err := printer.printRule(equals, rule.value); err != nil {
 			return err
 		}
 	}
-
-	if msgLitVisitor.ignoreNeeded != nil {
-		newName := ", ignore"
-		if prefixed {
-			newName = ", (buf.validate.field).ignore"
-		}
-		name = printer.replaceNode(name, newName)
-
-		if err := printer.PrintNodes(false,
-			name,
-			equals,
-			msgLitVisitor.ignoreNeeded,
-		); err != nil {
-			return err
-		}
-	}
-
 	return nil
+}
+
+// printLiftedInPlace prints the lifted rules in place of a literal that has
+// none left of its own, the first taking the leading whitespace of lead.
+func (l *messageLiteral) printLiftedInPlace(
+	printer PrinterVisitor,
+	printComments bool,
+	lead ast.Node,
+	prefix string,
+	equals *ast.RuneNode,
+) error {
+	for i, rule := range l.liftedRules {
+		if i == 0 {
+			if err := printer.PrintNodes(printComments, printer.replaceNode(lead, prefix+rule.name)); err != nil {
+				return err
+			}
+		} else if _, err := printer.w.Write([]byte(", " + prefix + rule.name)); err != nil {
+			return err
+		}
+		if err := printer.printRule(equals, rule.value); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type MessageLiteralVisitor struct {
+	parent         string
+	wroteItem      bool
+	itemCount      int
+	requiredNeeded ast.ValueNode
+	ignoreNeeded   ast.Node
+	PrinterVisitor
+
+	// String rules that decide whether an empty string passes, only tracked
+	// when parent is "string".
+	headerNameRegex  ast.ValueNode
+	notStrict        bool
+	rejectsEmptyRule bool
 }
 
 func (v *MessageLiteralVisitor) VisitMessageFieldNode(node *ast.MessageFieldNode) error {
@@ -236,6 +350,9 @@ func (v *MessageLiteralVisitor) VisitMessageFieldNode(node *ast.MessageFieldNode
 		name  ast.Node = node.Name
 		value ast.Node = node.Val
 	)
+	if v.parent == "string" {
+		v.recordStringRule(node.Name.Value(), node.Val)
+	}
 	switch node.Name.Value() {
 	case "message":
 		// flatten message field into parent
@@ -264,37 +381,86 @@ func (v *MessageLiteralVisitor) VisitMessageFieldNode(node *ast.MessageFieldNode
 		v.wroteItem = false
 		return nil
 	case "required":
-		if v.parent == "any" || v.parent == "timestamp" || v.parent == "duration" {
+		switch v.parent {
+		case "any", "timestamp", "duration", "message":
 			v.requiredNeeded = node.Val
 			v.wroteItem = false
 			return nil
 		}
+		v.itemCount++
 		return v.PrintNodes(false, node)
 	case "no_sparse":
 		v.wroteItem = false
 		return nil
+	case "well_known_regex":
+		value = v.replaceKnownRegex(node.Val)
+	}
+
+	if msg, ok := value.(*ast.MessageLiteralNode); ok {
+		return v.printNestedLiteral(node, msg)
 	}
 
 	nodes := []ast.Node{name}
 	if node.Sep != nil {
 		nodes = append(nodes, node.Sep)
 	}
+	v.itemCount++
+	return v.PrintNodes(false, append(nodes, value)...)
+}
+
+// printNestedLiteral prints a field of the literal whose value is itself a
+// message literal.
+func (v *MessageLiteralVisitor) printNestedLiteral(node *ast.MessageFieldNode, msg *ast.MessageLiteralNode) error {
+	literal, err := renderMessageLiteral(v.PrinterVisitor, node.Name.Value(), msg)
+	if err != nil {
+		return err
+	}
+	if literal.isOmitted() {
+		v.wroteItem = false
+		return nil
+	}
+	v.itemCount++
+	if literal.isReplacedByLifted() {
+		return literal.printLiftedInPlace(v.PrinterVisitor, false, node.Name, "", node.Sep)
+	}
+
+	nodes := []ast.Node{node.Name}
+	if node.Sep != nil {
+		nodes = append(nodes, node.Sep)
+	}
 	if err := v.PrintNodes(false, nodes...); err != nil {
 		return err
 	}
-
-	if msg, ok := value.(*ast.MessageLiteralNode); ok {
-		return HandleMessageLiteral(
-			v.PrinterVisitor,
-			node.Name.Value(),
-			node.Name,
-			node.Sep,
-			false,
-			msg,
-		)
+	if _, err := v.w.Write(literal.body); err != nil {
+		return err
 	}
+	return literal.printLiftedAfter(v.PrinterVisitor, node.Name, "", node.Sep)
+}
 
-	return v.PrintNodes(false, value)
+// recordStringRule notes the string rules that decide whether
+// protoc-gen-validate accepts an empty string for a non-strict header name.
+func (v *MessageLiteralVisitor) recordStringRule(name string, value ast.ValueNode) {
+	switch name {
+	case "well_known_regex":
+		if isKnownRegexHeaderName(value) {
+			v.headerNameRegex = value
+		}
+	case "strict":
+		if strict, ok := value.Value().(ast.Identifier); ok && strict == "false" {
+			v.notStrict = true
+		}
+	case "max_len", "max_bytes", "ignore_empty":
+		// An empty string passes these.
+	default:
+		v.rejectsEmptyRule = true
+	}
+}
+
+// acceptsEmptyHeaderName reports whether the literal holds a non-strict header
+// name rule, and no other rule that protoc-gen-validate fails an empty string
+// for.
+func (v *MessageLiteralVisitor) acceptsEmptyHeaderName() bool {
+	return v.headerNameRegex != nil && v.notStrict && !v.rejectsEmptyRule
 }
 
 func (v *MessageLiteralVisitor) VisitRuneNode(node *ast.RuneNode) error {
@@ -307,5 +473,34 @@ func (v *MessageLiteralVisitor) VisitRuneNode(node *ast.RuneNode) error {
 	default:
 		v.wroteItem = false
 		return v.PrintNodes(true, node)
+	}
+}
+
+// isKnownRegexHeaderName reports whether a well_known_regex value is
+// HTTP_HEADER_NAME, by name or by number.
+func isKnownRegexHeaderName(value ast.ValueNode) bool {
+	switch knownRegex := value.Value().(type) {
+	case ast.Identifier:
+		return knownRegex == "HTTP_HEADER_NAME"
+	case uint64:
+		return knownRegex == uint64(validate.KnownRegex_KNOWN_REGEX_HTTP_HEADER_NAME)
+	default:
+		return false
+	}
+}
+
+// protovalidateKnownRegex returns the protovalidate name of a
+// protoc-gen-validate KnownRegex value. The numbers are the same, but
+// protovalidate prefixes each name with KNOWN_REGEX_.
+func protovalidateKnownRegex(pgvName string) (string, bool) {
+	switch pgvName {
+	case "UNKNOWN":
+		return validate.KnownRegex_KNOWN_REGEX_UNSPECIFIED.String(), true
+	case "HTTP_HEADER_NAME":
+		return validate.KnownRegex_KNOWN_REGEX_HTTP_HEADER_NAME.String(), true
+	case "HTTP_HEADER_VALUE":
+		return validate.KnownRegex_KNOWN_REGEX_HTTP_HEADER_VALUE.String(), true
+	default:
+		return "", false
 	}
 }
