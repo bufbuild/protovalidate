@@ -88,6 +88,9 @@ message StringPattern {
 message StringPatternEscapes {
   string val = 1 [(buf.validate.field).string.pattern = "\\* \\\\ \\w"];
 }
+message StringPatternUnanchored {
+  string val = 1 [(buf.validate.field).string.pattern = "\\S"];
+}
 message StringPrefix {
   string val = 1 [(buf.validate.field).string.prefix = "foo"];
 }

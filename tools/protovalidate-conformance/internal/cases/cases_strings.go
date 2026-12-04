@@ -316,6 +316,24 @@ func stringSuite() suites.Suite {
 				},
 			),
 		},
+		"pattern/unanchored/valid/multiple_characters": {
+			Message:  &cases.StringPatternUnanchored{Val: "ab"},
+			Expected: results.Success(true),
+		},
+		"pattern/unanchored/valid/surrounded": {
+			Message:  &cases.StringPatternUnanchored{Val: "  a  "},
+			Expected: results.Success(true),
+		},
+		"pattern/unanchored/invalid/whitespace": {
+			Message: &cases.StringPatternUnanchored{Val: " "},
+			Expected: results.Violations(
+				&validate.Violation{
+					Field:  results.FieldPath("val"),
+					Rule:   results.FieldPath("string.pattern"),
+					RuleId: proto.String("string.pattern"),
+				},
+			),
+		},
 		"prefix/valid/exact": {
 			Message:  &cases.StringPrefix{Val: "foo"},
 			Expected: results.Success(true),
