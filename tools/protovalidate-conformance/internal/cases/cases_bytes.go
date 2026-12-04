@@ -197,6 +197,23 @@ func bytesSuite() suites.Suite {
 			Message:  &cases.BytesPattern{Val: []byte{0x99}},
 			Expected: results.RuntimeError("value must be valid UTF-8 to apply regexp"),
 		},
+		"pattern/unanchored/valid/multiple_characters": {
+			Message:  &cases.BytesPatternUnanchored{Val: []byte("ab")},
+			Expected: results.Success(true),
+		},
+		"pattern/unanchored/valid/surrounded": {
+			Message:  &cases.BytesPatternUnanchored{Val: []byte("  a  ")},
+			Expected: results.Success(true),
+		},
+		"pattern/unanchored/invalid/whitespace": {
+			Message: &cases.BytesPatternUnanchored{Val: []byte(" ")},
+			Expected: results.Violations(&validate.Violation{
+				Field:   results.FieldPath("val"),
+				Rule:    results.FieldPath("bytes.pattern"),
+				RuleId:  proto.String("bytes.pattern"),
+				Message: proto.String("must match regex pattern `\\S`"),
+			}),
+		},
 		"prefix/valid": {
 			Message:  &cases.BytesPrefix{Val: []byte{0x99, 0x9f, 0x08}},
 			Expected: results.Success(true),

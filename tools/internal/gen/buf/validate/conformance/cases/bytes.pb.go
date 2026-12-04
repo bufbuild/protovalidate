@@ -476,6 +476,50 @@ func (x *BytesPattern) GetVal() []byte {
 	return nil
 }
 
+type BytesPatternUnanchored struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Val           []byte                 `protobuf:"bytes,1,opt,name=val,proto3" json:"val,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BytesPatternUnanchored) Reset() {
+	*x = BytesPatternUnanchored{}
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BytesPatternUnanchored) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BytesPatternUnanchored) ProtoMessage() {}
+
+func (x *BytesPatternUnanchored) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BytesPatternUnanchored.ProtoReflect.Descriptor instead.
+func (*BytesPatternUnanchored) Descriptor() ([]byte, []int) {
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *BytesPatternUnanchored) GetVal() []byte {
+	if x != nil {
+		return x.Val
+	}
+	return nil
+}
+
 type BytesPrefix struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Val           []byte                 `protobuf:"bytes,1,opt,name=val,proto3" json:"val,omitempty"`
@@ -485,7 +529,7 @@ type BytesPrefix struct {
 
 func (x *BytesPrefix) Reset() {
 	*x = BytesPrefix{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[10]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -497,7 +541,7 @@ func (x *BytesPrefix) String() string {
 func (*BytesPrefix) ProtoMessage() {}
 
 func (x *BytesPrefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[10]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -510,7 +554,7 @@ func (x *BytesPrefix) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesPrefix.ProtoReflect.Descriptor instead.
 func (*BytesPrefix) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{10}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BytesPrefix) GetVal() []byte {
@@ -529,7 +573,7 @@ type BytesContains struct {
 
 func (x *BytesContains) Reset() {
 	*x = BytesContains{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[11]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -541,7 +585,7 @@ func (x *BytesContains) String() string {
 func (*BytesContains) ProtoMessage() {}
 
 func (x *BytesContains) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[11]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -554,7 +598,7 @@ func (x *BytesContains) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesContains.ProtoReflect.Descriptor instead.
 func (*BytesContains) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{11}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *BytesContains) GetVal() []byte {
@@ -573,7 +617,7 @@ type BytesSuffix struct {
 
 func (x *BytesSuffix) Reset() {
 	*x = BytesSuffix{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[12]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -585,7 +629,7 @@ func (x *BytesSuffix) String() string {
 func (*BytesSuffix) ProtoMessage() {}
 
 func (x *BytesSuffix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[12]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -598,7 +642,7 @@ func (x *BytesSuffix) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesSuffix.ProtoReflect.Descriptor instead.
 func (*BytesSuffix) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{12}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *BytesSuffix) GetVal() []byte {
@@ -617,7 +661,7 @@ type BytesIP struct {
 
 func (x *BytesIP) Reset() {
 	*x = BytesIP{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[13]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -629,7 +673,7 @@ func (x *BytesIP) String() string {
 func (*BytesIP) ProtoMessage() {}
 
 func (x *BytesIP) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[13]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -642,7 +686,7 @@ func (x *BytesIP) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesIP.ProtoReflect.Descriptor instead.
 func (*BytesIP) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{13}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *BytesIP) GetVal() []byte {
@@ -661,7 +705,7 @@ type BytesNotIP struct {
 
 func (x *BytesNotIP) Reset() {
 	*x = BytesNotIP{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[14]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -673,7 +717,7 @@ func (x *BytesNotIP) String() string {
 func (*BytesNotIP) ProtoMessage() {}
 
 func (x *BytesNotIP) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[14]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -686,7 +730,7 @@ func (x *BytesNotIP) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesNotIP.ProtoReflect.Descriptor instead.
 func (*BytesNotIP) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{14}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BytesNotIP) GetVal() []byte {
@@ -705,7 +749,7 @@ type BytesIPv4 struct {
 
 func (x *BytesIPv4) Reset() {
 	*x = BytesIPv4{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[15]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -717,7 +761,7 @@ func (x *BytesIPv4) String() string {
 func (*BytesIPv4) ProtoMessage() {}
 
 func (x *BytesIPv4) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[15]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -730,7 +774,7 @@ func (x *BytesIPv4) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesIPv4.ProtoReflect.Descriptor instead.
 func (*BytesIPv4) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{15}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *BytesIPv4) GetVal() []byte {
@@ -749,7 +793,7 @@ type BytesNotIPv4 struct {
 
 func (x *BytesNotIPv4) Reset() {
 	*x = BytesNotIPv4{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[16]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -761,7 +805,7 @@ func (x *BytesNotIPv4) String() string {
 func (*BytesNotIPv4) ProtoMessage() {}
 
 func (x *BytesNotIPv4) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[16]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -774,7 +818,7 @@ func (x *BytesNotIPv4) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesNotIPv4.ProtoReflect.Descriptor instead.
 func (*BytesNotIPv4) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{16}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *BytesNotIPv4) GetVal() []byte {
@@ -793,7 +837,7 @@ type BytesIPv6 struct {
 
 func (x *BytesIPv6) Reset() {
 	*x = BytesIPv6{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[17]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -805,7 +849,7 @@ func (x *BytesIPv6) String() string {
 func (*BytesIPv6) ProtoMessage() {}
 
 func (x *BytesIPv6) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[17]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -818,7 +862,7 @@ func (x *BytesIPv6) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesIPv6.ProtoReflect.Descriptor instead.
 func (*BytesIPv6) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{17}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *BytesIPv6) GetVal() []byte {
@@ -837,7 +881,7 @@ type BytesNotIPv6 struct {
 
 func (x *BytesNotIPv6) Reset() {
 	*x = BytesNotIPv6{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[18]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -849,7 +893,7 @@ func (x *BytesNotIPv6) String() string {
 func (*BytesNotIPv6) ProtoMessage() {}
 
 func (x *BytesNotIPv6) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[18]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -862,7 +906,7 @@ func (x *BytesNotIPv6) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesNotIPv6.ProtoReflect.Descriptor instead.
 func (*BytesNotIPv6) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{18}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *BytesNotIPv6) GetVal() []byte {
@@ -881,7 +925,7 @@ type BytesIPv6Ignore struct {
 
 func (x *BytesIPv6Ignore) Reset() {
 	*x = BytesIPv6Ignore{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[19]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -893,7 +937,7 @@ func (x *BytesIPv6Ignore) String() string {
 func (*BytesIPv6Ignore) ProtoMessage() {}
 
 func (x *BytesIPv6Ignore) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[19]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -906,7 +950,7 @@ func (x *BytesIPv6Ignore) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesIPv6Ignore.ProtoReflect.Descriptor instead.
 func (*BytesIPv6Ignore) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{19}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *BytesIPv6Ignore) GetVal() []byte {
@@ -925,7 +969,7 @@ type BytesUUID struct {
 
 func (x *BytesUUID) Reset() {
 	*x = BytesUUID{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[20]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -937,7 +981,7 @@ func (x *BytesUUID) String() string {
 func (*BytesUUID) ProtoMessage() {}
 
 func (x *BytesUUID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[20]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -950,7 +994,7 @@ func (x *BytesUUID) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesUUID.ProtoReflect.Descriptor instead.
 func (*BytesUUID) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{20}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *BytesUUID) GetVal() []byte {
@@ -969,7 +1013,7 @@ type BytesNotUUID struct {
 
 func (x *BytesNotUUID) Reset() {
 	*x = BytesNotUUID{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[21]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -981,7 +1025,7 @@ func (x *BytesNotUUID) String() string {
 func (*BytesNotUUID) ProtoMessage() {}
 
 func (x *BytesNotUUID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[21]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -994,7 +1038,7 @@ func (x *BytesNotUUID) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesNotUUID.ProtoReflect.Descriptor instead.
 func (*BytesNotUUID) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{21}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *BytesNotUUID) GetVal() []byte {
@@ -1013,7 +1057,7 @@ type BytesUUIDIgnore struct {
 
 func (x *BytesUUIDIgnore) Reset() {
 	*x = BytesUUIDIgnore{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[22]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1025,7 +1069,7 @@ func (x *BytesUUIDIgnore) String() string {
 func (*BytesUUIDIgnore) ProtoMessage() {}
 
 func (x *BytesUUIDIgnore) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[22]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1038,7 +1082,7 @@ func (x *BytesUUIDIgnore) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesUUIDIgnore.ProtoReflect.Descriptor instead.
 func (*BytesUUIDIgnore) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{22}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *BytesUUIDIgnore) GetVal() []byte {
@@ -1057,7 +1101,7 @@ type BytesExample struct {
 
 func (x *BytesExample) Reset() {
 	*x = BytesExample{}
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[23]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1069,7 +1113,7 @@ func (x *BytesExample) String() string {
 func (*BytesExample) ProtoMessage() {}
 
 func (x *BytesExample) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[23]
+	mi := &file_buf_validate_conformance_cases_bytes_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1082,7 +1126,7 @@ func (x *BytesExample) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BytesExample.ProtoReflect.Descriptor instead.
 func (*BytesExample) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{23}
+	return file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *BytesExample) GetVal() []byte {
@@ -1121,7 +1165,9 @@ const file_buf_validate_conformance_cases_bytes_proto_rawDesc = "" +
 	"\x13BytesEqualMinMaxLen\x12\x1b\n" +
 	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\x10\x05\x18\x05R\x03val\"7\n" +
 	"\fBytesPattern\x12'\n" +
-	"\x03val\x18\x01 \x01(\fB\x15\xbaH\x12z\x10\"\x0e^[\\x00-\\x7F]+$R\x03val\")\n" +
+	"\x03val\x18\x01 \x01(\fB\x15\xbaH\x12z\x10\"\x0e^[\\x00-\\x7F]+$R\x03val\"5\n" +
+	"\x16BytesPatternUnanchored\x12\x1b\n" +
+	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\"\x02\\SR\x03val\")\n" +
 	"\vBytesPrefix\x12\x1a\n" +
 	"\x03val\x18\x01 \x01(\fB\b\xbaH\x05z\x03*\x01\x99R\x03val\"-\n" +
 	"\rBytesContains\x12\x1c\n" +
@@ -1169,32 +1215,33 @@ func file_buf_validate_conformance_cases_bytes_proto_rawDescGZIP() []byte {
 	return file_buf_validate_conformance_cases_bytes_proto_rawDescData
 }
 
-var file_buf_validate_conformance_cases_bytes_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_buf_validate_conformance_cases_bytes_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_buf_validate_conformance_cases_bytes_proto_goTypes = []any{
-	(*BytesNone)(nil),           // 0: buf.validate.conformance.cases.BytesNone
-	(*BytesConst)(nil),          // 1: buf.validate.conformance.cases.BytesConst
-	(*BytesIn)(nil),             // 2: buf.validate.conformance.cases.BytesIn
-	(*BytesNotIn)(nil),          // 3: buf.validate.conformance.cases.BytesNotIn
-	(*BytesLen)(nil),            // 4: buf.validate.conformance.cases.BytesLen
-	(*BytesMinLen)(nil),         // 5: buf.validate.conformance.cases.BytesMinLen
-	(*BytesMaxLen)(nil),         // 6: buf.validate.conformance.cases.BytesMaxLen
-	(*BytesMinMaxLen)(nil),      // 7: buf.validate.conformance.cases.BytesMinMaxLen
-	(*BytesEqualMinMaxLen)(nil), // 8: buf.validate.conformance.cases.BytesEqualMinMaxLen
-	(*BytesPattern)(nil),        // 9: buf.validate.conformance.cases.BytesPattern
-	(*BytesPrefix)(nil),         // 10: buf.validate.conformance.cases.BytesPrefix
-	(*BytesContains)(nil),       // 11: buf.validate.conformance.cases.BytesContains
-	(*BytesSuffix)(nil),         // 12: buf.validate.conformance.cases.BytesSuffix
-	(*BytesIP)(nil),             // 13: buf.validate.conformance.cases.BytesIP
-	(*BytesNotIP)(nil),          // 14: buf.validate.conformance.cases.BytesNotIP
-	(*BytesIPv4)(nil),           // 15: buf.validate.conformance.cases.BytesIPv4
-	(*BytesNotIPv4)(nil),        // 16: buf.validate.conformance.cases.BytesNotIPv4
-	(*BytesIPv6)(nil),           // 17: buf.validate.conformance.cases.BytesIPv6
-	(*BytesNotIPv6)(nil),        // 18: buf.validate.conformance.cases.BytesNotIPv6
-	(*BytesIPv6Ignore)(nil),     // 19: buf.validate.conformance.cases.BytesIPv6Ignore
-	(*BytesUUID)(nil),           // 20: buf.validate.conformance.cases.BytesUUID
-	(*BytesNotUUID)(nil),        // 21: buf.validate.conformance.cases.BytesNotUUID
-	(*BytesUUIDIgnore)(nil),     // 22: buf.validate.conformance.cases.BytesUUIDIgnore
-	(*BytesExample)(nil),        // 23: buf.validate.conformance.cases.BytesExample
+	(*BytesNone)(nil),              // 0: buf.validate.conformance.cases.BytesNone
+	(*BytesConst)(nil),             // 1: buf.validate.conformance.cases.BytesConst
+	(*BytesIn)(nil),                // 2: buf.validate.conformance.cases.BytesIn
+	(*BytesNotIn)(nil),             // 3: buf.validate.conformance.cases.BytesNotIn
+	(*BytesLen)(nil),               // 4: buf.validate.conformance.cases.BytesLen
+	(*BytesMinLen)(nil),            // 5: buf.validate.conformance.cases.BytesMinLen
+	(*BytesMaxLen)(nil),            // 6: buf.validate.conformance.cases.BytesMaxLen
+	(*BytesMinMaxLen)(nil),         // 7: buf.validate.conformance.cases.BytesMinMaxLen
+	(*BytesEqualMinMaxLen)(nil),    // 8: buf.validate.conformance.cases.BytesEqualMinMaxLen
+	(*BytesPattern)(nil),           // 9: buf.validate.conformance.cases.BytesPattern
+	(*BytesPatternUnanchored)(nil), // 10: buf.validate.conformance.cases.BytesPatternUnanchored
+	(*BytesPrefix)(nil),            // 11: buf.validate.conformance.cases.BytesPrefix
+	(*BytesContains)(nil),          // 12: buf.validate.conformance.cases.BytesContains
+	(*BytesSuffix)(nil),            // 13: buf.validate.conformance.cases.BytesSuffix
+	(*BytesIP)(nil),                // 14: buf.validate.conformance.cases.BytesIP
+	(*BytesNotIP)(nil),             // 15: buf.validate.conformance.cases.BytesNotIP
+	(*BytesIPv4)(nil),              // 16: buf.validate.conformance.cases.BytesIPv4
+	(*BytesNotIPv4)(nil),           // 17: buf.validate.conformance.cases.BytesNotIPv4
+	(*BytesIPv6)(nil),              // 18: buf.validate.conformance.cases.BytesIPv6
+	(*BytesNotIPv6)(nil),           // 19: buf.validate.conformance.cases.BytesNotIPv6
+	(*BytesIPv6Ignore)(nil),        // 20: buf.validate.conformance.cases.BytesIPv6Ignore
+	(*BytesUUID)(nil),              // 21: buf.validate.conformance.cases.BytesUUID
+	(*BytesNotUUID)(nil),           // 22: buf.validate.conformance.cases.BytesNotUUID
+	(*BytesUUIDIgnore)(nil),        // 23: buf.validate.conformance.cases.BytesUUIDIgnore
+	(*BytesExample)(nil),           // 24: buf.validate.conformance.cases.BytesExample
 }
 var file_buf_validate_conformance_cases_bytes_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -1215,7 +1262,7 @@ func file_buf_validate_conformance_cases_bytes_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_buf_validate_conformance_cases_bytes_proto_rawDesc), len(file_buf_validate_conformance_cases_bytes_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
