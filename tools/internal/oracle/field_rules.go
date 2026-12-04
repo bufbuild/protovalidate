@@ -57,10 +57,6 @@ func (o *Oracle) evalLeafRules(
 	if typeField == nil {
 		return nil
 	}
-	if expected := expectedRulesName(element, ctx.forItems); typeField.Name() != expected {
-		return fmt.Errorf("%s has %s rules, which do not apply to its type (want %q); runtimes report a compilation error",
-			ctx.fieldPath, typeField.Name(), expected)
-	}
 	rulesMsg := fieldRulesReflect.Get(typeField).Message()
 	rulesMessage := o.schema.RulesMessageByDesc[typeField.Message().FullName()]
 	if rulesMessage == nil {
@@ -146,10 +142,18 @@ func (o *Oracle) evalExtensionRules(
 	ctx walkCtx,
 	rulePathPrefix string,
 ) error {
-	if len(rulesMsg.GetUnknown()) > 0 {
-		return fmt.Errorf("%s on %s has unknown fields; register the files that define its predefined rule extensions",
-			rulesMsg.Descriptor().FullName(), ctx.fieldPath)
+	for _, ruleField := range extensionRuleFields(rulesMessage, rulesMsg) {
+		rulePath := rulePathPrefix + "[" + string(ruleField.Desc.FullName()) + "]"
+		if err := o.evalRuleField(out, ruleField, rulesMsg, val, ctx, rulePath); err != nil {
+			return err
+		}
 	}
+	return nil
+}
+
+// extensionRuleFields returns the predefined rule extensions set on rulesMsg,
+// in field number order, as rule fields of rulesMessage.
+func extensionRuleFields(rulesMessage *validateschema.RulesMessage, rulesMsg protoreflect.Message) []*validateschema.RuleField {
 	var extensions []protoreflect.FieldDescriptor
 	rulesMsg.Range(func(field protoreflect.FieldDescriptor, _ protoreflect.Value) bool {
 		if field.IsExtension() {
@@ -160,6 +164,7 @@ func (o *Oracle) evalExtensionRules(
 	slices.SortFunc(extensions, func(left, right protoreflect.FieldDescriptor) int {
 		return int(left.Number()) - int(right.Number())
 	})
+	ruleFields := make([]*validateschema.RuleField, 0, len(extensions))
 	for _, extension := range extensions {
 		ruleField := &validateschema.RuleField{
 			Parent:      rulesMessage,
@@ -176,12 +181,9 @@ func (o *Oracle) evalExtensionRules(
 				Expression: celRule.GetExpression(),
 			})
 		}
-		rulePath := rulePathPrefix + "[" + string(extension.FullName()) + "]"
-		if err := o.evalRuleField(out, ruleField, rulesMsg, val, ctx, rulePath); err != nil {
-			return err
-		}
+		ruleFields = append(ruleFields, ruleField)
 	}
-	return nil
+	return ruleFields
 }
 
 // noCELViolations evaluates the type-specific rules that validate.proto
@@ -219,42 +221,6 @@ func noCELViolations(
 		}
 	}
 	return out
-}
-
-// expectedRulesName returns the FieldRules type field that applies to
-// element, or "" when none does, following protovalidate-go's
-// getExpectedRuleDescriptor. forItems selects a list's item type.
-func expectedRulesName(element protoreflect.FieldDescriptor, forItems bool) protoreflect.Name {
-	switch {
-	case element.IsMap():
-		return "map"
-	case element.IsList() && !forItems:
-		return "repeated"
-	case isMessage(element):
-		return messageRulesNames[element.Message().FullName()]
-	default:
-		return protoreflect.Name(element.Kind().String())
-	}
-}
-
-// messageRulesNames maps the message types that take standard rules to
-// their FieldRules type field; wrappers take their wrapped scalar's rules.
-//
-//nolint:gochecknoglobals
-var messageRulesNames = map[protoreflect.FullName]protoreflect.Name{
-	"google.protobuf.Any":         "any",
-	"google.protobuf.Duration":    "duration",
-	"google.protobuf.FieldMask":   "field_mask",
-	"google.protobuf.Timestamp":   "timestamp",
-	"google.protobuf.BoolValue":   "bool",
-	"google.protobuf.BytesValue":  "bytes",
-	"google.protobuf.DoubleValue": "double",
-	"google.protobuf.FloatValue":  "float",
-	"google.protobuf.Int32Value":  "int32",
-	"google.protobuf.Int64Value":  "int64",
-	"google.protobuf.StringValue": "string",
-	"google.protobuf.UInt32Value": "uint32",
-	"google.protobuf.UInt64Value": "uint64",
 }
 
 // expressionsToRules converts cel_expression entries to rules the way

@@ -72,15 +72,15 @@ func (o *Oracle) evalUserFieldCEL(
 func runCEL(env *cel.Env, expression, staticMsg string, activation map[string]any) (bool, string, error) {
 	ast, issues := env.Compile(expression)
 	if issues != nil && issues.Err() != nil {
-		return false, "", fmt.Errorf("compile: %w", issues.Err())
+		return false, "", fmt.Errorf("%w: compile: %w", ErrCompilation, issues.Err())
 	}
 	prg, err := env.Program(ast)
 	if err != nil {
-		return false, "", fmt.Errorf("program: %w", err)
+		return false, "", fmt.Errorf("%w: program: %w", ErrCompilation, err)
 	}
 	out, _, err := prg.Eval(activation)
 	if err != nil {
-		return false, "", fmt.Errorf("eval: %w", err)
+		return false, "", fmt.Errorf("%w: eval: %w", ErrRuntime, err)
 	}
 	switch value := out.Value().(type) {
 	case bool:
@@ -97,6 +97,6 @@ func runCEL(env *cel.Env, expression, staticMsg string, activation map[string]an
 		}
 		return true, value, nil
 	default:
-		return false, "", fmt.Errorf("unexpected CEL result type %T", value)
+		return false, "", fmt.Errorf("%w: unexpected CEL result type %T", ErrRuntime, value)
 	}
 }

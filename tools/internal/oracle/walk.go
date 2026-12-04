@@ -91,7 +91,6 @@ type walkCtx struct {
 	thisType       *cel.Type // `this` for user CEL
 	rulesThisType  *cel.Type // `this` for standard and predefined rules, generic like runtimes bind it
 	forKey         bool      // ForKey on emitted violations (true under map.keys)
-	forItems       bool      // `this` is a list item, though the descriptor is the list field's
 	now            time.Time // CEL `now`, fixed for one Violations call
 }
 
@@ -99,6 +98,9 @@ type walkCtx struct {
 // the host message).
 func (o *Oracle) walkMessage(out *[]Violation, msg protoreflect.Message, fieldPath string, now time.Time) error {
 	desc := msg.Descriptor()
+	if err := o.checkMessage(desc); err != nil {
+		return err
+	}
 	msgRules, _ := proto.GetExtension(desc.Options(), validate.E_Message).(*validate.MessageRules)
 	if err := o.evalMessageCEL(out, msgRules, msg, fieldPath, now); err != nil {
 		return err
@@ -290,7 +292,6 @@ func (o *Oracle) walkListItems(
 			rulePathPrefix: ctx.rulePathPrefix + "repeated.items.",
 			thisType:       itemThisType,
 			rulesThisType:  itemThisType,
-			forItems:       true,
 			now:            ctx.now,
 		}
 		if err := o.evalElement(out, itemsRules, fieldDescriptor, list.Get(i), itemCtx); err != nil {

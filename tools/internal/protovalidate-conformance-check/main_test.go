@@ -20,8 +20,12 @@ import (
 
 	"github.com/bufbuild/protovalidate/tools/internal/annotated"
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
+	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
+	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/custom_rules"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
@@ -213,6 +217,35 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 					t.Errorf("expected problem containing %q in:\n%s", sub, joined)
 				}
 			}
+		})
+	}
+}
+
+func TestCheckCaseErrors(t *testing.T) {
+	t.Parallel()
+	schema, err := validateschema.ResolveFromFiles(protoregistry.GlobalFiles)
+	require.NoError(t, err)
+	orcl, err := oracle.New(schema)
+	require.NoError(t, err)
+	compilationError := &conformancepb.Case{Expected: &conformancepb.Case_CompilationError{CompilationError: "wrong type"}}
+	runtimeError := &conformancepb.Case{Expected: &conformancepb.Case_RuntimeError{RuntimeError: "dyn type"}}
+	tests := []struct {
+		name         string
+		spec         *conformancepb.Case
+		value        proto.Message
+		wantProblems bool
+	}{
+		{name: "compilation error the oracle reports", spec: compilationError, value: &cases.AnyWrongTypeMessage{}},
+		{name: "compilation error on a valid value", spec: compilationError, value: &cases.StringNone{}, wantProblems: true},
+		{name: "runtime error the oracle reports", spec: runtimeError, value: &custom_rules.DynRuntimeError{A: 123}},
+		{name: "runtime error the oracle reports as compilation", spec: runtimeError, value: &cases.AnyWrongTypeMessage{}, wantProblems: true},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			declaredCase := &annotated.Case{Host: tc.value.ProtoReflect().Descriptor(), Spec: tc.spec, Value: tc.value}
+			problems := checkCase(orcl, declaredCase)
+			assert.Equal(t, tc.wantProblems, len(problems) > 0, "problems: %v", problems)
 		})
 	}
 }

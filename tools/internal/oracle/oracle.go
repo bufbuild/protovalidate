@@ -25,6 +25,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"cel.dev/cel-go/cel"
@@ -41,11 +42,21 @@ import (
 // in the test annotation.
 var ErrNotDerivable = errors.New("oracle: rule message not derivable")
 
+// ErrCompilation marks errors that runtimes report as compilation errors: the
+// rules on the message type are invalid, whatever the value.
+var ErrCompilation = errors.New("compilation error")
+
+// ErrRuntime marks errors that runtimes report as runtime errors: evaluating
+// a rule failed for this value.
+var ErrRuntime = errors.New("runtime error")
+
 // Oracle resolves the violation message a runtime would emit for a rule_id.
 type Oracle struct {
 	schema *validateschema.Schema
 	// now supplies the CEL `now` variable; tests replace it with a fixed clock.
 	now func() time.Time
+	// compiled caches checkMessage results by message full name.
+	compiled sync.Map
 }
 
 // New constructs an oracle from a resolved validate.proto schema.

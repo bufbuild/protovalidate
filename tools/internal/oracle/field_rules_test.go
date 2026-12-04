@@ -218,28 +218,6 @@ func TestViolationsRulesWithoutCEL(t *testing.T) {
 	}
 }
 
-func TestViolationsRulesTypeMismatch(t *testing.T) {
-	t.Parallel()
-	o, err := newForTest(t)
-	require.NoError(t, err)
-	tests := []struct {
-		name string
-		host proto.Message
-	}{
-		{name: "any rules on a scalar", host: &cases.AnyWrongTypeScalar{}},
-		{name: "any rules on a message", host: &cases.AnyWrongTypeMessage{Val: &cases.AnyWrongTypeMessage_WrongType{}}},
-		{name: "any rules on a wrapper", host: &cases.AnyWrongTypeWrapper{Val: wrapperspb.Int32(1)}},
-		{name: "any rules on another WKT", host: &cases.AnyWrongTypeWKT{Val: timestamppb.Now()}},
-	}
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			t.Parallel()
-			_, err := o.Violations(tc.host)
-			require.ErrorContains(t, err, "do not apply to its type")
-		})
-	}
-}
-
 func TestViolationsCELExpression(t *testing.T) {
 	t.Parallel()
 	o, err := newForTest(t)

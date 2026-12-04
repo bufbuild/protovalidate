@@ -23,6 +23,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -76,8 +77,7 @@ func run() error {
 	return nil
 }
 
-// checkCase compares one declared case with the oracle. Compilation-error and
-// runtime-error cases are not checked yet: the oracle can't predict them.
+// checkCase compares one declared case with the oracle.
 func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case) []string {
 	location := declaredCase.Location()
 	switch expected := declaredCase.Spec.GetExpected().(type) {
@@ -106,6 +106,10 @@ func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case) []string {
 			return nil
 		}
 		return diffBad(location, declared, got)
+	case *conformancepb.Case_CompilationError:
+		return checkError(orcl, declaredCase, oracle.ErrCompilation)
+	case *conformancepb.Case_RuntimeError:
+		return checkError(orcl, declaredCase, oracle.ErrRuntime)
 	}
 	return nil
 }
@@ -179,4 +183,19 @@ func formatViolations(vs []oracle.Violation) string {
 		parts[i] = formatKey(keyFor(v))
 	}
 	return strings.Join(parts, ", ")
+}
+
+// checkError reports a case declared to fail with an error of the given kind
+// that the oracle does not fail with that kind of error.
+func checkError(orcl *oracle.Oracle, declaredCase *annotated.Case, kind error) []string {
+	_, err := declaredCase.Violations(orcl)
+	switch {
+	case err == nil:
+		return []string{fmt.Sprintf("%s: declared a %v but the oracle validated the value without error",
+			declaredCase.Location(), kind)}
+	case !errors.Is(err, kind):
+		return []string{fmt.Sprintf("%s: declared a %v but the oracle returned: %v",
+			declaredCase.Location(), kind, err)}
+	}
+	return nil
 }
