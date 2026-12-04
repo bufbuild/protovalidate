@@ -12,16 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package oracle derives the violation message a protovalidate runtime would
-// emit for a given rule_id against a particular bad value, by evaluating the
-// rule's (predefined).cel annotation in the same CEL environment runtimes
-// use. It exists so test annotations don't have to hand-write the message
-// text for every violation.
+// Package oracle derives the violations a protovalidate runtime reports for
+// a value, by evaluating its rules in the same CEL environment runtimes use.
+// It exists so test annotations don't have to hand-write the message, rule
+// path, and for_key of every violation.
 //
-// Out of scope: rules whose semantics aren't expressible in CEL (the
-// validateschema.NoCEL set, plus field-level rules like `required`). For
-// those, MessageFor returns ErrNotDerivable and the caller must supply a
-// literal message in the test annotation.
+// Violations covers every rule. MessageFor covers only rules with CEL: for
+// rules without CEL, such as `required`, it returns ErrNotDerivable.
 package oracle
 
 import (

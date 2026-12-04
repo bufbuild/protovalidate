@@ -49,10 +49,9 @@ const (
 // with the buf.validate.conformance.test_cases option, keyed by each case's
 // suite name. Case names get annotatedCaseNamePrefix.
 //
-// Violation messages are derived from each rule's (predefined).cel
-// annotation (or the host's user-defined CEL) by an oracle that evaluates
-// the rule against the value, mirroring what runtimes emit. Annotations only
-// need to set ExpectedViolation.message for rules without CEL.
+// Violation messages, rule paths, and for_key are derived by an oracle that
+// evaluates the host's rules against the value, mirroring what runtimes
+// emit, so annotations don't need to set them.
 func annotatedSuites() suites.Suites {
 	out := suites.Suites{}
 	declaredCases, problems := annotated.Load()
@@ -133,8 +132,7 @@ func buildCase(declaredCase *annotated.Case, oracleInstance *oracle.Oracle, now 
 //     this when every violation the value produces has CEL.
 //  2. Declared violations: the declared list is the expected set. The oracle
 //     fills in rule_path, message, and for_key for entries it matches, and a
-//     declared entry the oracle can't match must carry a literal message (a
-//     rule without CEL).
+//     declared entry the oracle can't match must carry a literal message.
 func buildViolations(
 	declaredCase *annotated.Case,
 	declared []*conformancepb.ExpectedViolation,
@@ -209,9 +207,9 @@ func walkerToViolation(walked oracle.Violation) *validate.Violation {
 // expectedToViolation builds a runtime Violation from a declared
 // ExpectedViolation. Explicit rule_path and for_key values win; otherwise
 // the walker's output (indexed by violationKey) supplies them, along with
-// the message. If a declared violation isn't in the walker's output (a rule
-// without CEL), the contributor must supply the message, and a field-level
-// violation uses its rule_id as the rule path.
+// the message. If a declared violation isn't in the walker's output, the
+// contributor must supply the message, and a field-level violation uses its
+// rule_id as the rule path.
 func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violation, expected *conformancepb.ExpectedViolation) (*validate.Violation, error) {
 	out := &validate.Violation{
 		RuleId: proto.String(expected.GetRuleId()),
@@ -260,7 +258,7 @@ func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violatio
 		out.Message = proto.String(discoveredViolation.Message)
 	default:
 		return nil, fmt.Errorf(
-			"%w (supply ExpectedViolation.message for rules without CEL)",
+			"%w (the oracle did not produce this violation; check rule_id and field_path)",
 			oracle.ErrNotDerivable)
 	}
 	return out, nil

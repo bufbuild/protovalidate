@@ -84,7 +84,7 @@ message Case {
 // An implementation that reports more or fewer violations fails the case.
 message ExpectedViolations {
   // The expected violations. When empty, the harness takes the violations
-  // derived by evaluating the host message's CEL rules against the value.
+  // derived by evaluating the host message's rules against the value.
   repeated ExpectedViolation violations = 1;
 }
 
@@ -98,18 +98,17 @@ message ExpectedViolation {
   // example "val" or "stock[\"apples\"]". When empty or unset, the violation
   // is at the message level.
   optional string field_path = 2;
-  // The expected violation message. Leave it unset for rules with a CEL
-  // expression: the harness derives the message by evaluating the rule
-  // against the value. Set it for rules without CEL, such as `required`.
+  // The expected violation message. Leave it unset: the harness derives the
+  // message by evaluating the rule against the value. When set, it must
+  // match the derived message.
   optional string message = 3;
   // The path of the violated rule, in the same syntax as field_path, for
   // example "repeated.items.enum.defined_only". When unset, the harness uses
-  // the path it derives from the rule's CEL, or rule_id if it derives none.
+  // the path it derives by evaluating the rule.
   // An empty string means the violation has no rule path, as for a oneof's
   // `required` rule.
   optional string rule_path = 4;
   // Whether the violation is for a map key rather than its value. When
-  // unset, the harness uses the value it derives from the rule's CEL, or
-  // false.
+  // unset, the harness uses the value it derives by evaluating the rule.
   optional bool for_key = 5;
 }

@@ -15,7 +15,6 @@
 package main
 
 import (
-	"sort"
 	"strings"
 	"testing"
 
@@ -49,7 +48,6 @@ func TestCheckAllAnnotatedCases(t *testing.T) {
 	if err != nil {
 		t.Fatalf("oracle init: %v", err)
 	}
-	exempt := buildExemptRuleIDs(schema)
 
 	declaredCases, loadProblems := annotated.Load()
 	for _, problem := range loadProblems {
@@ -59,35 +57,11 @@ func TestCheckAllAnnotatedCases(t *testing.T) {
 		t.Fatal("expected at least one annotated case to be registered; blank-import of generated annotated package may be missing")
 	}
 	for _, declaredCase := range declaredCases {
-		problems := checkCase(orcl, declaredCase, exempt)
+		problems := checkCase(orcl, declaredCase)
 		if len(problems) > 0 {
 			t.Errorf("%s reported %d problem(s):\n  %s",
 				declaredCase.Location(), len(problems), strings.Join(problems, "\n  "))
 		}
-	}
-}
-
-func TestBuildExemptRuleIDs(t *testing.T) {
-	t.Parallel()
-	schema, err := validateschema.ResolveFromFiles(protoregistry.GlobalFiles)
-	if err != nil {
-		t.Fatalf("schema resolve: %v", err)
-	}
-	got := buildExemptRuleIDs(schema)
-	want := []string{
-		"any.in",
-		"any.not_in",
-		"enum.defined_only",
-		"required",
-		"string.strict",
-	}
-	gotKeys := make([]string, 0, len(got))
-	for k := range got {
-		gotKeys = append(gotKeys, k)
-	}
-	sort.Strings(gotKeys)
-	if strings.Join(gotKeys, ",") != strings.Join(want, ",") {
-		t.Errorf("exempt rule_ids drift:\n  got:  %v\n  want: %v", gotKeys, want)
 	}
 }
 
@@ -97,7 +71,6 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 		name     string
 		declared []*conformancepb.ExpectedViolation
 		got      []oracle.Violation
-		exempt   map[string]bool
 		wantSubs []string // every substring must appear among the reported problems
 	}{
 		{
@@ -150,13 +123,14 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 			},
 		},
 		{
-			name: "exempt rule_id accepted without oracle match",
+			name: "rule without CEL must match the oracle",
 			declared: []*conformancepb.ExpectedViolation{
 				{RuleId: ("required"), FieldPath: proto.String("token")},
 			},
-			got:      nil,
-			exempt:   map[string]bool{"required": true},
-			wantSubs: nil,
+			got: nil,
+			wantSubs: []string{
+				`declared violation rule_id="required" field_path="token" not produced by oracle`,
+			},
 		},
 		{
 			name: "wrong field_path treated as missing+extra",
@@ -199,6 +173,18 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 			},
 		},
 		{
+			name: "message that disagrees with the oracle reported",
+			declared: []*conformancepb.ExpectedViolation{
+				{RuleId: "required", FieldPath: proto.String("val"), Message: proto.String("must be set")},
+			},
+			got: []oracle.Violation{
+				{RuleID: "required", FieldPath: "val", RulePath: "required", Message: "value is required"},
+			},
+			wantSubs: []string{
+				`has message "must be set", oracle derived "value is required"`,
+			},
+		},
+		{
 			name: "for_key that disagrees with the oracle reported",
 			declared: []*conformancepb.ExpectedViolation{
 				{RuleId: "int32.gte", FieldPath: proto.String(`stock["x"]`), ForKey: proto.Bool(true)},
@@ -214,7 +200,7 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			problems := diffBad("Host cases[0]", tc.declared, tc.got, tc.exempt)
+			problems := diffBad("Host cases[0]", tc.declared, tc.got)
 			joined := strings.Join(problems, "\n")
 			if len(tc.wantSubs) == 0 {
 				if len(problems) != 0 {

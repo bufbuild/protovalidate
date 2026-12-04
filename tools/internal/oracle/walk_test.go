@@ -88,9 +88,9 @@ func TestViolationsPresenceAndIgnore(t *testing.T) {
 			want: nil,
 		},
 		{
-			name: "required on an unpopulated field skips its other rules",
+			name: "required on an unpopulated field reports only required",
 			host: &cases.RequiredImplicitProto3Scalar{},
-			want: nil,
+			want: []Violation{{RuleID: "required", FieldPath: "val", RulePath: "required"}},
 		},
 		{
 			name: "required on a populated field runs its other rules",

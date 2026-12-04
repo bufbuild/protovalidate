@@ -261,7 +261,7 @@ func (*Case_RuntimeError) isCase_Expected() {}
 type ExpectedViolations struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The expected violations. When empty, the harness takes the violations
-	// derived by evaluating the host message's CEL rules against the value.
+	// derived by evaluating the host message's rules against the value.
 	Violations    []*ExpectedViolation `protobuf:"bytes,1,rep,name=violations,proto3" json:"violations,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -315,19 +315,18 @@ type ExpectedViolation struct {
 	// example "val" or "stock[\"apples\"]". When empty or unset, the violation
 	// is at the message level.
 	FieldPath *string `protobuf:"bytes,2,opt,name=field_path,json=fieldPath,proto3,oneof" json:"field_path,omitempty"`
-	// The expected violation message. Leave it unset for rules with a CEL
-	// expression: the harness derives the message by evaluating the rule
-	// against the value. Set it for rules without CEL, such as `required`.
+	// The expected violation message. Leave it unset: the harness derives the
+	// message by evaluating the rule against the value. When set, it must
+	// match the derived message.
 	Message *string `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
 	// The path of the violated rule, in the same syntax as field_path, for
 	// example "repeated.items.enum.defined_only". When unset, the harness uses
-	// the path it derives from the rule's CEL, or rule_id if it derives none.
+	// the path it derives by evaluating the rule.
 	// An empty string means the violation has no rule path, as for a oneof's
 	// `required` rule.
 	RulePath *string `protobuf:"bytes,4,opt,name=rule_path,json=rulePath,proto3,oneof" json:"rule_path,omitempty"`
 	// Whether the violation is for a map key rather than its value. When
-	// unset, the harness uses the value it derives from the rule's CEL, or
-	// false.
+	// unset, the harness uses the value it derives by evaluating the rule.
 	ForKey        *bool `protobuf:"varint,5,opt,name=for_key,json=forKey,proto3,oneof" json:"for_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
