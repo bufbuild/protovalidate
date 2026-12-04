@@ -64,6 +64,9 @@ message BytesEqualMinMaxLen {
 message BytesPattern {
   bytes val = 1 [(buf.validate.field).bytes.pattern = "^[\\x00-\\x7F]+$"];
 }
+message BytesPatternUnanchored {
+  bytes val = 1 [(buf.validate.field).bytes.pattern = "\\S"];
+}
 message BytesPrefix {
   bytes val = 1 [(buf.validate.field).bytes.prefix = "\x99"];
 }

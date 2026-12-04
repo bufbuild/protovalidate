@@ -23,8 +23,7 @@ import "buf/validate/validate.proto";
 message FieldSkipped {
   FieldSkipped x = 1 [(validate.rules).message.skip = true,(buf.validate.field).ignore = IGNORE_ALWAYS];
   FieldSkipped y = 2 [
-    (validate.rules).message = { skip: false },
-    (buf.validate.field) = { }
+    (validate.rules).message = { skip: false }
   ];
   repeated FieldSkipped z = 3 [
     (validate.rules).repeated.items = {

@@ -22,7 +22,7 @@ import "buf/validate/validate.proto";
 message FieldRequired {
   google.protobuf.BoolValue x = 1 [(buf.validate.field).required = true];
   google.protobuf.Int32Value y = 2 [
-    (buf.validate.field) = { required: true }
+    (buf.validate.field).required = true
   ];
   repeated google.protobuf.StringValue z = 3 [
     (buf.validate.field).repeated.items = { required: true,

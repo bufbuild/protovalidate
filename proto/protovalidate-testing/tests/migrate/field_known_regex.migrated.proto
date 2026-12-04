@@ -1,0 +1,61 @@
+// Copyright 2023-2026 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package tests.migrate;
+
+import "validate/validate.proto";
+
+import "buf/validate/validate.proto";
+
+message FieldKnownRegex {
+  string strict_name = 1 [(validate.rules).string.well_known_regex = HTTP_HEADER_NAME,(buf.validate.field).string.well_known_regex = KNOWN_REGEX_HTTP_HEADER_NAME];
+  string strict_value = 2 [(validate.rules).string = {well_known_regex: HTTP_HEADER_VALUE},(buf.validate.field).string = {well_known_regex: KNOWN_REGEX_HTTP_HEADER_VALUE}];
+  string unknown = 3 [(validate.rules).string.well_known_regex = UNKNOWN,(buf.validate.field).string.well_known_regex = KNOWN_REGEX_UNSPECIFIED];
+  string loose_name = 4 [(validate.rules).string = {well_known_regex: HTTP_HEADER_NAME, strict: false},(buf.validate.field).string = {well_known_regex: KNOWN_REGEX_HTTP_HEADER_NAME, strict: false}, (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE];
+  string loose_name_max = 5 [
+    (validate.rules).string = {
+      max_bytes: 16384,
+      well_known_regex: HTTP_HEADER_NAME,
+      strict: false,
+    },
+    (buf.validate.field).string = {
+      max_bytes: 16384,
+      well_known_regex: KNOWN_REGEX_HTTP_HEADER_NAME,
+      strict: false,
+    }
+    , (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
+  ];
+  string loose_name_min = 6 [(validate.rules).string = {min_len: 1, well_known_regex: HTTP_HEADER_NAME, strict: false},(buf.validate.field).string = {min_len: 1, well_known_regex: KNOWN_REGEX_HTTP_HEADER_NAME, strict: false}];
+  string loose_name_ignore_empty = 7 [
+    (validate.rules).string = {ignore_empty: true, well_known_regex: HTTP_HEADER_NAME, strict: false},
+    (buf.validate.field).string = { well_known_regex: KNOWN_REGEX_HTTP_HEADER_NAME, strict: false}
+    , (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
+  ];
+  string loose_value = 8 [(validate.rules).string = {well_known_regex: HTTP_HEADER_VALUE, strict: false},(buf.validate.field).string = {well_known_regex: KNOWN_REGEX_HTTP_HEADER_VALUE, strict: false}];
+  repeated string loose_names = 9 [
+    (validate.rules).repeated = {
+      items: {string: {well_known_regex: HTTP_HEADER_NAME, strict: false}}
+    },
+    (buf.validate.field).repeated = {
+      items: {string: {well_known_regex: KNOWN_REGEX_HTTP_HEADER_NAME, strict: false}, ignore: IGNORE_IF_ZERO_VALUE}
+    }
+  ];
+  map<string, string> loose_keys = 10 [
+    (validate.rules).map.keys.string = {well_known_regex: HTTP_HEADER_NAME, strict: false},
+    (buf.validate.field).map.keys.string = {well_known_regex: KNOWN_REGEX_HTTP_HEADER_NAME, strict: false}
+    , (buf.validate.field).map.keys.ignore = IGNORE_IF_ZERO_VALUE
+  ];
+}

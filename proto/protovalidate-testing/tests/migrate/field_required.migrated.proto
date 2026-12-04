@@ -24,7 +24,7 @@ message FieldRequired {
   google.protobuf.BoolValue x = 1 [(validate.rules).message.required = true,(buf.validate.field).required = true];
   google.protobuf.Int32Value y = 2 [
     (validate.rules).message = { required: true },
-    (buf.validate.field) = { required: true }
+    (buf.validate.field).required = true
   ];
   repeated google.protobuf.StringValue z = 3 [
     (validate.rules).repeated.items = {
