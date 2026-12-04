@@ -72,8 +72,6 @@ func IsURIRef(val string) bool {
 //
 // Both formats are well-defined in the internet standard RFC 3986. Zone
 // identifiers for IPv6 addresses (for example "fe80::a%en1") are supported.
-//
-//nolint:mnd
 func IsIP(str string, version int64) bool {
 	if version == 6 {
 		return newIpv6(str).address()
@@ -103,8 +101,6 @@ func IsIP(str string, version int64) bool {
 //
 // The same principle applies to IPv4 addresses. "192.168.1.0/24" designates
 // the first 24 bits of the 32-bit IPv4 as the network prefix.
-//
-//nolint:mnd
 func IsIPPrefix(
 	str string,
 	version int64,
@@ -133,10 +129,15 @@ func IsIPPrefix(
 //   - The right-most label must not be digits only.
 //   - The name can have a trailing dot, for example "foo.example.com.".
 //   - The name can be 253 characters at most, excluding the optional trailing dot.
-//
-//nolint:mnd
 func IsHostname(val string) bool {
-	str := strings.TrimSuffix(val, ".")
+	var str string
+	if strings.HasSuffix(val, ".") {
+		str = val[0 : len(val)-1]
+	} else {
+		str = val
+	}
+	// The 253-character limit excludes the optional trailing dot, so measure
+	// after stripping it.
 	if len(str) > 253 {
 		return false
 	}
@@ -178,8 +179,6 @@ func IsHostname(val string) bool {
 //
 // The port is separated by a colon. It must be non-empty, with a decimal number
 // in the range of 0-65535, inclusive.
-//
-//nolint:mnd
 func IsHostAndPort(str string, portRequired bool) bool {
 	if len(str) == 0 {
 		return false
@@ -205,8 +204,6 @@ func IsHostAndPort(str string, portRequired bool) bool {
 }
 
 // isPort returns true if the string is a valid port for IsHostAndPort.
-//
-//nolint:mnd
 func isPort(str string) bool {
 	if len(str) == 0 {
 		return false

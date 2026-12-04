@@ -16,22 +16,80 @@ package celenv
 
 import (
 	"cel.dev/cel-go/cel"
+	"cel.dev/cel-go/common/types"
+	"cel.dev/cel-go/common/types/ref"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
-// KindToType maps a protobuf kind and optional full name to a CEL type.
-// A zero kind returns cel.DynType.
-func KindToType(kind protoreflect.Kind, fullName protoreflect.FullName) *cel.Type {
+// ProtoFieldToType resolves the CEL value type for the provided
+// FieldDescriptor. If generic is true, the specific subtypes of map and
+// repeated fields will be replaced with cel.DynType. If forItems is true, the
+// type for the repeated list items is returned instead of the list type itself.
+func ProtoFieldToType(fieldDesc protoreflect.FieldDescriptor, generic, forItems bool) *cel.Type {
+	if !forItems {
+		switch {
+		case fieldDesc.IsMap():
+			if generic {
+				return cel.MapType(cel.DynType, cel.DynType)
+			}
+			keyType := ProtoFieldToType(fieldDesc.MapKey(), false, true)
+			valType := ProtoFieldToType(fieldDesc.MapValue(), false, true)
+			return cel.MapType(keyType, valType)
+		case fieldDesc.IsList():
+			if generic {
+				return cel.ListType(cel.DynType)
+			}
+			itemType := ProtoFieldToType(fieldDesc, false, true)
+			return cel.ListType(itemType)
+		}
+	}
+
+	if fieldDesc.Kind() == protoreflect.MessageKind ||
+		fieldDesc.Kind() == protoreflect.GroupKind {
+		switch fqn := fieldDesc.Message().FullName(); fqn {
+		case "google.protobuf.Any":
+			return cel.AnyType
+		case "google.protobuf.Duration":
+			return cel.DurationType
+		case "google.protobuf.Timestamp":
+			return cel.TimestampType
+		default:
+			return cel.ObjectType(string(fqn))
+		}
+	}
+	return protoKindToType(fieldDesc.Kind())
+}
+
+func ProtoFieldToValue(fieldDesc protoreflect.FieldDescriptor, value protoreflect.Value, forItems bool) ref.Val {
+	switch {
+	case fieldDesc.IsList() && !forItems:
+		return types.NewProtoList(types.DefaultTypeAdapter, value.List())
+	default:
+		return types.DefaultTypeAdapter.NativeToValue(value.Interface())
+	}
+}
+
+// protoKindToType maps a protoreflect.Kind to a compatible cel.Type.
+func protoKindToType(kind protoreflect.Kind) *cel.Type {
 	switch kind {
-	case protoreflect.FloatKind, protoreflect.DoubleKind:
+	case
+		protoreflect.FloatKind,
+		protoreflect.DoubleKind:
 		return cel.DoubleType
-	case protoreflect.Int32Kind, protoreflect.Int64Kind,
-		protoreflect.Sint32Kind, protoreflect.Sint64Kind,
-		protoreflect.Sfixed32Kind, protoreflect.Sfixed64Kind,
+	case
+		protoreflect.Int32Kind,
+		protoreflect.Int64Kind,
+		protoreflect.Sint32Kind,
+		protoreflect.Sint64Kind,
+		protoreflect.Sfixed32Kind,
+		protoreflect.Sfixed64Kind,
 		protoreflect.EnumKind:
 		return cel.IntType
-	case protoreflect.Uint32Kind, protoreflect.Uint64Kind,
-		protoreflect.Fixed32Kind, protoreflect.Fixed64Kind:
+	case
+		protoreflect.Uint32Kind,
+		protoreflect.Uint64Kind,
+		protoreflect.Fixed32Kind,
+		protoreflect.Fixed64Kind:
 		return cel.UintType
 	case protoreflect.BoolKind:
 		return cel.BoolType
@@ -39,49 +97,11 @@ func KindToType(kind protoreflect.Kind, fullName protoreflect.FullName) *cel.Typ
 		return cel.StringType
 	case protoreflect.BytesKind:
 		return cel.BytesType
-	case protoreflect.MessageKind, protoreflect.GroupKind:
-		switch fullName {
-		case "google.protobuf.Any":
-			return cel.AnyType
-		case "google.protobuf.Duration":
-			return cel.DurationType
-		case "google.protobuf.Timestamp":
-			return cel.TimestampType
-		case "":
-			return cel.DynType
-		default:
-			return cel.ObjectType(string(fullName))
-		}
+	case
+		protoreflect.MessageKind,
+		protoreflect.GroupKind:
+		return cel.DynType
 	default:
 		return cel.DynType
-	}
-}
-
-// TypeForField returns the CEL type for binding a value of fieldDesc's
-// type. Map and list inner element types come from the descriptor; nothing
-// is collapsed to DynType.
-func TypeForField(fieldDesc protoreflect.FieldDescriptor) *cel.Type {
-	if fieldDesc.IsMap() {
-		return cel.MapType(
-			KindToType(fieldDesc.MapKey().Kind(), ""),
-			KindToType(fieldDesc.MapValue().Kind(), MessageOrEnumName(fieldDesc.MapValue())),
-		)
-	}
-	if fieldDesc.IsList() {
-		return cel.ListType(KindToType(fieldDesc.Kind(), MessageOrEnumName(fieldDesc)))
-	}
-	return KindToType(fieldDesc.Kind(), MessageOrEnumName(fieldDesc))
-}
-
-// MessageOrEnumName returns the full name of a message, group, or enum
-// field's type, or "" for scalar fields.
-func MessageOrEnumName(fieldDesc protoreflect.FieldDescriptor) protoreflect.FullName {
-	switch fieldDesc.Kind() { //nolint:exhaustive
-	case protoreflect.MessageKind, protoreflect.GroupKind:
-		return fieldDesc.Message().FullName()
-	case protoreflect.EnumKind:
-		return fieldDesc.Enum().FullName()
-	default:
-		return ""
 	}
 }

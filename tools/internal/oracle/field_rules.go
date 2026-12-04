@@ -57,6 +57,10 @@ func (o *Oracle) evalLeafRules(
 	if typeField == nil {
 		return nil
 	}
+	if expected := expectedRulesName(element, ctx.forItems); typeField.Name() != expected {
+		return fmt.Errorf("%s has %s rules, which do not apply to its type (want %q); runtimes report a compilation error",
+			ctx.fieldPath, typeField.Name(), expected)
+	}
 	rulesMsg := fieldRulesReflect.Get(typeField).Message()
 	rulesMessage := o.schema.RulesMessageByDesc[typeField.Message().FullName()]
 	if rulesMessage == nil {
@@ -114,7 +118,7 @@ func (o *Oracle) evalRuleField(
 ) error {
 	for ruleIndex := range ruleField.Rules {
 		rule := &ruleField.Rules[ruleIndex]
-		fired, message, err := o.evalPredefined(rule, ctx.thisType, val, rulesMsg, ctx.now)
+		fired, message, err := o.evalPredefined(rule, ctx.rulesThisType, val, rulesMsg, ctx.now)
 		if err != nil {
 			return fmt.Errorf("eval predefined %q on %s: %w", rule.ID, ctx.fieldPath, err)
 		}
@@ -160,7 +164,7 @@ func (o *Oracle) evalExtensionRules(
 		ruleField := &validateschema.RuleField{
 			Parent:      rulesMessage,
 			Desc:        extension,
-			RuleCELType: celenv.TypeForField(extension),
+			RuleCELType: celenv.ProtoFieldToType(extension, true, false),
 		}
 		predefined, _ := proto.GetExtension(extension.Options(), validate.E_Predefined).(*validate.PredefinedRules)
 		for index, celRule := range predefined.GetCel() {
@@ -215,6 +219,42 @@ func noCELViolations(
 		}
 	}
 	return out
+}
+
+// expectedRulesName returns the FieldRules type field that applies to
+// element, or "" when none does, following protovalidate-go's
+// getExpectedRuleDescriptor. forItems selects a list's item type.
+func expectedRulesName(element protoreflect.FieldDescriptor, forItems bool) protoreflect.Name {
+	switch {
+	case element.IsMap():
+		return "map"
+	case element.IsList() && !forItems:
+		return "repeated"
+	case isMessage(element):
+		return messageRulesNames[element.Message().FullName()]
+	default:
+		return protoreflect.Name(element.Kind().String())
+	}
+}
+
+// messageRulesNames maps the message types that take standard rules to
+// their FieldRules type field; wrappers take their wrapped scalar's rules.
+//
+//nolint:gochecknoglobals
+var messageRulesNames = map[protoreflect.FullName]protoreflect.Name{
+	"google.protobuf.Any":         "any",
+	"google.protobuf.Duration":    "duration",
+	"google.protobuf.FieldMask":   "field_mask",
+	"google.protobuf.Timestamp":   "timestamp",
+	"google.protobuf.BoolValue":   "bool",
+	"google.protobuf.BytesValue":  "bytes",
+	"google.protobuf.DoubleValue": "double",
+	"google.protobuf.FloatValue":  "float",
+	"google.protobuf.Int32Value":  "int32",
+	"google.protobuf.Int64Value":  "int64",
+	"google.protobuf.StringValue": "string",
+	"google.protobuf.UInt32Value": "uint32",
+	"google.protobuf.UInt64Value": "uint64",
 }
 
 // expressionsToRules converts cel_expression entries to rules the way

@@ -88,8 +88,10 @@ func (o *Oracle) ViolationsAt(msg proto.Message, now time.Time) ([]Violation, er
 type walkCtx struct {
 	fieldPath      string    // path to `this`, e.g. "val", "val[0]", "val[\"k\"]"
 	rulePathPrefix string    // "" or "repeated.items."/"map.keys."/"map.values."
-	thisType       *cel.Type // CEL type to bind `this` to
+	thisType       *cel.Type // `this` for user CEL
+	rulesThisType  *cel.Type // `this` for standard and predefined rules, generic like runtimes bind it
 	forKey         bool      // ForKey on emitted violations (true under map.keys)
+	forItems       bool      // `this` is a list item, though the descriptor is the list field's
 	now            time.Time // CEL `now`, fixed for one Violations call
 }
 
@@ -137,9 +139,10 @@ func (o *Oracle) walkMessage(out *[]Violation, msg protoreflect.Message, fieldPa
 			continue
 		}
 		ctx := walkCtx{
-			fieldPath: path,
-			thisType:  celenv.TypeForField(fieldDescriptor),
-			now:       now,
+			fieldPath:     path,
+			thisType:      celenv.ProtoFieldToType(fieldDescriptor, false, false),
+			rulesThisType: celenv.ProtoFieldToType(fieldDescriptor, true, false),
+			now:           now,
 		}
 		if err := o.evalField(out, fieldRules, fieldDescriptor, msg.Get(fieldDescriptor), ctx); err != nil {
 			return err
@@ -280,12 +283,14 @@ func (o *Oracle) walkListItems(
 	if itemsRules == nil && !isMessage(fieldDescriptor) {
 		return nil
 	}
-	itemThisType := celenv.KindToType(fieldDescriptor.Kind(), celenv.MessageOrEnumName(fieldDescriptor))
+	itemThisType := celenv.ProtoFieldToType(fieldDescriptor, false, true)
 	for i := range list.Len() {
 		itemCtx := walkCtx{
 			fieldPath:      ctx.fieldPath + "[" + strconv.Itoa(i) + "]",
 			rulePathPrefix: ctx.rulePathPrefix + "repeated.items.",
 			thisType:       itemThisType,
+			rulesThisType:  itemThisType,
+			forItems:       true,
 			now:            ctx.now,
 		}
 		if err := o.evalElement(out, itemsRules, fieldDescriptor, list.Get(i), itemCtx); err != nil {
@@ -311,8 +316,8 @@ func (o *Oracle) walkMapEntries(
 	if keysRules == nil && valuesRules == nil && !isMessage(valueDesc) {
 		return nil
 	}
-	keyThisType := celenv.KindToType(keyDesc.Kind(), celenv.MessageOrEnumName(keyDesc))
-	valueThisType := celenv.KindToType(valueDesc.Kind(), celenv.MessageOrEnumName(valueDesc))
+	keyThisType := celenv.ProtoFieldToType(keyDesc, false, true)
+	valueThisType := celenv.ProtoFieldToType(valueDesc, false, true)
 
 	type entry struct {
 		key   protoreflect.MapKey
@@ -334,6 +339,7 @@ func (o *Oracle) walkMapEntries(
 				fieldPath:      entryPath,
 				rulePathPrefix: ctx.rulePathPrefix + "map.keys.",
 				thisType:       keyThisType,
+				rulesThisType:  keyThisType,
 				forKey:         true,
 				now:            ctx.now,
 			}
@@ -346,6 +352,7 @@ func (o *Oracle) walkMapEntries(
 			fieldPath:      entryPath,
 			rulePathPrefix: ctx.rulePathPrefix + "map.values.",
 			thisType:       valueThisType,
+			rulesThisType:  valueThisType,
 			now:            ctx.now,
 		}
 		if err := o.evalElement(out, valuesRules, valueDesc, singleEntry.value, valueCtx); err != nil {

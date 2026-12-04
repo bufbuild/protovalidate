@@ -32,8 +32,6 @@ type ipv4 struct {
 
 // getBits returns the 32-bit value of an address parsed through address() or addressPrefix().
 // Returns 0 if no address was parsed successfully.
-//
-//nolint:mnd
 func (i *ipv4) getBits() uint32 {
 	if len(i.octets) != 4 {
 		return 0
@@ -44,8 +42,6 @@ func (i *ipv4) getBits() uint32 {
 // isPrefixOnly returns true if all bits to the right of the prefix-length are
 // all zeros. Behavior is undefined if addressPrefix() has not been called before,
 // or has returned false.
-//
-//nolint:mnd
 func (i *ipv4) isPrefixOnly() bool {
 	bits := i.getBits()
 	var mask uint32
@@ -72,8 +68,6 @@ func (i *ipv4) addressPrefix() bool {
 }
 
 // prefixLength parses the length of the prefix and stores the value in prefixLen.
-//
-//nolint:mnd
 func (i *ipv4) prefixLength() bool {
 	start := i.index
 	for i.digit() {
@@ -121,8 +115,6 @@ func (i *ipv4) addressPart() bool {
 }
 
 // decOctet parses str from the current index to determine a decimal octet.
-//
-//nolint:mnd
 func (i *ipv4) decOctet() bool {
 	start := i.index
 	for i.digit() {
@@ -140,11 +132,8 @@ func (i *ipv4) decOctet() bool {
 		// bad leading 0
 		return false
 	}
-	value, err := strconv.ParseInt(str, 10, 32)
+	value, err := strconv.ParseUint(str, 10, 8)
 	if err != nil {
-		return false
-	}
-	if value > 255 {
 		return false
 	}
 	i.octets = append(i.octets, byte(value))

@@ -98,7 +98,7 @@ func (o *Oracle) MessageFor(host proto.Message, ruleID, fieldPath string) (strin
 	if err != nil {
 		return "", err
 	}
-	fired, msg, err := o.evalPredefined(rule, celenv.TypeForField(fieldDesc), fieldVal, rulesMsg, o.now())
+	fired, msg, err := o.evalPredefined(rule, celenv.ProtoFieldToType(fieldDesc, true, false), fieldVal, rulesMsg, o.now())
 	if err != nil {
 		return "", fmt.Errorf("oracle: eval rule %q: %w", rule.Parent.Desc.FullName(), err)
 	}

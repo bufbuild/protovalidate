@@ -27,7 +27,7 @@ type uri struct {
 //	URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
 func (u *uri) uri() bool {
 	start := u.index
-	if !u.scheme() || !u.take(':') || !u.hierPart() {
+	if !(u.scheme() && u.take(':') && u.hierPart()) { //nolint:staticcheck // matches protovalidate-go
 		u.index = start
 		return false
 	}
@@ -195,8 +195,6 @@ func (u *uri) userinfo() bool {
 }
 
 // checkHostPctEncoded verifies that str is correctly percent-encoded.
-//
-//nolint:mnd
 func (u *uri) checkHostPctEncoded(str string) bool {
 	unhex := func(char byte) byte {
 		switch {
@@ -288,8 +286,6 @@ func (u *uri) ipLiteral() bool {
 // ipv6Address parses the rule "IPv6address".
 //
 // Relies on the implementation of IsIP.
-//
-//nolint:mnd
 func (u *uri) ipv6Address() bool {
 	start := u.index
 	//nolint:revive // this loop is intentionally empty to consume tokens

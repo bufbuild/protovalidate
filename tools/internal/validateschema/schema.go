@@ -146,7 +146,7 @@ func ResolveFromFiles(files *protoregistry.Files) (*Schema, error) {
 			NoExample:             NoExample[msgFullName],
 			NoExtensionRange:      NoExtensionRange[msgFullName],
 			ThisType:              thisType,
-			RulesCELType:          celenv.TypeForField(field),
+			RulesCELType:          cel.ObjectType(string(msgFullName)),
 			ExtensionRangeComment: readExtensionRangeComment(msgDesc),
 		}
 		fields := msgDesc.Fields()
@@ -156,7 +156,7 @@ func ResolveFromFiles(files *protoregistry.Files) (*Schema, error) {
 			ruleField := &RuleField{
 				Parent:      rulesMsg,
 				Desc:        fieldDesc,
-				RuleCELType: celenv.TypeForField(fieldDesc),
+				RuleCELType: celenv.ProtoFieldToType(fieldDesc, true, false),
 				IsExample:   fieldDesc.Name() == "example",
 				NoCEL:       NoCEL[fieldFullName],
 			}

@@ -43,15 +43,13 @@ type ipv6 struct {
 // getBits returns the 128-bit value of an address parsed through address() or
 // addressPrefix(), as a 2-tuple of 64-bit values.
 // Returns [0,0] if no address was parsed successfully.
-//
-//nolint:mnd
 func (i *ipv6) getBits() [2]uint64 {
 	p16 := i.pieces
 	// handle dotted decimal, add to p16
 	if i.dottedAddr != nil {
 		dotted32 := i.dottedAddr.getBits() // right-most 32 bits
 		p16 = append(p16, uint16(dotted32>>16))
-		p16 = append(p16, uint16(dotted32))
+		p16 = append(p16, uint16(dotted32)) //nolint:gosec // this is ok, we only want the low 16 bits
 	}
 	// handle double colon, fill pieces with 0
 	if i.doubleColonSeen {
@@ -72,8 +70,6 @@ func (i *ipv6) getBits() [2]uint64 {
 // isPrefixOnly returns true if all bits to the right of the prefix-length are
 // all zeros. Behavior is undefined if addressPrefix() has not been called before,
 // or has returned false.
-//
-//nolint:mnd
 func (i *ipv6) isPrefixOnly() bool {
 	// For each 64-bit piece of the address, require that values to the right of the prefix are zero
 	for idx, p64 := range i.getBits() {
@@ -109,8 +105,6 @@ func (i *ipv6) addressPrefix() bool {
 }
 
 // prefixLength parses the length of the prefix and stores the value in prefixLen.
-//
-//nolint:mnd
 func (i *ipv6) prefixLength() bool {
 	start := i.index
 	for i.digit() {
@@ -140,8 +134,6 @@ func (i *ipv6) prefixLength() bool {
 }
 
 // addressPart stores the dotted notation for right-most 32 bits in dottedRaw / dottedAddr if found.
-//
-//nolint:mnd
 func (i *ipv6) addressPart() bool {
 	for i.index < len(i.str) {
 		// dotted notation for right-most 32 bits, e.g. 0:0:0:0:0:ffff:192.1.56.10
@@ -213,8 +205,6 @@ func (i *ipv6) zoneID() bool {
 //	1*3DIGIT "." 1*3DIGIT "." 1*3DIGIT "." 1*3DIGIT
 //
 // Stores match in dottedRaw.
-//
-//nolint:mnd
 func (i *ipv6) dotted() bool {
 	start := i.index
 	i.dottedRaw = ""
@@ -238,8 +228,6 @@ func (i *ipv6) dotted() bool {
 // in pieces and true is returned.
 // If 0 hex digits are found, returns false.
 // If more than 4 hex digits are found, returns an error.
-//
-//nolint:mnd
 func (i *ipv6) h16() (bool, error) {
 	start := i.index
 	for i.hexdig() {

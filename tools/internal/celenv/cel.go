@@ -16,49 +16,75 @@ package celenv
 
 import (
 	"bytes"
-	"fmt"
 	"math"
 	"strings"
+	"sync"
 
 	"cel.dev/cel-go/cel"
-	celast "cel.dev/cel-go/common/ast"
-	"cel.dev/cel-go/common/operators"
 	"cel.dev/cel-go/common/overloads"
 	"cel.dev/cel-go/common/types"
 	"cel.dev/cel-go/common/types/ref"
 	"cel.dev/cel-go/common/types/traits"
 	"cel.dev/cel-go/ext"
 	"github.com/bufbuild/protovalidate/tools/internal/celenv/rules"
+	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"
+	"google.golang.org/protobuf/types/dynamicpb"
 )
 
-// New builds a CEL environment for protovalidate's runtime environment.
-// See https://protovalidate.com/reference/cel_extensions/
-func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*cel.Env, error) {
-	env, err := cel.NewEnv(
-		// settings
-		cel.TypeDescs(files),
+// NewLibrary creates a new CEL library that specifies all of the functions and
+// settings required by protovalidate beyond the standard definitions of the CEL
+// Specification:
+//
+//	https://github.com/google/cel-spec/blob/master/doc/langdef.md#list-of-standard-definitions
+//
+// Using this function, you can create a CEL environment that is identical to
+// the one used to evaluate protovalidate CEL expressions.
+func NewLibrary() cel.Library {
+	return &library{
+		uniqueScalarPool: sync.Pool{New: func() any {
+			return map[ref.Val]struct{}{}
+		}},
+		uniqueBytesPool: sync.Pool{New: func() any {
+			return map[string]struct{}{}
+		}},
+	}
+}
+
+// library is the collection of functions and settings required by protovalidate
+// beyond the standard definitions of the CEL Specification:
+//
+//	https://github.com/google/cel-spec/blob/master/doc/langdef.md#list-of-standard-definitions
+//
+// All implementations of protovalidate MUST implement these functions and
+// should avoid exposing additional functions as they will not be portable.
+type library struct {
+	uniqueScalarPool sync.Pool
+	uniqueBytesPool  sync.Pool
+}
+
+func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
+	return []cel.EnvOption{
+		cel.TypeDescs(protoregistry.GlobalFiles),
 		cel.DefaultUTCTimeZone(true),
 		cel.CrossTypeNumericComparisons(true),
 		cel.EagerlyValidateDeclarations(true),
-		// extensions
-		ext.Strings(),
-		// variables
+		// TODO: reduce this to just the functionality we want to support
+		ext.Strings(ext.StringsValidateFormatCalls(true)),
 		cel.Variable("now", cel.TimestampType),
-		cel.Variable("this", thisType),
-		cel.Variable("rules", rulesType),
-		cel.Variable("rule", ruleType),
-		// functions
 		cel.Function("unique",
-			uniqueMemberOverload(cel.BoolType, uniqueScalar),
-			uniqueMemberOverload(cel.IntType, uniqueScalar),
-			uniqueMemberOverload(cel.UintType, uniqueScalar),
-			uniqueMemberOverload(cel.DoubleType, uniqueScalar),
-			uniqueMemberOverload(cel.StringType, uniqueScalar),
-			uniqueMemberOverload(cel.BytesType, uniqueBytes),
+			l.uniqueMemberOverload(cel.BoolType, l.uniqueScalar),
+			l.uniqueMemberOverload(cel.IntType, l.uniqueScalar),
+			l.uniqueMemberOverload(cel.UintType, l.uniqueScalar),
+			l.uniqueMemberOverload(cel.DoubleType, l.uniqueScalar),
+			l.uniqueMemberOverload(cel.StringType, l.uniqueScalar),
+			l.uniqueMemberOverload(cel.BytesType, l.uniqueBytes),
 		),
 		cel.Function("getField",
-			cel.Overload("get_field_any_string", []*cel.Type{cel.DynType, cel.StringType}, cel.DynType,
+			cel.Overload(
+				"get_field_any_string",
+				[]*cel.Type{cel.DynType, cel.StringType},
+				cel.DynType,
 				cel.FunctionBinding(func(values ...ref.Val) ref.Val {
 					message, ok := values[0].(traits.Indexer)
 					if !ok {
@@ -73,7 +99,10 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 			),
 		),
 		cel.Function("isNan",
-			cel.MemberOverload("double_is_nan_bool", []*cel.Type{cel.DoubleType}, cel.BoolType,
+			cel.MemberOverload(
+				"double_is_nan_bool",
+				[]*cel.Type{cel.DoubleType},
+				cel.BoolType,
 				cel.UnaryBinding(func(value ref.Val) ref.Val {
 					num, ok := value.Value().(float64)
 					if !ok {
@@ -84,7 +113,10 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 			),
 		),
 		cel.Function("isInf",
-			cel.MemberOverload("double_is_inf_bool", []*cel.Type{cel.DoubleType}, cel.BoolType,
+			cel.MemberOverload(
+				"double_is_inf_bool",
+				[]*cel.Type{cel.DoubleType},
+				cel.BoolType,
 				cel.UnaryBinding(func(value ref.Val) ref.Val {
 					num, ok := value.Value().(float64)
 					if !ok {
@@ -93,7 +125,10 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 					return types.Bool(math.IsInf(num, 0))
 				}),
 			),
-			cel.MemberOverload("double_int_is_inf_bool", []*cel.Type{cel.DoubleType, cel.IntType}, cel.BoolType,
+			cel.MemberOverload(
+				"double_int_is_inf_bool",
+				[]*cel.Type{cel.DoubleType, cel.IntType},
+				cel.BoolType,
 				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
 					num, ok := lhs.Value().(float64)
 					if !ok {
@@ -108,7 +143,10 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 			),
 		),
 		cel.Function("isHostname",
-			cel.MemberOverload("string_is_hostname_bool", []*cel.Type{cel.StringType}, cel.BoolType,
+			cel.MemberOverload(
+				"string_is_hostname_bool",
+				[]*cel.Type{cel.StringType},
+				cel.BoolType,
 				cel.FunctionBinding(func(args ...ref.Val) ref.Val {
 					host, ok := args[0].Value().(string)
 					if !ok {
@@ -119,7 +157,10 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 			),
 		),
 		cel.Function("isEmail",
-			cel.MemberOverload("string_is_email_bool", []*cel.Type{cel.StringType}, cel.BoolType,
+			cel.MemberOverload(
+				"string_is_email_bool",
+				[]*cel.Type{cel.StringType},
+				cel.BoolType,
 				cel.FunctionBinding(func(args ...ref.Val) ref.Val {
 					addr, ok := args[0].Value().(string)
 					if !ok {
@@ -130,7 +171,10 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 			),
 		),
 		cel.Function("isIp",
-			cel.MemberOverload("string_is_ip_bool", []*cel.Type{cel.StringType}, cel.BoolType,
+			cel.MemberOverload(
+				"string_is_ip_bool",
+				[]*cel.Type{cel.StringType},
+				cel.BoolType,
 				cel.FunctionBinding(func(args ...ref.Val) ref.Val {
 					addr, ok := args[0].Value().(string)
 					if !ok {
@@ -139,7 +183,10 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 					return types.Bool(rules.IsIP(addr, 0))
 				}),
 			),
-			cel.MemberOverload("string_int_is_ip_bool", []*cel.Type{cel.StringType, cel.IntType}, cel.BoolType,
+			cel.MemberOverload(
+				"string_int_is_ip_bool",
+				[]*cel.Type{cel.StringType, cel.IntType},
+				cel.BoolType,
 				cel.FunctionBinding(func(args ...ref.Val) ref.Val {
 					addr, aok := args[0].Value().(string)
 					vers, vok := args[1].Value().(int64)
@@ -147,8 +194,7 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 						return types.Bool(false)
 					}
 					return types.Bool(rules.IsIP(addr, vers))
-				}),
-			),
+				})),
 		),
 		cel.Function("isIpPrefix",
 			cel.MemberOverload(
@@ -228,6 +274,93 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 				}),
 			),
 		),
+		cel.Function(overloads.Contains,
+			cel.MemberOverload(
+				overloads.ContainsString, []*cel.Type{cel.StringType, cel.StringType}, cel.BoolType,
+				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
+					substr, ok := rhs.Value().(string)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(rhs)
+					}
+					value, ok := lhs.Value().(string)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(lhs)
+					}
+					return types.Bool(strings.Contains(value, substr))
+				}),
+			),
+			cel.MemberOverload("contains_bytes", []*cel.Type{cel.BytesType, cel.BytesType}, cel.BoolType,
+				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
+					substr, ok := rhs.Value().([]byte)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(rhs)
+					}
+					value, ok := lhs.Value().([]byte)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(lhs)
+					}
+					return types.Bool(bytes.Contains(value, substr))
+				}),
+			),
+		),
+		cel.Function(overloads.EndsWith,
+			cel.MemberOverload(
+				overloads.EndsWithString, []*cel.Type{cel.StringType, cel.StringType}, cel.BoolType,
+				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
+					suffix, ok := rhs.Value().(string)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(rhs)
+					}
+					value, ok := lhs.Value().(string)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(lhs)
+					}
+					return types.Bool(strings.HasSuffix(value, suffix))
+				}),
+			),
+			cel.MemberOverload("ends_with_bytes", []*cel.Type{cel.BytesType, cel.BytesType}, cel.BoolType,
+				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
+					suffix, ok := rhs.Value().([]byte)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(rhs)
+					}
+					value, ok := lhs.Value().([]byte)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(lhs)
+					}
+					return types.Bool(bytes.HasSuffix(value, suffix))
+				}),
+			),
+		),
+		cel.Function(overloads.StartsWith,
+			cel.MemberOverload(
+				overloads.StartsWithString, []*cel.Type{cel.StringType, cel.StringType}, cel.BoolType,
+				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
+					prefix, ok := rhs.Value().(string)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(rhs)
+					}
+					value, ok := lhs.Value().(string)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(lhs)
+					}
+					return types.Bool(strings.HasPrefix(value, prefix))
+				}),
+			),
+			cel.MemberOverload("starts_with_bytes", []*cel.Type{cel.BytesType, cel.BytesType}, cel.BoolType,
+				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
+					prefix, ok := rhs.Value().([]byte)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(rhs)
+					}
+					value, ok := lhs.Value().([]byte)
+					if !ok {
+						return types.UnsupportedRefValConversionErr(lhs)
+					}
+					return types.Bool(bytes.HasPrefix(value, prefix))
+				}),
+			),
+		),
 		cel.Function("isHostAndPort",
 			cel.MemberOverload("string_bool_is_host_and_port_bool",
 				[]*cel.Type{cel.StringType, cel.BoolType}, cel.BoolType,
@@ -241,92 +374,18 @@ func New(files *protoregistry.Files, thisType, rulesType, ruleType *cel.Type) (*
 				}),
 			),
 		),
-		cel.Function(overloads.Contains,
-			buildStringMemberOverload(overloads.ContainsString, strings.Contains),
-			buildBytesMemberOverload("contains_bytes", bytes.Contains),
-		),
-		cel.Function(overloads.EndsWith,
-			buildStringMemberOverload(overloads.EndsWithString, strings.HasSuffix),
-			buildBytesMemberOverload("ends_with_bytes", bytes.HasSuffix),
-		),
-		cel.Function(overloads.StartsWith,
-			buildStringMemberOverload(overloads.StartsWithString, strings.HasPrefix),
-			buildBytesMemberOverload("starts_with_bytes", bytes.HasPrefix),
-		),
-	)
-	if err != nil {
-		return nil, fmt.Errorf("failed to build CEL env: %w", err)
 	}
-	return env, nil
 }
 
-func buildStringMemberOverload(overloadName string, strFunc func(string, string) bool) cel.FunctionOpt {
-	return cel.MemberOverload(
-		overloadName, []*cel.Type{cel.StringType, cel.StringType}, cel.BoolType,
-		cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
-			val, ok := rhs.Value().(string)
-			if !ok {
-				return types.UnsupportedRefValConversionErr(rhs)
-			}
-			value, ok := lhs.Value().(string)
-			if !ok {
-				return types.UnsupportedRefValConversionErr(lhs)
-			}
-			return types.Bool(strFunc(value, val))
-		}),
-	)
-}
-
-func buildBytesMemberOverload(overloadName string, bytesFunc func([]byte, []byte) bool) cel.FunctionOpt {
-	return cel.MemberOverload(
-		overloadName, []*cel.Type{cel.BytesType, cel.BytesType}, cel.BoolType,
-		cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
-			val, ok := rhs.Value().([]byte)
-			if !ok {
-				return types.UnsupportedRefValConversionErr(rhs)
-			}
-			value, ok := lhs.Value().([]byte)
-			if !ok {
-				return types.UnsupportedRefValConversionErr(lhs)
-			}
-			return types.Bool(bytesFunc(value, val))
-		}),
-	)
-}
-
-// FindRE2Literals extracts RE2 pattern literals from matches() calls.
-//
-//	this.matches('[a-z]+')           ["[a-z]+"]
-//	this.matches(cond ? 'a' : 'b')   ["a", "b"]
-//	this.matches(rule)               []
-func FindRE2Literals(compiled *cel.Ast) []string {
-	nav := celast.NavigateAST(compiled.NativeRep())
-	calls := celast.MatchDescendants(nav, celast.FunctionMatcher("matches"))
-	var patterns []string
-	// collect appends string literals, descending into ternaries.
-	var collect func(celast.NavigableExpr)
-	collect = func(expr celast.NavigableExpr) {
-		switch expr.Kind() { //nolint:exhaustive
-		case celast.LiteralKind:
-			if s, ok := expr.AsLiteral().Value().(string); ok {
-				patterns = append(patterns, s)
-			}
-		case celast.CallKind:
-			if expr.AsCall().FunctionName() == operators.Conditional {
-				children := expr.Children()
-				collect(children[1])
-				collect(children[2])
-			}
-		}
+func (l *library) ProgramOptions() []cel.ProgramOption {
+	return []cel.ProgramOption{
+		cel.EvalOptions(
+			cel.OptOptimize,
+		),
 	}
-	for _, call := range calls {
-		children := call.Children()
-		collect(children[len(children)-1])
-	}
-	return patterns
 }
 
-func uniqueMemberOverload(itemType *cel.Type, overload func(lister traits.Lister) ref.Val) cel.FunctionOpt {
+func (l *library) uniqueMemberOverload(itemType *cel.Type, overload func(lister traits.Lister) ref.Val) cel.FunctionOpt {
 	return cel.MemberOverload(
 		itemType.String()+"_unique_bool",
 		[]*cel.Type{cel.ListType(itemType)},
@@ -341,7 +400,7 @@ func uniqueMemberOverload(itemType *cel.Type, overload func(lister traits.Lister
 	)
 }
 
-func uniqueScalar(list traits.Lister) ref.Val {
+func (l *library) uniqueScalar(list traits.Lister) ref.Val {
 	size, ok := list.Size().Value().(int64)
 	if !ok {
 		return types.UnsupportedRefValConversionErr(list.Size().Value())
@@ -349,7 +408,11 @@ func uniqueScalar(list traits.Lister) ref.Val {
 	if size <= 1 {
 		return types.Bool(true)
 	}
-	exist := map[ref.Val]struct{}{}
+	exist := l.uniqueScalarPool.Get().(map[ref.Val]struct{}) //nolint:errcheck // guaranteed to match
+	defer func() {
+		clear(exist)
+		l.uniqueScalarPool.Put(exist)
+	}()
 	for i := range size {
 		val := list.Get(types.Int(i))
 		if _, ok := exist[val]; ok {
@@ -364,7 +427,7 @@ func uniqueScalar(list traits.Lister) ref.Val {
 // compares bytes type CEL values. This function is used instead of uniqueScalar
 // as the bytes ([]uint8) type is not hashable in Go; we cheat this by converting
 // the value to a string.
-func uniqueBytes(list traits.Lister) ref.Val {
+func (l *library) uniqueBytes(list traits.Lister) ref.Val {
 	size, ok := list.Size().Value().(int64)
 	if !ok {
 		return types.UnsupportedRefValConversionErr(list.Size().Value())
@@ -372,7 +435,11 @@ func uniqueBytes(list traits.Lister) ref.Val {
 	if size <= 1 {
 		return types.Bool(true)
 	}
-	exist := map[string]struct{}{}
+	exist := l.uniqueBytesPool.Get().(map[string]struct{}) //nolint:errcheck // guaranteed to match
+	defer func() {
+		clear(exist)
+		l.uniqueBytesPool.Put(exist)
+	}()
 	for i := range size {
 		val := list.Get(types.Int(i)).Value()
 		b, ok := val.([]byte)
@@ -386,4 +453,22 @@ func uniqueBytes(list traits.Lister) ref.Val {
 		exist[str] = struct{}{}
 	}
 	return types.Bool(true)
+}
+
+// RequiredEnvOptions returns the options required to have expressions which
+// rely on the provided descriptor.
+func RequiredEnvOptions(fieldDesc protoreflect.FieldDescriptor) []cel.EnvOption {
+	if fieldDesc.IsMap() {
+		return append(
+			RequiredEnvOptions(fieldDesc.MapKey()),
+			RequiredEnvOptions(fieldDesc.MapValue())...,
+		)
+	}
+	if fieldDesc.Kind() == protoreflect.MessageKind ||
+		fieldDesc.Kind() == protoreflect.GroupKind {
+		return []cel.EnvOption{
+			cel.Types(dynamicpb.NewMessage(fieldDesc.Message())),
+		}
+	}
+	return nil
 }
