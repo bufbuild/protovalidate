@@ -1,0 +1,41 @@
+// Copyright 2023-2026 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package tests.migrate;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/wrappers.proto";
+import "validate/validate.proto";
+
+message FieldLifted {
+  google.protobuf.UInt32Value type_then_message = 1 [
+    (validate.rules).uint32 = {gt: 0},
+    (validate.rules).message = {required: true}
+  ];
+  google.protobuf.Duration message_then_type = 2 [(validate.rules).message = {required: true, skip: false}, (validate.rules).duration = {gt {}}];
+  FieldLifted not_any = 3 [(validate.rules).any = {required: true}];
+  repeated string ignore_items = 4 [(validate.rules).repeated.items.string = {ignore_empty: true, min_len: 2}];
+  repeated google.protobuf.Any required_items = 5 [(validate.rules).repeated.items.any = {required: true}];
+  map<string, google.protobuf.Duration> required_values = 6 [
+    (validate.rules).map = {
+      values: {duration: {required: true}}
+    }
+  ];
+  map<string, google.protobuf.Duration> required_values_no_separator = 7 [
+    (validate.rules).map.values = {duration {required: true}}
+  ];
+}

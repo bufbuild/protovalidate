@@ -23,8 +23,7 @@ import "buf/validate/validate.proto";
 message FieldNoSparse {
   map<string, string> x = 1 [(validate.rules).map.no_sparse = true];
   map<string, int32> y = 2 [
-    (validate.rules).map = { no_sparse: false },
-    (buf.validate.field).map = { }
+    (validate.rules).map = { no_sparse: false }
   ];
   map<int32, string> z = 3 [
     (validate.rules) = {

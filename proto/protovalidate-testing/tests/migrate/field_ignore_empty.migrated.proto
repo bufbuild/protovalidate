@@ -23,8 +23,7 @@ import "buf/validate/validate.proto";
 message FieldIgnoreEmpty {
   int32 x = 1 [(validate.rules).int32.ignore_empty = true,(buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE];
   string y = 2 [
-    (validate.rules).int32 = { ignore_empty: false },
-    (buf.validate.field).int32 = { }
+    (validate.rules).int32 = { ignore_empty: false }
   ];
   repeated int32 z = 3 [
     (validate.rules).repeated.items = {

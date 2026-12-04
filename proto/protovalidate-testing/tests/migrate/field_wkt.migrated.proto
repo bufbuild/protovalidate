@@ -26,8 +26,7 @@ message FieldWKTs {
   google.protobuf.Any any = 1 [(validate.rules).any.required = true,(buf.validate.field).required = true];
   google.protobuf.Duration dur = 2 [
     (validate.rules).any = { required: false },
-    (buf.validate.field).any = { }
-    , (buf.validate.field).required = false
+    (buf.validate.field).required = false
   ];
   google.protobuf.Timestamp ts = 3 [
     (validate.rules) = {

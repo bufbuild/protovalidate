@@ -16,6 +16,7 @@ package migrator
 
 import (
 	"io"
+	"strings"
 
 	"github.com/bufbuild/protocompile/ast"
 )
@@ -99,6 +100,50 @@ func (v PrinterVisitor) ShouldPrintOriginal(isPGV, isPV bool) bool {
 
 func (v PrinterVisitor) ShouldPrintReplacement(isPGV bool) bool {
 	return isPGV && (v.ReplacePV || !v.HasPV)
+}
+
+// printRule prints the separator and value of a rule. A message literal
+// field may omit its separator, so a missing one prints as a colon.
+func (v PrinterVisitor) printRule(separator *ast.RuneNode, value ast.Node) error {
+	if separator == nil {
+		if _, err := v.w.Write([]byte(":")); err != nil {
+			return err
+		}
+		return v.PrintNodes(false, value)
+	}
+	return v.PrintNodes(false, separator, value)
+}
+
+// rawText returns the source text of the nodes, without leading whitespace
+// or comments.
+func (v PrinterVisitor) rawText(nodes ...ast.Node) string {
+	var text strings.Builder
+	for _, node := range nodes {
+		if wrapped, ok := node.(wrappedNode); ok {
+			text.WriteString(wrapped.ToNodeInfo().RawText())
+		} else {
+			text.WriteString(v.file.NodeInfo(node).RawText())
+		}
+	}
+	return text.String()
+}
+
+// replaceKnownRegex renames a protoc-gen-validate KnownRegex value to its
+// protovalidate name. Numeric values are the same in both.
+func (v PrinterVisitor) replaceKnownRegex(value ast.Node) ast.Node {
+	valueNode, ok := value.(ast.ValueNode)
+	if !ok {
+		return value
+	}
+	pgvName, ok := valueNode.Value().(ast.Identifier)
+	if !ok {
+		return value
+	}
+	name, ok := protovalidateKnownRegex(string(pgvName))
+	if !ok {
+		return value
+	}
+	return v.replaceNode(value, name)
 }
 
 func (v PrinterVisitor) replaceNode(original ast.Node, replacement string) replacementNode {

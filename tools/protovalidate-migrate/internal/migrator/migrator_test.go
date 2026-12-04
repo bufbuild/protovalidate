@@ -139,6 +139,24 @@ func TestMigrator(t *testing.T) {
 			srcPath: "no_separator.source.proto",
 			dstPath: "no_separator.migrated.proto",
 		},
+		{
+			srcPath: "field_known_regex.source.proto",
+			dstPath: "field_known_regex.migrated.proto",
+		},
+		{
+			srcPath: "field_known_regex.source.proto",
+			dstPath: "field_known_regex.removed.proto",
+			cfg:     Config{RemovePGV: true},
+		},
+		{
+			srcPath: "field_lifted.source.proto",
+			dstPath: "field_lifted.migrated.proto",
+		},
+		{
+			srcPath: "field_lifted.source.proto",
+			dstPath: "field_lifted.removed.proto",
+			cfg:     Config{RemovePGV: true},
+		},
 	}
 
 	pathPrefix := "../../../../proto/protovalidate-testing/tests/migrate/"
