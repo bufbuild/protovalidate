@@ -244,13 +244,28 @@ func (u unexpectedErrorResult) IsSuccessWith(_ Result, _ *harness.ResultOptions)
 	return false
 }
 
+// SortViolations sorts violations into a canonical order, so that lists with
+// the same violations in any order compare equal element by element.
 func SortViolations(violations []*validate.Violation) {
 	slices.SortFunc(violations, func(a, b *validate.Violation) int {
-		if a.GetRuleId() == b.GetRuleId() {
-			return cmp.Compare(fieldpath.Marshal(a.GetField()), fieldpath.Marshal(b.GetField()))
-		}
-		return cmp.Compare(a.GetRuleId(), b.GetRuleId())
+		return cmp.Or(
+			cmp.Compare(a.GetRuleId(), b.GetRuleId()),
+			cmp.Compare(fieldpath.Marshal(a.GetField()), fieldpath.Marshal(b.GetField())),
+			compareBool(a.GetForKey(), b.GetForKey()),
+			cmp.Compare(fieldpath.Marshal(a.GetRule()), fieldpath.Marshal(b.GetRule())),
+		)
 	})
+}
+
+func compareBool(a, b bool) int {
+	switch {
+	case a == b:
+		return 0
+	case a:
+		return 1
+	default:
+		return -1
+	}
 }
 
 // FieldPath returns a placeholder field path. It will be expanded automatically

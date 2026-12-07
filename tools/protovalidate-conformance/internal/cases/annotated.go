@@ -126,13 +126,9 @@ func buildCase(declaredCase *annotated.Case, oracleInstance *oracle.Oracle, now 
 	}
 }
 
-// buildViolations supports two authoring modes:
-//
-//  1. No declared violations: the oracle's output is the expected set. Use
-//     this when every violation the value produces has CEL.
-//  2. Declared violations: the declared list is the expected set. The oracle
-//     fills in rule_path, message, and for_key for entries it matches, and a
-//     declared entry the oracle can't match must carry a literal message.
+// buildViolations returns the declared violations as the expected set. The
+// oracle fills in rule_path, message, and for_key for entries it matches, and
+// a declared entry the oracle can't match must carry a literal message.
 func buildViolations(
 	declaredCase *annotated.Case,
 	declared []*conformancepb.ExpectedViolation,
@@ -142,17 +138,10 @@ func buildViolations(
 	if err != nil {
 		return nil, fmt.Errorf("oracle walk: %w", err)
 	}
-	if len(declared) == 0 {
-		violations := make([]*validate.Violation, 0, len(discoveredViolations))
-		for _, discovered := range discoveredViolations {
-			violations = append(violations, walkerToViolation(discovered))
-		}
-		return violations, nil
-	}
-	indexed := indexByKey(discoveredViolations)
+	matches, _ := annotated.MatchViolations(declared, discoveredViolations)
 	violations := make([]*validate.Violation, 0, len(declared))
 	for index, expected := range declared {
-		violation, err := expectedToViolation(indexed, expected)
+		violation, err := expectedToViolation(expected, matches[index])
 		if err != nil {
 			return nil, fmt.Errorf("violations[%d] (rule %q): %w", index, expected.GetRuleId(), err)
 		}
@@ -161,71 +150,15 @@ func buildViolations(
 	return violations, nil
 }
 
-// violationKey is the (rule_id, field_path) tuple used to match a declared
-// ExpectedViolation against the walker's emissions for the same value.
-type violationKey struct {
-	RuleID    string
-	FieldPath string
-}
-
-// indexByKey groups oracle walker emissions by (rule_id, field_path). The
-// value is a slice so multiple emissions with the same key (e.g. two user
-// (field).cel rules sharing an `id`) are preserved — expectedToViolation
-// pops one entry per lookup, so duplicates surface as "no walker match" on
-// the second use rather than silently collapsing.
-func indexByKey(violations []oracle.Violation) map[violationKey][]oracle.Violation {
-	out := make(map[violationKey][]oracle.Violation, len(violations))
-	for _, v := range violations {
-		key := violationKey{RuleID: v.RuleID, FieldPath: v.FieldPath}
-		out[key] = append(out[key], v)
-	}
-	return out
-}
-
-// walkerToViolation converts an oracle walker emission into the runtime
-// Violation shape, for the case where the contributor declared no
-// violations and the walker output is taken as-is.
-func walkerToViolation(walked oracle.Violation) *validate.Violation {
-	out := &validate.Violation{
-		RuleId:  proto.String(walked.RuleID),
-		Message: proto.String(walked.Message),
-	}
-	if walked.FieldPath != "" {
-		out.Field = results.FieldPath(walked.FieldPath)
-		rulePath := walked.RuleID
-		if walked.RulePath != "" {
-			rulePath = walked.RulePath
-		}
-		out.Rule = results.FieldPath(rulePath)
-	}
-	if walked.ForKey {
-		out.ForKey = proto.Bool(true)
-	}
-	return out
-}
-
 // expectedToViolation builds a runtime Violation from a declared
 // ExpectedViolation. Explicit rule_path and for_key values win; otherwise
-// the walker's output (indexed by violationKey) supplies them, along with
-// the message. If a declared violation isn't in the walker's output, the
-// contributor must supply the message, and a field-level violation uses its
-// rule_id as the rule path.
-func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violation, expected *conformancepb.ExpectedViolation) (*validate.Violation, error) {
+// discovered, the oracle violation matched to it, supplies them, along with
+// the message. Without a match the contributor must supply the message, and
+// a field-level violation uses its rule_id as the rule path.
+func expectedToViolation(expected *conformancepb.ExpectedViolation, discovered *oracle.Violation) (*validate.Violation, error) {
 	out := &validate.Violation{
 		RuleId: proto.String(expected.GetRuleId()),
 	}
-	key := violationKey{
-		RuleID:    expected.GetRuleId(),
-		FieldPath: expected.GetFieldPath(),
-	}
-	var discoveredViolation oracle.Violation
-	foundViolation := false
-	if violationsForKey := discoveredViolations[key]; len(violationsForKey) > 0 {
-		discoveredViolation = violationsForKey[0]
-		discoveredViolations[key] = violationsForKey[1:]
-		foundViolation = true
-	}
-
 	if path := expected.GetFieldPath(); path != "" {
 		out.Field = results.FieldPath(path)
 	}
@@ -233,8 +166,8 @@ func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violatio
 	switch {
 	case expected.RulePath != nil:
 		rulePath = expected.GetRulePath()
-	case foundViolation && discoveredViolation.RulePath != "":
-		rulePath = discoveredViolation.RulePath
+	case discovered != nil && discovered.RulePath != "":
+		rulePath = discovered.RulePath
 	case expected.GetFieldPath() != "":
 		// Message-level rules (custom message CEL, message.oneof, etc.) have
 		// no rule path, matching the pattern in cases_message.go.
@@ -243,7 +176,7 @@ func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violatio
 	if rulePath != "" {
 		out.Rule = results.FieldPath(rulePath)
 	}
-	forKey := foundViolation && discoveredViolation.ForKey
+	forKey := discovered != nil && discovered.ForKey
 	if expected.ForKey != nil {
 		forKey = expected.GetForKey()
 	}
@@ -254,8 +187,8 @@ func expectedToViolation(discoveredViolations map[violationKey][]oracle.Violatio
 	switch {
 	case expected.Message != nil:
 		out.Message = proto.String(expected.GetMessage())
-	case foundViolation:
-		out.Message = proto.String(discoveredViolation.Message)
+	case discovered != nil:
+		out.Message = proto.String(discovered.Message)
 	default:
 		return nil, fmt.Errorf(
 			"%w (the oracle did not produce this violation; check rule_id and field_path)",

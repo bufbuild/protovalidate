@@ -56,8 +56,16 @@ message Case {
   // files refer to cases by suite and name, so a name must not change once
   // it is published.
   string name = 1;
-  // The value to validate. It must be an instance of the host message.
-  google.protobuf.Any value = 2;
+  // The value to validate, an instance of the host message. Exactly one must
+  // be set.
+  oneof input {
+    // The value in text format, parsed as the host message, for example
+    // 'first_name: "Jon" last_name: "Bodner"'. The empty string is the empty
+    // message. Prefer it to value unless its escapes get hard to read.
+    string text = 8;
+    // The value packed in an Any, whose type must be the host message.
+    google.protobuf.Any value = 2;
+  }
   // The result an implementation must produce. Exactly one must be set.
   oneof expected {
     // The value must pass validation. Only true is allowed.
@@ -83,8 +91,8 @@ message Case {
 // ExpectedViolations is the exhaustive set of violations a value must produce.
 // An implementation that reports more or fewer violations fails the case.
 message ExpectedViolations {
-  // The expected violations. When empty, the harness takes the violations
-  // derived by evaluating the host message's rules against the value.
+  // The expected violations. At least one is required, and each must set
+  // rule_id.
   repeated ExpectedViolation violations = 1;
 }
 

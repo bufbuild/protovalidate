@@ -39,7 +39,7 @@ func TestLoadHostSuite(t *testing.T) {
 	host := (&annotatedpb.StringConst{}).ProtoReflect().Descriptor()
 	validCase := &conformancepb.Case{
 		Name:     "const/valid",
-		Value:    newAny(t, &annotatedpb.StringConst{Val: "foo"}),
+		Input:    anyInput(t, &annotatedpb.StringConst{Val: "foo"}),
 		Expected: &conformancepb.Case_Valid{Valid: true},
 	}
 
@@ -61,7 +61,7 @@ func TestLoadHostSuite(t *testing.T) {
 func TestLoadHostRejectsInvalidCases(t *testing.T) {
 	t.Parallel()
 	host := (&annotatedpb.StringConst{}).ProtoReflect().Descriptor()
-	goodValue := newAny(t, &annotatedpb.StringConst{Val: "foo"})
+	goodValue := anyInput(t, &annotatedpb.StringConst{Val: "foo"})
 	tests := []struct {
 		name    string
 		spec    *conformancepb.Case
@@ -69,24 +69,33 @@ func TestLoadHostRejectsInvalidCases(t *testing.T) {
 	}{
 		{
 			name:    "empty name",
-			spec:    &conformancepb.Case{Value: goodValue, Expected: &conformancepb.Case_Valid{Valid: true}},
+			spec:    &conformancepb.Case{Input: goodValue, Expected: &conformancepb.Case_Valid{Valid: true}},
 			wantErr: "name must not be empty",
 		},
 		{
 			name:    "no expected result",
-			spec:    &conformancepb.Case{Name: "case", Value: goodValue},
+			spec:    &conformancepb.Case{Name: "case", Input: goodValue},
 			wantErr: "one of valid, violations, compilation_error, or runtime_error must be set",
 		},
 		{
 			name:    "valid set to false",
-			spec:    &conformancepb.Case{Name: "case", Value: goodValue, Expected: &conformancepb.Case_Valid{}},
+			spec:    &conformancepb.Case{Name: "case", Input: goodValue, Expected: &conformancepb.Case_Valid{}},
 			wantErr: "valid must be true",
+		},
+		{
+			name: "no violations declared",
+			spec: &conformancepb.Case{
+				Name:     "case",
+				Input:    goodValue,
+				Expected: &conformancepb.Case_Violations{Violations: &conformancepb.ExpectedViolations{}},
+			},
+			wantErr: "violations must list at least one violation",
 		},
 		{
 			name: "violation without a rule_id",
 			spec: &conformancepb.Case{
 				Name:  "case",
-				Value: goodValue,
+				Input: goodValue,
 				Expected: &conformancepb.Case_Violations{Violations: &conformancepb.ExpectedViolations{
 					Violations: []*conformancepb.ExpectedViolation{{FieldPath: proto.String("val")}},
 				}},
@@ -96,16 +105,25 @@ func TestLoadHostRejectsInvalidCases(t *testing.T) {
 		{
 			name:    "no value",
 			spec:    &conformancepb.Case{Name: "case", Expected: &conformancepb.Case_Valid{Valid: true}},
-			wantErr: "value must be set",
+			wantErr: "one of text or value must be set",
 		},
 		{
 			name: "value of another message type",
 			spec: &conformancepb.Case{
 				Name:     "case",
-				Value:    newAny(t, &annotatedpb.StringNone{}),
+				Input:    anyInput(t, &annotatedpb.StringNone{}),
 				Expected: &conformancepb.Case_Valid{Valid: true},
 			},
 			wantErr: "does not match the host message",
+		},
+		{
+			name: "text that does not parse as the host message",
+			spec: &conformancepb.Case{
+				Name:     "case",
+				Input:    &conformancepb.Case_Text{Text: `nope: "foo"`},
+				Expected: &conformancepb.Case_Valid{Valid: true},
+			},
+			wantErr: "parse text",
 		},
 	}
 	for _, tc := range tests {
@@ -120,13 +138,42 @@ func TestLoadHostRejectsInvalidCases(t *testing.T) {
 	}
 }
 
+func TestLoadHostParsesText(t *testing.T) {
+	t.Parallel()
+	host := (&annotatedpb.StringConst{}).ProtoReflect().Descriptor()
+	tests := []struct {
+		name string
+		text string
+		want proto.Message
+	}{
+		{name: "fields", text: `val: "foo"`, want: &annotatedpb.StringConst{Val: "foo"}},
+		{name: "empty message", text: "", want: &annotatedpb.StringConst{}},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			spec := &conformancepb.Case{
+				Name:     "case",
+				Input:    &conformancepb.Case_Text{Text: tc.text},
+				Expected: &conformancepb.Case_Valid{Valid: true},
+			}
+			testCases := &conformancepb.TestCases{Cases: []*conformancepb.Case{spec}}
+			cases, problems := loadHost(host, testCases, "suite", map[string]bool{})
+			require.Empty(t, problems)
+			require.Len(t, cases, 1)
+			require.IsType(t, tc.want, cases[0].Value)
+			require.True(t, proto.Equal(tc.want, cases[0].Value))
+		})
+	}
+}
+
 func TestLoadHostRejectsDuplicateNames(t *testing.T) {
 	t.Parallel()
 	host := (&annotatedpb.StringConst{}).ProtoReflect().Descriptor()
 	newCase := func() *conformancepb.Case {
 		return &conformancepb.Case{
 			Name:     "const/valid",
-			Value:    newAny(t, &annotatedpb.StringConst{Val: "foo"}),
+			Input:    anyInput(t, &annotatedpb.StringConst{Val: "foo"}),
 			Expected: &conformancepb.Case_Valid{Valid: true},
 		}
 	}
@@ -147,9 +194,9 @@ func TestLoadHostRejectsDuplicateNames(t *testing.T) {
 	require.Len(t, cases, 1)
 }
 
-func newAny(t *testing.T, msg proto.Message) *anypb.Any {
+func anyInput(t *testing.T, msg proto.Message) *conformancepb.Case_Value {
 	t.Helper()
 	anyValue, err := anypb.New(msg)
 	require.NoError(t, err)
-	return anyValue
+	return &conformancepb.Case_Value{Value: anyValue}
 }

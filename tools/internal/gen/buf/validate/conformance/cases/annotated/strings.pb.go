@@ -1039,317 +1039,199 @@ var File_buf_validate_conformance_cases_annotated_strings_proto protoreflect.Fil
 
 const file_buf_validate_conformance_cases_annotated_strings_proto_rawDesc = "" +
 	"\n" +
-	"6buf/validate/conformance/cases/annotated/strings.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x90\x01\n" +
+	"6buf/validate/conformance/cases/annotated/strings.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"J\n" +
 	"\n" +
 	"StringNone\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val:p\x82\xa6\x1dl\x12j\n" +
-	"\x11StringNone/good/0\x12S\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNone\x12\b\n" +
-	"\x06foobar\x18\x01\"\x88\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:*\x82\xa6\x1d&\x12$\n" +
+	"\x11StringNone/good/0B\rval: \"foobar\"\x18\x01\"\x8d\x01\n" +
 	"\vStringConst\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
-	"\x03fooR\x03val:\xda\x01\x82\xa6\x1d\xd5\x01\x12i\n" +
-	"\x12StringConst/good/0\x12Q\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringConst\x12\x05\n" +
-	"\x03foo\x18\x01\x12h\n" +
-	"\x11StringConst/bad/0\x12Q\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringConst\x12\x05\n" +
-	"\x03bar\"\x00\"\xc6\x02\n" +
+	"\x03fooR\x03val:`\x82\xa6\x1d\\\x12\"\n" +
+	"\x12StringConst/good/0B\n" +
+	"val: \"foo\"\x18\x01\x126\n" +
+	"\x11StringConst/bad/0B\n" +
+	"val: \"bar\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.const\x12\x03val\"\xa5\x01\n" +
 	"\x13StringConstDeclared\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
-	"\x03fooR\x03val:\x90\x02\x82\xa6\x1d\x8b\x02\x12y\n" +
-	"\x1aStringConstDeclared/good/0\x12Y\n" +
-	"Ptype.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared\x12\x05\n" +
-	"\x03foo\x18\x01\x12\x8d\x01\n" +
-	"\x19StringConstDeclared/bad/0\x12Y\n" +
-	"Ptype.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared\x12\x05\n" +
-	"\x03bar\"\x15\n" +
+	"\x03fooR\x03val:p\x82\xa6\x1dl\x12*\n" +
+	"\x1aStringConstDeclared/good/0B\n" +
+	"val: \"foo\"\x18\x01\x12>\n" +
+	"\x19StringConstDeclared/bad/0B\n" +
+	"val: \"bar\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.const\x12\x03val\"\x90\x02\n" +
+	"\fstring.const\x12\x03val\"\x86\x01\n" +
 	"\bStringIn\x12!\n" +
 	"\x03val\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
-	"R\x03barR\x03bazR\x03val:\xe0\x01\x82\xa6\x1d\xdb\x01\x12c\n" +
-	"\x0fStringIn/good/0\x12N\n" +
-	"Etype.googleapis.com/buf.validate.conformance.cases.annotated.StringIn\x12\x05\n" +
-	"\x03baz\x18\x01\x12t\n" +
-	"\x0eStringIn/bad/0\x12N\n" +
-	"Etype.googleapis.com/buf.validate.conformance.cases.annotated.StringIn\x12\x05\n" +
-	"\x03foo\"\x12\n" +
+	"R\x03barR\x03bazR\x03val:W\x82\xa6\x1dS\x12\x1f\n" +
+	"\x0fStringIn/good/0B\n" +
+	"val: \"baz\"\x18\x01\x120\n" +
+	"\x0eStringIn/bad/0B\n" +
+	"val: \"foo\"\"\x12\n" +
 	"\x10\n" +
-	"\tstring.in\x12\x03val\"\xa6\x02\n" +
+	"\tstring.in\x12\x03val\"\x96\x01\n" +
 	"\vStringNotIn\x12#\n" +
-	"\x03val\x18\x01 \x01(\tB\x11\xbaH\x0er\fZ\x04fizzZ\x04buzzR\x03val:\xf1\x01\x82\xa6\x1d\xec\x01\x12i\n" +
-	"\x12StringNotIn/good/0\x12Q\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn\x12\x05\n" +
-	"\x03bar\x18\x01\x12\x7f\n" +
-	"\x11StringNotIn/bad/0\x12R\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn\x12\x06\n" +
-	"\x04fizz\"\x16\n" +
+	"\x03val\x18\x01 \x01(\tB\x11\xbaH\x0er\fZ\x04fizzZ\x04buzzR\x03val:b\x82\xa6\x1d^\x12\"\n" +
+	"\x12StringNotIn/good/0B\n" +
+	"val: \"bar\"\x18\x01\x128\n" +
+	"\x11StringNotIn/bad/0B\vval: \"fizz\"\"\x16\n" +
 	"\x14\n" +
-	"\rstring.not_in\x12\x03val\"\x8e\x05\n" +
+	"\rstring.not_in\x12\x03val\"\xb4\x02\n" +
 	"\tStringLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\x03R\x03val:\xe4\x04\x82\xa6\x1d\xdf\x04\x12e\n" +
-	"\x10StringLen/good/0\x12O\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringLen\x12\x05\n" +
-	"\x03foo\x18\x01\x12h\n" +
-	"\x10StringLen/good/1\x12R\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringLen\x12\b\n" +
-	"\x06ʙǻɹ\x18\x01\x12n\n" +
-	"\x10StringLen/good/2\x12X\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringLen\x12\x0e\n" +
-	"\f😅😄👾\x18\x01\x12x\n" +
-	"\x0fStringLen/bad/0\x12P\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringLen\x12\x06\n" +
-	"\x04fizz\"\x13\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\x03R\x03val:\x8a\x02\x82\xa6\x1d\x85\x02\x12 \n" +
+	"\x10StringLen/good/0B\n" +
+	"val: \"foo\"\x18\x01\x12#\n" +
+	"\x10StringLen/good/1B\rval: \"ʙǻɹ\"\x18\x01\x12)\n" +
+	"\x10StringLen/good/2B\x13val: \"😅😄👾\"\x18\x01\x123\n" +
+	"\x0fStringLen/bad/0B\vval: \"fizz\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.len\x12\x03val\x12\xa1\x01\n" +
-	"\x0fStringLen/bad/1\x12y\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringLen\x12/\n" +
-	"-👩🏽\u200d💻🧑🏾\u200d💻👨🏼\u200d💻\"\x13\n" +
+	"string.len\x12\x03val\x12\\\n" +
+	"\x0fStringLen/bad/1B4val: \"👩🏽\u200d💻🧑🏾\u200d💻👨🏼\u200d💻\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.len\x12\x03val\"\x91\x03\n" +
+	"string.len\x12\x03val\"\xb8\x01\n" +
 	"\fStringMinLen\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x03R\x03val:\xe5\x02\x82\xa6\x1d\xe0\x02\x12k\n" +
-	"\x13StringMinLen/good/0\x12R\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen\x12\x05\n" +
-	"\x03foo\x18\x01\x12n\n" +
-	"\x13StringMinLen/good/1\x12U\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen\x12\b\n" +
-	"\x06foobar\x18\x01\x12\x80\x01\n" +
-	"\x12StringMinLen/bad/0\x12Q\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen\x12\x04\n" +
-	"\x02pb\"\x17\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x03R\x03val:\x8c\x01\x82\xa6\x1d\x87\x01\x12#\n" +
+	"\x13StringMinLen/good/0B\n" +
+	"val: \"foo\"\x18\x01\x12&\n" +
+	"\x13StringMinLen/good/1B\rval: \"foobar\"\x18\x01\x128\n" +
+	"\x12StringMinLen/bad/0B\tval: \"pb\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.min_len\x12\x03val\"\x96\x03\n" +
+	"\x0estring.min_len\x12\x03val\"\xbd\x01\n" +
 	"\fStringMaxLen\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x05R\x03val:\xea\x02\x82\xa6\x1d\xe5\x02\x12m\n" +
-	"\x13StringMaxLen/good/0\x12T\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen\x12\a\n" +
-	"\x05proto\x18\x01\x12k\n" +
-	"\x13StringMaxLen/good/1\x12R\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen\x12\x05\n" +
-	"\x03buf\x18\x01\x12\x86\x01\n" +
-	"\x12StringMaxLen/bad/0\x12W\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen\x12\n" +
-	"\n" +
-	"\bvalidate\"\x17\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x05R\x03val:\x91\x01\x82\xa6\x1d\x8c\x01\x12%\n" +
+	"\x13StringMaxLen/good/0B\fval: \"proto\"\x18\x01\x12#\n" +
+	"\x13StringMaxLen/good/1B\n" +
+	"val: \"buf\"\x18\x01\x12>\n" +
+	"\x12StringMaxLen/bad/0B\x0fval: \"validate\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.max_len\x12\x03val\"\xaa\x05\n" +
+	"\x0estring.max_len\x12\x03val\"\xb1\x02\n" +
 	"\x0fStringMinMaxLen\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x03\x18\x05R\x03val:\xf9\x04\x82\xa6\x1d\xf4\x04\x12r\n" +
-	"\x16StringMinMaxLen/good/0\x12V\n" +
-	"Ltype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen\x12\x06\n" +
-	"\x04quux\x18\x01\x12q\n" +
-	"\x16StringMinMaxLen/good/1\x12U\n" +
-	"Ltype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen\x12\x05\n" +
-	"\x03foo\x18\x01\x12s\n" +
-	"\x16StringMinMaxLen/good/2\x12W\n" +
-	"Ltype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen\x12\a\n" +
-	"\x05proto\x18\x01\x12\x86\x01\n" +
-	"\x15StringMinMaxLen/bad/0\x12T\n" +
-	"Ltype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen\x12\x04\n" +
-	"\x02pb\"\x17\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x03\x18\x05R\x03val:\x80\x02\x82\xa6\x1d\xfb\x01\x12'\n" +
+	"\x16StringMinMaxLen/good/0B\vval: \"quux\"\x18\x01\x12&\n" +
+	"\x16StringMinMaxLen/good/1B\n" +
+	"val: \"foo\"\x18\x01\x12(\n" +
+	"\x16StringMinMaxLen/good/2B\fval: \"proto\"\x18\x01\x12;\n" +
+	"\x15StringMinMaxLen/bad/0B\tval: \"pb\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.min_len\x12\x03val\x12\x8c\x01\n" +
-	"\x15StringMinMaxLen/bad/1\x12Z\n" +
-	"Ltype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen\x12\n" +
-	"\n" +
-	"\bvalidate\"\x17\n" +
+	"\x0estring.min_len\x12\x03val\x12A\n" +
+	"\x15StringMinMaxLen/bad/1B\x0fval: \"validate\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.max_len\x12\x03val\"\xd3\x02\n" +
+	"\x0estring.max_len\x12\x03val\"\xb0\x01\n" +
 	"\x14StringEqualMinMaxLen\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x05\x18\x05R\x03val:\x9d\x02\x82\xa6\x1d\x98\x02\x12}\n" +
-	"\x1bStringEqualMinMaxLen/good/0\x12\\\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen\x12\a\n" +
-	"\x05proto\x18\x01\x12\x96\x01\n" +
-	"\x1aStringEqualMinMaxLen/bad/0\x12_\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen\x12\n" +
-	"\n" +
-	"\bvalidate\"\x17\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x05\x18\x05R\x03val:{\x82\xa6\x1dw\x12-\n" +
+	"\x1bStringEqualMinMaxLen/good/0B\fval: \"proto\"\x18\x01\x12F\n" +
+	"\x1aStringEqualMinMaxLen/bad/0B\x0fval: \"validate\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.max_len\x12\x03val\"\x94\x04\n" +
+	"\x0estring.max_len\x12\x03val\"\xeb\x01\n" +
 	"\x0eStringLenBytes\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa0\x01\x04R\x03val:\xe5\x03\x82\xa6\x1d\xe0\x03\x12p\n" +
-	"\x15StringLenBytes/good/0\x12U\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes\x12\x06\n" +
-	"\x04fizz\x18\x01\x12p\n" +
-	"\x15StringLenBytes/good/1\x12U\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes\x12\x06\n" +
-	"\x04Ƥƥ\x18\x01\x12p\n" +
-	"\x15StringLenBytes/good/2\x12U\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes\x12\x06\n" +
-	"\x04😄\x18\x01\x12\x87\x01\n" +
-	"\x14StringLenBytes/bad/0\x12T\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes\x12\x05\n" +
-	"\x03foo\"\x19\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa0\x01\x04R\x03val:\xbc\x01\x82\xa6\x1d\xb7\x01\x12&\n" +
+	"\x15StringLenBytes/good/0B\vval: \"fizz\"\x18\x01\x12&\n" +
+	"\x15StringLenBytes/good/1B\vval: \"Ƥƥ\"\x18\x01\x12&\n" +
+	"\x15StringLenBytes/good/2B\vval: \"😄\"\x18\x01\x12=\n" +
+	"\x14StringLenBytes/bad/0B\n" +
+	"val: \"foo\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.len_bytes\x12\x03val\"\xa2\x03\n" +
+	"\x10string.len_bytes\x12\x03val\"\xc3\x01\n" +
 	"\x0eStringMinBytes\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x04R\x03val:\xf4\x02\x82\xa6\x1d\xef\x02\x12p\n" +
-	"\x15StringMinBytes/good/0\x12U\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes\x12\x06\n" +
-	"\x04fizz\x18\x01\x12q\n" +
-	"\x15StringMinBytes/good/1\x12V\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes\x12\a\n" +
-	"\x05proto\x18\x01\x12\x87\x01\n" +
-	"\x14StringMinBytes/bad/0\x12T\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes\x12\x05\n" +
-	"\x03foo\"\x19\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x04R\x03val:\x95\x01\x82\xa6\x1d\x90\x01\x12&\n" +
+	"\x15StringMinBytes/good/0B\vval: \"fizz\"\x18\x01\x12'\n" +
+	"\x15StringMinBytes/good/1B\fval: \"proto\"\x18\x01\x12=\n" +
+	"\x14StringMinBytes/bad/0B\n" +
+	"val: \"foo\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.min_bytes\x12\x03val\"\xad\x03\n" +
+	"\x10string.min_bytes\x12\x03val\"\xce\x01\n" +
 	"\x0eStringMaxBytes\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\bR\x03val:\xff\x02\x82\xa6\x1d\xfa\x02\x12t\n" +
-	"\x15StringMaxBytes/good/0\x12Y\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes\x12\n" +
-	"\n" +
-	"\bvalidate\x18\x01\x12q\n" +
-	"\x15StringMaxBytes/good/1\x12V\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes\x12\a\n" +
-	"\x05proto\x18\x01\x12\x8e\x01\n" +
-	"\x14StringMaxBytes/bad/0\x12[\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes\x12\f\n" +
-	"\n" +
-	"validation\"\x19\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\bR\x03val:\xa0\x01\x82\xa6\x1d\x9b\x01\x12*\n" +
+	"\x15StringMaxBytes/good/0B\x0fval: \"validate\"\x18\x01\x12'\n" +
+	"\x15StringMaxBytes/good/1B\fval: \"proto\"\x18\x01\x12D\n" +
+	"\x14StringMaxBytes/bad/0B\x11val: \"validation\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.max_bytes\x12\x03val\"\xca\x05\n" +
+	"\x10string.max_bytes\x12\x03val\"\xc7\x02\n" +
 	"\x11StringMinMaxBytes\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\bR\x03val:\x97\x05\x82\xa6\x1d\x92\x05\x12v\n" +
-	"\x18StringMinMaxBytes/good/0\x12X\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes\x12\x06\n" +
-	"\x04quux\x18\x01\x12v\n" +
-	"\x18StringMinMaxBytes/good/1\x12X\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes\x12\x06\n" +
-	"\x04fizz\x18\x01\x12z\n" +
-	"\x18StringMinMaxBytes/good/2\x12\\\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes\x12\n" +
-	"\n" +
-	"\bvalidate\x18\x01\x12\x8c\x01\n" +
-	"\x17StringMinMaxBytes/bad/0\x12V\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes\x12\x04\n" +
-	"\x02pb\"\x19\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\bR\x03val:\x94\x02\x82\xa6\x1d\x8f\x02\x12)\n" +
+	"\x18StringMinMaxBytes/good/0B\vval: \"quux\"\x18\x01\x12)\n" +
+	"\x18StringMinMaxBytes/good/1B\vval: \"fizz\"\x18\x01\x12-\n" +
+	"\x18StringMinMaxBytes/good/2B\x0fval: \"validate\"\x18\x01\x12?\n" +
+	"\x17StringMinMaxBytes/bad/0B\tval: \"pb\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.min_bytes\x12\x03val\x12\x94\x01\n" +
-	"\x17StringMinMaxBytes/bad/1\x12^\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes\x12\f\n" +
-	"\n" +
-	"validation\"\x19\n" +
+	"\x10string.min_bytes\x12\x03val\x12G\n" +
+	"\x17StringMinMaxBytes/bad/1B\x11val: \"validation\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.max_bytes\x12\x03val\"\xda\x02\n" +
+	"\x10string.max_bytes\x12\x03val\"\xb2\x01\n" +
 	"\x16StringEqualMinMaxBytes\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\x04R\x03val:\xa2\x02\x82\xa6\x1d\x9d\x02\x12\x80\x01\n" +
-	"\x1dStringEqualMinMaxBytes/good/0\x12]\n" +
-	"Stype.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes\x12\x06\n" +
-	"\x04fizz\x18\x01\x12\x97\x01\n" +
-	"\x1cStringEqualMinMaxBytes/bad/0\x12\\\n" +
-	"Stype.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes\x12\x05\n" +
-	"\x03foo\"\x19\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\x04R\x03val:{\x82\xa6\x1dw\x12.\n" +
+	"\x1dStringEqualMinMaxBytes/good/0B\vval: \"fizz\"\x18\x01\x12E\n" +
+	"\x1cStringEqualMinMaxBytes/bad/0B\n" +
+	"val: \"foo\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.min_bytes\x12\x03val\"\xbd\x02\n" +
+	"\x10string.min_bytes\x12\x03val\"\xa8\x01\n" +
 	"\rStringPattern\x12(\n" +
-	"\x03val\x18\x01 \x01(\tB\x16\xbaH\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val:\x81\x02\x82\xa6\x1d\xfc\x01\x12p\n" +
-	"\x14StringPattern/good/0\x12V\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern\x12\b\n" +
-	"\x06Foo123\x18\x01\x12\x87\x01\n" +
-	"\x13StringPattern/bad/0\x12W\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern\x12\t\n" +
-	"\a!#@$#$%\"\x17\n" +
+	"\x03val\x18\x01 \x01(\tB\x16\xbaH\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val:m\x82\xa6\x1di\x12'\n" +
+	"\x14StringPattern/good/0B\rval: \"Foo123\"\x18\x01\x12>\n" +
+	"\x13StringPattern/bad/0B\x0eval: \"!#@$#$%\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.pattern\x12\x03val\"\xd8\x02\n" +
+	"\x0estring.pattern\x12\x03val\"\x87\x02\n" +
 	"\x14StringPatternEscapes\x12!\n" +
 	"\x03val\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
-	"2\b\\* \\\\ \\wR\x03val:\x9c\x02\x82\xa6\x1d\x97\x02\x12}\n" +
+	"2\b\\* \\\\ \\wR\x03val:\xcb\x01\x82\xa6\x1d\xc6\x01\x12}\n" +
 	"\x1bStringPatternEscapes/good/0\x12\\\n" +
 	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringPatternEscapes\x12\a\n" +
-	"\x05* \\ x\x18\x01\x12\x95\x01\n" +
-	"\x1aStringPatternEscapes/bad/0\x12^\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringPatternEscapes\x12\t\n" +
-	"\ainvalid\"\x17\n" +
+	"\x05* \\ x\x18\x01\x12E\n" +
+	"\x1aStringPatternEscapes/bad/0B\x0eval: \"invalid\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.pattern\x12\x03val\"\x95\x03\n" +
+	"\x0estring.pattern\x12\x03val\"\xbc\x01\n" +
 	"\fStringPrefix\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05:\x03fooR\x03val:\xe6\x02\x82\xa6\x1d\xe1\x02\x12k\n" +
-	"\x13StringPrefix/good/0\x12R\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix\x12\x05\n" +
-	"\x03foo\x18\x01\x12n\n" +
-	"\x13StringPrefix/good/1\x12U\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix\x12\b\n" +
-	"\x06foobar\x18\x01\x12\x81\x01\n" +
-	"\x12StringPrefix/bad/0\x12S\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix\x12\x06\n" +
-	"\x04fizz\"\x16\n" +
+	"\xbaH\ar\x05:\x03fooR\x03val:\x8d\x01\x82\xa6\x1d\x88\x01\x12#\n" +
+	"\x13StringPrefix/good/0B\n" +
+	"val: \"foo\"\x18\x01\x12&\n" +
+	"\x13StringPrefix/good/1B\rval: \"foobar\"\x18\x01\x129\n" +
+	"\x12StringPrefix/bad/0B\vval: \"fizz\"\"\x16\n" +
 	"\x14\n" +
-	"\rstring.prefix\x12\x03val\"\x94\x05\n" +
+	"\rstring.prefix\x12\x03val\"\xa1\x02\n" +
 	"\x0eStringContains\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05J\x03barR\x03val:\xe3\x04\x82\xa6\x1d\xde\x04\x12o\n" +
-	"\x15StringContains/good/0\x12T\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringContains\x12\x05\n" +
-	"\x03bar\x18\x01\x12r\n" +
-	"\x15StringContains/good/1\x12W\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringContains\x12\b\n" +
-	"\x06barfoo\x18\x01\x12r\n" +
-	"\x15StringContains/good/2\x12W\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringContains\x12\b\n" +
-	"\x06foobar\x18\x01\x12u\n" +
-	"\x15StringContains/good/3\x12Z\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringContains\x12\v\n" +
-	"\tfoobarbaz\x18\x01\x12\x8b\x01\n" +
-	"\x14StringContains/bad/0\x12Y\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringContains\x12\n" +
-	"\n" +
-	"\bfizzbuzz\"\x18\n" +
+	"\xbaH\ar\x05J\x03barR\x03val:\xf0\x01\x82\xa6\x1d\xeb\x01\x12%\n" +
+	"\x15StringContains/good/0B\n" +
+	"val: \"bar\"\x18\x01\x12(\n" +
+	"\x15StringContains/good/1B\rval: \"barfoo\"\x18\x01\x12(\n" +
+	"\x15StringContains/good/2B\rval: \"foobar\"\x18\x01\x12+\n" +
+	"\x15StringContains/good/3B\x10val: \"foobarbaz\"\x18\x01\x12A\n" +
+	"\x14StringContains/bad/0B\x0fval: \"fizzbuzz\"\"\x18\n" +
 	"\x16\n" +
-	"\x0fstring.contains\x12\x03val\"\xcf\x02\n" +
+	"\x0fstring.contains\x12\x03val\"\xb2\x01\n" +
 	"\x11StringNotContains\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xba\x01\x03barR\x03val:\x9a\x02\x82\xa6\x1d\x95\x02\x12z\n" +
-	"\x18StringNotContains/good/0\x12\\\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains\x12\n" +
-	"\n" +
-	"\bfizzbuzz\x18\x01\x12\x96\x01\n" +
-	"\x17StringNotContains/bad/0\x12]\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains\x12\v\n" +
-	"\tfoobarbaz\"\x1c\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xba\x01\x03barR\x03val:~\x82\xa6\x1dz\x12-\n" +
+	"\x18StringNotContains/good/0B\x0fval: \"fizzbuzz\"\x18\x01\x12I\n" +
+	"\x17StringNotContains/bad/0B\x10val: \"foobarbaz\"\"\x1c\n" +
 	"\x1a\n" +
-	"\x13string.not_contains\x12\x03val\"\x9d\x03\n" +
+	"\x13string.not_contains\x12\x03val\"\xc4\x01\n" +
 	"\fStringSuffix\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05B\x03bazR\x03val:\xee\x02\x82\xa6\x1d\xe9\x02\x12k\n" +
-	"\x13StringSuffix/good/0\x12R\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix\x12\x05\n" +
-	"\x03baz\x18\x01\x12q\n" +
-	"\x13StringSuffix/good/1\x12X\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix\x12\v\n" +
-	"\tfoobarbaz\x18\x01\x12\x86\x01\n" +
-	"\x12StringSuffix/bad/0\x12X\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix\x12\v\n" +
-	"\tbazbarfoo\"\x16\n" +
+	"\xbaH\ar\x05B\x03bazR\x03val:\x95\x01\x82\xa6\x1d\x90\x01\x12#\n" +
+	"\x13StringSuffix/good/0B\n" +
+	"val: \"baz\"\x18\x01\x12)\n" +
+	"\x13StringSuffix/good/1B\x10val: \"foobarbaz\"\x18\x01\x12>\n" +
+	"\x12StringSuffix/bad/0B\x10val: \"bazbarfoo\"\"\x16\n" +
 	"\x14\n" +
-	"\rstring.suffix\x12\x03val\"\xc9\x05\n" +
+	"\rstring.suffix\x12\x03val\"\x91\x03\n" +
 	"\x11StringEmailMaxLen\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x18 `\x01R\x03val:\x96\x05\x82\xa6\x1d\x91\x05\x12\x83\x01\n" +
-	"\x18StringEmailMaxLen/good/0\x12e\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen\x12\x13\n" +
-	"\x11alice@example.com\x18\x01\x12\x92\x01\n" +
-	"\x17StringEmailMaxLen/bad/0\x12`\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen\x12\x0e\n" +
-	"\fnot-an-email\"\x15\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x18 `\x01R\x03val:\xde\x02\x82\xa6\x1d\xd9\x02\x126\n" +
+	"\x18StringEmailMaxLen/good/0B\x18val: \"alice@example.com\"\x18\x01\x12E\n" +
+	"\x17StringEmailMaxLen/bad/0B\x13val: \"not-an-email\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\xbe\x01\n" +
-	"\x17StringEmailMaxLen/bad/1\x12u\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen\x12#\n" +
-	"!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n" +
+	"\fstring.email\x12\x03val\x12q\n" +
+	"\x17StringEmailMaxLen/bad/1B(val: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\",\n" +
 	"\x13\n" +
 	"\fstring.email\x12\x03val\n" +
 	"\x15\n" +
-	"\x0estring.max_len\x12\x03val\x12\xb2\x01\n" +
-	"\x17StringEmailMaxLen/bad/2\x12~\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen\x12,\n" +
-	"*flux@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com\"\x17\n" +
+	"\x0estring.max_len\x12\x03val\x12e\n" +
+	"\x17StringEmailMaxLen/bad/2B1val: \"flux@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com\"\"\x17\n" +
 	"\x15\n" +
 	"\x0estring.max_len\x12\x03valB\xee\x02\x8a\xa6\x1d\tannotated\n" +
 	",com.buf.validate.conformance.cases.annotatedB\fStringsProtoP\x01Z]github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated\xa2\x02\x05BVCCA\xaa\x02(Buf.Validate.Conformance.Cases.Annotated\xca\x02(Buf\\Validate\\Conformance\\Cases\\Annotated\xe2\x024Buf\\Validate\\Conformance\\Cases\\Annotated\\GPBMetadata\xea\x02,Buf::Validate::Conformance::Cases::Annotatedb\x06proto3"

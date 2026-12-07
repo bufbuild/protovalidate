@@ -326,43 +326,26 @@ var File_buf_validate_conformance_cases_annotated_special_proto protoreflect.Fil
 
 const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"\n" +
-	"6buf/validate/conformance/cases/annotated/special.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xd3\x11\n" +
+	"6buf/validate/conformance/cases/annotated/special.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xac\v\n" +
 	"\x14StringHttpHeaderName\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x01R\x03val:\x9e\x11\x82\xa6\x1d\x99\x11\x12\x83\x01\n" +
-	"\x1bStringHttpHeaderName/good/0\x12b\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\r\n" +
-	"\vclustername\x18\x01\x12\x82\x01\n" +
-	"\x1bStringHttpHeaderName/good/1\x12a\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\f\n" +
-	"\n" +
-	":authority\x18\x01\x12\x7f\n" +
-	"\x1bStringHttpHeaderName/good/2\x12^\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\t\n" +
-	"\aabc-123\x18\x01\x12~\n" +
-	"\x1bStringHttpHeaderName/good/3\x12]\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\b\n" +
-	"\x06!+#&.%\x18\x01\x12\x7f\n" +
-	"\x1bStringHttpHeaderName/good/4\x12^\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\t\n" +
-	"\aFOO.BAR\x18\x01\x12\xa9\x01\n" +
-	"\x1aStringHttpHeaderName/bad/0\x12W\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\x02\n" +
-	"\x00\"2\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x01R\x03val:\xf7\n" +
+	"\x82\xa6\x1d\xf2\n" +
+	"\x123\n" +
+	"\x1bStringHttpHeaderName/good/0B\x12val: \"clustername\"\x18\x01\x122\n" +
+	"\x1bStringHttpHeaderName/good/1B\x11val: \":authority\"\x18\x01\x12/\n" +
+	"\x1bStringHttpHeaderName/good/2B\x0eval: \"abc-123\"\x18\x01\x12.\n" +
+	"\x1bStringHttpHeaderName/good/3B\rval: \"!+#&.%\"\x18\x01\x12/\n" +
+	"\x1bStringHttpHeaderName/good/4B\x0eval: \"FOO.BAR\"\x18\x01\x12Y\n" +
+	"\x1aStringHttpHeaderName/bad/0B\aval: \"\"\"2\n" +
 	"0\n" +
-	")string.well_known_regex.header_name_empty\x12\x03val\x12\xa4\x01\n" +
-	"\x1aStringHttpHeaderName/bad/1\x12X\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\x03\n" +
-	"\x01:\",\n" +
+	")string.well_known_regex.header_name_empty\x12\x03val\x12T\n" +
+	"\x1aStringHttpHeaderName/bad/1B\bval: \":\"\",\n" +
 	"*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\x12\xa8\x01\n" +
-	"\x1aStringHttpHeaderName/bad/2\x12\\\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\a\n" +
-	"\x05:foo:\",\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12X\n" +
+	"\x1aStringHttpHeaderName/bad/2B\fval: \":foo:\"\",\n" +
 	"*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\x12\xaa\x01\n" +
-	"\x1aStringHttpHeaderName/bad/3\x12^\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\t\n" +
-	"\afoo bar\",\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12Z\n" +
+	"\x1aStringHttpHeaderName/bad/3B\x0eval: \"foo bar\"\",\n" +
 	"*\n" +
 	"#string.well_known_regex.header_name\x12\x03val\x12\xaa\x01\n" +
 	"\x1aStringHttpHeaderName/bad/4\x12^\n" +
@@ -385,29 +368,21 @@ const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\t\n" +
 	"\afoo\x00bar\",\n" +
 	"*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\x12\xaa\x01\n" +
-	"\x1aStringHttpHeaderName/bad/8\x12^\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName\x12\t\n" +
-	"\afoo/bar\",\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12Z\n" +
+	"\x1aStringHttpHeaderName/bad/8B\x0eval: \"foo/bar\"\",\n" +
 	"*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\"\x96\t\n" +
+	"#string.well_known_regex.header_name\x12\x03val\"\x94\a\n" +
 	"\x19StringHttpHeaderNameLoose\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val:\xd9\b\x82\xa6\x1d\xd4\b\x12\x89\x01\n" +
-	" StringHttpHeaderNameLoose/good/0\x12c\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
-	"\aFOO/BAR\x18\x01\x12\x89\x01\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val:\xd7\x06\x82\xa6\x1d\xd2\x06\x124\n" +
+	" StringHttpHeaderNameLoose/good/0B\x0eval: \"FOO/BAR\"\x18\x01\x12\x89\x01\n" +
 	" StringHttpHeaderNameLoose/good/1\x12c\n" +
 	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
-	"\aFOO\tBAR\x18\x01\x12\x89\x01\n" +
-	" StringHttpHeaderNameLoose/good/2\x12c\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
-	"\aFOO BAR\x18\x01\x12\x89\x01\n" +
+	"\aFOO\tBAR\x18\x01\x124\n" +
+	" StringHttpHeaderNameLoose/good/2B\x0eval: \"FOO BAR\"\x18\x01\x12\x89\x01\n" +
 	" StringHttpHeaderNameLoose/good/3\x12c\n" +
 	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\t\n" +
-	"\aFOO\aBAR\x18\x01\x12\xb3\x01\n" +
-	"\x1fStringHttpHeaderNameLoose/bad/0\x12\\\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose\x12\x02\n" +
-	"\x00\"2\n" +
+	"\aFOO\aBAR\x18\x01\x12^\n" +
+	"\x1fStringHttpHeaderNameLoose/bad/0B\aval: \"\"\"2\n" +
 	"0\n" +
 	")string.well_known_regex.header_name_empty\x12\x03val\x12\xb4\x01\n" +
 	"\x1fStringHttpHeaderNameLoose/bad/1\x12c\n" +
@@ -420,27 +395,17 @@ const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"\afoo\n" +
 	"bar\",\n" +
 	"*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\"\xa1\f\n" +
+	"#string.well_known_regex.header_name\x12\x03val\"\x88\t\n" +
 	"\x15StringHttpHeaderValue\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val:\xeb\v\x82\xa6\x1d\xe6\v\x12z\n" +
-	"\x1cStringHttpHeaderValue/good/0\x12X\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\x02\n" +
-	"\x00\x18\x01\x12\x85\x01\n" +
-	"\x1cStringHttpHeaderValue/good/1\x12c\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\r\n" +
-	"\vfoo.bar.baz\x18\x01\x12\x89\x01\n" +
-	"\x1cStringHttpHeaderValue/good/2\x12g\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\x11\n" +
-	"\x0f/TEST/SOME/PATH\x18\x01\x12\x86\x01\n" +
-	"\x1cStringHttpHeaderValue/good/3\x12d\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\x0e\n" +
-	"\fcluster name\x18\x01\x12\x86\x01\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val:\xd2\b\x82\xa6\x1d\xcd\b\x12)\n" +
+	"\x1cStringHttpHeaderValue/good/0B\aval: \"\"\x18\x01\x124\n" +
+	"\x1cStringHttpHeaderValue/good/1B\x12val: \"foo.bar.baz\"\x18\x01\x128\n" +
+	"\x1cStringHttpHeaderValue/good/2B\x16val: \"/TEST/SOME/PATH\"\x18\x01\x125\n" +
+	"\x1cStringHttpHeaderValue/good/3B\x13val: \"cluster name\"\x18\x01\x12\x86\x01\n" +
 	"\x1cStringHttpHeaderValue/good/4\x12d\n" +
 	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\x0e\n" +
-	"\fcluster\tname\x18\x01\x12\x81\x01\n" +
-	"\x1cStringHttpHeaderValue/good/5\x12_\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\t\n" +
-	"\a!#%&./+\x18\x01\x12\xad\x01\n" +
+	"\fcluster\tname\x18\x01\x120\n" +
+	"\x1cStringHttpHeaderValue/good/5B\x0eval: \"!#%&./+\"\x18\x01\x12\xad\x01\n" +
 	"\x1bStringHttpHeaderValue/bad/0\x12_\n" +
 	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue\x12\t\n" +
 	"\afoo\x00bar\"-\n" +
@@ -479,48 +444,26 @@ const file_buf_validate_conformance_cases_annotated_special_proto_rawDesc = "" +
 	"\afoo\n" +
 	"bar\"-\n" +
 	"+\n" +
-	"$string.well_known_regex.header_value\x12\x03val\"\xa6\x01\n" +
+	"$string.well_known_regex.header_value\x12\x03val\"]\n" +
 	"\rStringExample\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\x92\x02\x03fooR\x03val:v\x82\xa6\x1dr\x12p\n" +
-	"\x14StringExample/good/0\x12V\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringExample\x12\b\n" +
-	"\x06foobar\x18\x01\"\xdc\f\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\x92\x02\x03fooR\x03val:-\x82\xa6\x1d)\x12'\n" +
+	"\x14StringExample/good/0B\rval: \"foobar\"\x18\x01\"\xd5\x06\n" +
 	"\x19StringHostAndOptionalPort\x12\x86\x01\n" +
 	"\x03val\x18\x01 \x01(\tBt\xbaHq\xba\x01n\n" +
-	"\"string.host_and_port.optional_port\x12-value must be a host and (optional) port pair\x1a\x19this.isHostAndPort(false)R\x03val:\xb5\v\x82\xa6\x1d\xb0\v\x12\x8b\x01\n" +
-	" StringHostAndOptionalPort/good/0\x12e\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\v\n" +
-	"\tlocalhost\x18\x01\x12\x8d\x01\n" +
-	" StringHostAndOptionalPort/good/1\x12g\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\r\n" +
-	"\v192.168.0.1\x18\x01\x12\xac\x01\n" +
-	" StringHostAndOptionalPort/good/2\x12\x85\x01\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12+\n" +
-	")[838e:3861:529f:0e68:2c40:906a:d7b6:4006]\x18\x01\x12\x90\x01\n" +
-	" StringHostAndOptionalPort/good/3\x12j\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\x10\n" +
-	"\x0elocalhost:1234\x18\x01\x12\x91\x01\n" +
-	" StringHostAndOptionalPort/good/4\x12k\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\x11\n" +
-	"\x0f127.0.0.1:12345\x18\x01\x12\x8c\x01\n" +
-	" StringHostAndOptionalPort/good/5\x12f\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\f\n" +
-	"\n" +
-	"[::1]:8080\x18\x01\x12\xb3\x01\n" +
-	"\x1fStringHostAndOptionalPort/bad/0\x12c\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\t\n" +
-	"\aabc#123\"+\n" +
+	"\"string.host_and_port.optional_port\x12-value must be a host and (optional) port pair\x1a\x19this.isHostAndPort(false)R\x03val:\xae\x05\x82\xa6\x1d\xa9\x05\x126\n" +
+	" StringHostAndOptionalPort/good/0B\x10val: \"localhost\"\x18\x01\x128\n" +
+	" StringHostAndOptionalPort/good/1B\x12val: \"192.168.0.1\"\x18\x01\x12V\n" +
+	" StringHostAndOptionalPort/good/2B0val: \"[838e:3861:529f:0e68:2c40:906a:d7b6:4006]\"\x18\x01\x12;\n" +
+	" StringHostAndOptionalPort/good/3B\x15val: \"localhost:1234\"\x18\x01\x12<\n" +
+	" StringHostAndOptionalPort/good/4B\x16val: \"127.0.0.1:12345\"\x18\x01\x127\n" +
+	" StringHostAndOptionalPort/good/5B\x11val: \"[::1]:8080\"\x18\x01\x12^\n" +
+	"\x1fStringHostAndOptionalPort/bad/0B\x0eval: \"abc#123\"\"+\n" +
 	")\n" +
-	"\"string.host_and_port.optional_port\x12\x03val\x12\xbb\x01\n" +
-	"\x1fStringHostAndOptionalPort/bad/1\x12k\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\x11\n" +
-	"\x0f123.456.789.100\"+\n" +
+	"\"string.host_and_port.optional_port\x12\x03val\x12f\n" +
+	"\x1fStringHostAndOptionalPort/bad/1B\x16val: \"123.456.789.100\"\"+\n" +
 	")\n" +
-	"\"string.host_and_port.optional_port\x12\x03val\x12\xb6\x01\n" +
-	"\x1fStringHostAndOptionalPort/bad/2\x12f\n" +
-	"Vtype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort\x12\f\n" +
-	"\n" +
-	"[1::jk::3]\"+\n" +
+	"\"string.host_and_port.optional_port\x12\x03val\x12a\n" +
+	"\x1fStringHostAndOptionalPort/bad/2B\x11val: \"[1::jk::3]\"\"+\n" +
 	")\n" +
 	"\"string.host_and_port.optional_port\x12\x03valB\xee\x02\x8a\xa6\x1d\tannotated\n" +
 	",com.buf.validate.conformance.cases.annotatedB\fSpecialProtoP\x01Z]github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated\xa2\x02\x05BVCCA\xaa\x02(Buf.Validate.Conformance.Cases.Annotated\xca\x02(Buf\\Validate\\Conformance\\Cases\\Annotated\xe2\x024Buf\\Validate\\Conformance\\Cases\\Annotated\\GPBMetadata\xea\x02,Buf::Validate::Conformance::Cases::Annotatedb\x06proto3"

@@ -189,6 +189,44 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 			},
 		},
 		{
+			name: "violation the oracle produces twice but declared once reported as extra",
+			declared: []*conformancepb.ExpectedViolation{
+				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`), ForKey: proto.Bool(true)},
+			},
+			got: []oracle.Violation{
+				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.keys.string.min_len", ForKey: true},
+				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.values.string.min_len"},
+			},
+			wantSubs: []string{
+				`oracle fired rule_id="string.min_len" field_path="stock[\"\"]" but case did not declare it`,
+			},
+		},
+		{
+			name: "violation declared twice but produced once reported as missing",
+			declared: []*conformancepb.ExpectedViolation{
+				{RuleId: "string.email", FieldPath: proto.String("val")},
+				{RuleId: "string.email", FieldPath: proto.String("val")},
+			},
+			got: []oracle.Violation{
+				{RuleID: "string.email", FieldPath: "val"},
+			},
+			wantSubs: []string{
+				`declared violation rule_id="string.email" field_path="val" not produced by oracle`,
+			},
+		},
+		{
+			name: "map key and value failing the same rule match in any order",
+			declared: []*conformancepb.ExpectedViolation{
+				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`)},
+				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`), ForKey: proto.Bool(true)},
+			},
+			got: []oracle.Violation{
+				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.keys.string.min_len", ForKey: true},
+				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.values.string.min_len"},
+			},
+			wantSubs: nil,
+		},
+		{
 			name: "for_key that disagrees with the oracle reported",
 			declared: []*conformancepb.ExpectedViolation{
 				{RuleId: "int32.gte", FieldPath: proto.String(`stock["x"]`), ForKey: proto.Bool(true)},

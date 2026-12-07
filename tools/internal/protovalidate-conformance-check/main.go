@@ -94,18 +94,7 @@ func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case) []string {
 		if err != nil {
 			return []string{fmt.Sprintf("%s: oracle walk: %v", location, err)}
 		}
-		declared := expected.Violations.GetViolations()
-		if len(declared) == 0 {
-			// Empty-declaration mode: the loader takes the oracle output
-			// as-is, so the value only has to produce some violations.
-			if len(got) == 0 {
-				return []string{fmt.Sprintf(
-					"%s: no declared violations and oracle fired none (value is not actually bad)",
-					location)}
-			}
-			return nil
-		}
-		return diffBad(location, declared, got)
+		return diffBad(location, expected.Violations.GetViolations(), got)
 	case *conformancepb.Case_CompilationError:
 		return checkError(orcl, declaredCase, oracle.ErrCompilation)
 	case *conformancepb.Case_RuntimeError:
@@ -125,24 +114,19 @@ func keyFor(v oracle.Violation) violationKey {
 	return violationKey{RuleID: v.RuleID, FieldPath: v.FieldPath}
 }
 
-// diffBad compares the declared violation set for one case to what the
-// oracle produced. Reports unknown rule_ids (typos), missing and extra
-// violations, and explicit message, rule_path, or for_key values that
-// disagree with the oracle.
+// diffBad compares the declared violations for one case with the oracle's,
+// as lists whose order does not matter. Reports unknown rule_ids (typos),
+// missing and extra violations, and explicit message, rule_path, or for_key
+// values that disagree with the oracle.
 func diffBad(location string, declared []*conformancepb.ExpectedViolation, got []oracle.Violation) []string {
-	gotByKey := make(map[violationKey]oracle.Violation, len(got))
-	for _, v := range got {
-		gotByKey[keyFor(v)] = v
-	}
-	declaredSet := make(map[violationKey]bool, len(declared))
-	problems := make([]string, 0, len(declared)+len(got))
-	for _, violation := range declared {
+	matches, unmatched := annotated.MatchViolations(declared, got)
+	problems := make([]string, 0, len(declared)+len(unmatched))
+	for index, violation := range declared {
 		key := violationKey{RuleID: violation.GetRuleId(), FieldPath: violation.GetFieldPath()}
-		declaredSet[key] = true
-		discovered, found := gotByKey[key]
-		if !found {
+		discovered := matches[index]
+		if discovered == nil {
 			problems = append(problems, fmt.Sprintf(
-				"%s: declared violation %s not produced by oracle (typo, wrong field_path, or value doesn't actually trip this rule)",
+				"%s: declared violation %s not produced by oracle (typo, wrong field_path, declared more times than produced, or value doesn't actually trip this rule)",
 				location, formatKey(key)))
 			continue
 		}
@@ -159,13 +143,10 @@ func diffBad(location string, declared []*conformancepb.ExpectedViolation, got [
 				location, formatKey(key), violation.GetForKey(), discovered.ForKey))
 		}
 	}
-	for key := range gotByKey {
-		if declaredSet[key] {
-			continue
-		}
+	for _, extra := range unmatched {
 		problems = append(problems, fmt.Sprintf(
 			"%s: oracle fired %s but case did not declare it",
-			location, formatKey(key)))
+			location, formatKey(keyFor(extra))))
 	}
 	return problems
 }

@@ -38,34 +38,27 @@ message PersonNames {
     cases: [
       {
         name: "PersonNames/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {}
-        }
+        text: ''
         valid: true
       },
       {
         name: "PersonNames/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {
-            first_name: "Jon"
-            last_name: "Bodner"
-          }
-        }
+        text: 'first_name: "Jon" last_name: "Bodner"'
         valid: true
       },
       {
         name: "PersonNames/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {last_name: "Smith"}
-        }
+        text: 'last_name: "Smith"'
         valid: true
       },
       {
         name: "PersonNames/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.PersonNames]: {first_name: "Jon"}
+        text: 'first_name: "Jon"'
+        violations: {
+          violations: [
+            {rule_id: "first_name_requires_last_name"}
+          ]
         }
-        violations: {}
       }
     ]
   };

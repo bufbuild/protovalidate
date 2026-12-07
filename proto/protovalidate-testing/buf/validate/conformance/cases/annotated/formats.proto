@@ -40,16 +40,12 @@ message StringEmail {
     cases: [
       {
         name: "StringEmail/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: "foo@bar.com"}
-        }
+        text: 'val: "foo@bar.com"'
         valid: true
       },
       {
         name: "StringEmail/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -61,9 +57,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -75,9 +69,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: "foo@x0123456789012345678901234567890123456789012345678901234567890123456789.com"}
-        }
+        text: 'val: "foo@x0123456789012345678901234567890123456789012345678901234567890123456789.com"'
         violations: {
           violations: [
             {
@@ -89,9 +81,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: "foo@-bar.com"}
-        }
+        text: 'val: "foo@-bar.com"'
         violations: {
           violations: [
             {
@@ -103,9 +93,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: "foo@."}
-        }
+        text: 'val: "foo@."'
         violations: {
           violations: [
             {
@@ -117,9 +105,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: " foo@example.com "}
-        }
+        text: 'val: " foo@example.com "'
         violations: {
           violations: [
             {
@@ -131,9 +117,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/6"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: "foo@example.com "}
-        }
+        text: 'val: "foo@example.com "'
         violations: {
           violations: [
             {
@@ -145,9 +129,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/7"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: " foo@example.com"}
-        }
+        text: 'val: " foo@example.com"'
         violations: {
           violations: [
             {
@@ -159,9 +141,7 @@ message StringEmail {
       },
       {
         name: "StringEmail/bad/8"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail]: {val: "<foo@example.com>"}
-        }
+        text: 'val: "<foo@example.com>"'
         violations: {
           violations: [
             {
@@ -184,16 +164,12 @@ message StringNotEmail {
     cases: [
       {
         name: "StringNotEmail/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotEmail]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotEmail/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotEmail]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -207,37 +183,27 @@ message StringHostname {
     cases: [
       {
         name: "StringHostname/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "example.com"}
-        }
+        text: 'val: "example.com"'
         valid: true
       },
       {
         name: "StringHostname/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "ASD.example.com"}
-        }
+        text: 'val: "ASD.example.com"'
         valid: true
       },
       {
         name: "StringHostname/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "foo-bar.com"}
-        }
+        text: 'val: "foo-bar.com"'
         valid: true
       },
       {
         name: "StringHostname/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "foo.bar."}
-        }
+        text: 'val: "foo.bar."'
         valid: true
       },
       {
         name: "StringHostname/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -249,9 +215,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "@!#$%^&*&^%$#"}
-        }
+        text: 'val: "@!#$%^&*&^%$#"'
         violations: {
           violations: [
             {
@@ -263,9 +227,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "foo_bar.com"}
-        }
+        text: 'val: "foo_bar.com"'
         violations: {
           violations: [
             {
@@ -277,9 +239,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "x0123456789012345678901234567890123456789012345678901234567890123456789.com"}
-        }
+        text: 'val: "x0123456789012345678901234567890123456789012345678901234567890123456789.com"'
         violations: {
           violations: [
             {
@@ -291,9 +251,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "foo-bar-.com"}
-        }
+        text: 'val: "foo-bar-.com"'
         violations: {
           violations: [
             {
@@ -305,9 +263,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "-foo-bar.com"}
-        }
+        text: 'val: "-foo-bar.com"'
         violations: {
           violations: [
             {
@@ -319,9 +275,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/6"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "foo..bar.com"}
-        }
+        text: 'val: "foo..bar.com"'
         violations: {
           violations: [
             {
@@ -333,9 +287,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/7"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "你好.com"}
-        }
+        text: 'val: "你好.com"'
         violations: {
           violations: [
             {
@@ -347,9 +299,7 @@ message StringHostname {
       },
       {
         name: "StringHostname/bad/8"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname]: {val: "."}
-        }
+        text: 'val: "."'
         violations: {
           violations: [
             {
@@ -370,16 +320,12 @@ message StringNotHostname {
     cases: [
       {
         name: "StringNotHostname/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotHostname]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotHostname/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotHostname]: {val: "@!#$%^&*&^%$#"}
-        }
+        text: 'val: "@!#$%^&*&^%$#"'
         valid: true
       }
     ]
@@ -393,30 +339,22 @@ message StringAddress {
     cases: [
       {
         name: "StringAddress/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress]: {val: "foo.bar.com"}
-        }
+        text: 'val: "foo.bar.com"'
         valid: true
       },
       {
         name: "StringAddress/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress]: {val: "129.168.0.1"}
-        }
+        text: 'val: "129.168.0.1"'
         valid: true
       },
       {
         name: "StringAddress/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress]: {val: "3e::99"}
-        }
+        text: 'val: "3e::99"'
         valid: true
       },
       {
         name: "StringAddress/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -428,9 +366,7 @@ message StringAddress {
       },
       {
         name: "StringAddress/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress]: {val: "-foo.bar"}
-        }
+        text: 'val: "-foo.bar"'
         violations: {
           violations: [
             {
@@ -442,9 +378,7 @@ message StringAddress {
       },
       {
         name: "StringAddress/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress]: {val: "ff::fff::0b"}
-        }
+        text: 'val: "ff::fff::0b"'
         violations: {
           violations: [
             {
@@ -465,16 +399,12 @@ message StringNotAddress {
     cases: [
       {
         name: "StringNotAddress/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotAddress]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotAddress/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotAddress]: {val: "-foo.bar"}
-        }
+        text: 'val: "-foo.bar"'
         valid: true
       }
     ]
@@ -488,23 +418,17 @@ message StringIP {
     cases: [
       {
         name: "StringIP/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIP]: {val: "192.168.0.1"}
-        }
+        text: 'val: "192.168.0.1"'
         valid: true
       },
       {
         name: "StringIP/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIP]: {val: "3e::99"}
-        }
+        text: 'val: "3e::99"'
         valid: true
       },
       {
         name: "StringIP/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIP]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -516,9 +440,7 @@ message StringIP {
       },
       {
         name: "StringIP/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIP]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -539,16 +461,12 @@ message StringNotIP {
     cases: [
       {
         name: "StringNotIP/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIP]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIP/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIP]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -562,16 +480,12 @@ message StringIPv4 {
     cases: [
       {
         name: "StringIPv4/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4]: {val: "192.168.0.1"}
-        }
+        text: 'val: "192.168.0.1"'
         valid: true
       },
       {
         name: "StringIPv4/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -583,9 +497,7 @@ message StringIPv4 {
       },
       {
         name: "StringIPv4/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -597,9 +509,7 @@ message StringIPv4 {
       },
       {
         name: "StringIPv4/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4]: {val: "256.0.0.0"}
-        }
+        text: 'val: "256.0.0.0"'
         violations: {
           violations: [
             {
@@ -611,9 +521,7 @@ message StringIPv4 {
       },
       {
         name: "StringIPv4/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4]: {val: "3e::99"}
-        }
+        text: 'val: "3e::99"'
         violations: {
           violations: [
             {
@@ -634,16 +542,12 @@ message StringNotIPv4 {
     cases: [
       {
         name: "StringNotIPv4/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPv4/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -657,23 +561,17 @@ message StringIPv6 {
     cases: [
       {
         name: "StringIPv6/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6]: {val: "2001:0db8:85a3:0000:0000:8a2e:0370:7334"}
-        }
+        text: 'val: "2001:0db8:85a3:0000:0000:8a2e:0370:7334"'
         valid: true
       },
       {
         name: "StringIPv6/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6]: {val: "2001:0db8:85a3::8a2e:0370:7334"}
-        }
+        text: 'val: "2001:0db8:85a3::8a2e:0370:7334"'
         valid: true
       },
       {
         name: "StringIPv6/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -685,9 +583,7 @@ message StringIPv6 {
       },
       {
         name: "StringIPv6/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -699,9 +595,7 @@ message StringIPv6 {
       },
       {
         name: "StringIPv6/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6]: {val: "ff::fff::0b"}
-        }
+        text: 'val: "ff::fff::0b"'
         violations: {
           violations: [
             {
@@ -713,9 +607,7 @@ message StringIPv6 {
       },
       {
         name: "StringIPv6/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6]: {val: "192.168.0.1"}
-        }
+        text: 'val: "192.168.0.1"'
         violations: {
           violations: [
             {
@@ -736,16 +628,12 @@ message StringNotIPv6 {
     cases: [
       {
         name: "StringNotIPv6/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPv6/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -759,23 +647,17 @@ message StringIPWithPrefixLen {
     cases: [
       {
         name: "StringIPWithPrefixLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen]: {val: "192.168.0.1/24"}
-        }
+        text: 'val: "192.168.0.1/24"'
         valid: true
       },
       {
         name: "StringIPWithPrefixLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen]: {val: "2001:db8:1::1/64"}
-        }
+        text: 'val: "2001:db8:1::1/64"'
         valid: true
       },
       {
         name: "StringIPWithPrefixLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -787,9 +669,7 @@ message StringIPWithPrefixLen {
       },
       {
         name: "StringIPWithPrefixLen/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -810,16 +690,12 @@ message StringNotIPWithPrefixLen {
     cases: [
       {
         name: "StringNotIPWithPrefixLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPWithPrefixLen]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPWithPrefixLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPWithPrefixLen]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -833,16 +709,12 @@ message StringIPv4WithPrefixLen {
     cases: [
       {
         name: "StringIPv4WithPrefixLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen]: {val: "192.168.0.1/24"}
-        }
+        text: 'val: "192.168.0.1/24"'
         valid: true
       },
       {
         name: "StringIPv4WithPrefixLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -854,9 +726,7 @@ message StringIPv4WithPrefixLen {
       },
       {
         name: "StringIPv4WithPrefixLen/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -868,9 +738,7 @@ message StringIPv4WithPrefixLen {
       },
       {
         name: "StringIPv4WithPrefixLen/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen]: {val: "2001:db8:1::1/64"}
-        }
+        text: 'val: "2001:db8:1::1/64"'
         violations: {
           violations: [
             {
@@ -891,16 +759,12 @@ message StringNotIPv4WithPrefixLen {
     cases: [
       {
         name: "StringNotIPv4WithPrefixLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4WithPrefixLen]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPv4WithPrefixLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4WithPrefixLen]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -914,16 +778,12 @@ message StringIPv6WithPrefixLen {
     cases: [
       {
         name: "StringIPv6WithPrefixLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen]: {val: "2001:db8:1::1/64"}
-        }
+        text: 'val: "2001:db8:1::1/64"'
         valid: true
       },
       {
         name: "StringIPv6WithPrefixLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -935,9 +795,7 @@ message StringIPv6WithPrefixLen {
       },
       {
         name: "StringIPv6WithPrefixLen/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -949,9 +807,7 @@ message StringIPv6WithPrefixLen {
       },
       {
         name: "StringIPv6WithPrefixLen/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen]: {val: "192.168.0.1/24"}
-        }
+        text: 'val: "192.168.0.1/24"'
         violations: {
           violations: [
             {
@@ -972,16 +828,12 @@ message StringNotIPv6WithPrefixLen {
     cases: [
       {
         name: "StringNotIPv6WithPrefixLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6WithPrefixLen]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPv6WithPrefixLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6WithPrefixLen]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -995,23 +847,17 @@ message StringIPPrefix {
     cases: [
       {
         name: "StringIPPrefix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix]: {val: "192.168.0.0/24"}
-        }
+        text: 'val: "192.168.0.0/24"'
         valid: true
       },
       {
         name: "StringIPPrefix/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix]: {val: "2001:db8:1::/48"}
-        }
+        text: 'val: "2001:db8:1::/48"'
         valid: true
       },
       {
         name: "StringIPPrefix/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -1023,9 +869,7 @@ message StringIPPrefix {
       },
       {
         name: "StringIPPrefix/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -1046,16 +890,12 @@ message StringNotIPPrefix {
     cases: [
       {
         name: "StringNotIPPrefix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPPrefix]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPPrefix/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPPrefix]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -1069,16 +909,12 @@ message StringIPv4Prefix {
     cases: [
       {
         name: "StringIPv4Prefix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix]: {val: "192.168.0.0/24"}
-        }
+        text: 'val: "192.168.0.0/24"'
         valid: true
       },
       {
         name: "StringIPv4Prefix/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -1090,9 +926,7 @@ message StringIPv4Prefix {
       },
       {
         name: "StringIPv4Prefix/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix]: {val: "192.168.0.1/24"}
-        }
+        text: 'val: "192.168.0.1/24"'
         violations: {
           violations: [
             {
@@ -1104,9 +938,7 @@ message StringIPv4Prefix {
       },
       {
         name: "StringIPv4Prefix/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -1118,9 +950,7 @@ message StringIPv4Prefix {
       },
       {
         name: "StringIPv4Prefix/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix]: {val: "2001:db8:1::/48"}
-        }
+        text: 'val: "2001:db8:1::/48"'
         violations: {
           violations: [
             {
@@ -1141,16 +971,12 @@ message StringNotIPv4Prefix {
     cases: [
       {
         name: "StringNotIPv4Prefix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4Prefix]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPv4Prefix/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4Prefix]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -1164,16 +990,12 @@ message StringIPv6Prefix {
     cases: [
       {
         name: "StringIPv6Prefix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix]: {val: "2001:db8:1::/48"}
-        }
+        text: 'val: "2001:db8:1::/48"'
         valid: true
       },
       {
         name: "StringIPv6Prefix/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -1185,9 +1007,7 @@ message StringIPv6Prefix {
       },
       {
         name: "StringIPv6Prefix/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix]: {val: "2001:db8:1::1/48"}
-        }
+        text: 'val: "2001:db8:1::1/48"'
         violations: {
           violations: [
             {
@@ -1199,9 +1019,7 @@ message StringIPv6Prefix {
       },
       {
         name: "StringIPv6Prefix/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -1213,9 +1031,7 @@ message StringIPv6Prefix {
       },
       {
         name: "StringIPv6Prefix/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix]: {val: "192.168.0.0/24"}
-        }
+        text: 'val: "192.168.0.0/24"'
         violations: {
           violations: [
             {
@@ -1236,16 +1052,12 @@ message StringNotIPv6Prefix {
     cases: [
       {
         name: "StringNotIPv6Prefix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6Prefix]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotIPv6Prefix/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6Prefix]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -1259,23 +1071,17 @@ message StringURI {
     cases: [
       {
         name: "StringURI/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: "https://example.com/foo/bar?baz=quux"}
-        }
+        text: 'val: "https://example.com/foo/bar?baz=quux"'
         valid: true
       },
       {
         name: "StringURI/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: "urn:isbn:0451450523"}
-        }
+        text: 'val: "urn:isbn:0451450523"'
         valid: true
       },
       {
         name: "StringURI/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -1287,9 +1093,7 @@ message StringURI {
       },
       {
         name: "StringURI/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: "urn:isbn:0451450523?baz=%x"}
-        }
+        text: 'val: "urn:isbn:0451450523?baz=%x"'
         violations: {
           violations: [
             {
@@ -1301,9 +1105,7 @@ message StringURI {
       },
       {
         name: "StringURI/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: ":isbn:0451450523"}
-        }
+        text: 'val: ":isbn:0451450523"'
         violations: {
           violations: [
             {
@@ -1315,9 +1117,7 @@ message StringURI {
       },
       {
         name: "StringURI/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: "!@#$%^&*"}
-        }
+        text: 'val: "!@#$%^&*"'
         violations: {
           violations: [
             {
@@ -1329,9 +1129,7 @@ message StringURI {
       },
       {
         name: "StringURI/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: "/foo/bar?baz=quux"}
-        }
+        text: 'val: "/foo/bar?baz=quux"'
         violations: {
           violations: [
             {
@@ -1343,9 +1141,7 @@ message StringURI {
       },
       {
         name: "StringURI/bad/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: "https://example.com/foo/bar?baz=%x"}
-        }
+        text: 'val: "https://example.com/foo/bar?baz=%x"'
         violations: {
           violations: [
             {
@@ -1357,9 +1153,7 @@ message StringURI {
       },
       {
         name: "StringURI/bad/6"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURI]: {val: "/foo/bar?baz=%x"}
-        }
+        text: 'val: "/foo/bar?baz=%x"'
         violations: {
           violations: [
             {
@@ -1380,16 +1174,12 @@ message StringNotURI {
     cases: [
       {
         name: "StringNotURI/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURI]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotURI/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURI]: {val: "!@#$%^&*"}
-        }
+        text: 'val: "!@#$%^&*"'
         valid: true
       }
     ]
@@ -1403,23 +1193,17 @@ message StringURIRef {
     cases: [
       {
         name: "StringURIRef/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURIRef]: {val: "https://example.com/foo/bar?baz=quux"}
-        }
+        text: 'val: "https://example.com/foo/bar?baz=quux"'
         valid: true
       },
       {
         name: "StringURIRef/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURIRef]: {val: "/foo/bar?baz=quux"}
-        }
+        text: 'val: "/foo/bar?baz=quux"'
         valid: true
       },
       {
         name: "StringURIRef/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringURIRef]: {val: "!@#$%^&*"}
-        }
+        text: 'val: "!@#$%^&*"'
         violations: {
           violations: [
             {
@@ -1440,16 +1224,12 @@ message StringNotURIRef {
     cases: [
       {
         name: "StringNotURIRef/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURIRef]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotURIRef/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURIRef]: {val: "!@#$%^&*"}
-        }
+        text: 'val: "!@#$%^&*"'
         valid: true
       }
     ]
@@ -1463,86 +1243,62 @@ message StringUUID {
     cases: [
       {
         name: "StringUUID/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "00000000-0000-0000-0000-000000000000"}
-        }
+        text: 'val: "00000000-0000-0000-0000-000000000000"'
         valid: true
       },
       {
         name: "StringUUID/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "b45c0c80-8880-11e9-a5b1-000000000000"}
-        }
+        text: 'val: "b45c0c80-8880-11e9-a5b1-000000000000"'
         valid: true
       },
       {
         name: "StringUUID/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "B45C0C80-8880-11E9-A5B1-000000000000"}
-        }
+        text: 'val: "B45C0C80-8880-11E9-A5B1-000000000000"'
         valid: true
       },
       {
         name: "StringUUID/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "b45c0c80-8880-21e9-a5b1-000000000000"}
-        }
+        text: 'val: "b45c0c80-8880-21e9-a5b1-000000000000"'
         valid: true
       },
       {
         name: "StringUUID/good/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "B45C0C80-8880-21E9-A5B1-000000000000"}
-        }
+        text: 'val: "B45C0C80-8880-21E9-A5B1-000000000000"'
         valid: true
       },
       {
         name: "StringUUID/good/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "a3bb189e-8bf9-3888-9912-ace4e6543002"}
-        }
+        text: 'val: "a3bb189e-8bf9-3888-9912-ace4e6543002"'
         valid: true
       },
       {
         name: "StringUUID/good/6"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "A3BB189E-8BF9-3888-9912-ACE4E6543002"}
-        }
+        text: 'val: "A3BB189E-8BF9-3888-9912-ACE4E6543002"'
         valid: true
       },
       {
         name: "StringUUID/good/7"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "8b208305-00e8-4460-a440-5e0dcd83bb0a"}
-        }
+        text: 'val: "8b208305-00e8-4460-a440-5e0dcd83bb0a"'
         valid: true
       },
       {
         name: "StringUUID/good/8"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "8B208305-00E8-4460-A440-5E0DCD83BB0A"}
-        }
+        text: 'val: "8B208305-00E8-4460-A440-5E0DCD83BB0A"'
         valid: true
       },
       {
         name: "StringUUID/good/9"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "a6edc906-2f9f-5fb2-a373-efac406f0ef2"}
-        }
+        text: 'val: "a6edc906-2f9f-5fb2-a373-efac406f0ef2"'
         valid: true
       },
       {
         name: "StringUUID/good/10"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "A6EDC906-2F9F-5FB2-A373-EFAC406F0EF2"}
-        }
+        text: 'val: "A6EDC906-2F9F-5FB2-A373-EFAC406F0EF2"'
         valid: true
       },
       {
         name: "StringUUID/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -1554,9 +1310,7 @@ message StringUUID {
       },
       {
         name: "StringUUID/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -1568,9 +1322,7 @@ message StringUUID {
       },
       {
         name: "StringUUID/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "ffffffff-ffff-ffff-ffff-fffffffffffff"}
-        }
+        text: 'val: "ffffffff-ffff-ffff-ffff-fffffffffffff"'
         violations: {
           violations: [
             {
@@ -1582,9 +1334,7 @@ message StringUUID {
       },
       {
         name: "StringUUID/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "8B20830500E84460A4405E0DCD83BB0A"}
-        }
+        text: 'val: "8B20830500E84460A4405E0DCD83BB0A"'
         violations: {
           violations: [
             {
@@ -1596,9 +1346,7 @@ message StringUUID {
       },
       {
         name: "StringUUID/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID]: {val: "8b20830500e84460a4405e0dcd83bb0a"}
-        }
+        text: 'val: "8b20830500e84460a4405e0dcd83bb0a"'
         violations: {
           violations: [
             {
@@ -1619,16 +1367,12 @@ message StringNotUUID {
     cases: [
       {
         name: "StringNotUUID/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotUUID]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotUUID/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotUUID]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -1642,86 +1386,62 @@ message StringTUUID {
     cases: [
       {
         name: "StringTUUID/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "00000000000000000000000000000000"}
-        }
+        text: 'val: "00000000000000000000000000000000"'
         valid: true
       },
       {
         name: "StringTUUID/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "b45c0c80888011e9a5b1000000000000"}
-        }
+        text: 'val: "b45c0c80888011e9a5b1000000000000"'
         valid: true
       },
       {
         name: "StringTUUID/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "B45C0C80888011E9A5B1000000000000"}
-        }
+        text: 'val: "B45C0C80888011E9A5B1000000000000"'
         valid: true
       },
       {
         name: "StringTUUID/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "b45c0c80888021e9a5b1000000000000"}
-        }
+        text: 'val: "b45c0c80888021e9a5b1000000000000"'
         valid: true
       },
       {
         name: "StringTUUID/good/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "B45C0C80888021E9A5B1000000000000"}
-        }
+        text: 'val: "B45C0C80888021E9A5B1000000000000"'
         valid: true
       },
       {
         name: "StringTUUID/good/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "a3bb189e8bf938889912ace4e6543002"}
-        }
+        text: 'val: "a3bb189e8bf938889912ace4e6543002"'
         valid: true
       },
       {
         name: "StringTUUID/good/6"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "A3BB189E8BF938889912ACE4E6543002"}
-        }
+        text: 'val: "A3BB189E8BF938889912ACE4E6543002"'
         valid: true
       },
       {
         name: "StringTUUID/good/7"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "8b20830500e84460a4405e0dcd83bb0a"}
-        }
+        text: 'val: "8b20830500e84460a4405e0dcd83bb0a"'
         valid: true
       },
       {
         name: "StringTUUID/good/8"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "8B20830500E84460A4405E0DCD83BB0A"}
-        }
+        text: 'val: "8B20830500E84460A4405E0DCD83BB0A"'
         valid: true
       },
       {
         name: "StringTUUID/good/9"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "a6edc9062f9f5fb2a373efac406f0ef2"}
-        }
+        text: 'val: "a6edc9062f9f5fb2a373efac406f0ef2"'
         valid: true
       },
       {
         name: "StringTUUID/good/10"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "A6EDC9062F9F5FB2A373EFAC406F0EF2"}
-        }
+        text: 'val: "A6EDC9062F9F5FB2A373EFAC406F0EF2"'
         valid: true
       },
       {
         name: "StringTUUID/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -1733,9 +1453,7 @@ message StringTUUID {
       },
       {
         name: "StringTUUID/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -1747,9 +1465,7 @@ message StringTUUID {
       },
       {
         name: "StringTUUID/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "fffffffffffffffffffffffffffffffff"}
-        }
+        text: 'val: "fffffffffffffffffffffffffffffffff"'
         violations: {
           violations: [
             {
@@ -1761,9 +1477,7 @@ message StringTUUID {
       },
       {
         name: "StringTUUID/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "8B208305-00E8-4460-A440-5E0DCD83BB0A"}
-        }
+        text: 'val: "8B208305-00E8-4460-A440-5E0DCD83BB0A"'
         violations: {
           violations: [
             {
@@ -1775,9 +1489,7 @@ message StringTUUID {
       },
       {
         name: "StringTUUID/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID]: {val: "8b208305-00e8-4460-a440-5e0dcd83bb0a"}
-        }
+        text: 'val: "8b208305-00e8-4460-a440-5e0dcd83bb0a"'
         violations: {
           violations: [
             {
@@ -1798,16 +1510,12 @@ message StringNotTUUID {
     cases: [
       {
         name: "StringNotTUUID/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotTUUID]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotTUUID/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotTUUID]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -1821,44 +1529,32 @@ message StringULID {
     cases: [
       {
         name: "StringULID/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01arz3ndektsv4rrffq69g5fav"}
-        }
+        text: 'val: "01arz3ndektsv4rrffq69g5fav"'
         valid: true
       },
       {
         name: "StringULID/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ARZ3NDEKTSV4RRFFQ69G5FAV"}
-        }
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAV"'
         valid: true
       },
       {
         name: "StringULID/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ArZ3NdEkTsV4RrFfQ69G5FaV"}
-        }
+        text: 'val: "01ArZ3NdEkTsV4RrFfQ69G5FaV"'
         valid: true
       },
       {
         name: "StringULID/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "00000000000000000000000000"}
-        }
+        text: 'val: "00000000000000000000000000"'
         valid: true
       },
       {
         name: "StringULID/good/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "7ZZZZZZZZZZZZZZZZZZZZZZZZZ"}
-        }
+        text: 'val: "7ZZZZZZZZZZZZZZZZZZZZZZZZZ"'
         valid: true
       },
       {
         name: "StringULID/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -1870,9 +1566,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         violations: {
           violations: [
             {
@@ -1884,9 +1578,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ARZ3NDEKTSV4RRFFQ69G5FA"}
-        }
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FA"'
         violations: {
           violations: [
             {
@@ -1898,9 +1590,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ARZ3NDEKTSV4RRFFQ69G5FAVX"}
-        }
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAVX"'
         violations: {
           violations: [
             {
@@ -1912,9 +1602,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ARZ3NDEKTSV4RRFFQ69G5FAI"}
-        }
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAI"'
         violations: {
           violations: [
             {
@@ -1926,9 +1614,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ARZ3NDEKTSV4RRFFQ69G5FAL"}
-        }
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAL"'
         violations: {
           violations: [
             {
@@ -1940,9 +1626,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/6"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ARZ3NDEKTSV4RRFFQ69G5FAO"}
-        }
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAO"'
         violations: {
           violations: [
             {
@@ -1954,9 +1638,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/7"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "01ARZ3NDEKTSV4RRFFQ69G5FAU"}
-        }
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAU"'
         violations: {
           violations: [
             {
@@ -1968,9 +1650,7 @@ message StringULID {
       },
       {
         name: "StringULID/bad/8"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringULID]: {val: "80000000000000000000000000"}
-        }
+        text: 'val: "80000000000000000000000000"'
         violations: {
           violations: [
             {
@@ -1991,16 +1671,12 @@ message StringNotULID {
     cases: [
       {
         name: "StringNotULID/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotULID]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringNotULID/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotULID]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -2014,30 +1690,22 @@ message StringHostAndPort {
     cases: [
       {
         name: "StringHostAndPort/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "localhost:1234"}
-        }
+        text: 'val: "localhost:1234"'
         valid: true
       },
       {
         name: "StringHostAndPort/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "127.0.0.1:12345"}
-        }
+        text: 'val: "127.0.0.1:12345"'
         valid: true
       },
       {
         name: "StringHostAndPort/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "[::1]:8080"}
-        }
+        text: 'val: "[::1]:8080"'
         valid: true
       },
       {
         name: "StringHostAndPort/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -2049,9 +1717,7 @@ message StringHostAndPort {
       },
       {
         name: "StringHostAndPort/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "localhost"}
-        }
+        text: 'val: "localhost"'
         violations: {
           violations: [
             {
@@ -2063,9 +1729,7 @@ message StringHostAndPort {
       },
       {
         name: "StringHostAndPort/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: " localhost:8080 "}
-        }
+        text: 'val: " localhost:8080 "'
         violations: {
           violations: [
             {
@@ -2077,9 +1741,7 @@ message StringHostAndPort {
       },
       {
         name: "StringHostAndPort/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "abc#123:456"}
-        }
+        text: 'val: "abc#123:456"'
         violations: {
           violations: [
             {
@@ -2091,9 +1753,7 @@ message StringHostAndPort {
       },
       {
         name: "StringHostAndPort/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "123.456.789.100:8080"}
-        }
+        text: 'val: "123.456.789.100:8080"'
         violations: {
           violations: [
             {
@@ -2105,9 +1765,7 @@ message StringHostAndPort {
       },
       {
         name: "StringHostAndPort/bad/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "[1::jk::3]:8080"}
-        }
+        text: 'val: "[1::jk::3]:8080"'
         violations: {
           violations: [
             {
@@ -2119,9 +1777,7 @@ message StringHostAndPort {
       },
       {
         name: "StringHostAndPort/bad/6"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "::1:8080"}
-        }
+        text: 'val: "::1:8080"'
         violations: {
           violations: [
             {
@@ -2133,9 +1789,7 @@ message StringHostAndPort {
       },
       {
         name: "StringHostAndPort/bad/7"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort]: {val: "localhost:99999"}
-        }
+        text: 'val: "localhost:99999"'
         violations: {
           violations: [
             {
@@ -2156,37 +1810,27 @@ message StringProtobufFQN {
     cases: [
       {
         name: "StringProtobufFQN/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "buf.validate"}
-        }
+        text: 'val: "buf.validate"'
         valid: true
       },
       {
         name: "StringProtobufFQN/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "my_package.MyMessage"}
-        }
+        text: 'val: "my_package.MyMessage"'
         valid: true
       },
       {
         name: "StringProtobufFQN/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "_any_Crazy_CASE_with_01234_numbers"}
-        }
+        text: 'val: "_any_Crazy_CASE_with_01234_numbers"'
         valid: true
       },
       {
         name: "StringProtobufFQN/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "c3p0"}
-        }
+        text: 'val: "c3p0"'
         valid: true
       },
       {
         name: "StringProtobufFQN/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -2198,9 +1842,7 @@ message StringProtobufFQN {
       },
       {
         name: "StringProtobufFQN/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: ".x"}
-        }
+        text: 'val: ".x"'
         violations: {
           violations: [
             {
@@ -2212,9 +1854,7 @@ message StringProtobufFQN {
       },
       {
         name: "StringProtobufFQN/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "x."}
-        }
+        text: 'val: "x."'
         violations: {
           violations: [
             {
@@ -2226,9 +1866,7 @@ message StringProtobufFQN {
       },
       {
         name: "StringProtobufFQN/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "a..b"}
-        }
+        text: 'val: "a..b"'
         violations: {
           violations: [
             {
@@ -2240,9 +1878,7 @@ message StringProtobufFQN {
       },
       {
         name: "StringProtobufFQN/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "1a"}
-        }
+        text: 'val: "1a"'
         violations: {
           violations: [
             {
@@ -2254,9 +1890,7 @@ message StringProtobufFQN {
       },
       {
         name: "StringProtobufFQN/bad/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN]: {val: "a$"}
-        }
+        text: 'val: "a$"'
         violations: {
           violations: [
             {
@@ -2277,30 +1911,22 @@ message StringProtobufDotFQN {
     cases: [
       {
         name: "StringProtobufDotFQN/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: ".buf.validate"}
-        }
+        text: 'val: ".buf.validate"'
         valid: true
       },
       {
         name: "StringProtobufDotFQN/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: ".my_package.MyMessage"}
-        }
+        text: 'val: ".my_package.MyMessage"'
         valid: true
       },
       {
         name: "StringProtobufDotFQN/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: "._any_Crazy_CASE_with_01234_numbers"}
-        }
+        text: 'val: "._any_Crazy_CASE_with_01234_numbers"'
         valid: true
       },
       {
         name: "StringProtobufDotFQN/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -2312,9 +1938,7 @@ message StringProtobufDotFQN {
       },
       {
         name: "StringProtobufDotFQN/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: ".x."}
-        }
+        text: 'val: ".x."'
         violations: {
           violations: [
             {
@@ -2326,9 +1950,7 @@ message StringProtobufDotFQN {
       },
       {
         name: "StringProtobufDotFQN/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: ".a..b"}
-        }
+        text: 'val: ".a..b"'
         violations: {
           violations: [
             {
@@ -2340,9 +1962,7 @@ message StringProtobufDotFQN {
       },
       {
         name: "StringProtobufDotFQN/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: ".1a"}
-        }
+        text: 'val: ".1a"'
         violations: {
           violations: [
             {
@@ -2354,9 +1974,7 @@ message StringProtobufDotFQN {
       },
       {
         name: "StringProtobufDotFQN/bad/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN]: {val: ".a$"}
-        }
+        text: 'val: ".a$"'
         violations: {
           violations: [
             {

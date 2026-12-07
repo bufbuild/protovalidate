@@ -18,6 +18,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/bufbuild/protovalidate/tools/internal/annotated"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	casespb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
@@ -78,7 +79,8 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			violation, err := expectedToViolation(indexByKey(discovered), tc.expected)
+			matches, _ := annotated.MatchViolations([]*conformancepb.ExpectedViolation{tc.expected}, discovered)
+			violation, err := expectedToViolation(tc.expected, matches[0])
 			require.NoError(t, err)
 			if tc.wantRulePath == "" {
 				require.Nil(t, violation.GetRule())

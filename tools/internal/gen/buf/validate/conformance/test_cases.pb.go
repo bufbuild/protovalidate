@@ -106,8 +106,14 @@ type Case struct {
 	// files refer to cases by suite and name, so a name must not change once
 	// it is published.
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// The value to validate. It must be an instance of the host message.
-	Value *anypb.Any `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	// The value to validate, an instance of the host message. Exactly one must
+	// be set.
+	//
+	// Types that are valid to be assigned to Input:
+	//
+	//	*Case_Text
+	//	*Case_Value
+	Input isCase_Input `protobuf_oneof:"input"`
 	// The result an implementation must produce. Exactly one must be set.
 	//
 	// Types that are valid to be assigned to Expected:
@@ -165,9 +171,27 @@ func (x *Case) GetName() string {
 	return ""
 }
 
+func (x *Case) GetInput() isCase_Input {
+	if x != nil {
+		return x.Input
+	}
+	return nil
+}
+
+func (x *Case) GetText() string {
+	if x != nil {
+		if x, ok := x.Input.(*Case_Text); ok {
+			return x.Text
+		}
+	}
+	return ""
+}
+
 func (x *Case) GetValue() *anypb.Any {
 	if x != nil {
-		return x.Value
+		if x, ok := x.Input.(*Case_Value); ok {
+			return x.Value
+		}
 	}
 	return nil
 }
@@ -222,6 +246,26 @@ func (x *Case) GetRelativeToNow() bool {
 	return false
 }
 
+type isCase_Input interface {
+	isCase_Input()
+}
+
+type Case_Text struct {
+	// The value in text format, parsed as the host message, for example
+	// 'first_name: "Jon" last_name: "Bodner"'. The empty string is the empty
+	// message. Prefer it to value unless its escapes get hard to read.
+	Text string `protobuf:"bytes,8,opt,name=text,proto3,oneof"`
+}
+
+type Case_Value struct {
+	// The value packed in an Any, whose type must be the host message.
+	Value *anypb.Any `protobuf:"bytes,2,opt,name=value,proto3,oneof"`
+}
+
+func (*Case_Text) isCase_Input() {}
+
+func (*Case_Value) isCase_Input() {}
+
 type isCase_Expected interface {
 	isCase_Expected()
 }
@@ -260,8 +304,8 @@ func (*Case_RuntimeError) isCase_Expected() {}
 // An implementation that reports more or fewer violations fails the case.
 type ExpectedViolations struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The expected violations. When empty, the harness takes the violations
-	// derived by evaluating the host message's rules against the value.
+	// The expected violations. At least one is required, and each must set
+	// rule_id.
 	Violations    []*ExpectedViolation `protobuf:"bytes,1,rep,name=violations,proto3" json:"violations,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -441,17 +485,19 @@ const file_buf_validate_conformance_test_cases_proto_rawDesc = "" +
 	")buf/validate/conformance/test_cases.proto\x12\x18buf.validate.conformance\x1a\x19google/protobuf/any.proto\x1a google/protobuf/descriptor.proto\"W\n" +
 	"\tTestCases\x12\x14\n" +
 	"\x05suite\x18\x01 \x01(\tR\x05suite\x124\n" +
-	"\x05cases\x18\x02 \x03(\v2\x1e.buf.validate.conformance.CaseR\x05cases\"\xb8\x02\n" +
+	"\x05cases\x18\x02 \x03(\v2\x1e.buf.validate.conformance.CaseR\x05cases\"\xd9\x02\n" +
 	"\x04Case\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12*\n" +
-	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value\x12\x16\n" +
-	"\x05valid\x18\x03 \x01(\bH\x00R\x05valid\x12N\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x04text\x18\b \x01(\tH\x00R\x04text\x12,\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyH\x00R\x05value\x12\x16\n" +
+	"\x05valid\x18\x03 \x01(\bH\x01R\x05valid\x12N\n" +
 	"\n" +
-	"violations\x18\x04 \x01(\v2,.buf.validate.conformance.ExpectedViolationsH\x00R\n" +
+	"violations\x18\x04 \x01(\v2,.buf.validate.conformance.ExpectedViolationsH\x01R\n" +
 	"violations\x12-\n" +
-	"\x11compilation_error\x18\x05 \x01(\tH\x00R\x10compilationError\x12%\n" +
-	"\rruntime_error\x18\x06 \x01(\tH\x00R\fruntimeError\x12&\n" +
-	"\x0frelative_to_now\x18\a \x01(\bR\rrelativeToNowB\n" +
+	"\x11compilation_error\x18\x05 \x01(\tH\x01R\x10compilationError\x12%\n" +
+	"\rruntime_error\x18\x06 \x01(\tH\x01R\fruntimeError\x12&\n" +
+	"\x0frelative_to_now\x18\a \x01(\bR\rrelativeToNowB\a\n" +
+	"\x05inputB\n" +
 	"\n" +
 	"\bexpected\"a\n" +
 	"\x12ExpectedViolations\x12K\n" +
@@ -520,6 +566,8 @@ func file_buf_validate_conformance_test_cases_proto_init() {
 		return
 	}
 	file_buf_validate_conformance_test_cases_proto_msgTypes[1].OneofWrappers = []any{
+		(*Case_Text)(nil),
+		(*Case_Value)(nil),
 		(*Case_Valid)(nil),
 		(*Case_Violations)(nil),
 		(*Case_CompilationError)(nil),

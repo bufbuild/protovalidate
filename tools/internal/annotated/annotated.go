@@ -23,9 +23,11 @@ import (
 
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
+	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"
+	"google.golang.org/protobuf/types/dynamicpb"
 )
 
 // Case is one test case declared with the buf.validate.conformance.test_cases
@@ -39,7 +41,7 @@ type Case struct {
 	Suite string
 	// Spec is the case as declared.
 	Spec *conformancepb.Case
-	// Value is Spec.value unmarshaled as an instance of Host.
+	// Value is Spec's text or value as an instance of Host.
 	Value proto.Message
 }
 
@@ -159,23 +161,43 @@ func checkCase(host protoreflect.MessageDescriptor, spec *conformancepb.Case) (p
 			return nil, errors.New("valid must be true; use violations for a value that fails")
 		}
 	case *conformancepb.Case_Violations:
+		if len(expected.Violations.GetViolations()) == 0 {
+			return nil, errors.New("violations must list at least one violation; use valid for a value that passes")
+		}
 		for index, violation := range expected.Violations.GetViolations() {
 			if violation.GetRuleId() == "" {
 				return nil, fmt.Errorf("violations[%d]: rule_id must not be empty", index)
 			}
 		}
 	}
-	if spec.GetValue() == nil {
-		return nil, errors.New("value must be set")
+	switch input := spec.GetInput().(type) {
+	case *conformancepb.Case_Text:
+		value := newHostMessage(host)
+		if err := prototext.Unmarshal([]byte(input.Text), value); err != nil {
+			return nil, fmt.Errorf("parse text: %w", err)
+		}
+		return value, nil
+	case *conformancepb.Case_Value:
+		value, err := input.Value.UnmarshalNew()
+		if err != nil {
+			return nil, fmt.Errorf("unmarshal value: %w", err)
+		}
+		if got := value.ProtoReflect().Descriptor().FullName(); got != host.FullName() {
+			return nil, fmt.Errorf("value type %q does not match the host message", got)
+		}
+		return value, nil
+	default:
+		return nil, errors.New("one of text or value must be set")
 	}
-	value, err := spec.GetValue().UnmarshalNew()
-	if err != nil {
-		return nil, fmt.Errorf("unmarshal value: %w", err)
+}
+
+// newHostMessage returns an empty host message, of the generated type when
+// one is registered so that text values match values unmarshaled from an Any.
+func newHostMessage(host protoreflect.MessageDescriptor) proto.Message {
+	if messageType, err := protoregistry.GlobalTypes.FindMessageByName(host.FullName()); err == nil {
+		return messageType.New().Interface()
 	}
-	if got := value.ProtoReflect().Descriptor().FullName(); got != host.FullName() {
-		return nil, fmt.Errorf("value type %q does not match the host message", got)
-	}
-	return value, nil
+	return dynamicpb.NewMessage(host)
 }
 
 func location(host protoreflect.MessageDescriptor, index int, name string) string {

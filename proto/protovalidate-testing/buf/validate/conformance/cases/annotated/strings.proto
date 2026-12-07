@@ -29,9 +29,7 @@ message StringNone {
     cases: [
       {
         name: "StringNone/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNone]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -46,17 +44,20 @@ message StringConst {
     cases: [
       {
         name: "StringConst/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         valid: true
       },
       {
         name: "StringConst/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConst]: {val: "bar"}
+        text: 'val: "bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val"
+            }
+          ]
         }
-        violations: {}
       }
     ]
   };
@@ -70,16 +71,12 @@ message StringConstDeclared {
     cases: [
       {
         name: "StringConstDeclared/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         valid: true
       },
       {
         name: "StringConstDeclared/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringConstDeclared]: {val: "bar"}
-        }
+        text: 'val: "bar"'
         violations: {
           violations: [
             {
@@ -172,16 +169,12 @@ message StringIn {
     cases: [
       {
         name: "StringIn/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIn]: {val: "baz"}
-        }
+        text: 'val: "baz"'
         valid: true
       },
       {
         name: "StringIn/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringIn]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         violations: {
           violations: [
             {
@@ -208,16 +201,12 @@ message StringNotIn {
     cases: [
       {
         name: "StringNotIn/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn]: {val: "bar"}
-        }
+        text: 'val: "bar"'
         valid: true
       },
       {
         name: "StringNotIn/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIn]: {val: "fizz"}
-        }
+        text: 'val: "fizz"'
         violations: {
           violations: [
             {
@@ -241,30 +230,22 @@ message StringLen {
     cases: [
       {
         name: "StringLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         valid: true
       },
       {
         name: "StringLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "ʙǻɹ"}
-        }
+        text: 'val: "ʙǻɹ"'
         valid: true
       },
       {
         name: "StringLen/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "😅😄👾"}
-        }
+        text: 'val: "😅😄👾"'
         valid: true
       },
       {
         name: "StringLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "fizz"}
-        }
+        text: 'val: "fizz"'
         violations: {
           violations: [
             {
@@ -276,9 +257,7 @@ message StringLen {
       },
       {
         name: "StringLen/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLen]: {val: "👩🏽‍💻🧑🏾‍💻👨🏼‍💻"}
-        }
+        text: 'val: "👩🏽‍💻🧑🏾‍💻👨🏼‍💻"'
         violations: {
           violations: [
             {
@@ -300,23 +279,17 @@ message StringMinLen {
     cases: [
       {
         name: "StringMinLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         valid: true
       },
       {
         name: "StringMinLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       },
       {
         name: "StringMinLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinLen]: {val: "pb"}
-        }
+        text: 'val: "pb"'
         violations: {
           violations: [
             {
@@ -338,23 +311,17 @@ message StringMaxLen {
     cases: [
       {
         name: "StringMaxLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen]: {val: "proto"}
-        }
+        text: 'val: "proto"'
         valid: true
       },
       {
         name: "StringMaxLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen]: {val: "buf"}
-        }
+        text: 'val: "buf"'
         valid: true
       },
       {
         name: "StringMaxLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxLen]: {val: "validate"}
-        }
+        text: 'val: "validate"'
         violations: {
           violations: [
             {
@@ -380,30 +347,22 @@ message StringMinMaxLen {
     cases: [
       {
         name: "StringMinMaxLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "quux"}
-        }
+        text: 'val: "quux"'
         valid: true
       },
       {
         name: "StringMinMaxLen/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         valid: true
       },
       {
         name: "StringMinMaxLen/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "proto"}
-        }
+        text: 'val: "proto"'
         valid: true
       },
       {
         name: "StringMinMaxLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "pb"}
-        }
+        text: 'val: "pb"'
         violations: {
           violations: [
             {
@@ -415,9 +374,7 @@ message StringMinMaxLen {
       },
       {
         name: "StringMinMaxLen/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxLen]: {val: "validate"}
-        }
+        text: 'val: "validate"'
         violations: {
           violations: [
             {
@@ -443,16 +400,12 @@ message StringEqualMinMaxLen {
     cases: [
       {
         name: "StringEqualMinMaxLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen]: {val: "proto"}
-        }
+        text: 'val: "proto"'
         valid: true
       },
       {
         name: "StringEqualMinMaxLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxLen]: {val: "validate"}
-        }
+        text: 'val: "validate"'
         violations: {
           violations: [
             {
@@ -475,30 +428,22 @@ message StringLenBytes {
     cases: [
       {
         name: "StringLenBytes/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "fizz"}
-        }
+        text: 'val: "fizz"'
         valid: true
       },
       {
         name: "StringLenBytes/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "Ƥƥ"}
-        }
+        text: 'val: "Ƥƥ"'
         valid: true
       },
       {
         name: "StringLenBytes/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "😄"}
-        }
+        text: 'val: "😄"'
         valid: true
       },
       {
         name: "StringLenBytes/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringLenBytes]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         violations: {
           violations: [
             {
@@ -520,23 +465,17 @@ message StringMinBytes {
     cases: [
       {
         name: "StringMinBytes/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes]: {val: "fizz"}
-        }
+        text: 'val: "fizz"'
         valid: true
       },
       {
         name: "StringMinBytes/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes]: {val: "proto"}
-        }
+        text: 'val: "proto"'
         valid: true
       },
       {
         name: "StringMinBytes/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinBytes]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         violations: {
           violations: [
             {
@@ -558,23 +497,17 @@ message StringMaxBytes {
     cases: [
       {
         name: "StringMaxBytes/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes]: {val: "validate"}
-        }
+        text: 'val: "validate"'
         valid: true
       },
       {
         name: "StringMaxBytes/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes]: {val: "proto"}
-        }
+        text: 'val: "proto"'
         valid: true
       },
       {
         name: "StringMaxBytes/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMaxBytes]: {val: "validation"}
-        }
+        text: 'val: "validation"'
         violations: {
           violations: [
             {
@@ -599,30 +532,22 @@ message StringMinMaxBytes {
     cases: [
       {
         name: "StringMinMaxBytes/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "quux"}
-        }
+        text: 'val: "quux"'
         valid: true
       },
       {
         name: "StringMinMaxBytes/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "fizz"}
-        }
+        text: 'val: "fizz"'
         valid: true
       },
       {
         name: "StringMinMaxBytes/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "validate"}
-        }
+        text: 'val: "validate"'
         valid: true
       },
       {
         name: "StringMinMaxBytes/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "pb"}
-        }
+        text: 'val: "pb"'
         violations: {
           violations: [
             {
@@ -634,9 +559,7 @@ message StringMinMaxBytes {
       },
       {
         name: "StringMinMaxBytes/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringMinMaxBytes]: {val: "validation"}
-        }
+        text: 'val: "validation"'
         violations: {
           violations: [
             {
@@ -662,16 +585,12 @@ message StringEqualMinMaxBytes {
     cases: [
       {
         name: "StringEqualMinMaxBytes/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes]: {val: "fizz"}
-        }
+        text: 'val: "fizz"'
         valid: true
       },
       {
         name: "StringEqualMinMaxBytes/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEqualMinMaxBytes]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         violations: {
           violations: [
             {
@@ -693,16 +612,12 @@ message StringPattern {
     cases: [
       {
         name: "StringPattern/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern]: {val: "Foo123"}
-        }
+        text: 'val: "Foo123"'
         valid: true
       },
       {
         name: "StringPattern/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPattern]: {val: "!#@$#$%"}
-        }
+        text: 'val: "!#@$#$%"'
         violations: {
           violations: [
             {
@@ -731,9 +646,7 @@ message StringPatternEscapes {
       },
       {
         name: "StringPatternEscapes/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPatternEscapes]: {val: "invalid"}
-        }
+        text: 'val: "invalid"'
         violations: {
           violations: [
             {
@@ -755,23 +668,17 @@ message StringPrefix {
     cases: [
       {
         name: "StringPrefix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix]: {val: "foo"}
-        }
+        text: 'val: "foo"'
         valid: true
       },
       {
         name: "StringPrefix/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       },
       {
         name: "StringPrefix/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringPrefix]: {val: "fizz"}
-        }
+        text: 'val: "fizz"'
         violations: {
           violations: [
             {
@@ -793,37 +700,27 @@ message StringContains {
     cases: [
       {
         name: "StringContains/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "bar"}
-        }
+        text: 'val: "bar"'
         valid: true
       },
       {
         name: "StringContains/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "barfoo"}
-        }
+        text: 'val: "barfoo"'
         valid: true
       },
       {
         name: "StringContains/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       },
       {
         name: "StringContains/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "foobarbaz"}
-        }
+        text: 'val: "foobarbaz"'
         valid: true
       },
       {
         name: "StringContains/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringContains]: {val: "fizzbuzz"}
-        }
+        text: 'val: "fizzbuzz"'
         violations: {
           violations: [
             {
@@ -845,16 +742,12 @@ message StringNotContains {
     cases: [
       {
         name: "StringNotContains/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains]: {val: "fizzbuzz"}
-        }
+        text: 'val: "fizzbuzz"'
         valid: true
       },
       {
         name: "StringNotContains/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringNotContains]: {val: "foobarbaz"}
-        }
+        text: 'val: "foobarbaz"'
         violations: {
           violations: [
             {
@@ -876,23 +769,17 @@ message StringSuffix {
     cases: [
       {
         name: "StringSuffix/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix]: {val: "baz"}
-        }
+        text: 'val: "baz"'
         valid: true
       },
       {
         name: "StringSuffix/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix]: {val: "foobarbaz"}
-        }
+        text: 'val: "foobarbaz"'
         valid: true
       },
       {
         name: "StringSuffix/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringSuffix]: {val: "bazbarfoo"}
-        }
+        text: 'val: "bazbarfoo"'
         violations: {
           violations: [
             {
@@ -919,16 +806,12 @@ message StringEmailMaxLen {
     cases: [
       {
         name: "StringEmailMaxLen/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "alice@example.com"}
-        }
+        text: 'val: "alice@example.com"'
         valid: true
       },
       {
         name: "StringEmailMaxLen/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "not-an-email"}
-        }
+        text: 'val: "not-an-email"'
         violations: {
           violations: [
             {
@@ -940,9 +823,7 @@ message StringEmailMaxLen {
       },
       {
         name: "StringEmailMaxLen/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
-        }
+        text: 'val: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"'
         violations: {
           violations: [
             {
@@ -958,9 +839,7 @@ message StringEmailMaxLen {
       },
       {
         name: "StringEmailMaxLen/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringEmailMaxLen]: {val: "flux@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com"}
-        }
+        text: 'val: "flux@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com"'
         violations: {
           violations: [
             {

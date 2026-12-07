@@ -40,23 +40,12 @@ message InventoryStock {
     cases: [
       {
         name: "InventoryStock/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock]: {
-            stock: [
-              {
-                key: "apples"
-                value: 5
-              }
-            ]
-          }
-        }
+        text: 'stock: [{key: "apples" value: 5}]'
         valid: true
       },
       {
         name: "InventoryStock/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock]: {}
-        }
+        text: ''
         violations: {
           violations: [
             {
@@ -68,20 +57,7 @@ message InventoryStock {
       },
       {
         name: "InventoryStock/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.InventoryStock]: {
-            stock: [
-              {
-                key: ""
-                value: 5
-              },
-              {
-                key: "x"
-                value: -1
-              }
-            ]
-          }
-        }
+        text: 'stock: [{key: "" value: 5}, {key: "x" value: -1}]'
         violations: {
           violations: [
             {
@@ -109,26 +85,12 @@ message RepeatedItemEmail {
     cases: [
       {
         name: "RepeatedItemEmail/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail]: {
-            val: [
-              "alice@example.com",
-              "bob@example.com"
-            ]
-          }
-        }
+        text: 'val: ["alice@example.com", "bob@example.com"]'
         valid: true
       },
       {
         name: "RepeatedItemEmail/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.RepeatedItemEmail]: {
-            val: [
-              "alice@example.com",
-              "not-an-email"
-            ]
-          }
-        }
+        text: 'val: ["alice@example.com", "not-an-email"]'
         violations: {
           violations: [
             {

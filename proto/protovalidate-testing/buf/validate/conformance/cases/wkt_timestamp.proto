@@ -93,22 +93,14 @@ message TimestampWithin {
         name: "within/valid"
         relative_to_now: true
         // val is now.
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.TimestampWithin]: {
-            val: {}
-          }
-        }
+        text: 'val: {}'
         valid: true
       },
       {
         name: "within/invalid/above"
         relative_to_now: true
         // val is two hours from now.
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.TimestampWithin]: {
-            val: {seconds: 7200}
-          }
-        }
+        text: 'val: {seconds: 7200}'
         violations: {
           violations: [
             {
@@ -134,22 +126,14 @@ message TimestampLTNowWithin {
         name: "lt_now/within/valid"
         relative_to_now: true
         // val is 30 minutes ago.
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin]: {
-            val: {seconds: -1800}
-          }
-        }
+        text: 'val: {seconds: -1800}'
         valid: true
       },
       {
         name: "lt_now/within/invalid/lt"
         relative_to_now: true
         // val is 30 minutes from now.
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin]: {
-            val: {seconds: 1800}
-          }
-        }
+        text: 'val: {seconds: 1800}'
         violations: {
           violations: [
             {

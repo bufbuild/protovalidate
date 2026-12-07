@@ -36,44 +36,32 @@ message StringHttpHeaderName {
     cases: [
       {
         name: "StringHttpHeaderName/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "clustername"}
-        }
+        text: 'val: "clustername"'
         valid: true
       },
       {
         name: "StringHttpHeaderName/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ":authority"}
-        }
+        text: 'val: ":authority"'
         valid: true
       },
       {
         name: "StringHttpHeaderName/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "abc-123"}
-        }
+        text: 'val: "abc-123"'
         valid: true
       },
       {
         name: "StringHttpHeaderName/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "!+#&.%"}
-        }
+        text: 'val: "!+#&.%"'
         valid: true
       },
       {
         name: "StringHttpHeaderName/good/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "FOO.BAR"}
-        }
+        text: 'val: "FOO.BAR"'
         valid: true
       },
       {
         name: "StringHttpHeaderName/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -85,9 +73,7 @@ message StringHttpHeaderName {
       },
       {
         name: "StringHttpHeaderName/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ":"}
-        }
+        text: 'val: ":"'
         violations: {
           violations: [
             {
@@ -99,9 +85,7 @@ message StringHttpHeaderName {
       },
       {
         name: "StringHttpHeaderName/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: ":foo:"}
-        }
+        text: 'val: ":foo:"'
         violations: {
           violations: [
             {
@@ -113,9 +97,7 @@ message StringHttpHeaderName {
       },
       {
         name: "StringHttpHeaderName/bad/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo bar"}
-        }
+        text: 'val: "foo bar"'
         violations: {
           violations: [
             {
@@ -183,9 +165,7 @@ message StringHttpHeaderName {
       },
       {
         name: "StringHttpHeaderName/bad/8"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderName]: {val: "foo/bar"}
-        }
+        text: 'val: "foo/bar"'
         violations: {
           violations: [
             {
@@ -210,9 +190,7 @@ message StringHttpHeaderNameLoose {
     cases: [
       {
         name: "StringHttpHeaderNameLoose/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "FOO/BAR"}
-        }
+        text: 'val: "FOO/BAR"'
         valid: true
       },
       {
@@ -224,9 +202,7 @@ message StringHttpHeaderNameLoose {
       },
       {
         name: "StringHttpHeaderNameLoose/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: "FOO BAR"}
-        }
+        text: 'val: "FOO BAR"'
         valid: true
       },
       {
@@ -238,9 +214,7 @@ message StringHttpHeaderNameLoose {
       },
       {
         name: "StringHttpHeaderNameLoose/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderNameLoose]: {val: ""}
-        }
+        text: 'val: ""'
         violations: {
           violations: [
             {
@@ -292,30 +266,22 @@ message StringHttpHeaderValue {
     cases: [
       {
         name: "StringHttpHeaderValue/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: ""}
-        }
+        text: 'val: ""'
         valid: true
       },
       {
         name: "StringHttpHeaderValue/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "foo.bar.baz"}
-        }
+        text: 'val: "foo.bar.baz"'
         valid: true
       },
       {
         name: "StringHttpHeaderValue/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "/TEST/SOME/PATH"}
-        }
+        text: 'val: "/TEST/SOME/PATH"'
         valid: true
       },
       {
         name: "StringHttpHeaderValue/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "cluster name"}
-        }
+        text: 'val: "cluster name"'
         valid: true
       },
       {
@@ -327,9 +293,7 @@ message StringHttpHeaderValue {
       },
       {
         name: "StringHttpHeaderValue/good/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHttpHeaderValue]: {val: "!#%&./+"}
-        }
+        text: 'val: "!#%&./+"'
         valid: true
       },
       {
@@ -458,9 +422,7 @@ message StringExample {
     cases: [
       {
         name: "StringExample/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringExample]: {val: "foobar"}
-        }
+        text: 'val: "foobar"'
         valid: true
       }
     ]
@@ -482,51 +444,37 @@ message StringHostAndOptionalPort {
     cases: [
       {
         name: "StringHostAndOptionalPort/good/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "localhost"}
-        }
+        text: 'val: "localhost"'
         valid: true
       },
       {
         name: "StringHostAndOptionalPort/good/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "192.168.0.1"}
-        }
+        text: 'val: "192.168.0.1"'
         valid: true
       },
       {
         name: "StringHostAndOptionalPort/good/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "[838e:3861:529f:0e68:2c40:906a:d7b6:4006]"}
-        }
+        text: 'val: "[838e:3861:529f:0e68:2c40:906a:d7b6:4006]"'
         valid: true
       },
       {
         name: "StringHostAndOptionalPort/good/3"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "localhost:1234"}
-        }
+        text: 'val: "localhost:1234"'
         valid: true
       },
       {
         name: "StringHostAndOptionalPort/good/4"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "127.0.0.1:12345"}
-        }
+        text: 'val: "127.0.0.1:12345"'
         valid: true
       },
       {
         name: "StringHostAndOptionalPort/good/5"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "[::1]:8080"}
-        }
+        text: 'val: "[::1]:8080"'
         valid: true
       },
       {
         name: "StringHostAndOptionalPort/bad/0"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "abc#123"}
-        }
+        text: 'val: "abc#123"'
         violations: {
           violations: [
             {
@@ -538,9 +486,7 @@ message StringHostAndOptionalPort {
       },
       {
         name: "StringHostAndOptionalPort/bad/1"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "123.456.789.100"}
-        }
+        text: 'val: "123.456.789.100"'
         violations: {
           violations: [
             {
@@ -552,9 +498,7 @@ message StringHostAndOptionalPort {
       },
       {
         name: "StringHostAndOptionalPort/bad/2"
-        value: {
-          [type.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndOptionalPort]: {val: "[1::jk::3]"}
-        }
+        text: 'val: "[1::jk::3]"'
         violations: {
           violations: [
             {

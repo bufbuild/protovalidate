@@ -1683,863 +1683,473 @@ var File_buf_validate_conformance_cases_annotated_formats_proto protoreflect.Fil
 
 const file_buf_validate_conformance_cases_annotated_formats_proto_rawDesc = "" +
 	"\n" +
-	"6buf/validate/conformance/cases/annotated/formats.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xb6\v\n" +
+	"6buf/validate/conformance/cases/annotated/formats.proto\x12(buf.validate.conformance.cases.annotated\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xe8\x05\n" +
 	"\vStringEmail\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x01R\x03val:\x8b\v\x82\xa6\x1d\x86\v\x12q\n" +
-	"\x12StringEmail/good/0\x12Y\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\r\n" +
-	"\vfoo@bar.com\x18\x01\x12\x80\x01\n" +
-	"\x11StringEmail/bad/0\x12N\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\x02\n" +
-	"\x00\"\x1b\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x01R\x03val:\xbd\x05\x82\xa6\x1d\xb8\x05\x12*\n" +
+	"\x12StringEmail/good/0B\x12val: \"foo@bar.com\"\x18\x01\x129\n" +
+	"\x11StringEmail/bad/0B\aval: \"\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.email_empty\x12\x03val\x12\x80\x01\n" +
-	"\x11StringEmail/bad/1\x12T\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\b\n" +
-	"\x06foobar\"\x15\n" +
+	"\x12string.email_empty\x12\x03val\x129\n" +
+	"\x11StringEmail/bad/1B\rval: \"foobar\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\xca\x01\n" +
-	"\x11StringEmail/bad/2\x12\x9d\x01\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12Q\n" +
-	"Ofoo@x0123456789012345678901234567890123456789012345678901234567890123456789.com\"\x15\n" +
+	"\fstring.email\x12\x03val\x12\x82\x01\n" +
+	"\x11StringEmail/bad/2BVval: \"foo@x0123456789012345678901234567890123456789012345678901234567890123456789.com\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\x86\x01\n" +
-	"\x11StringEmail/bad/3\x12Z\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\x0e\n" +
-	"\ffoo@-bar.com\"\x15\n" +
+	"\fstring.email\x12\x03val\x12?\n" +
+	"\x11StringEmail/bad/3B\x13val: \"foo@-bar.com\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\x7f\n" +
-	"\x11StringEmail/bad/4\x12S\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\a\n" +
-	"\x05foo@.\"\x15\n" +
+	"\fstring.email\x12\x03val\x128\n" +
+	"\x11StringEmail/bad/4B\fval: \"foo@.\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\x8b\x01\n" +
-	"\x11StringEmail/bad/5\x12_\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\x13\n" +
-	"\x11 foo@example.com \"\x15\n" +
+	"\fstring.email\x12\x03val\x12D\n" +
+	"\x11StringEmail/bad/5B\x18val: \" foo@example.com \"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\x8a\x01\n" +
-	"\x11StringEmail/bad/6\x12^\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\x12\n" +
-	"\x10foo@example.com \"\x15\n" +
+	"\fstring.email\x12\x03val\x12C\n" +
+	"\x11StringEmail/bad/6B\x17val: \"foo@example.com \"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\x8a\x01\n" +
-	"\x11StringEmail/bad/7\x12^\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\x12\n" +
-	"\x10 foo@example.com\"\x15\n" +
+	"\fstring.email\x12\x03val\x12C\n" +
+	"\x11StringEmail/bad/7B\x17val: \" foo@example.com\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\x12\x8b\x01\n" +
-	"\x11StringEmail/bad/8\x12_\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringEmail\x12\x13\n" +
-	"\x11<foo@example.com>\"\x15\n" +
+	"\fstring.email\x12\x03val\x12D\n" +
+	"\x11StringEmail/bad/8B\x18val: \"<foo@example.com>\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.email\x12\x03val\"\x95\x02\n" +
+	"\fstring.email\x12\x03val\"\x7f\n" +
 	"\x0eStringNotEmail\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x00R\x03val:\xe7\x01\x82\xa6\x1d\xe2\x01\x12l\n" +
-	"\x15StringNotEmail/good/0\x12Q\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotEmail\x12\x02\n" +
-	"\x00\x18\x01\x12r\n" +
-	"\x15StringNotEmail/good/1\x12W\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotEmail\x12\b\n" +
-	"\x06foobar\x18\x01\"\xe7\x0e\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x00R\x03val:R\x82\xa6\x1dN\x12\"\n" +
+	"\x15StringNotEmail/good/0B\aval: \"\"\x18\x01\x12(\n" +
+	"\x15StringNotEmail/good/1B\rval: \"foobar\"\x18\x01\"\x9c\a\n" +
 	"\x0eStringHostname\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x01R\x03val:\xb9\x0e\x82\xa6\x1d\xb4\x0e\x12w\n" +
-	"\x15StringHostname/good/0\x12\\\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\r\n" +
-	"\vexample.com\x18\x01\x12{\n" +
-	"\x15StringHostname/good/1\x12`\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\x11\n" +
-	"\x0fASD.example.com\x18\x01\x12w\n" +
-	"\x15StringHostname/good/2\x12\\\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\r\n" +
-	"\vfoo-bar.com\x18\x01\x12t\n" +
-	"\x15StringHostname/good/3\x12Y\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\n" +
-	"\n" +
-	"\bfoo.bar.\x18\x01\x12\x89\x01\n" +
-	"\x14StringHostname/bad/0\x12Q\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\x02\n" +
-	"\x00\"\x1e\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x01R\x03val:\xee\x06\x82\xa6\x1d\xe9\x06\x12-\n" +
+	"\x15StringHostname/good/0B\x12val: \"example.com\"\x18\x01\x121\n" +
+	"\x15StringHostname/good/1B\x16val: \"ASD.example.com\"\x18\x01\x12-\n" +
+	"\x15StringHostname/good/2B\x12val: \"foo-bar.com\"\x18\x01\x12*\n" +
+	"\x15StringHostname/good/3B\x0fval: \"foo.bar.\"\x18\x01\x12?\n" +
+	"\x14StringHostname/bad/0B\aval: \"\"\"\x1e\n" +
 	"\x1c\n" +
-	"\x15string.hostname_empty\x12\x03val\x12\x90\x01\n" +
-	"\x14StringHostname/bad/1\x12^\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\x0f\n" +
-	"\r@!#$%^&*&^%$#\"\x18\n" +
+	"\x15string.hostname_empty\x12\x03val\x12F\n" +
+	"\x14StringHostname/bad/1B\x14val: \"@!#$%^&*&^%$#\"\"\x18\n" +
 	"\x16\n" +
-	"\x0fstring.hostname\x12\x03val\x12\x8e\x01\n" +
-	"\x14StringHostname/bad/2\x12\\\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\r\n" +
-	"\vfoo_bar.com\"\x18\n" +
-	"\x16\n" +
-	"\x0fstring.hostname\x12\x03val\x12\xcf\x01\n" +
-	"\x14StringHostname/bad/3\x12\x9c\x01\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12M\n" +
-	"Kx0123456789012345678901234567890123456789012345678901234567890123456789.com\"\x18\n" +
-	"\x16\n" +
-	"\x0fstring.hostname\x12\x03val\x12\x8f\x01\n" +
-	"\x14StringHostname/bad/4\x12]\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\x0e\n" +
-	"\ffoo-bar-.com\"\x18\n" +
-	"\x16\n" +
-	"\x0fstring.hostname\x12\x03val\x12\x8f\x01\n" +
-	"\x14StringHostname/bad/5\x12]\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\x0e\n" +
-	"\f-foo-bar.com\"\x18\n" +
-	"\x16\n" +
-	"\x0fstring.hostname\x12\x03val\x12\x8f\x01\n" +
-	"\x14StringHostname/bad/6\x12]\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\x0e\n" +
-	"\ffoo..bar.com\"\x18\n" +
-	"\x16\n" +
-	"\x0fstring.hostname\x12\x03val\x12\x8d\x01\n" +
-	"\x14StringHostname/bad/7\x12[\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\f\n" +
-	"\n" +
-	"你好.com\"\x18\n" +
+	"\x0fstring.hostname\x12\x03val\x12D\n" +
+	"\x14StringHostname/bad/2B\x12val: \"foo_bar.com\"\"\x18\n" +
 	"\x16\n" +
 	"\x0fstring.hostname\x12\x03val\x12\x84\x01\n" +
-	"\x14StringHostname/bad/8\x12R\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostname\x12\x03\n" +
-	"\x01.\"\x18\n" +
+	"\x14StringHostname/bad/3BRval: \"x0123456789012345678901234567890123456789012345678901234567890123456789.com\"\"\x18\n" +
 	"\x16\n" +
-	"\x0fstring.hostname\x12\x03val\"\xab\x02\n" +
+	"\x0fstring.hostname\x12\x03val\x12E\n" +
+	"\x14StringHostname/bad/4B\x13val: \"foo-bar-.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12E\n" +
+	"\x14StringHostname/bad/5B\x13val: \"-foo-bar.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12E\n" +
+	"\x14StringHostname/bad/6B\x13val: \"foo..bar.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12C\n" +
+	"\x14StringHostname/bad/7B\x11val: \"你好.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12:\n" +
+	"\x14StringHostname/bad/8B\bval: \".\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\"\x8f\x01\n" +
 	"\x11StringNotHostname\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x00R\x03val:\xfa\x01\x82\xa6\x1d\xf5\x01\x12r\n" +
-	"\x18StringNotHostname/good/0\x12T\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotHostname\x12\x02\n" +
-	"\x00\x18\x01\x12\x7f\n" +
-	"\x18StringNotHostname/good/1\x12a\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotHostname\x12\x0f\n" +
-	"\r@!#$%^&*&^%$#\x18\x01\"\xb5\x06\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x00R\x03val:_\x82\xa6\x1d[\x12%\n" +
+	"\x18StringNotHostname/good/0B\aval: \"\"\x18\x01\x122\n" +
+	"\x18StringNotHostname/good/1B\x14val: \"@!#$%^&*&^%$#\"\x18\x01\"\xfc\x02\n" +
 	"\rStringAddress\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x01R\x03val:\x87\x06\x82\xa6\x1d\x82\x06\x12u\n" +
-	"\x14StringAddress/good/0\x12[\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress\x12\r\n" +
-	"\vfoo.bar.com\x18\x01\x12u\n" +
-	"\x14StringAddress/good/1\x12[\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress\x12\r\n" +
-	"\v129.168.0.1\x18\x01\x12p\n" +
-	"\x14StringAddress/good/2\x12V\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress\x12\b\n" +
-	"\x063e::99\x18\x01\x12\x86\x01\n" +
-	"\x13StringAddress/bad/0\x12P\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress\x12\x02\n" +
-	"\x00\"\x1d\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x01R\x03val:\xce\x02\x82\xa6\x1d\xc9\x02\x12,\n" +
+	"\x14StringAddress/good/0B\x12val: \"foo.bar.com\"\x18\x01\x12,\n" +
+	"\x14StringAddress/good/1B\x12val: \"129.168.0.1\"\x18\x01\x12'\n" +
+	"\x14StringAddress/good/2B\rval: \"3e::99\"\x18\x01\x12=\n" +
+	"\x13StringAddress/bad/0B\aval: \"\"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.address_empty\x12\x03val\x12\x88\x01\n" +
-	"\x13StringAddress/bad/1\x12X\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress\x12\n" +
-	"\n" +
-	"\b-foo.bar\"\x17\n" +
+	"\x14string.address_empty\x12\x03val\x12?\n" +
+	"\x13StringAddress/bad/1B\x0fval: \"-foo.bar\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.address\x12\x03val\x12\x8b\x01\n" +
-	"\x13StringAddress/bad/2\x12[\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringAddress\x12\r\n" +
-	"\vff::fff::0b\"\x17\n" +
+	"\x0estring.address\x12\x03val\x12B\n" +
+	"\x13StringAddress/bad/2B\x12val: \"ff::fff::0b\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.address\x12\x03val\"\xa2\x02\n" +
+	"\x0estring.address\x12\x03val\"\x88\x01\n" +
 	"\x10StringNotAddress\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x00R\x03val:\xf1\x01\x82\xa6\x1d\xec\x01\x12p\n" +
-	"\x17StringNotAddress/good/0\x12S\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotAddress\x12\x02\n" +
-	"\x00\x18\x01\x12x\n" +
-	"\x17StringNotAddress/good/1\x12[\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotAddress\x12\n" +
-	"\n" +
-	"\b-foo.bar\x18\x01\"\xf4\x03\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x00R\x03val:X\x82\xa6\x1dT\x12$\n" +
+	"\x17StringNotAddress/good/0B\aval: \"\"\x18\x01\x12,\n" +
+	"\x17StringNotAddress/good/1B\x0fval: \"-foo.bar\"\x18\x01\"\xe4\x01\n" +
 	"\bStringIP\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x01R\x03val:\xcc\x03\x82\xa6\x1d\xc7\x03\x12k\n" +
-	"\x0fStringIP/good/0\x12V\n" +
-	"Etype.googleapis.com/buf.validate.conformance.cases.annotated.StringIP\x12\r\n" +
-	"\v192.168.0.1\x18\x01\x12f\n" +
-	"\x0fStringIP/good/1\x12Q\n" +
-	"Etype.googleapis.com/buf.validate.conformance.cases.annotated.StringIP\x12\b\n" +
-	"\x063e::99\x18\x01\x12w\n" +
-	"\x0eStringIP/bad/0\x12K\n" +
-	"Etype.googleapis.com/buf.validate.conformance.cases.annotated.StringIP\x12\x02\n" +
-	"\x00\"\x18\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x01R\x03val:\xbc\x01\x82\xa6\x1d\xb7\x01\x12'\n" +
+	"\x0fStringIP/good/0B\x12val: \"192.168.0.1\"\x18\x01\x12\"\n" +
+	"\x0fStringIP/good/1B\rval: \"3e::99\"\x18\x01\x123\n" +
+	"\x0eStringIP/bad/0B\aval: \"\"\"\x18\n" +
 	"\x16\n" +
-	"\x0fstring.ip_empty\x12\x03val\x12w\n" +
-	"\x0eStringIP/bad/1\x12Q\n" +
-	"Etype.googleapis.com/buf.validate.conformance.cases.annotated.StringIP\x12\b\n" +
-	"\x06foobar\"\x12\n" +
+	"\x0fstring.ip_empty\x12\x03val\x123\n" +
+	"\x0eStringIP/bad/1B\rval: \"foobar\"\"\x12\n" +
 	"\x10\n" +
-	"\tstring.ip\x12\x03val\"\x86\x02\n" +
+	"\tstring.ip\x12\x03val\"v\n" +
 	"\vStringNotIP\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x00R\x03val:\xdb\x01\x82\xa6\x1d\xd6\x01\x12f\n" +
-	"\x12StringNotIP/good/0\x12N\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIP\x12\x02\n" +
-	"\x00\x18\x01\x12l\n" +
-	"\x12StringNotIP/good/1\x12T\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIP\x12\b\n" +
-	"\x06foobar\x18\x01\"\xa0\x05\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x00R\x03val:L\x82\xa6\x1dH\x12\x1f\n" +
+	"\x12StringNotIP/good/0B\aval: \"\"\x18\x01\x12%\n" +
+	"\x12StringNotIP/good/1B\rval: \"foobar\"\x18\x01\"\xc1\x02\n" +
 	"\n" +
 	"StringIPv4\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x01R\x03val:\xf6\x04\x82\xa6\x1d\xf1\x04\x12o\n" +
-	"\x11StringIPv4/good/0\x12X\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4\x12\r\n" +
-	"\v192.168.0.1\x18\x01\x12}\n" +
-	"\x10StringIPv4/bad/0\x12M\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4\x12\x02\n" +
-	"\x00\"\x1a\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x01R\x03val:\x97\x02\x82\xa6\x1d\x92\x02\x12)\n" +
+	"\x11StringIPv4/good/0B\x12val: \"192.168.0.1\"\x18\x01\x127\n" +
+	"\x10StringIPv4/bad/0B\aval: \"\"\"\x1a\n" +
 	"\x18\n" +
-	"\x11string.ipv4_empty\x12\x03val\x12}\n" +
-	"\x10StringIPv4/bad/1\x12S\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4\x12\b\n" +
-	"\x06foobar\"\x14\n" +
+	"\x11string.ipv4_empty\x12\x03val\x127\n" +
+	"\x10StringIPv4/bad/1B\rval: \"foobar\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ipv4\x12\x03val\x12\x80\x01\n" +
-	"\x10StringIPv4/bad/2\x12V\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4\x12\v\n" +
-	"\t256.0.0.0\"\x14\n" +
+	"\vstring.ipv4\x12\x03val\x12:\n" +
+	"\x10StringIPv4/bad/2B\x10val: \"256.0.0.0\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ipv4\x12\x03val\x12}\n" +
-	"\x10StringIPv4/bad/3\x12S\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4\x12\b\n" +
-	"\x063e::99\"\x14\n" +
+	"\vstring.ipv4\x12\x03val\x127\n" +
+	"\x10StringIPv4/bad/3B\rval: \"3e::99\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ipv4\x12\x03val\"\x90\x02\n" +
+	"\vstring.ipv4\x12\x03val\"|\n" +
 	"\rStringNotIPv4\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x00R\x03val:\xe3\x01\x82\xa6\x1d\xde\x01\x12j\n" +
-	"\x14StringNotIPv4/good/0\x12P\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4\x12\x02\n" +
-	"\x00\x18\x01\x12p\n" +
-	"\x14StringNotIPv4/good/1\x12V\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4\x12\b\n" +
-	"\x06foobar\x18\x01\"\xcb\x06\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x00R\x03val:P\x82\xa6\x1dL\x12!\n" +
+	"\x14StringNotIPv4/good/0B\aval: \"\"\x18\x01\x12'\n" +
+	"\x14StringNotIPv4/good/1B\rval: \"foobar\"\x18\x01\"\xa3\x03\n" +
 	"\n" +
 	"StringIPv6\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x01R\x03val:\xa0\x06\x82\xa6\x1d\x9b\x06\x12\x8b\x01\n" +
-	"\x11StringIPv6/good/0\x12t\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6\x12)\n" +
-	"'2001:0db8:85a3:0000:0000:8a2e:0370:7334\x18\x01\x12\x82\x01\n" +
-	"\x11StringIPv6/good/1\x12k\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6\x12 \n" +
-	"\x1e2001:0db8:85a3::8a2e:0370:7334\x18\x01\x12}\n" +
-	"\x10StringIPv6/bad/0\x12M\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6\x12\x02\n" +
-	"\x00\"\x1a\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x01R\x03val:\xf8\x02\x82\xa6\x1d\xf3\x02\x12E\n" +
+	"\x11StringIPv6/good/0B.val: \"2001:0db8:85a3:0000:0000:8a2e:0370:7334\"\x18\x01\x12<\n" +
+	"\x11StringIPv6/good/1B%val: \"2001:0db8:85a3::8a2e:0370:7334\"\x18\x01\x127\n" +
+	"\x10StringIPv6/bad/0B\aval: \"\"\"\x1a\n" +
 	"\x18\n" +
-	"\x11string.ipv6_empty\x12\x03val\x12}\n" +
-	"\x10StringIPv6/bad/1\x12S\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6\x12\b\n" +
-	"\x06foobar\"\x14\n" +
+	"\x11string.ipv6_empty\x12\x03val\x127\n" +
+	"\x10StringIPv6/bad/1B\rval: \"foobar\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ipv6\x12\x03val\x12\x82\x01\n" +
-	"\x10StringIPv6/bad/2\x12X\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6\x12\r\n" +
-	"\vff::fff::0b\"\x14\n" +
+	"\vstring.ipv6\x12\x03val\x12<\n" +
+	"\x10StringIPv6/bad/2B\x12val: \"ff::fff::0b\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ipv6\x12\x03val\x12\x82\x01\n" +
-	"\x10StringIPv6/bad/3\x12X\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6\x12\r\n" +
-	"\v192.168.0.1\"\x14\n" +
+	"\vstring.ipv6\x12\x03val\x12<\n" +
+	"\x10StringIPv6/bad/3B\x12val: \"192.168.0.1\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ipv6\x12\x03val\"\x91\x02\n" +
+	"\vstring.ipv6\x12\x03val\"}\n" +
 	"\rStringNotIPv6\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x00R\x03val:\xe3\x01\x82\xa6\x1d\xde\x01\x12j\n" +
-	"\x14StringNotIPv6/good/0\x12P\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6\x12\x02\n" +
-	"\x00\x18\x01\x12p\n" +
-	"\x14StringNotIPv6/good/1\x12V\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6\x12\b\n" +
-	"\x06foobar\x18\x01\"\x99\x05\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x00R\x03val:P\x82\xa6\x1dL\x12!\n" +
+	"\x14StringNotIPv6/good/0B\aval: \"\"\x18\x01\x12'\n" +
+	"\x14StringNotIPv6/good/1B\rval: \"foobar\"\x18\x01\"\xd1\x02\n" +
 	"\x15StringIPWithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x01R\x03val:\xe3\x04\x82\xa6\x1d\xde\x04\x12\x88\x01\n" +
-	"\x1cStringIPWithPrefixLen/good/0\x12f\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen\x12\x10\n" +
-	"\x0e192.168.0.1/24\x18\x01\x12\x8a\x01\n" +
-	"\x1cStringIPWithPrefixLen/good/1\x12h\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen\x12\x12\n" +
-	"\x102001:db8:1::1/64\x18\x01\x12\xa0\x01\n" +
-	"\x1bStringIPWithPrefixLen/bad/0\x12X\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen\x12\x02\n" +
-	"\x00\"'\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x01R\x03val:\x9b\x02\x82\xa6\x1d\x96\x02\x127\n" +
+	"\x1cStringIPWithPrefixLen/good/0B\x15val: \"192.168.0.1/24\"\x18\x01\x129\n" +
+	"\x1cStringIPWithPrefixLen/good/1B\x17val: \"2001:db8:1::1/64\"\x18\x01\x12O\n" +
+	"\x1bStringIPWithPrefixLen/bad/0B\aval: \"\"\"'\n" +
 	"%\n" +
-	"\x1estring.ip_with_prefixlen_empty\x12\x03val\x12\xa0\x01\n" +
-	"\x1bStringIPWithPrefixLen/bad/1\x12^\n" +
-	"Rtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPWithPrefixLen\x12\b\n" +
-	"\x06foobar\"!\n" +
+	"\x1estring.ip_with_prefixlen_empty\x12\x03val\x12O\n" +
+	"\x1bStringIPWithPrefixLen/bad/1B\rval: \"foobar\"\"!\n" +
 	"\x1f\n" +
-	"\x18string.ip_with_prefixlen\x12\x03val\"\xca\x02\n" +
+	"\x18string.ip_with_prefixlen\x12\x03val\"\x9e\x01\n" +
 	"\x18StringNotIPWithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x00R\x03val:\x91\x02\x82\xa6\x1d\x8c\x02\x12\x80\x01\n" +
-	"\x1fStringNotIPWithPrefixLen/good/0\x12[\n" +
-	"Utype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPWithPrefixLen\x12\x02\n" +
-	"\x00\x18\x01\x12\x86\x01\n" +
-	"\x1fStringNotIPWithPrefixLen/good/1\x12a\n" +
-	"Utype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPWithPrefixLen\x12\b\n" +
-	"\x06foobar\x18\x01\"\xd1\x05\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x00R\x03val:f\x82\xa6\x1db\x12,\n" +
+	"\x1fStringNotIPWithPrefixLen/good/0B\aval: \"\"\x18\x01\x122\n" +
+	"\x1fStringNotIPWithPrefixLen/good/1B\rval: \"foobar\"\x18\x01\"\x81\x03\n" +
 	"\x17StringIPv4WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x01R\x03val:\x99\x05\x82\xa6\x1d\x94\x05\x12\x8c\x01\n" +
-	"\x1eStringIPv4WithPrefixLen/good/0\x12h\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen\x12\x10\n" +
-	"\x0e192.168.0.1/24\x18\x01\x12\xa6\x01\n" +
-	"\x1dStringIPv4WithPrefixLen/bad/0\x12Z\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen\x12\x02\n" +
-	"\x00\")\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x01R\x03val:\xc9\x02\x82\xa6\x1d\xc4\x02\x129\n" +
+	"\x1eStringIPv4WithPrefixLen/good/0B\x15val: \"192.168.0.1/24\"\x18\x01\x12S\n" +
+	"\x1dStringIPv4WithPrefixLen/bad/0B\aval: \"\"\")\n" +
 	"'\n" +
-	" string.ipv4_with_prefixlen_empty\x12\x03val\x12\xa6\x01\n" +
-	"\x1dStringIPv4WithPrefixLen/bad/1\x12`\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen\x12\b\n" +
-	"\x06foobar\"#\n" +
+	" string.ipv4_with_prefixlen_empty\x12\x03val\x12S\n" +
+	"\x1dStringIPv4WithPrefixLen/bad/1B\rval: \"foobar\"\"#\n" +
 	"!\n" +
-	"\x1astring.ipv4_with_prefixlen\x12\x03val\x12\xb0\x01\n" +
-	"\x1dStringIPv4WithPrefixLen/bad/2\x12j\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4WithPrefixLen\x12\x12\n" +
-	"\x102001:db8:1::1/64\"#\n" +
+	"\x1astring.ipv4_with_prefixlen\x12\x03val\x12]\n" +
+	"\x1dStringIPv4WithPrefixLen/bad/2B\x17val: \"2001:db8:1::1/64\"\"#\n" +
 	"!\n" +
-	"\x1astring.ipv4_with_prefixlen\x12\x03val\"\xd4\x02\n" +
+	"\x1astring.ipv4_with_prefixlen\x12\x03val\"\xa4\x01\n" +
 	"\x1aStringNotIPv4WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x00R\x03val:\x99\x02\x82\xa6\x1d\x94\x02\x12\x84\x01\n" +
-	"!StringNotIPv4WithPrefixLen/good/0\x12]\n" +
-	"Wtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4WithPrefixLen\x12\x02\n" +
-	"\x00\x18\x01\x12\x8a\x01\n" +
-	"!StringNotIPv4WithPrefixLen/good/1\x12c\n" +
-	"Wtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4WithPrefixLen\x12\b\n" +
-	"\x06foobar\x18\x01\"\xd1\x05\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x00R\x03val:j\x82\xa6\x1df\x12.\n" +
+	"!StringNotIPv4WithPrefixLen/good/0B\aval: \"\"\x18\x01\x124\n" +
+	"!StringNotIPv4WithPrefixLen/good/1B\rval: \"foobar\"\x18\x01\"\x81\x03\n" +
 	"\x17StringIPv6WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x01R\x03val:\x99\x05\x82\xa6\x1d\x94\x05\x12\x8e\x01\n" +
-	"\x1eStringIPv6WithPrefixLen/good/0\x12j\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen\x12\x12\n" +
-	"\x102001:db8:1::1/64\x18\x01\x12\xa6\x01\n" +
-	"\x1dStringIPv6WithPrefixLen/bad/0\x12Z\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen\x12\x02\n" +
-	"\x00\")\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x01R\x03val:\xc9\x02\x82\xa6\x1d\xc4\x02\x12;\n" +
+	"\x1eStringIPv6WithPrefixLen/good/0B\x17val: \"2001:db8:1::1/64\"\x18\x01\x12S\n" +
+	"\x1dStringIPv6WithPrefixLen/bad/0B\aval: \"\"\")\n" +
 	"'\n" +
-	" string.ipv6_with_prefixlen_empty\x12\x03val\x12\xa6\x01\n" +
-	"\x1dStringIPv6WithPrefixLen/bad/1\x12`\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen\x12\b\n" +
-	"\x06foobar\"#\n" +
+	" string.ipv6_with_prefixlen_empty\x12\x03val\x12S\n" +
+	"\x1dStringIPv6WithPrefixLen/bad/1B\rval: \"foobar\"\"#\n" +
 	"!\n" +
-	"\x1astring.ipv6_with_prefixlen\x12\x03val\x12\xae\x01\n" +
-	"\x1dStringIPv6WithPrefixLen/bad/2\x12h\n" +
-	"Ttype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6WithPrefixLen\x12\x10\n" +
-	"\x0e192.168.0.1/24\"#\n" +
+	"\x1astring.ipv6_with_prefixlen\x12\x03val\x12[\n" +
+	"\x1dStringIPv6WithPrefixLen/bad/2B\x15val: \"192.168.0.1/24\"\"#\n" +
 	"!\n" +
-	"\x1astring.ipv6_with_prefixlen\x12\x03val\"\xd4\x02\n" +
+	"\x1astring.ipv6_with_prefixlen\x12\x03val\"\xa4\x01\n" +
 	"\x1aStringNotIPv6WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x00R\x03val:\x99\x02\x82\xa6\x1d\x94\x02\x12\x84\x01\n" +
-	"!StringNotIPv6WithPrefixLen/good/0\x12]\n" +
-	"Wtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6WithPrefixLen\x12\x02\n" +
-	"\x00\x18\x01\x12\x8a\x01\n" +
-	"!StringNotIPv6WithPrefixLen/good/1\x12c\n" +
-	"Wtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6WithPrefixLen\x12\b\n" +
-	"\x06foobar\x18\x01\"\xc7\x04\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x00R\x03val:j\x82\xa6\x1df\x12.\n" +
+	"!StringNotIPv6WithPrefixLen/good/0B\aval: \"\"\x18\x01\x124\n" +
+	"!StringNotIPv6WithPrefixLen/good/1B\rval: \"foobar\"\x18\x01\"\x9d\x02\n" +
 	"\x0eStringIPPrefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x01R\x03val:\x98\x04\x82\xa6\x1d\x93\x04\x12z\n" +
-	"\x15StringIPPrefix/good/0\x12_\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix\x12\x10\n" +
-	"\x0e192.168.0.0/24\x18\x01\x12{\n" +
-	"\x15StringIPPrefix/good/1\x12`\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix\x12\x11\n" +
-	"\x0f2001:db8:1::/48\x18\x01\x12\x8a\x01\n" +
-	"\x14StringIPPrefix/bad/0\x12Q\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix\x12\x02\n" +
-	"\x00\"\x1f\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x01R\x03val:\xee\x01\x82\xa6\x1d\xe9\x01\x120\n" +
+	"\x15StringIPPrefix/good/0B\x15val: \"192.168.0.0/24\"\x18\x01\x121\n" +
+	"\x15StringIPPrefix/good/1B\x16val: \"2001:db8:1::/48\"\x18\x01\x12@\n" +
+	"\x14StringIPPrefix/bad/0B\aval: \"\"\"\x1f\n" +
 	"\x1d\n" +
-	"\x16string.ip_prefix_empty\x12\x03val\x12\x8a\x01\n" +
-	"\x14StringIPPrefix/bad/1\x12W\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPPrefix\x12\b\n" +
-	"\x06foobar\"\x19\n" +
+	"\x16string.ip_prefix_empty\x12\x03val\x12@\n" +
+	"\x14StringIPPrefix/bad/1B\rval: \"foobar\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.ip_prefix\x12\x03val\"\xa5\x02\n" +
+	"\x10string.ip_prefix\x12\x03val\"\x89\x01\n" +
 	"\x11StringNotIPPrefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x00R\x03val:\xf3\x01\x82\xa6\x1d\xee\x01\x12r\n" +
-	"\x18StringNotIPPrefix/good/0\x12T\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPPrefix\x12\x02\n" +
-	"\x00\x18\x01\x12x\n" +
-	"\x18StringNotIPPrefix/good/1\x12Z\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPPrefix\x12\b\n" +
-	"\x06foobar\x18\x01\"\x93\x06\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x00R\x03val:X\x82\xa6\x1dT\x12%\n" +
+	"\x18StringNotIPPrefix/good/0B\aval: \"\"\x18\x01\x12+\n" +
+	"\x18StringNotIPPrefix/good/1B\rval: \"foobar\"\x18\x01\"\x93\x03\n" +
 	"\x10StringIPv4Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x01R\x03val:\xe2\x05\x82\xa6\x1d\xdd\x05\x12~\n" +
-	"\x17StringIPv4Prefix/good/0\x12a\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix\x12\x10\n" +
-	"\x0e192.168.0.0/24\x18\x01\x12\x90\x01\n" +
-	"\x16StringIPv4Prefix/bad/0\x12S\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix\x12\x02\n" +
-	"\x00\"!\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x01R\x03val:\xe2\x02\x82\xa6\x1d\xdd\x02\x122\n" +
+	"\x17StringIPv4Prefix/good/0B\x15val: \"192.168.0.0/24\"\x18\x01\x12D\n" +
+	"\x16StringIPv4Prefix/bad/0B\aval: \"\"\"!\n" +
 	"\x1f\n" +
-	"\x18string.ipv4_prefix_empty\x12\x03val\x12\x98\x01\n" +
-	"\x16StringIPv4Prefix/bad/1\x12a\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix\x12\x10\n" +
-	"\x0e192.168.0.1/24\"\x1b\n" +
+	"\x18string.ipv4_prefix_empty\x12\x03val\x12L\n" +
+	"\x16StringIPv4Prefix/bad/1B\x15val: \"192.168.0.1/24\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.ipv4_prefix\x12\x03val\x12\x90\x01\n" +
-	"\x16StringIPv4Prefix/bad/2\x12Y\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix\x12\b\n" +
-	"\x06foobar\"\x1b\n" +
+	"\x12string.ipv4_prefix\x12\x03val\x12D\n" +
+	"\x16StringIPv4Prefix/bad/2B\rval: \"foobar\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.ipv4_prefix\x12\x03val\x12\x99\x01\n" +
-	"\x16StringIPv4Prefix/bad/3\x12b\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv4Prefix\x12\x11\n" +
-	"\x0f2001:db8:1::/48\"\x1b\n" +
+	"\x12string.ipv4_prefix\x12\x03val\x12M\n" +
+	"\x16StringIPv4Prefix/bad/3B\x16val: \"2001:db8:1::/48\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.ipv4_prefix\x12\x03val\"\xaf\x02\n" +
+	"\x12string.ipv4_prefix\x12\x03val\"\x8f\x01\n" +
 	"\x13StringNotIPv4Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x00R\x03val:\xfb\x01\x82\xa6\x1d\xf6\x01\x12v\n" +
-	"\x1aStringNotIPv4Prefix/good/0\x12V\n" +
-	"Ptype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4Prefix\x12\x02\n" +
-	"\x00\x18\x01\x12|\n" +
-	"\x1aStringNotIPv4Prefix/good/1\x12\\\n" +
-	"Ptype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv4Prefix\x12\b\n" +
-	"\x06foobar\x18\x01\"\x95\x06\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x00R\x03val:\\\x82\xa6\x1dX\x12'\n" +
+	"\x1aStringNotIPv4Prefix/good/0B\aval: \"\"\x18\x01\x12-\n" +
+	"\x1aStringNotIPv4Prefix/good/1B\rval: \"foobar\"\x18\x01\"\x95\x03\n" +
 	"\x10StringIPv6Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x01R\x03val:\xe4\x05\x82\xa6\x1d\xdf\x05\x12\x7f\n" +
-	"\x17StringIPv6Prefix/good/0\x12b\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix\x12\x11\n" +
-	"\x0f2001:db8:1::/48\x18\x01\x12\x90\x01\n" +
-	"\x16StringIPv6Prefix/bad/0\x12S\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix\x12\x02\n" +
-	"\x00\"!\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x01R\x03val:\xe4\x02\x82\xa6\x1d\xdf\x02\x123\n" +
+	"\x17StringIPv6Prefix/good/0B\x16val: \"2001:db8:1::/48\"\x18\x01\x12D\n" +
+	"\x16StringIPv6Prefix/bad/0B\aval: \"\"\"!\n" +
 	"\x1f\n" +
-	"\x18string.ipv6_prefix_empty\x12\x03val\x12\x9a\x01\n" +
-	"\x16StringIPv6Prefix/bad/1\x12c\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix\x12\x12\n" +
-	"\x102001:db8:1::1/48\"\x1b\n" +
+	"\x18string.ipv6_prefix_empty\x12\x03val\x12N\n" +
+	"\x16StringIPv6Prefix/bad/1B\x17val: \"2001:db8:1::1/48\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.ipv6_prefix\x12\x03val\x12\x90\x01\n" +
-	"\x16StringIPv6Prefix/bad/2\x12Y\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix\x12\b\n" +
-	"\x06foobar\"\x1b\n" +
+	"\x12string.ipv6_prefix\x12\x03val\x12D\n" +
+	"\x16StringIPv6Prefix/bad/2B\rval: \"foobar\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.ipv6_prefix\x12\x03val\x12\x98\x01\n" +
-	"\x16StringIPv6Prefix/bad/3\x12a\n" +
-	"Mtype.googleapis.com/buf.validate.conformance.cases.annotated.StringIPv6Prefix\x12\x10\n" +
-	"\x0e192.168.0.0/24\"\x1b\n" +
+	"\x12string.ipv6_prefix\x12\x03val\x12L\n" +
+	"\x16StringIPv6Prefix/bad/3B\x15val: \"192.168.0.0/24\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.ipv6_prefix\x12\x03val\"\xaf\x02\n" +
+	"\x12string.ipv6_prefix\x12\x03val\"\x8f\x01\n" +
 	"\x13StringNotIPv6Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x00R\x03val:\xfb\x01\x82\xa6\x1d\xf6\x01\x12v\n" +
-	"\x1aStringNotIPv6Prefix/good/0\x12V\n" +
-	"Ptype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6Prefix\x12\x02\n" +
-	"\x00\x18\x01\x12|\n" +
-	"\x1aStringNotIPv6Prefix/good/1\x12\\\n" +
-	"Ptype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotIPv6Prefix\x12\b\n" +
-	"\x06foobar\x18\x01\"\xe8\t\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x00R\x03val:\\\x82\xa6\x1dX\x12'\n" +
+	"\x1aStringNotIPv6Prefix/good/0B\aval: \"\"\x18\x01\x12-\n" +
+	"\x1aStringNotIPv6Prefix/good/1B\rval: \"foobar\"\x18\x01\"\xf5\x04\n" +
 	"\tStringURI\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03val:\xbe\t\x82\xa6\x1d\xb9\t\x12\x86\x01\n" +
-	"\x10StringURI/good/0\x12p\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12&\n" +
-	"$https://example.com/foo/bar?baz=quux\x18\x01\x12u\n" +
-	"\x10StringURI/good/1\x12_\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12\x15\n" +
-	"\x13urn:isbn:0451450523\x18\x01\x12z\n" +
-	"\x0fStringURI/bad/0\x12L\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12\x02\n" +
-	"\x00\"\x19\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03val:\xcb\x04\x82\xa6\x1d\xc6\x04\x12A\n" +
+	"\x10StringURI/good/0B+val: \"https://example.com/foo/bar?baz=quux\"\x18\x01\x120\n" +
+	"\x10StringURI/good/1B\x1aval: \"urn:isbn:0451450523\"\x18\x01\x125\n" +
+	"\x0fStringURI/bad/0B\aval: \"\"\"\x19\n" +
 	"\x17\n" +
-	"\x10string.uri_empty\x12\x03val\x12\x8e\x01\n" +
-	"\x0fStringURI/bad/1\x12f\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12\x1c\n" +
-	"\x1aurn:isbn:0451450523?baz=%x\"\x13\n" +
+	"\x10string.uri_empty\x12\x03val\x12I\n" +
+	"\x0fStringURI/bad/1B!val: \"urn:isbn:0451450523?baz=%x\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.uri\x12\x03val\x12\x84\x01\n" +
-	"\x0fStringURI/bad/2\x12\\\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12\x12\n" +
-	"\x10:isbn:0451450523\"\x13\n" +
+	"string.uri\x12\x03val\x12?\n" +
+	"\x0fStringURI/bad/2B\x17val: \":isbn:0451450523\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.uri\x12\x03val\x12|\n" +
-	"\x0fStringURI/bad/3\x12T\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12\n" +
-	"\n" +
-	"\b!@#$%^&*\"\x13\n" +
+	"string.uri\x12\x03val\x127\n" +
+	"\x0fStringURI/bad/3B\x0fval: \"!@#$%^&*\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.uri\x12\x03val\x12\x85\x01\n" +
-	"\x0fStringURI/bad/4\x12]\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12\x13\n" +
-	"\x11/foo/bar?baz=quux\"\x13\n" +
+	"string.uri\x12\x03val\x12@\n" +
+	"\x0fStringURI/bad/4B\x18val: \"/foo/bar?baz=quux\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.uri\x12\x03val\x12\x96\x01\n" +
-	"\x0fStringURI/bad/5\x12n\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12$\n" +
-	"\"https://example.com/foo/bar?baz=%x\"\x13\n" +
+	"string.uri\x12\x03val\x12Q\n" +
+	"\x0fStringURI/bad/5B)val: \"https://example.com/foo/bar?baz=%x\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.uri\x12\x03val\x12\x83\x01\n" +
-	"\x0fStringURI/bad/6\x12[\n" +
-	"Ftype.googleapis.com/buf.validate.conformance.cases.annotated.StringURI\x12\x11\n" +
-	"\x0f/foo/bar?baz=%x\"\x13\n" +
+	"string.uri\x12\x03val\x12>\n" +
+	"\x0fStringURI/bad/6B\x16val: \"/foo/bar?baz=%x\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.uri\x12\x03val\"\x8e\x02\n" +
+	"string.uri\x12\x03val\"|\n" +
 	"\fStringNotURI\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x00R\x03val:\xe1\x01\x82\xa6\x1d\xdc\x01\x12h\n" +
-	"\x13StringNotURI/good/0\x12O\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURI\x12\x02\n" +
-	"\x00\x18\x01\x12p\n" +
-	"\x13StringNotURI/good/1\x12W\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURI\x12\n" +
-	"\n" +
-	"\b!@#$%^&*\x18\x01\"\xc5\x03\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x00R\x03val:P\x82\xa6\x1dL\x12 \n" +
+	"\x13StringNotURI/good/0B\aval: \"\"\x18\x01\x12(\n" +
+	"\x13StringNotURI/good/1B\x0fval: \"!@#$%^&*\"\x18\x01\"\xeb\x01\n" +
 	"\fStringURIRef\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x01R\x03val:\x98\x03\x82\xa6\x1d\x93\x03\x12\x8c\x01\n" +
-	"\x13StringURIRef/good/0\x12s\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringURIRef\x12&\n" +
-	"$https://example.com/foo/bar?baz=quux\x18\x01\x12y\n" +
-	"\x13StringURIRef/good/1\x12`\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringURIRef\x12\x13\n" +
-	"\x11/foo/bar?baz=quux\x18\x01\x12\x86\x01\n" +
-	"\x12StringURIRef/bad/0\x12W\n" +
-	"Itype.googleapis.com/buf.validate.conformance.cases.annotated.StringURIRef\x12\n" +
-	"\n" +
-	"\b!@#$%^&*\"\x17\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x01R\x03val:\xbe\x01\x82\xa6\x1d\xb9\x01\x12D\n" +
+	"\x13StringURIRef/good/0B+val: \"https://example.com/foo/bar?baz=quux\"\x18\x01\x121\n" +
+	"\x13StringURIRef/good/1B\x18val: \"/foo/bar?baz=quux\"\x18\x01\x12>\n" +
+	"\x12StringURIRef/bad/0B\x0fval: \"!@#$%^&*\"\"\x17\n" +
 	"\x15\n" +
-	"\x0estring.uri_ref\x12\x03val\"\x9d\x02\n" +
+	"\x0estring.uri_ref\x12\x03val\"\x85\x01\n" +
 	"\x0fStringNotURIRef\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x00R\x03val:\xed\x01\x82\xa6\x1d\xe8\x01\x12n\n" +
-	"\x16StringNotURIRef/good/0\x12R\n" +
-	"Ltype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURIRef\x12\x02\n" +
-	"\x00\x18\x01\x12v\n" +
-	"\x16StringNotURIRef/good/1\x12Z\n" +
-	"Ltype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotURIRef\x12\n" +
-	"\n" +
-	"\b!@#$%^&*\x18\x01\"\xfb\x11\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x00R\x03val:V\x82\xa6\x1dR\x12#\n" +
+	"\x16StringNotURIRef/good/0B\aval: \"\"\x18\x01\x12+\n" +
+	"\x16StringNotURIRef/good/1B\x0fval: \"!@#$%^&*\"\x18\x01\"\x8d\t\n" +
 	"\n" +
 	"StringUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x03val:\xd0\x11\x82\xa6\x1d\xcb\x11\x12\x88\x01\n" +
-	"\x11StringUUID/good/0\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$00000000-0000-0000-0000-000000000000\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/1\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$b45c0c80-8880-11e9-a5b1-000000000000\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/2\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$B45C0C80-8880-11E9-A5B1-000000000000\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/3\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$b45c0c80-8880-21e9-a5b1-000000000000\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/4\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$B45C0C80-8880-21E9-A5B1-000000000000\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/5\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$a3bb189e-8bf9-3888-9912-ace4e6543002\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/6\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$A3BB189E-8BF9-3888-9912-ACE4E6543002\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/7\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$8b208305-00e8-4460-a440-5e0dcd83bb0a\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/8\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$8B208305-00E8-4460-A440-5E0DCD83BB0A\x18\x01\x12\x88\x01\n" +
-	"\x11StringUUID/good/9\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$a6edc906-2f9f-5fb2-a373-efac406f0ef2\x18\x01\x12\x89\x01\n" +
-	"\x12StringUUID/good/10\x12q\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12&\n" +
-	"$A6EDC906-2F9F-5FB2-A373-EFAC406F0EF2\x18\x01\x12}\n" +
-	"\x10StringUUID/bad/0\x12M\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12\x02\n" +
-	"\x00\"\x1a\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x03val:\xe2\b\x82\xa6\x1d\xdd\b\x12B\n" +
+	"\x11StringUUID/good/0B+val: \"00000000-0000-0000-0000-000000000000\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/1B+val: \"b45c0c80-8880-11e9-a5b1-000000000000\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/2B+val: \"B45C0C80-8880-11E9-A5B1-000000000000\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/3B+val: \"b45c0c80-8880-21e9-a5b1-000000000000\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/4B+val: \"B45C0C80-8880-21E9-A5B1-000000000000\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/5B+val: \"a3bb189e-8bf9-3888-9912-ace4e6543002\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/6B+val: \"A3BB189E-8BF9-3888-9912-ACE4E6543002\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/7B+val: \"8b208305-00e8-4460-a440-5e0dcd83bb0a\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/8B+val: \"8B208305-00E8-4460-A440-5E0DCD83BB0A\"\x18\x01\x12B\n" +
+	"\x11StringUUID/good/9B+val: \"a6edc906-2f9f-5fb2-a373-efac406f0ef2\"\x18\x01\x12C\n" +
+	"\x12StringUUID/good/10B+val: \"A6EDC906-2F9F-5FB2-A373-EFAC406F0EF2\"\x18\x01\x127\n" +
+	"\x10StringUUID/bad/0B\aval: \"\"\"\x1a\n" +
 	"\x18\n" +
-	"\x11string.uuid_empty\x12\x03val\x12}\n" +
-	"\x10StringUUID/bad/1\x12S\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12\b\n" +
-	"\x06foobar\"\x14\n" +
+	"\x11string.uuid_empty\x12\x03val\x127\n" +
+	"\x10StringUUID/bad/1B\rval: \"foobar\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.uuid\x12\x03val\x12\x9c\x01\n" +
-	"\x10StringUUID/bad/2\x12r\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12'\n" +
-	"%ffffffff-ffff-ffff-ffff-fffffffffffff\"\x14\n" +
+	"\vstring.uuid\x12\x03val\x12V\n" +
+	"\x10StringUUID/bad/2B,val: \"ffffffff-ffff-ffff-ffff-fffffffffffff\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.uuid\x12\x03val\x12\x97\x01\n" +
-	"\x10StringUUID/bad/3\x12m\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12\"\n" +
-	" 8B20830500E84460A4405E0DCD83BB0A\"\x14\n" +
+	"\vstring.uuid\x12\x03val\x12Q\n" +
+	"\x10StringUUID/bad/3B'val: \"8B20830500E84460A4405E0DCD83BB0A\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.uuid\x12\x03val\x12\x97\x01\n" +
-	"\x10StringUUID/bad/4\x12m\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringUUID\x12\"\n" +
-	" 8b20830500e84460a4405e0dcd83bb0a\"\x14\n" +
+	"\vstring.uuid\x12\x03val\x12Q\n" +
+	"\x10StringUUID/bad/4B'val: \"8b20830500e84460a4405e0dcd83bb0a\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.uuid\x12\x03val\"\x91\x02\n" +
+	"\vstring.uuid\x12\x03val\"}\n" +
 	"\rStringNotUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x00R\x03val:\xe3\x01\x82\xa6\x1d\xde\x01\x12j\n" +
-	"\x14StringNotUUID/good/0\x12P\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotUUID\x12\x02\n" +
-	"\x00\x18\x01\x12p\n" +
-	"\x14StringNotUUID/good/1\x12V\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotUUID\x12\b\n" +
-	"\x06foobar\x18\x01\"\xfb\x11\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x00R\x03val:P\x82\xa6\x1dL\x12!\n" +
+	"\x14StringNotUUID/good/0B\aval: \"\"\x18\x01\x12'\n" +
+	"\x14StringNotUUID/good/1B\rval: \"foobar\"\x18\x01\"\xfb\b\n" +
 	"\vStringTUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x01R\x03val:\xcf\x11\x82\xa6\x1d\xca\x11\x12\x86\x01\n" +
-	"\x12StringTUUID/good/0\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" 00000000000000000000000000000000\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/1\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" b45c0c80888011e9a5b1000000000000\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/2\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" B45C0C80888011E9A5B1000000000000\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/3\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" b45c0c80888021e9a5b1000000000000\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/4\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" B45C0C80888021E9A5B1000000000000\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/5\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" a3bb189e8bf938889912ace4e6543002\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/6\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" A3BB189E8BF938889912ACE4E6543002\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/7\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" 8b20830500e84460a4405e0dcd83bb0a\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/8\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" 8B20830500E84460A4405E0DCD83BB0A\x18\x01\x12\x86\x01\n" +
-	"\x12StringTUUID/good/9\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" a6edc9062f9f5fb2a373efac406f0ef2\x18\x01\x12\x87\x01\n" +
-	"\x13StringTUUID/good/10\x12n\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\"\n" +
-	" A6EDC9062F9F5FB2A373EFAC406F0EF2\x18\x01\x12\x80\x01\n" +
-	"\x11StringTUUID/bad/0\x12N\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\x02\n" +
-	"\x00\"\x1b\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x01R\x03val:\xcf\b\x82\xa6\x1d\xca\b\x12?\n" +
+	"\x12StringTUUID/good/0B'val: \"00000000000000000000000000000000\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/1B'val: \"b45c0c80888011e9a5b1000000000000\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/2B'val: \"B45C0C80888011E9A5B1000000000000\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/3B'val: \"b45c0c80888021e9a5b1000000000000\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/4B'val: \"B45C0C80888021E9A5B1000000000000\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/5B'val: \"a3bb189e8bf938889912ace4e6543002\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/6B'val: \"A3BB189E8BF938889912ACE4E6543002\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/7B'val: \"8b20830500e84460a4405e0dcd83bb0a\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/8B'val: \"8B20830500E84460A4405E0DCD83BB0A\"\x18\x01\x12?\n" +
+	"\x12StringTUUID/good/9B'val: \"a6edc9062f9f5fb2a373efac406f0ef2\"\x18\x01\x12@\n" +
+	"\x13StringTUUID/good/10B'val: \"A6EDC9062F9F5FB2A373EFAC406F0EF2\"\x18\x01\x129\n" +
+	"\x11StringTUUID/bad/0B\aval: \"\"\"\x1b\n" +
 	"\x19\n" +
-	"\x12string.tuuid_empty\x12\x03val\x12\x80\x01\n" +
-	"\x11StringTUUID/bad/1\x12T\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12\b\n" +
-	"\x06foobar\"\x15\n" +
+	"\x12string.tuuid_empty\x12\x03val\x129\n" +
+	"\x11StringTUUID/bad/1B\rval: \"foobar\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.tuuid\x12\x03val\x12\x9b\x01\n" +
-	"\x11StringTUUID/bad/2\x12o\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12#\n" +
-	"!fffffffffffffffffffffffffffffffff\"\x15\n" +
+	"\fstring.tuuid\x12\x03val\x12T\n" +
+	"\x11StringTUUID/bad/2B(val: \"fffffffffffffffffffffffffffffffff\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.tuuid\x12\x03val\x12\x9e\x01\n" +
-	"\x11StringTUUID/bad/3\x12r\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12&\n" +
-	"$8B208305-00E8-4460-A440-5E0DCD83BB0A\"\x15\n" +
+	"\fstring.tuuid\x12\x03val\x12W\n" +
+	"\x11StringTUUID/bad/3B+val: \"8B208305-00E8-4460-A440-5E0DCD83BB0A\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.tuuid\x12\x03val\x12\x9e\x01\n" +
-	"\x11StringTUUID/bad/4\x12r\n" +
-	"Htype.googleapis.com/buf.validate.conformance.cases.annotated.StringTUUID\x12&\n" +
-	"$8b208305-00e8-4460-a440-5e0dcd83bb0a\"\x15\n" +
+	"\fstring.tuuid\x12\x03val\x12W\n" +
+	"\x11StringTUUID/bad/4B+val: \"8b208305-00e8-4460-a440-5e0dcd83bb0a\"\"\x15\n" +
 	"\x13\n" +
-	"\fstring.tuuid\x12\x03val\"\x96\x02\n" +
+	"\fstring.tuuid\x12\x03val\"\x80\x01\n" +
 	"\x0eStringNotTUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x00R\x03val:\xe7\x01\x82\xa6\x1d\xe2\x01\x12l\n" +
-	"\x15StringNotTUUID/good/0\x12Q\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotTUUID\x12\x02\n" +
-	"\x00\x18\x01\x12r\n" +
-	"\x15StringNotTUUID/good/1\x12W\n" +
-	"Ktype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotTUUID\x12\b\n" +
-	"\x06foobar\x18\x01\"\xba\x0f\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x00R\x03val:R\x82\xa6\x1dN\x12\"\n" +
+	"\x15StringNotTUUID/good/0B\aval: \"\"\x18\x01\x12(\n" +
+	"\x15StringNotTUUID/good/1B\rval: \"foobar\"\x18\x01\"\xdf\a\n" +
 	"\n" +
 	"StringULID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x01R\x03val:\x8f\x0f\x82\xa6\x1d\x8a\x0f\x12~\n" +
-	"\x11StringULID/good/0\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a01arz3ndektsv4rrffq69g5fav\x18\x01\x12~\n" +
-	"\x11StringULID/good/1\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a01ARZ3NDEKTSV4RRFFQ69G5FAV\x18\x01\x12~\n" +
-	"\x11StringULID/good/2\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a01ArZ3NdEkTsV4RrFfQ69G5FaV\x18\x01\x12~\n" +
-	"\x11StringULID/good/3\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a00000000000000000000000000\x18\x01\x12~\n" +
-	"\x11StringULID/good/4\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a7ZZZZZZZZZZZZZZZZZZZZZZZZZ\x18\x01\x12}\n" +
-	"\x10StringULID/bad/0\x12M\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x02\n" +
-	"\x00\"\x1a\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x01R\x03val:\xb4\a\x82\xa6\x1d\xaf\a\x128\n" +
+	"\x11StringULID/good/0B!val: \"01arz3ndektsv4rrffq69g5fav\"\x18\x01\x128\n" +
+	"\x11StringULID/good/1B!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAV\"\x18\x01\x128\n" +
+	"\x11StringULID/good/2B!val: \"01ArZ3NdEkTsV4RrFfQ69G5FaV\"\x18\x01\x128\n" +
+	"\x11StringULID/good/3B!val: \"00000000000000000000000000\"\x18\x01\x128\n" +
+	"\x11StringULID/good/4B!val: \"7ZZZZZZZZZZZZZZZZZZZZZZZZZ\"\x18\x01\x127\n" +
+	"\x10StringULID/bad/0B\aval: \"\"\"\x1a\n" +
 	"\x18\n" +
-	"\x11string.ulid_empty\x12\x03val\x12}\n" +
-	"\x10StringULID/bad/1\x12S\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\b\n" +
-	"\x06foobar\"\x14\n" +
+	"\x11string.ulid_empty\x12\x03val\x127\n" +
+	"\x10StringULID/bad/1B\rval: \"foobar\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\x12\x90\x01\n" +
-	"\x10StringULID/bad/2\x12f\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1b\n" +
-	"\x1901ARZ3NDEKTSV4RRFFQ69G5FA\"\x14\n" +
+	"\vstring.ulid\x12\x03val\x12J\n" +
+	"\x10StringULID/bad/2B val: \"01ARZ3NDEKTSV4RRFFQ69G5FA\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\x12\x92\x01\n" +
-	"\x10StringULID/bad/3\x12h\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1d\n" +
-	"\x1b01ARZ3NDEKTSV4RRFFQ69G5FAVX\"\x14\n" +
+	"\vstring.ulid\x12\x03val\x12L\n" +
+	"\x10StringULID/bad/3B\"val: \"01ARZ3NDEKTSV4RRFFQ69G5FAVX\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\x12\x91\x01\n" +
-	"\x10StringULID/bad/4\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a01ARZ3NDEKTSV4RRFFQ69G5FAI\"\x14\n" +
+	"\vstring.ulid\x12\x03val\x12K\n" +
+	"\x10StringULID/bad/4B!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAI\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\x12\x91\x01\n" +
-	"\x10StringULID/bad/5\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a01ARZ3NDEKTSV4RRFFQ69G5FAL\"\x14\n" +
+	"\vstring.ulid\x12\x03val\x12K\n" +
+	"\x10StringULID/bad/5B!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAL\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\x12\x91\x01\n" +
-	"\x10StringULID/bad/6\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a01ARZ3NDEKTSV4RRFFQ69G5FAO\"\x14\n" +
+	"\vstring.ulid\x12\x03val\x12K\n" +
+	"\x10StringULID/bad/6B!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAO\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\x12\x91\x01\n" +
-	"\x10StringULID/bad/7\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a01ARZ3NDEKTSV4RRFFQ69G5FAU\"\x14\n" +
+	"\vstring.ulid\x12\x03val\x12K\n" +
+	"\x10StringULID/bad/7B!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAU\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\x12\x91\x01\n" +
-	"\x10StringULID/bad/8\x12g\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.annotated.StringULID\x12\x1c\n" +
-	"\x1a80000000000000000000000000\"\x14\n" +
+	"\vstring.ulid\x12\x03val\x12K\n" +
+	"\x10StringULID/bad/8B!val: \"80000000000000000000000000\"\"\x14\n" +
 	"\x12\n" +
-	"\vstring.ulid\x12\x03val\"\x91\x02\n" +
+	"\vstring.ulid\x12\x03val\"}\n" +
 	"\rStringNotULID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x00R\x03val:\xe3\x01\x82\xa6\x1d\xde\x01\x12j\n" +
-	"\x14StringNotULID/good/0\x12P\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotULID\x12\x02\n" +
-	"\x00\x18\x01\x12p\n" +
-	"\x14StringNotULID/good/1\x12V\n" +
-	"Jtype.googleapis.com/buf.validate.conformance.cases.annotated.StringNotULID\x12\b\n" +
-	"\x06foobar\x18\x01\"\xa8\r\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x00R\x03val:P\x82\xa6\x1dL\x12!\n" +
+	"\x14StringNotULID/good/0B\aval: \"\"\x18\x01\x12'\n" +
+	"\x14StringNotULID/good/1B\rval: \"foobar\"\x18\x01\"\xcf\x06\n" +
 	"\x11StringHostAndPort\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x02\x01R\x03val:\xf6\f\x82\xa6\x1d\xf1\f\x12\x80\x01\n" +
-	"\x18StringHostAndPort/good/0\x12b\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\x10\n" +
-	"\x0elocalhost:1234\x18\x01\x12\x81\x01\n" +
-	"\x18StringHostAndPort/good/1\x12c\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\x11\n" +
-	"\x0f127.0.0.1:12345\x18\x01\x12|\n" +
-	"\x18StringHostAndPort/good/2\x12^\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\f\n" +
-	"\n" +
-	"[::1]:8080\x18\x01\x12\x94\x01\n" +
-	"\x17StringHostAndPort/bad/0\x12T\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\x02\n" +
-	"\x00\"#\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x02\x01R\x03val:\x9d\x06\x82\xa6\x1d\x98\x06\x123\n" +
+	"\x18StringHostAndPort/good/0B\x15val: \"localhost:1234\"\x18\x01\x124\n" +
+	"\x18StringHostAndPort/good/1B\x16val: \"127.0.0.1:12345\"\x18\x01\x12/\n" +
+	"\x18StringHostAndPort/good/2B\x11val: \"[::1]:8080\"\x18\x01\x12G\n" +
+	"\x17StringHostAndPort/bad/0B\aval: \"\"\"#\n" +
 	"!\n" +
-	"\x1astring.host_and_port_empty\x12\x03val\x12\x97\x01\n" +
-	"\x17StringHostAndPort/bad/1\x12]\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\v\n" +
-	"\tlocalhost\"\x1d\n" +
+	"\x1astring.host_and_port_empty\x12\x03val\x12J\n" +
+	"\x17StringHostAndPort/bad/1B\x10val: \"localhost\"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.host_and_port\x12\x03val\x12\x9e\x01\n" +
-	"\x17StringHostAndPort/bad/2\x12d\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\x12\n" +
-	"\x10 localhost:8080 \"\x1d\n" +
+	"\x14string.host_and_port\x12\x03val\x12Q\n" +
+	"\x17StringHostAndPort/bad/2B\x17val: \" localhost:8080 \"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.host_and_port\x12\x03val\x12\x99\x01\n" +
-	"\x17StringHostAndPort/bad/3\x12_\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\r\n" +
-	"\vabc#123:456\"\x1d\n" +
+	"\x14string.host_and_port\x12\x03val\x12L\n" +
+	"\x17StringHostAndPort/bad/3B\x12val: \"abc#123:456\"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.host_and_port\x12\x03val\x12\xa2\x01\n" +
-	"\x17StringHostAndPort/bad/4\x12h\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\x16\n" +
-	"\x14123.456.789.100:8080\"\x1d\n" +
+	"\x14string.host_and_port\x12\x03val\x12U\n" +
+	"\x17StringHostAndPort/bad/4B\x1bval: \"123.456.789.100:8080\"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.host_and_port\x12\x03val\x12\x9d\x01\n" +
-	"\x17StringHostAndPort/bad/5\x12c\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\x11\n" +
-	"\x0f[1::jk::3]:8080\"\x1d\n" +
+	"\x14string.host_and_port\x12\x03val\x12P\n" +
+	"\x17StringHostAndPort/bad/5B\x16val: \"[1::jk::3]:8080\"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.host_and_port\x12\x03val\x12\x96\x01\n" +
-	"\x17StringHostAndPort/bad/6\x12\\\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\n" +
-	"\n" +
-	"\b::1:8080\"\x1d\n" +
+	"\x14string.host_and_port\x12\x03val\x12I\n" +
+	"\x17StringHostAndPort/bad/6B\x0fval: \"::1:8080\"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.host_and_port\x12\x03val\x12\x9d\x01\n" +
-	"\x17StringHostAndPort/bad/7\x12c\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringHostAndPort\x12\x11\n" +
-	"\x0flocalhost:99999\"\x1d\n" +
+	"\x14string.host_and_port\x12\x03val\x12P\n" +
+	"\x17StringHostAndPort/bad/7B\x16val: \"localhost:99999\"\"\x1d\n" +
 	"\x1b\n" +
-	"\x14string.host_and_port\x12\x03val\"\xc1\v\n" +
+	"\x14string.host_and_port\x12\x03val\"\xb7\x05\n" +
 	"\x11StringProtobufFQN\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x02\x01R\x03val:\x8f\v\x82\xa6\x1d\x8a\v\x12~\n" +
-	"\x18StringProtobufFQN/good/0\x12`\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x0e\n" +
-	"\fbuf.validate\x18\x01\x12\x86\x01\n" +
-	"\x18StringProtobufFQN/good/1\x12h\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x16\n" +
-	"\x14my_package.MyMessage\x18\x01\x12\x94\x01\n" +
-	"\x18StringProtobufFQN/good/2\x12v\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12$\n" +
-	"\"_any_Crazy_CASE_with_01234_numbers\x18\x01\x12v\n" +
-	"\x18StringProtobufFQN/good/3\x12X\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x06\n" +
-	"\x04c3p0\x18\x01\x12\x93\x01\n" +
-	"\x17StringProtobufFQN/bad/0\x12T\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x02\n" +
-	"\x00\"\"\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x02\x01R\x03val:\x85\x05\x82\xa6\x1d\x80\x05\x121\n" +
+	"\x18StringProtobufFQN/good/0B\x13val: \"buf.validate\"\x18\x01\x129\n" +
+	"\x18StringProtobufFQN/good/1B\x1bval: \"my_package.MyMessage\"\x18\x01\x12G\n" +
+	"\x18StringProtobufFQN/good/2B)val: \"_any_Crazy_CASE_with_01234_numbers\"\x18\x01\x12)\n" +
+	"\x18StringProtobufFQN/good/3B\vval: \"c3p0\"\x18\x01\x12F\n" +
+	"\x17StringProtobufFQN/bad/0B\aval: \"\"\"\"\n" +
 	" \n" +
-	"\x19string.protobuf_fqn_empty\x12\x03val\x12\x8f\x01\n" +
-	"\x17StringProtobufFQN/bad/1\x12V\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x04\n" +
-	"\x02.x\"\x1c\n" +
+	"\x19string.protobuf_fqn_empty\x12\x03val\x12B\n" +
+	"\x17StringProtobufFQN/bad/1B\tval: \".x\"\"\x1c\n" +
 	"\x1a\n" +
-	"\x13string.protobuf_fqn\x12\x03val\x12\x8f\x01\n" +
-	"\x17StringProtobufFQN/bad/2\x12V\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x04\n" +
-	"\x02x.\"\x1c\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12B\n" +
+	"\x17StringProtobufFQN/bad/2B\tval: \"x.\"\"\x1c\n" +
 	"\x1a\n" +
-	"\x13string.protobuf_fqn\x12\x03val\x12\x91\x01\n" +
-	"\x17StringProtobufFQN/bad/3\x12X\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x06\n" +
-	"\x04a..b\"\x1c\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12D\n" +
+	"\x17StringProtobufFQN/bad/3B\vval: \"a..b\"\"\x1c\n" +
 	"\x1a\n" +
-	"\x13string.protobuf_fqn\x12\x03val\x12\x8f\x01\n" +
-	"\x17StringProtobufFQN/bad/4\x12V\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x04\n" +
-	"\x021a\"\x1c\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12B\n" +
+	"\x17StringProtobufFQN/bad/4B\tval: \"1a\"\"\x1c\n" +
 	"\x1a\n" +
-	"\x13string.protobuf_fqn\x12\x03val\x12\x8f\x01\n" +
-	"\x17StringProtobufFQN/bad/5\x12V\n" +
-	"Ntype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufFQN\x12\x04\n" +
-	"\x02a$\"\x1c\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12B\n" +
+	"\x17StringProtobufFQN/bad/5B\tval: \"a$\"\"\x1c\n" +
 	"\x1a\n" +
-	"\x13string.protobuf_fqn\x12\x03val\"\x86\n" +
-	"\n" +
+	"\x13string.protobuf_fqn\x12\x03val\"\xfe\x04\n" +
 	"\x14StringProtobufDotFQN\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x02\x01R\x03val:\xd1\t\x82\xa6\x1d\xcc\t\x12\x85\x01\n" +
-	"\x1bStringProtobufDotFQN/good/0\x12d\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12\x0f\n" +
-	"\r.buf.validate\x18\x01\x12\x8d\x01\n" +
-	"\x1bStringProtobufDotFQN/good/1\x12l\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12\x17\n" +
-	"\x15.my_package.MyMessage\x18\x01\x12\x9b\x01\n" +
-	"\x1bStringProtobufDotFQN/good/2\x12z\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12%\n" +
-	"#._any_Crazy_CASE_with_01234_numbers\x18\x01\x12\x9d\x01\n" +
-	"\x1aStringProtobufDotFQN/bad/0\x12W\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12\x02\n" +
-	"\x00\"&\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x02\x01R\x03val:\xc9\x04\x82\xa6\x1d\xc4\x04\x125\n" +
+	"\x1bStringProtobufDotFQN/good/0B\x14val: \".buf.validate\"\x18\x01\x12=\n" +
+	"\x1bStringProtobufDotFQN/good/1B\x1cval: \".my_package.MyMessage\"\x18\x01\x12K\n" +
+	"\x1bStringProtobufDotFQN/good/2B*val: \"._any_Crazy_CASE_with_01234_numbers\"\x18\x01\x12M\n" +
+	"\x1aStringProtobufDotFQN/bad/0B\aval: \"\"\"&\n" +
 	"$\n" +
-	"\x1dstring.protobuf_dot_fqn_empty\x12\x03val\x12\x9a\x01\n" +
-	"\x1aStringProtobufDotFQN/bad/1\x12Z\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12\x05\n" +
-	"\x03.x.\" \n" +
+	"\x1dstring.protobuf_dot_fqn_empty\x12\x03val\x12J\n" +
+	"\x1aStringProtobufDotFQN/bad/1B\n" +
+	"val: \".x.\"\" \n" +
 	"\x1e\n" +
-	"\x17string.protobuf_dot_fqn\x12\x03val\x12\x9c\x01\n" +
-	"\x1aStringProtobufDotFQN/bad/2\x12\\\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12\a\n" +
-	"\x05.a..b\" \n" +
+	"\x17string.protobuf_dot_fqn\x12\x03val\x12L\n" +
+	"\x1aStringProtobufDotFQN/bad/2B\fval: \".a..b\"\" \n" +
 	"\x1e\n" +
-	"\x17string.protobuf_dot_fqn\x12\x03val\x12\x9a\x01\n" +
-	"\x1aStringProtobufDotFQN/bad/3\x12Z\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12\x05\n" +
-	"\x03.1a\" \n" +
+	"\x17string.protobuf_dot_fqn\x12\x03val\x12J\n" +
+	"\x1aStringProtobufDotFQN/bad/3B\n" +
+	"val: \".1a\"\" \n" +
 	"\x1e\n" +
-	"\x17string.protobuf_dot_fqn\x12\x03val\x12\x9a\x01\n" +
-	"\x1aStringProtobufDotFQN/bad/4\x12Z\n" +
-	"Qtype.googleapis.com/buf.validate.conformance.cases.annotated.StringProtobufDotFQN\x12\x05\n" +
-	"\x03.a$\" \n" +
+	"\x17string.protobuf_dot_fqn\x12\x03val\x12J\n" +
+	"\x1aStringProtobufDotFQN/bad/4B\n" +
+	"val: \".a$\"\" \n" +
 	"\x1e\n" +
 	"\x17string.protobuf_dot_fqn\x12\x03valB\xee\x02\x8a\xa6\x1d\tannotated\n" +
 	",com.buf.validate.conformance.cases.annotatedB\fFormatsProtoP\x01Z]github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated\xa2\x02\x05BVCCA\xaa\x02(Buf.Validate.Conformance.Cases.Annotated\xca\x02(Buf\\Validate\\Conformance\\Cases\\Annotated\xe2\x024Buf\\Validate\\Conformance\\Cases\\Annotated\\GPBMetadata\xea\x02,Buf::Validate::Conformance::Cases::Annotatedb\x06proto3"

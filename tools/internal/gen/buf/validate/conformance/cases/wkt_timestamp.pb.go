@@ -1133,26 +1133,18 @@ const file_buf_validate_conformance_cases_wkt_timestamp_proto_rawDesc = "" +
 	"\x0eTimestampGTNow\x126\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x01R\x03val\"K\n" +
 	"\x11TimestampNotGTNow\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x00R\x03val\"\xb5\x02\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x00R\x03val\"\xba\x01\n" +
 	"\x0fTimestampWithin\x129\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05J\x03\b\x90\x1cR\x03val:\xe6\x01\x82\xa6\x1d\xe1\x01\x12\\\n" +
-	"\fwithin/valid\x12H\n" +
-	"Btype.googleapis.com/buf.validate.conformance.cases.TimestampWithin\x12\x02\n" +
-	"\x008\x01\x18\x01\x12\x80\x01\n" +
-	"\x14within/invalid/above\x12K\n" +
-	"Btype.googleapis.com/buf.validate.conformance.cases.TimestampWithin\x12\x05\n" +
-	"\x03\b\xa088\x01\"\x19\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05J\x03\b\x90\x1cR\x03val:l\x82\xa6\x1dh\x12\x1b\n" +
+	"\fwithin/valid8\x01B\aval: {}\x18\x01\x12I\n" +
+	"\x14within/invalid/above8\x01B\x14val: {seconds: 7200}\"\x19\n" +
 	"\x17\n" +
-	"\x10timestamp.within\x12\x03val\"\xdc\x02\n" +
+	"\x10timestamp.within\x12\x03val\"\xdc\x01\n" +
 	"\x14TimestampLTNowWithin\x12;\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\r\xbaH\n" +
-	"\xb2\x01\aJ\x03\b\x90\x1c8\x01R\x03val:\x86\x02\x82\xa6\x1d\x81\x02\x12s\n" +
-	"\x13lt_now/within/valid\x12X\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin\x12\r\n" +
-	"\v\b\xf8\xf1\xff\xff\xff\xff\xff\xff\xff\x018\x01\x18\x01\x12\x89\x01\n" +
-	"\x18lt_now/within/invalid/lt\x12P\n" +
-	"Gtype.googleapis.com/buf.validate.conformance.cases.TimestampLTNowWithin\x12\x05\n" +
-	"\x03\b\x88\x0e8\x01\"\x19\n" +
+	"\xb2\x01\aJ\x03\b\x90\x1c8\x01R\x03val:\x86\x01\x82\xa6\x1d\x81\x01\x120\n" +
+	"\x13lt_now/within/valid8\x01B\x15val: {seconds: -1800}\x18\x01\x12M\n" +
+	"\x18lt_now/within/invalid/lt8\x01B\x14val: {seconds: 1800}\"\x19\n" +
 	"\x17\n" +
 	"\x10timestamp.lt_now\x12\x03val\"S\n" +
 	"\x14TimestampGTNowWithin\x12;\n" +
