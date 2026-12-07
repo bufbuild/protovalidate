@@ -18,6 +18,7 @@ package buf.validate.conformance.cases;
 
 import "buf/validate/conformance/cases/other_package/embed.proto";
 import "buf/validate/conformance/cases/yet_another_package/embed2.proto";
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
 enum TestEnum {
@@ -41,20 +42,136 @@ enum TestEnumAlias {
 
 message EnumNone {
   TestEnum val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: TEST_ENUM_ONE'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EnumConst {
   TestEnum val = 1 [(buf.validate.field).enum.const = 2];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "const/valid"
+        text: 'val: TEST_ENUM_TWO'
+        valid: true
+      },
+      {
+        name: "const/invalid"
+        text: 'val: TEST_ENUM_ONE'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message EnumAliasConst {
   TestEnumAlias val = 1 [(buf.validate.field).enum.const = 2];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "alias/const/valid"
+        text: 'val: TEST_ENUM_ALIAS_B'
+        valid: true
+      },
+      {
+        name: "alias/const/invalid"
+        text: 'val: TEST_ENUM_ALIAS_GAMMA'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EnumDefined {
   TestEnum val = 1 [(buf.validate.field).enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "defined_only/valid/unspecified"
+        text: ''
+        valid: true
+      },
+      {
+        name: "defined_only/valid/specified"
+        text: 'val: TEST_ENUM_ONE'
+        valid: true
+      },
+      {
+        name: "defined_only/invalid/unknown"
+        text: 'val: 2147483647'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: "val"
+              message: "value must be one of the defined enum values"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message EnumAliasDefined {
   TestEnumAlias val = 1 [(buf.validate.field).enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "alias/defined_only/valid/unspecified"
+        text: ''
+        valid: true
+      },
+      {
+        name: "alias/defined_only/valid/specified"
+        text: 'val: TEST_ENUM_ALIAS_C'
+        valid: true
+      },
+      {
+        name: "alias/defined_only/invalid/unknown"
+        text: 'val: 2147483647'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EnumIn {
@@ -64,7 +181,31 @@ message EnumIn {
       2
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "in/valid"
+        text: 'val: TEST_ENUM_TWO'
+        valid: true
+      },
+      {
+        name: "in/invalid"
+        text: 'val: TEST_ENUM_ONE'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message EnumAliasIn {
   TestEnumAlias val = 1 [(buf.validate.field).enum = {
     in: [
@@ -72,22 +213,121 @@ message EnumAliasIn {
       2
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "alias/in/valid"
+        text: 'val: TEST_ENUM_ALIAS_BETA'
+        valid: true
+      },
+      {
+        name: "alias/in/invalid"
+        text: 'val: TEST_ENUM_ALIAS_A'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EnumNotIn {
   TestEnum val = 1 [(buf.validate.field).enum = {
     not_in: [1]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "not_in/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "not_in/valid/unspecified"
+        text: 'val: 2147483647'
+        valid: true
+      },
+      {
+        name: "not_in/invalid"
+        text: 'val: TEST_ENUM_ONE'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message EnumAliasNotIn {
   TestEnumAlias val = 1 [(buf.validate.field).enum = {
     not_in: [1]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "alias/not_in/valid"
+        text: 'val: TEST_ENUM_ALIAS_BETA'
+        valid: true
+      },
+      {
+        name: "alias/not_in/invalid"
+        text: 'val: TEST_ENUM_ALIAS_A'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EnumExternal {
   other_package.Embed.Enumerated val = 1 [(buf.validate.field).enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "external/defined_only/valid"
+        text: 'val: ENUMERATED_VALUE'
+        valid: true
+      },
+      {
+        name: "external/defined_only/invalid"
+        text: 'val: 2147483647'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message EnumExternal2 {
   other_package.Embed.DoubleEmbed.DoubleEnumerated val = 1 [(buf.validate.field).enum.defined_only = true];
 }
@@ -124,4 +364,15 @@ message EnumInsideOneof {
 
 message EnumExample {
   TestEnum val = 1 [(buf.validate.field).enum.example = 2];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "example/valid"
+        text: 'val: TEST_ENUM_TWO'
+        valid: true
+      }
+    ]
+  };
 }
