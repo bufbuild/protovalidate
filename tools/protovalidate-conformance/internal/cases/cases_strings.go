@@ -1738,7 +1738,7 @@ func stringSuite() suites.Suite {
 				},
 			),
 		},
-		"well_known_regex/header_value/strict/invalid/del": {
+		"well_known_regex/header_value/strict/invalid/bel": {
 			Message: &cases.StringHttpHeaderValue{Val: "foo\007bar"},
 			Expected: results.Violations(
 				&validate.Violation{
@@ -1768,7 +1768,7 @@ func stringSuite() suites.Suite {
 				},
 			),
 		},
-		"well_known_regex/header_name/loose/valid/del": {
+		"well_known_regex/header_name/loose/valid/bel": {
 			Message:  &cases.StringHttpHeaderNameLoose{Val: "FOO\007BAR"},
 			Expected: results.Success(true),
 		},

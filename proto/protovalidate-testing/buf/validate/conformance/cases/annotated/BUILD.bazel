@@ -22,7 +22,6 @@ proto_library(
         "formats.proto",
         "maps.proto",
         "messages.proto",
-        "special.proto",
         "strings.proto",
     ],
     strip_import_prefix = "/proto/protovalidate-testing",

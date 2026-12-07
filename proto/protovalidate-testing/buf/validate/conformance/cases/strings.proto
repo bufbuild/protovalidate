@@ -16,14 +16,51 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/string";
 
 message StringNone {
   string val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringConst {
   string val = 1 [(buf.validate.field).string.const = "foo"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "const/valid"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "const/invalid"
+        text: 'val: "bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringIn {
   string val = 1 [(buf.validate.field).string = {
     in: [
@@ -31,7 +68,30 @@ message StringIn {
       "baz"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "in/valid"
+        text: 'val: "baz"'
+        valid: true
+      },
+      {
+        name: "in/invalid"
+        text: 'val: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIn {
   string val = 1 [(buf.validate.field).string = {
     not_in: [
@@ -39,183 +99,2561 @@ message StringNotIn {
       "buzz"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "not_in/valid"
+        text: 'val: "bar"'
+        valid: true
+      },
+      {
+        name: "not_in/invalid"
+        text: 'val: "fizz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringLen {
   string val = 1 [(buf.validate.field).string.len = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "len/valid/ascii"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "len/valid/multibyte"
+        text: 'val: "ʙǻɹ"'
+        valid: true
+      },
+      {
+        name: "len/valid/emoji/simple"
+        text: 'val: "😅😄👾"'
+        valid: true
+      },
+      {
+        name: "len/invalid"
+        text: 'val: "fizz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.len"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "len/invalid/emoji/composite"
+        text: 'val: "👩🏽‍💻🧑🏾‍💻👨🏼‍💻"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.len"
+              field_path: "val"
+              message: "must be 3 characters"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringMinLen {
   string val = 1 [(buf.validate.field).string.min_len = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_len/valid/equal"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "min_len/valid/greater"
+        text: 'val: "foobar"'
+        valid: true
+      },
+      {
+        name: "min_len/invalid/less"
+        text: 'val: "pb"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_len"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringMaxLen {
   string val = 1 [(buf.validate.field).string.max_len = 5];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "max_len/valid/equal"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "max_len/valid/less"
+        text: 'val: "buf"'
+        valid: true
+      },
+      {
+        name: "max_len/invalid/greater"
+        text: 'val: "validate"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringMinMaxLen {
   string val = 1 [(buf.validate.field).string = {
     min_len: 3
     max_len: 5
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_max_len/valid/within"
+        text: 'val: "quux"'
+        valid: true
+      },
+      {
+        name: "min_max_len/valid/min"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "min_max_len/valid/max"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "min_max_len/invalid/less"
+        text: 'val: "pb"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_len"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "min_max_len/invalid/greater"
+        text: 'val: "validate"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringEqualMinMaxLen {
   string val = 1 [(buf.validate.field).string = {
     min_len: 5
     max_len: 5
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_max_len/equal/valid"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "min_max_len/equal/invalid"
+        text: 'val: "validate"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringLenBytes {
   string val = 1 [(buf.validate.field).string.len_bytes = 4];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "len_bytes/valid/ascii"
+        text: 'val: "fizz"'
+        valid: true
+      },
+      {
+        name: "len_bytes/valid/multibyte"
+        text: 'val: "Ƥƥ"'
+        valid: true
+      },
+      {
+        name: "len_bytes/valid/emoji"
+        text: 'val: "😄"'
+        valid: true
+      },
+      {
+        name: "len_bytes/invalid"
+        text: 'val: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.len_bytes"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringMinBytes {
   string val = 1 [(buf.validate.field).string.min_bytes = 4];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_bytes/valid/equal"
+        text: 'val: "fizz"'
+        valid: true
+      },
+      {
+        name: "min_bytes/valid/greater"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "min_bytes/invalid/less"
+        text: 'val: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_bytes"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringMaxBytes {
   string val = 1 [(buf.validate.field).string.max_bytes = 8];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "max_bytes/valid/equal"
+        text: 'val: "validate"'
+        valid: true
+      },
+      {
+        name: "max_bytes/valid/less"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "max_bytes/invalid/greater"
+        text: 'val: "validation"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_bytes"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringMinMaxBytes {
   string val = 1 [(buf.validate.field).string = {
     min_bytes: 4
     max_bytes: 8
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_max_bytes/valid/within"
+        text: 'val: "quux"'
+        valid: true
+      },
+      {
+        name: "min_max_bytes/valid/min"
+        text: 'val: "fizz"'
+        valid: true
+      },
+      {
+        name: "min_max_bytes/valid/max"
+        text: 'val: "validate"'
+        valid: true
+      },
+      {
+        name: "min_max_bytes/invalid/less"
+        text: 'val: "pb"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_bytes"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "min_max_bytes/invalid/greater"
+        text: 'val: "validation"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_bytes"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringEqualMinMaxBytes {
   string val = 1 [(buf.validate.field).string = {
     min_bytes: 4
     max_bytes: 4
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_max_bytes/equal/valid"
+        text: 'val: "fizz"'
+        valid: true
+      },
+      {
+        name: "min_max_bytes/equal/invalid"
+        text: 'val: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_bytes"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringPattern {
   string val = 1 [(buf.validate.field).string.pattern = "(?i)^[a-z0-9]+$"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "pattern/valid"
+        text: 'val: "Foo123"'
+        valid: true
+      },
+      {
+        name: "pattern/invalid"
+        text: 'val: "!#@$#$%"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringPatternEscapes {
   string val = 1 [(buf.validate.field).string.pattern = "\\* \\\\ \\w"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "pattern/escapes/valid"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringPatternEscapes]: {val: "* \\ x"}
+        }
+        valid: true
+      },
+      {
+        name: "pattern/escapes/invalid"
+        text: 'val: "invalid"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringPatternUnanchored {
   string val = 1 [(buf.validate.field).string.pattern = "\\S"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "pattern/unanchored/valid/multiple_characters"
+        text: 'val: "ab"'
+        valid: true
+      },
+      {
+        name: "pattern/unanchored/valid/surrounded"
+        text: 'val: "  a  "'
+        valid: true
+      },
+      {
+        name: "pattern/unanchored/invalid/whitespace"
+        text: 'val: " "'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringPrefix {
   string val = 1 [(buf.validate.field).string.prefix = "foo"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "prefix/valid/exact"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "prefix/valid/starts_with"
+        text: 'val: "foobar"'
+        valid: true
+      },
+      {
+        name: "prefix/invalid"
+        text: 'val: "fizz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringContains {
   string val = 1 [(buf.validate.field).string.contains = "bar"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "contains/valid/exact"
+        text: 'val: "bar"'
+        valid: true
+      },
+      {
+        name: "contains/valid/prefix"
+        text: 'val: "barfoo"'
+        valid: true
+      },
+      {
+        name: "contains/valid/suffix"
+        text: 'val: "foobar"'
+        valid: true
+      },
+      {
+        name: "contains/valid/within"
+        text: 'val: "foobarbaz"'
+        valid: true
+      },
+      {
+        name: "contains/invalid"
+        text: 'val: "fizzbuzz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.contains"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotContains {
   string val = 1 [(buf.validate.field).string.not_contains = "bar"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "not_contains/valid"
+        text: 'val: "fizzbuzz"'
+        valid: true
+      },
+      {
+        name: "not_contains/invalid"
+        text: 'val: "foobarbaz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.not_contains"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringSuffix {
   string val = 1 [(buf.validate.field).string.suffix = "baz"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "suffix/valid/exact"
+        text: 'val: "baz"'
+        valid: true
+      },
+      {
+        name: "suffix/valid/ends_with"
+        text: 'val: "foobarbaz"'
+        valid: true
+      },
+      {
+        name: "suffix/invalid"
+        text: 'val: "bazbarfoo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.suffix"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringEmail {
   string val = 1 [(buf.validate.field).string.email = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "email/valid/simple"
+        text: 'val: "foo@bar.com"'
+        valid: true
+      },
+      {
+        name: "email/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/host_segment_long"
+        text: 'val: "foo@x0123456789012345678901234567890123456789012345678901234567890123456789.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/bad_hostname"
+        text: 'val: "foo@-bar.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/only_dot_hostname"
+        text: 'val: "foo@."'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/white_spaces"
+        text: 'val: " foo@example.com "'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/trailing_white_space"
+        text: 'val: "foo@example.com "'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/leading_white_space"
+        text: 'val: " foo@example.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "email/invalid/angled_brackets"
+        text: 'val: "<foo@example.com>"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotEmail {
   string val = 1 [(buf.validate.field).string.email = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "email/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "email/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringAddress {
   string val = 1 [(buf.validate.field).string.address = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "address/valid/hostname"
+        text: 'val: "foo.bar.com"'
+        valid: true
+      },
+      {
+        name: "address/valid/ipv4"
+        text: 'val: "129.168.0.1"'
+        valid: true
+      },
+      {
+        name: "address/valid/ipv6"
+        text: 'val: "3e::99"'
+        valid: true
+      },
+      {
+        name: "address/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.address_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "address/invalid/hostname"
+        text: 'val: "-foo.bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.address"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "address/invalid/ipv6"
+        text: 'val: "ff::fff::0b"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.address"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotAddress {
   string val = 1 [(buf.validate.field).string.address = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "address/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "address/invalid/not_checked/malformed"
+        text: 'val: "-foo.bar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringHostname {
   string val = 1 [(buf.validate.field).string.hostname = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "hostname/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/valid/lowercase"
+        text: 'val: "example.com"'
+        valid: true
+      },
+      {
+        name: "hostname/valid/uppercase"
+        text: 'val: "ASD.example.com"'
+        valid: true
+      },
+      {
+        name: "hostname/valid/hyphens"
+        text: 'val: "foo-bar.com"'
+        valid: true
+      },
+      {
+        name: "hostname/valid/trailing_dot"
+        text: 'val: "foo.bar."'
+        valid: true
+      },
+      {
+        name: "hostname/invalid/malformed"
+        text: 'val: "@!#$%^&*&^%$#"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/invalid/underscore"
+        text: 'val: "foo_bar.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/invalid/long"
+        text: 'val: "x0123456789012345678901234567890123456789012345678901234567890123456789.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/invalid/trailing_hyphen"
+        text: 'val: "foo-bar-.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/invalid/leading_hyphen"
+        text: 'val: "-foo-bar.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/invalid/empty_part"
+        text: 'val: "foo..bar.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/invalid/IDNs"
+        text: 'val: "你好.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "hostname/invalid/only_dot"
+        text: 'val: "."'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.hostname"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotHostname {
   string val = 1 [(buf.validate.field).string.hostname = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "hostname/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "hostname/invalid/not_checked/malformed"
+        text: 'val: "@!#$%^&*&^%$#"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIP {
   string val = 1 [(buf.validate.field).string.ip = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ip/valid/v4"
+        text: 'val: "192.168.0.1"'
+        valid: true
+      },
+      {
+        name: "ip/valid/v6"
+        text: 'val: "3e::99"'
+        valid: true
+      },
+      {
+        name: "ip/invalid"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ip"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ip/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ip_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIP {
   string val = 1 [(buf.validate.field).string.ip = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ip/invalid/not_checked/empty"
+        text: 'val: "foobar"'
+        valid: true
+      },
+      {
+        name: "ip/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPv4 {
   string val = 1 [(buf.validate.field).string.ipv4 = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv4/valid"
+        text: 'val: "192.168.0.1"'
+        valid: true
+      },
+      {
+        name: "ipv4/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4/invalid/erroneous"
+        text: 'val: "256.0.0.0"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4/invalid/v6"
+        text: 'val: "3e::99"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPv4 {
   string val = 1 [(buf.validate.field).string.ipv4 = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv4/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ipv4/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPv6 {
   string val = 1 [(buf.validate.field).string.ipv6 = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv6/valid/expanded"
+        text: 'val: "2001:0db8:85a3:0000:0000:8a2e:0370:7334"'
+        valid: true
+      },
+      {
+        name: "ipv6/valid/collapsed"
+        text: 'val: "2001:0db8:85a3::8a2e:0370:7334"'
+        valid: true
+      },
+      {
+        name: "ipv6/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6/invalid/erroneous"
+        text: 'val: "ff::fff::0b"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6/invalid/v4"
+        text: 'val: "192.168.0.1"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPv6 {
   string val = 1 [(buf.validate.field).string.ipv6 = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv6/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ipv6/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPWithPrefixLen {
   string val = 1 [(buf.validate.field).string.ip_with_prefixlen = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ip_with_prefixlen/valid/v4"
+        text: 'val: "192.168.0.1/24"'
+        valid: true
+      },
+      {
+        name: "ip_with_prefixlen/valid/v6"
+        text: 'val: "2001:db8:1::1/64"'
+        valid: true
+      },
+      {
+        name: "ip_with_prefixlen/invalid"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ip_with_prefixlen"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ip_with_prefixlen/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ip_with_prefixlen_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPWithPrefixLen {
   string val = 1 [(buf.validate.field).string.ip_with_prefixlen = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ip_with_prefixlen/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ip_with_prefixlen/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPv4WithPrefixLen {
   string val = 1 [(buf.validate.field).string.ipv4_with_prefixlen = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv4_with_prefixlen/valid"
+        text: 'val: "192.168.0.1/24"'
+        valid: true
+      },
+      {
+        name: "ipv4_with_prefixlen/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_with_prefixlen_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4_with_prefixlen/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_with_prefixlen"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4_with_prefixlen/invalid/v6"
+        text: 'val: "2001:db8:1::1/64"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_with_prefixlen"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPv4WithPrefixLen {
   string val = 1 [(buf.validate.field).string.ipv4_with_prefixlen = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv4_with_prefixlen/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ipv4_with_prefixlen/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPv6WithPrefixLen {
   string val = 1 [(buf.validate.field).string.ipv6_with_prefixlen = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv6_with_prefixlen/valid/v6"
+        text: 'val: "2001:db8:1::1/64"'
+        valid: true
+      },
+      {
+        name: "ipv6_with_prefixlen/invalid/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_with_prefixlen_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6_with_prefixlen/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_with_prefixlen"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6_with_prefixlen/invalid/v4"
+        text: 'val: "192.168.0.1/24"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_with_prefixlen"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPv6WithPrefixLen {
   string val = 1 [(buf.validate.field).string.ipv6_with_prefixlen = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv6_with_prefixlen/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ipv6_with_prefixlen/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPPrefix {
   string val = 1 [(buf.validate.field).string.ip_prefix = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ip_prefix/valid/v4"
+        text: 'val: "192.168.0.0/24"'
+        valid: true
+      },
+      {
+        name: "ip_prefix/valid/v6"
+        text: 'val: "2001:db8:1::/48"'
+        valid: true
+      },
+      {
+        name: "ip_prefix/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ip_prefix_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ip_prefix/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ip_prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPPrefix {
   string val = 1 [(buf.validate.field).string.ip_prefix = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ip_prefix/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ip_prefix/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPv4Prefix {
   string val = 1 [(buf.validate.field).string.ipv4_prefix = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv4_prefix/valid"
+        text: 'val: "192.168.0.0/24"'
+        valid: true
+      },
+      {
+        name: "ipv4_prefix/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_prefix_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4_prefix/invalid/not_network_address"
+        text: 'val: "192.168.0.1/24"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4_prefix/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv4_prefix/invalid/v6"
+        text: 'val: "2001:db8:1::/48"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv4_prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPv4Prefix {
   string val = 1 [(buf.validate.field).string.ipv4_prefix = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv4_prefix/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ipv4_prefix/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringIPv6Prefix {
   string val = 1 [(buf.validate.field).string.ipv6_prefix = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv6_prefix/valid/v6"
+        text: 'val: "2001:db8:1::/48"'
+        valid: true
+      },
+      {
+        name: "ipv6_prefix/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_prefix_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6_prefix/invalid/not_network_address"
+        text: 'val: "2001:db8:1::1/48"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6_prefix/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ipv6_prefix/invalid/v4"
+        text: 'val: "192.168.0.0/24"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ipv6_prefix"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotIPv6Prefix {
   string val = 1 [(buf.validate.field).string.ipv6_prefix = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ipv6_prefix/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ipv6_prefix/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringURI {
   string val = 1 [(buf.validate.field).string.uri = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uri/valid/url"
+        text: 'val: "https://example.com/foo/bar?baz=quux"'
+        valid: true
+      },
+      {
+        name: "uri/valid/urn"
+        text: 'val: "urn:isbn:0451450523"'
+        valid: true
+      },
+      {
+        name: "uri/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri/invalid/urn/encoding"
+        text: 'val: "urn:isbn:0451450523?baz=%x"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri/invalid/urn/no_scheme"
+        text: 'val: ":isbn:0451450523"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri/invalid/malformed"
+        text: 'val: "!@#$%^&*"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri/invalid/url/relative"
+        text: 'val: "/foo/bar?baz=quux"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri/invalid/url/absolute/encoding"
+        text: 'val: "https://example.com/foo/bar?baz=%x"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri/invalid/url/relative/encoding"
+        text: 'val: "/foo/bar?baz=%x"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri_ref/valid/urn"
+        text: 'val: "urn:isbn:0451450523"'
+        valid: true
+      },
+      {
+        name: "uri_ref/invalid/urn/encoding"
+        text: 'val: "urn:isbn:0451450523?baz=%x"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri_ref/invalid/urn/no_scheme"
+        text: 'val: ":isbn:0451450523"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotURI {
   string val = 1 [(buf.validate.field).string.uri = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uri/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "uri/invalid/not_checked/malformed"
+        text: 'val: "!@#$%^&*"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringURIRef {
   string val = 1 [(buf.validate.field).string.uri_ref = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uri_ref/valid/url/absolute"
+        text: 'val: "https://example.com/foo/bar?baz=quux"'
+        valid: true
+      },
+      {
+        name: "uri_ref/valid/url/relative"
+        text: 'val: "/foo/bar?baz=quux"'
+        valid: true
+      },
+      {
+        name: "uri_ref/invalid/url"
+        text: 'val: "!@#$%^&*"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri_ref"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotURIRef {
   string val = 1 [(buf.validate.field).string.uri_ref = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uri_ref/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "uri_ref/invalid/not_checked/malformed"
+        text: 'val: "!@#$%^&*"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringUUID {
   string val = 1 [(buf.validate.field).string.uuid = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uuid/valid/nil"
+        text: 'val: "00000000-0000-0000-0000-000000000000"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v1/lowercase"
+        text: 'val: "b45c0c80-8880-11e9-a5b1-000000000000"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v1/uppercase"
+        text: 'val: "B45C0C80-8880-11E9-A5B1-000000000000"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v2/lowercase"
+        text: 'val: "b45c0c80-8880-21e9-a5b1-000000000000"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v2/uppercase"
+        text: 'val: "B45C0C80-8880-21E9-A5B1-000000000000"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v3/lowercase"
+        text: 'val: "a3bb189e-8bf9-3888-9912-ace4e6543002"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v3/uppercase"
+        text: 'val: "A3BB189E-8BF9-3888-9912-ACE4E6543002"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v4/lowercase"
+        text: 'val: "8b208305-00e8-4460-a440-5e0dcd83bb0a"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v4/uppercase"
+        text: 'val: "8B208305-00E8-4460-A440-5E0DCD83BB0A"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v5/lowercase"
+        text: 'val: "a6edc906-2f9f-5fb2-a373-efac406f0ef2"'
+        valid: true
+      },
+      {
+        name: "uuid/valid/v5/uppercase"
+        text: 'val: "A6EDC906-2F9F-5FB2-A373-EFAC406F0EF2"'
+        valid: true
+      },
+      {
+        name: "uuid/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/erroneous"
+        text: 'val: "ffffffff-ffff-ffff-ffff-fffffffffffff"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/dashless/uppercase"
+        text: 'val: "8B20830500E84460A4405E0DCD83BB0A"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/dashless/lowercase"
+        text: 'val: "8b20830500e84460a4405e0dcd83bb0a"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotUUID {
   string val = 1 [(buf.validate.field).string.uuid = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uuid/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "uuid/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringTUUID {
   string val = 1 [(buf.validate.field).string.tuuid = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "tuuid/valid/nil"
+        text: 'val: "00000000000000000000000000000000"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v1/lowercase"
+        text: 'val: "b45c0c80888011e9a5b1000000000000"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v1/uppercase"
+        text: 'val: "B45C0C80888011E9A5B1000000000000"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v2/lowercase"
+        text: 'val: "b45c0c80888021e9a5b1000000000000"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v2/uppercase"
+        text: 'val: "B45C0C80888021E9A5B1000000000000"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v3/lowercase"
+        text: 'val: "a3bb189e8bf938889912ace4e6543002"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v3/uppercase"
+        text: 'val: "A3BB189E8BF938889912ACE4E6543002"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v4/lowercase"
+        text: 'val: "8b20830500e84460a4405e0dcd83bb0a"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v4/uppercase"
+        text: 'val: "8B20830500E84460A4405E0DCD83BB0A"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v5/lowercase"
+        text: 'val: "a6edc9062f9f5fb2a373efac406f0ef2"'
+        valid: true
+      },
+      {
+        name: "tuuid/valid/v5/uppercase"
+        text: 'val: "A6EDC9062F9F5FB2A373EFAC406F0EF2"'
+        valid: true
+      },
+      {
+        name: "tuuid/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.tuuid_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "tuuid/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.tuuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "tuuid/invalid/erroneous"
+        text: 'val: "fffffffffffffffffffffffffffffffff"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.tuuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "tuuid/invalid/dashful/uppercase"
+        text: 'val: "8B208305-00E8-4460-A440-5E0DCD83BB0A"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.tuuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "tuuid/invalid/dashful/lowercase"
+        text: 'val: "8b208305-00e8-4460-a440-5e0dcd83bb0a"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.tuuid"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotTUUID {
   string val = 1 [(buf.validate.field).string.tuuid = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "tuuid/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "tuuid/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringULID {
   string val = 1 [(buf.validate.field).string.ulid = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ulid/valid/lowercase"
+        text: 'val: "01arz3ndektsv4rrffq69g5fav"'
+        valid: true
+      },
+      {
+        name: "ulid/valid/uppercase"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAV"'
+        valid: true
+      },
+      {
+        name: "ulid/valid/mixed_case"
+        text: 'val: "01ArZ3NdEkTsV4RrFfQ69G5FaV"'
+        valid: true
+      },
+      {
+        name: "ulid/valid/zero"
+        text: 'val: "00000000000000000000000000"'
+        valid: true
+      },
+      {
+        name: "ulid/valid/maximum"
+        text: 'val: "7ZZZZZZZZZZZZZZZZZZZZZZZZZ"'
+        valid: true
+      },
+      {
+        name: "ulid/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/too_short"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FA"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/too_long"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAVX"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/invalid_characters/i"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAI"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/invalid_characters/l"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAL"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/invalid_characters/o"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAO"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/invalid_characters/u"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAU"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "ulid/invalid/exceeds_maximum"
+        text: 'val: "80000000000000000000000000"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringNotULID {
   string val = 1 [(buf.validate.field).string.ulid = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ulid/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ulid/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message StringULIDIgnore {
   string val = 1 [
     (buf.validate.field).string = {ulid: true},
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
 }
+
 message StringHttpHeaderName {
   string val = 1 [(buf.validate.field).string.well_known_regex = KNOWN_REGEX_HTTP_HEADER_NAME];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "well_known_regex/header_name/strict/valid/header"
+        text: 'val: "clustername"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/strict/valid/pseudo_header"
+        text: 'val: ":authority"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/strict/valid/all_chars"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName]: {val: "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&\'*+-.^_|~`"}
+        }
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/strict/valid/numbers"
+        text: 'val: "abc-123"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/strict/valid/special_token"
+        text: 'val: "!+#&.%"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/strict/valid/period"
+        text: 'val: "FOO.BAR"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/solo_colon"
+        text: 'val: ":"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/trailing_colon"
+        text: 'val: ":foo:"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/comma"
+        text: 'val: "foo,bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/space"
+        text: 'val: "foo bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/cr"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName]: {val: "foo\rbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/lf"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName]: {val: "foo\nbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/tab"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName]: {val: "foo\tbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/nul"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName]: {val: "foo\000bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/strict/invalid/slash"
+        text: 'val: "foo/bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message StringHttpHeaderValue {
   string val = 1 [(buf.validate.field).string.well_known_regex = KNOWN_REGEX_HTTP_HEADER_VALUE];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "well_known_regex/header_value/strict/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_value/strict/valid/periods"
+        text: 'val: "foo.bar.baz"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_value/strict/valid/uppercase"
+        text: 'val: "/TEST/SOME/PATH"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_value/strict/valid/spaces"
+        text: 'val: "cluster name"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_value/strict/valid/tab"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue]: {val: "cluster\tname"}
+        }
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_value/strict/valid/special_token"
+        text: 'val: "!#%&./+"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_value/strict/invalid/nul"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue]: {val: "foo\000bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_value/strict/invalid/bel"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue]: {val: "foo\007bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_value/strict/invalid/cr"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue]: {val: "foo\rbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_value/strict/invalid/lf"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue]: {val: "foo\nbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringHttpHeaderNameLoose {
@@ -223,6 +2661,75 @@ message StringHttpHeaderNameLoose {
     well_known_regex: KNOWN_REGEX_HTTP_HEADER_NAME
     strict: false
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "well_known_regex/header_name/loose/valid/slash"
+        text: 'val: "FOO/BAR"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/loose/valid/tab"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose]: {val: "FOO\tBAR"}
+        }
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/loose/valid/space"
+        text: 'val: "FOO BAR"'
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/loose/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/loose/invalid/cr"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose]: {val: "foo\rbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/loose/invalid/lf"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose]: {val: "foo\nbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_name"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_name/loose/valid/bel"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose]: {val: "FOO\007BAR"}
+        }
+        valid: true
+      }
+    ]
+  };
 }
 
 message StringHttpHeaderValueLoose {
@@ -230,6 +2737,53 @@ message StringHttpHeaderValueLoose {
     well_known_regex: KNOWN_REGEX_HTTP_HEADER_VALUE
     strict: false
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "well_known_regex/header_value/loose/invalid/nul"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValueLoose]: {val: "\000"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_value/loose/invalid/cr"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValueLoose]: {val: "foo\rbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "well_known_regex/header_value/loose/invalid/lf"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValueLoose]: {val: "foo\nbar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringUUIDIgnore {
@@ -238,6 +2792,7 @@ message StringUUIDIgnore {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
 }
+
 message StringInOneof {
   oneof foo {
     string bar = 1 [(buf.validate.field).string = {
@@ -249,6 +2804,122 @@ message StringInOneof {
 
 message StringHostAndPort {
   string val = 1 [(buf.validate.field).string.host_and_port = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "host_and_port/valid/hostname"
+        text: 'val: "localhost:1234"'
+        valid: true
+      },
+      {
+        name: "host_and_port/valid/ipv4"
+        text: 'val: "127.0.0.1:12345"'
+        valid: true
+      },
+      {
+        name: "host_and_port/valid/ipv6"
+        text: 'val: "[::1]:8080"'
+        valid: true
+      },
+      {
+        name: "host_and_port/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/invalid/missing_port"
+        text: 'val: "localhost"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/invalid/whitespace"
+        text: 'val: " localhost:8080 "'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/invalid/malformed_hostname"
+        text: 'val: "abc#123:456"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/invalid/malformed_ipv4"
+        text: 'val: "123.456.789.100:8080"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/invalid/malformed_ipv6"
+        text: 'val: "[1::jk::3]:8080"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/invalid/unbracketed_ipv6"
+        text: 'val: "::1:8080"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/invalid/port_out_of_range"
+        text: 'val: "localhost:99999"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringHostAndOptionalPort {
@@ -257,16 +2928,274 @@ message StringHostAndOptionalPort {
     message: "value must be a host and (optional) port pair"
     expression: "this.isHostAndPort(false)"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "host_and_port/optional_port/valid/hostname"
+        text: 'val: "localhost"'
+        valid: true
+      },
+      {
+        name: "host_and_port/optional_port/valid/ipv4"
+        text: 'val: "192.168.0.1"'
+        valid: true
+      },
+      {
+        name: "host_and_port/optional_port/valid/ipv6"
+        text: 'val: "[838e:3861:529f:0e68:2c40:906a:d7b6:4006]"'
+        valid: true
+      },
+      {
+        name: "host_and_port/optional_port/valid/hostname_and_port"
+        text: 'val: "localhost:1234"'
+        valid: true
+      },
+      {
+        name: "host_and_port/optional_port/valid/ipv4_and_port"
+        text: 'val: "127.0.0.1:12345"'
+        valid: true
+      },
+      {
+        name: "host_and_port/optional_port/valid/ipv6_and_port"
+        text: 'val: "[::1]:8080"'
+        valid: true
+      },
+      {
+        name: "host_and_port/optional_port/invalid/malformed_hostname"
+        text: 'val: "abc#123"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port.optional_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/optional_port/invalid/malformed_ipv4"
+        text: 'val: "123.456.789.100"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port.optional_port"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "host_and_port/optional_port/invalid/malformed_ipv6"
+        text: 'val: "[1::jk::3]"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.host_and_port.optional_port"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringProtobufFQN {
   string val = 1 [(buf.validate.field).string.protobuf_fqn = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "protobuf_fqn/buf.validate/valid"
+        text: 'val: "buf.validate"'
+        valid: true
+      },
+      {
+        name: "protobuf_fqn/my_package.MyMessage/valid"
+        text: 'val: "my_package.MyMessage"'
+        valid: true
+      },
+      {
+        name: "protobuf_fqn/_any_Crazy_CASE_with_01234_numbers/valid"
+        text: 'val: "_any_Crazy_CASE_with_01234_numbers"'
+        valid: true
+      },
+      {
+        name: "protobuf_fqn/c3p0/valid"
+        text: 'val: "c3p0"'
+        valid: true
+      },
+      {
+        name: "protobuf_fqn/leading_dot/invalid"
+        text: 'val: ".x"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_fqn/empty/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_fqn_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_fqn/trailing_dot/invalid"
+        text: 'val: "x."'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_fqn/double_dot/invalid"
+        text: 'val: "a..b"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_fqn/leading_digit/invalid"
+        text: 'val: "1a"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_fqn/bad_char/invalid"
+        text: 'val: "a$"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringProtobufDotFQN {
   string val = 1 [(buf.validate.field).string.protobuf_dot_fqn = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "protobuf_dot_fqn/.buf.validate/valid"
+        text: 'val: ".buf.validate"'
+        valid: true
+      },
+      {
+        name: "protobuf_dot_fqn/.my_package.MyMessage/valid"
+        text: 'val: ".my_package.MyMessage"'
+        valid: true
+      },
+      {
+        name: "protobuf_dot_fqn/._any_Crazy_CASE_with_01234_numbers/valid"
+        text: 'val: "._any_Crazy_CASE_with_01234_numbers"'
+        valid: true
+      },
+      {
+        name: "protobuf_dot_fqn/empty/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_dot_fqn_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_dot_fqn/trailing_dot/invalid"
+        text: 'val: ".x."'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_dot_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_dot_fqn/double_dot/invalid"
+        text: 'val: ".a..b"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_dot_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_dot_fqn/leading_digit/invalid"
+        text: 'val: ".1a"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_dot_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "protobuf_dot_fqn/bad_char/invalid"
+        text: 'val: ".a$"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.protobuf_dot_fqn"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringExample {
   string val = 1 [(buf.validate.field).string.example = "foo"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "example/valid"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }

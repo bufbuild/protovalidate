@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -3010,155 +3011,816 @@ var File_buf_validate_conformance_cases_strings_proto protoreflect.FileDescripto
 
 const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\n" +
-	",buf/validate/conformance/cases/strings.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x1e\n" +
+	",buf/validate/conformance/cases/strings.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"C\n" +
 	"\n" +
 	"StringNone\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:#\x82\xa6\x1d\x1f\x12\x1d\n" +
+	"\n" +
+	"none/validB\rval: \"foobar\"\x18\x01\"\x82\x01\n" +
 	"\vStringConst\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
-	"\x03fooR\x03val\"-\n" +
+	"\x03fooR\x03val:U\x82\xa6\x1dQ\x12\x1b\n" +
+	"\vconst/validB\n" +
+	"val: \"foo\"\x18\x01\x122\n" +
+	"\rconst/invalidB\n" +
+	"val: \"bar\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.const\x12\x03val\"{\n" +
 	"\bStringIn\x12!\n" +
 	"\x03val\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
-	"R\x03barR\x03bazR\x03val\"2\n" +
+	"R\x03barR\x03bazR\x03val:L\x82\xa6\x1dH\x12\x18\n" +
+	"\bin/validB\n" +
+	"val: \"baz\"\x18\x01\x12,\n" +
+	"\n" +
+	"in/invalidB\n" +
+	"val: \"foo\"\"\x12\n" +
+	"\x10\n" +
+	"\tstring.in\x12\x03val\"\x8d\x01\n" +
 	"\vStringNotIn\x12#\n" +
-	"\x03val\x18\x01 \x01(\tB\x11\xbaH\x0er\fZ\x04fizzZ\x04buzzR\x03val\"'\n" +
+	"\x03val\x18\x01 \x01(\tB\x11\xbaH\x0er\fZ\x04fizzZ\x04buzzR\x03val:Y\x82\xa6\x1dU\x12\x1c\n" +
+	"\fnot_in/validB\n" +
+	"val: \"bar\"\x18\x01\x125\n" +
+	"\x0enot_in/invalidB\vval: \"fizz\"\"\x16\n" +
+	"\x14\n" +
+	"\rstring.not_in\x12\x03val\"\xda\x02\n" +
 	"\tStringLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\x03R\x03val\")\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\x03R\x03val:\xb0\x02\x82\xa6\x1d\xab\x02\x12\x1f\n" +
+	"\x0flen/valid/asciiB\n" +
+	"val: \"foo\"\x18\x01\x12&\n" +
+	"\x13len/valid/multibyteB\rval: \"ʙǻɹ\"\x18\x01\x12/\n" +
+	"\x16len/valid/emoji/simpleB\x13val: \"😅😄👾\"\x18\x01\x12/\n" +
+	"\vlen/invalidB\vval: \"fizz\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.len\x12\x03val\x12~\n" +
+	"\x1blen/invalid/emoji/compositeB4val: \"👩🏽\u200d💻🧑🏾\u200d💻👨🏼\u200d💻\"\")\n" +
+	"'\n" +
+	"\n" +
+	"string.len\x12\x03val\x1a\x14must be 3 characters\"\xbc\x01\n" +
 	"\fStringMinLen\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x03R\x03val\")\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x03R\x03val:\x90\x01\x82\xa6\x1d\x8b\x01\x12#\n" +
+	"\x13min_len/valid/equalB\n" +
+	"val: \"foo\"\x18\x01\x12(\n" +
+	"\x15min_len/valid/greaterB\rval: \"foobar\"\x18\x01\x12:\n" +
+	"\x14min_len/invalid/lessB\tval: \"pb\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.min_len\x12\x03val\"\xc1\x01\n" +
 	"\fStringMaxLen\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x05R\x03val\".\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x05R\x03val:\x95\x01\x82\xa6\x1d\x90\x01\x12%\n" +
+	"\x13max_len/valid/equalB\fval: \"proto\"\x18\x01\x12\"\n" +
+	"\x12max_len/valid/lessB\n" +
+	"val: \"buf\"\x18\x01\x12C\n" +
+	"\x17max_len/invalid/greaterB\x0fval: \"validate\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.max_len\x12\x03val\"\xba\x02\n" +
 	"\x0fStringMinMaxLen\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x03\x18\x05R\x03val\"3\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x03\x18\x05R\x03val:\x89\x02\x82\xa6\x1d\x84\x02\x12)\n" +
+	"\x18min_max_len/valid/withinB\vval: \"quux\"\x18\x01\x12%\n" +
+	"\x15min_max_len/valid/minB\n" +
+	"val: \"foo\"\x18\x01\x12'\n" +
+	"\x15min_max_len/valid/maxB\fval: \"proto\"\x18\x01\x12>\n" +
+	"\x18min_max_len/invalid/lessB\tval: \"pb\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.min_len\x12\x03val\x12G\n" +
+	"\x1bmin_max_len/invalid/greaterB\x0fval: \"validate\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.max_len\x12\x03val\"\xab\x01\n" +
 	"\x14StringEqualMinMaxLen\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x05\x18\x05R\x03val\",\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x05\x18\x05R\x03val:v\x82\xa6\x1dr\x12)\n" +
+	"\x17min_max_len/equal/validB\fval: \"proto\"\x18\x01\x12E\n" +
+	"\x19min_max_len/equal/invalidB\x0fval: \"validate\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.max_len\x12\x03val\"\xec\x01\n" +
 	"\x0eStringLenBytes\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa0\x01\x04R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa0\x01\x04R\x03val:\xbd\x01\x82\xa6\x1d\xb8\x01\x12&\n" +
+	"\x15len_bytes/valid/asciiB\vval: \"fizz\"\x18\x01\x12*\n" +
+	"\x19len_bytes/valid/multibyteB\vval: \"Ƥƥ\"\x18\x01\x12&\n" +
+	"\x15len_bytes/valid/emojiB\vval: \"😄\"\x18\x01\x12:\n" +
+	"\x11len_bytes/invalidB\n" +
+	"val: \"foo\"\"\x19\n" +
+	"\x17\n" +
+	"\x10string.len_bytes\x12\x03val\"\xc7\x01\n" +
 	"\x0eStringMinBytes\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x04R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x04R\x03val:\x99\x01\x82\xa6\x1d\x94\x01\x12&\n" +
+	"\x15min_bytes/valid/equalB\vval: \"fizz\"\x18\x01\x12)\n" +
+	"\x17min_bytes/valid/greaterB\fval: \"proto\"\x18\x01\x12?\n" +
+	"\x16min_bytes/invalid/lessB\n" +
+	"val: \"foo\"\"\x19\n" +
+	"\x17\n" +
+	"\x10string.min_bytes\x12\x03val\"\xd2\x01\n" +
 	"\x0eStringMaxBytes\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\bR\x03val\"0\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\bR\x03val:\xa4\x01\x82\xa6\x1d\x9f\x01\x12*\n" +
+	"\x15max_bytes/valid/equalB\x0fval: \"validate\"\x18\x01\x12&\n" +
+	"\x14max_bytes/valid/lessB\fval: \"proto\"\x18\x01\x12I\n" +
+	"\x19max_bytes/invalid/greaterB\x11val: \"validation\"\"\x19\n" +
+	"\x17\n" +
+	"\x10string.max_bytes\x12\x03val\"\xd0\x02\n" +
 	"\x11StringMinMaxBytes\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\bR\x03val\"5\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\bR\x03val:\x9d\x02\x82\xa6\x1d\x98\x02\x12+\n" +
+	"\x1amin_max_bytes/valid/withinB\vval: \"quux\"\x18\x01\x12(\n" +
+	"\x17min_max_bytes/valid/minB\vval: \"fizz\"\x18\x01\x12,\n" +
+	"\x17min_max_bytes/valid/maxB\x0fval: \"validate\"\x18\x01\x12B\n" +
+	"\x1amin_max_bytes/invalid/lessB\tval: \"pb\"\"\x19\n" +
+	"\x17\n" +
+	"\x10string.min_bytes\x12\x03val\x12M\n" +
+	"\x1dmin_max_bytes/invalid/greaterB\x11val: \"validation\"\"\x19\n" +
+	"\x17\n" +
+	"\x10string.max_bytes\x12\x03val\"\xad\x01\n" +
 	"\x16StringEqualMinMaxBytes\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\x04R\x03val\"9\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x04(\x04R\x03val:v\x82\xa6\x1dr\x12*\n" +
+	"\x19min_max_bytes/equal/validB\vval: \"fizz\"\x18\x01\x12D\n" +
+	"\x1bmin_max_bytes/equal/invalidB\n" +
+	"val: \"foo\"\"\x19\n" +
+	"\x17\n" +
+	"\x10string.min_bytes\x12\x03val\"\x9d\x01\n" +
 	"\rStringPattern\x12(\n" +
-	"\x03val\x18\x01 \x01(\tB\x16\xbaH\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val\"9\n" +
+	"\x03val\x18\x01 \x01(\tB\x16\xbaH\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val:b\x82\xa6\x1d^\x12 \n" +
+	"\rpattern/validB\rval: \"Foo123\"\x18\x01\x12:\n" +
+	"\x0fpattern/invalidB\x0eval: \"!#@$#$%\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.pattern\x12\x03val\"\xf4\x01\n" +
 	"\x14StringPatternEscapes\x12!\n" +
 	"\x03val\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
-	"2\b\\* \\\\ \\wR\x03val\"6\n" +
+	"2\b\\* \\\\ \\wR\x03val:\xb8\x01\x82\xa6\x1d\xb3\x01\x12m\n" +
+	"\x15pattern/escapes/valid\x12R\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.StringPatternEscapes\x12\a\n" +
+	"\x05* \\ x\x18\x01\x12B\n" +
+	"\x17pattern/escapes/invalidB\x0eval: \"invalid\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.pattern\x12\x03val\"\xfe\x01\n" +
 	"\x17StringPatternUnanchored\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x042\x02\\SR\x03val\",\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x042\x02\\SR\x03val:\xc5\x01\x82\xa6\x1d\xc0\x01\x12;\n" +
+	",pattern/unanchored/valid/multiple_charactersB\tval: \"ab\"\x18\x01\x125\n" +
+	"#pattern/unanchored/valid/surroundedB\fval: \"  a  \"\x18\x01\x12J\n" +
+	"%pattern/unanchored/invalid/whitespaceB\bval: \" \"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.pattern\x12\x03val\"\xbc\x01\n" +
 	"\fStringPrefix\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05:\x03fooR\x03val\".\n" +
+	"\xbaH\ar\x05:\x03fooR\x03val:\x8d\x01\x82\xa6\x1d\x88\x01\x12\"\n" +
+	"\x12prefix/valid/exactB\n" +
+	"val: \"foo\"\x18\x01\x12+\n" +
+	"\x18prefix/valid/starts_withB\rval: \"foobar\"\x18\x01\x125\n" +
+	"\x0eprefix/invalidB\vval: \"fizz\"\"\x16\n" +
+	"\x14\n" +
+	"\rstring.prefix\x12\x03val\"\x9c\x02\n" +
 	"\x0eStringContains\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05J\x03barR\x03val\"2\n" +
+	"\xbaH\ar\x05J\x03barR\x03val:\xeb\x01\x82\xa6\x1d\xe6\x01\x12$\n" +
+	"\x14contains/valid/exactB\n" +
+	"val: \"bar\"\x18\x01\x12(\n" +
+	"\x15contains/valid/prefixB\rval: \"barfoo\"\x18\x01\x12(\n" +
+	"\x15contains/valid/suffixB\rval: \"foobar\"\x18\x01\x12+\n" +
+	"\x15contains/valid/withinB\x10val: \"foobarbaz\"\x18\x01\x12=\n" +
+	"\x10contains/invalidB\x0fval: \"fizzbuzz\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.contains\x12\x03val\"\xa9\x01\n" +
 	"\x11StringNotContains\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xba\x01\x03barR\x03val\",\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xba\x01\x03barR\x03val:u\x82\xa6\x1dq\x12'\n" +
+	"\x12not_contains/validB\x0fval: \"fizzbuzz\"\x18\x01\x12F\n" +
+	"\x14not_contains/invalidB\x10val: \"foobarbaz\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x13string.not_contains\x12\x03val\"\xc2\x01\n" +
 	"\fStringSuffix\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05B\x03bazR\x03val\"(\n" +
+	"\xbaH\ar\x05B\x03bazR\x03val:\x93\x01\x82\xa6\x1d\x8e\x01\x12\"\n" +
+	"\x12suffix/valid/exactB\n" +
+	"val: \"baz\"\x18\x01\x12,\n" +
+	"\x16suffix/valid/ends_withB\x10val: \"foobarbaz\"\x18\x01\x12:\n" +
+	"\x0esuffix/invalidB\x10val: \"bazbarfoo\"\"\x16\n" +
+	"\x14\n" +
+	"\rstring.suffix\x12\x03val\"\xc4\x06\n" +
 	"\vStringEmail\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x01R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x01R\x03val:\x99\x06\x82\xa6\x1d\x94\x06\x12*\n" +
+	"\x12email/valid/simpleB\x12val: \"foo@bar.com\"\x18\x01\x124\n" +
+	"\x13email/invalid/emptyB\x00\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.email_empty\x12\x03val\x12?\n" +
+	"\x17email/invalid/malformedB\rval: \"foobar\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\x12\x90\x01\n" +
+	"\x1femail/invalid/host_segment_longBVval: \"foo@x0123456789012345678901234567890123456789012345678901234567890123456789.com\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\x12H\n" +
+	"\x1aemail/invalid/bad_hostnameB\x13val: \"foo@-bar.com\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\x12F\n" +
+	"\x1femail/invalid/only_dot_hostnameB\fval: \"foo@.\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\x12M\n" +
+	"\x1aemail/invalid/white_spacesB\x18val: \" foo@example.com \"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\x12T\n" +
+	"\"email/invalid/trailing_white_spaceB\x17val: \"foo@example.com \"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\x12S\n" +
+	"!email/invalid/leading_white_spaceB\x17val: \" foo@example.com\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\x12P\n" +
+	"\x1demail/invalid/angled_bracketsB\x18val: \"<foo@example.com>\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.email\x12\x03val\"\x90\x01\n" +
 	"\x0eStringNotEmail\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x00R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x00R\x03val:c\x82\xa6\x1d_\x12%\n" +
+	"\x1femail/invalid/not_checked/emptyB\x00\x18\x01\x126\n" +
+	"#email/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xfb\x02\n" +
 	"\rStringAddress\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x01R\x03val\".\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x01R\x03val:\xcd\x02\x82\xa6\x1d\xc8\x02\x12.\n" +
+	"\x16address/valid/hostnameB\x12val: \"foo.bar.com\"\x18\x01\x12*\n" +
+	"\x12address/valid/ipv4B\x12val: \"129.168.0.1\"\x18\x01\x12%\n" +
+	"\x12address/valid/ipv6B\rval: \"3e::99\"\x18\x01\x128\n" +
+	"\x15address/invalid/emptyB\x00\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.address_empty\x12\x03val\x12D\n" +
+	"\x18address/invalid/hostnameB\x0fval: \"-foo.bar\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.address\x12\x03val\x12C\n" +
+	"\x14address/invalid/ipv6B\x12val: \"ff::fff::0b\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.address\x12\x03val\"\x99\x01\n" +
 	"\x10StringNotAddress\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x00R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x01\x00R\x03val:i\x82\xa6\x1de\x12'\n" +
+	"!address/invalid/not_checked/emptyB\x00\x18\x01\x12:\n" +
+	"%address/invalid/not_checked/malformedB\x0fval: \"-foo.bar\"\x18\x01\"\xd6\a\n" +
 	"\x0eStringHostname\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x01R\x03val\".\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x01R\x03val:\xa8\a\x82\xa6\x1d\xa3\a\x12:\n" +
+	"\x16hostname/invalid/emptyB\x00\"\x1e\n" +
+	"\x1c\n" +
+	"\x15string.hostname_empty\x12\x03val\x120\n" +
+	"\x18hostname/valid/lowercaseB\x12val: \"example.com\"\x18\x01\x124\n" +
+	"\x18hostname/valid/uppercaseB\x16val: \"ASD.example.com\"\x18\x01\x12.\n" +
+	"\x16hostname/valid/hyphensB\x12val: \"foo-bar.com\"\x18\x01\x120\n" +
+	"\x1bhostname/valid/trailing_dotB\x0fval: \"foo.bar.\"\x18\x01\x12L\n" +
+	"\x1ahostname/invalid/malformedB\x14val: \"@!#$%^&*&^%$#\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12K\n" +
+	"\x1bhostname/invalid/underscoreB\x12val: \"foo_bar.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12\x85\x01\n" +
+	"\x15hostname/invalid/longBRval: \"x0123456789012345678901234567890123456789012345678901234567890123456789.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12Q\n" +
+	" hostname/invalid/trailing_hyphenB\x13val: \"foo-bar-.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12P\n" +
+	"\x1fhostname/invalid/leading_hyphenB\x13val: \"-foo-bar.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12L\n" +
+	"\x1bhostname/invalid/empty_partB\x13val: \"foo..bar.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12D\n" +
+	"\x15hostname/invalid/IDNsB\x11val: \"你好.com\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\x12?\n" +
+	"\x19hostname/invalid/only_dotB\bval: \".\"\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.hostname\x12\x03val\"\xa0\x01\n" +
 	"\x11StringNotHostname\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x00R\x03val\"%\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02h\x00R\x03val:p\x82\xa6\x1dl\x12(\n" +
+	"\"hostname/invalid/not_checked/emptyB\x00\x18\x01\x12@\n" +
+	"&hostname/invalid/not_checked/malformedB\x14val: \"@!#$%^&*&^%$#\"\x18\x01\"\xd3\x01\n" +
 	"\bStringIP\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x01R\x03val\"(\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x01R\x03val:\xab\x01\x82\xa6\x1d\xa6\x01\x12#\n" +
+	"\vip/valid/v4B\x12val: \"192.168.0.1\"\x18\x01\x12\x1e\n" +
+	"\vip/valid/v6B\rval: \"3e::99\"\x18\x01\x12/\n" +
+	"\n" +
+	"ip/invalidB\rval: \"foobar\"\"\x12\n" +
+	"\x10\n" +
+	"\tstring.ip\x12\x03val\x12.\n" +
+	"\x10ip/invalid/emptyB\x00\"\x18\n" +
+	"\x16\n" +
+	"\x0fstring.ip_empty\x12\x03val\"\x94\x01\n" +
 	"\vStringNotIP\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x00R\x03val\"'\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x00R\x03val:j\x82\xa6\x1df\x12/\n" +
+	"\x1cip/invalid/not_checked/emptyB\rval: \"foobar\"\x18\x01\x123\n" +
+	" ip/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xc0\x02\n" +
 	"\n" +
 	"StringIPv4\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x01R\x03val\"*\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x01R\x03val:\x96\x02\x82\xa6\x1d\x91\x02\x12\"\n" +
+	"\n" +
+	"ipv4/validB\x12val: \"192.168.0.1\"\x18\x01\x122\n" +
+	"\x12ipv4/invalid/emptyB\x00\"\x1a\n" +
+	"\x18\n" +
+	"\x11string.ipv4_empty\x12\x03val\x12=\n" +
+	"\x16ipv4/invalid/malformedB\rval: \"foobar\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ipv4\x12\x03val\x12@\n" +
+	"\x16ipv4/invalid/erroneousB\x10val: \"256.0.0.0\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ipv4\x12\x03val\x126\n" +
+	"\x0fipv4/invalid/v6B\rval: \"3e::99\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ipv4\x12\x03val\"\x8d\x01\n" +
 	"\rStringNotIPv4\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x00R\x03val\"(\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02x\x00R\x03val:a\x82\xa6\x1d]\x12$\n" +
+	"\x1eipv4/invalid/not_checked/emptyB\x00\x18\x01\x125\n" +
+	"\"ipv4/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xae\x03\n" +
 	"\n" +
 	"StringIPv6\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x01R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x01R\x03val:\x83\x03\x82\xa6\x1d\xfe\x02\x12G\n" +
+	"\x13ipv6/valid/expandedB.val: \"2001:0db8:85a3:0000:0000:8a2e:0370:7334\"\x18\x01\x12?\n" +
+	"\x14ipv6/valid/collapsedB%val: \"2001:0db8:85a3::8a2e:0370:7334\"\x18\x01\x122\n" +
+	"\x12ipv6/invalid/emptyB\x00\"\x1a\n" +
+	"\x18\n" +
+	"\x11string.ipv6_empty\x12\x03val\x12=\n" +
+	"\x16ipv6/invalid/malformedB\rval: \"foobar\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ipv6\x12\x03val\x12B\n" +
+	"\x16ipv6/invalid/erroneousB\x12val: \"ff::fff::0b\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ipv6\x12\x03val\x12;\n" +
+	"\x0fipv6/invalid/v4B\x12val: \"192.168.0.1\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ipv6\x12\x03val\"\x8e\x01\n" +
 	"\rStringNotIPv6\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x00R\x03val\"3\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x01\x00R\x03val:a\x82\xa6\x1d]\x12$\n" +
+	"\x1eipv6/invalid/not_checked/emptyB\x00\x18\x01\x125\n" +
+	"\"ipv6/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xc8\x02\n" +
 	"\x15StringIPWithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x01R\x03val\"6\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x01R\x03val:\x92\x02\x82\xa6\x1d\x8d\x02\x125\n" +
+	"\x1aip_with_prefixlen/valid/v4B\x15val: \"192.168.0.1/24\"\x18\x01\x127\n" +
+	"\x1aip_with_prefixlen/valid/v6B\x17val: \"2001:db8:1::1/64\"\x18\x01\x12M\n" +
+	"\x19ip_with_prefixlen/invalidB\rval: \"foobar\"\"!\n" +
+	"\x1f\n" +
+	"\x18string.ip_with_prefixlen\x12\x03val\x12L\n" +
+	"\x1fip_with_prefixlen/invalid/emptyB\x00\"'\n" +
+	"%\n" +
+	"\x1estring.ip_with_prefixlen_empty\x12\x03val\"\xb3\x01\n" +
 	"\x18StringNotIPWithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x00R\x03val\"5\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0\x01\x00R\x03val:{\x82\xa6\x1dw\x121\n" +
+	"+ip_with_prefixlen/invalid/not_checked/emptyB\x00\x18\x01\x12B\n" +
+	"/ip_with_prefixlen/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\x82\x03\n" +
 	"\x17StringIPv4WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x01R\x03val\"8\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x01R\x03val:\xca\x02\x82\xa6\x1d\xc5\x02\x124\n" +
+	"\x19ipv4_with_prefixlen/validB\x15val: \"192.168.0.1/24\"\x18\x01\x12P\n" +
+	"!ipv4_with_prefixlen/invalid/emptyB\x00\")\n" +
+	"'\n" +
+	" string.ipv4_with_prefixlen_empty\x12\x03val\x12[\n" +
+	"%ipv4_with_prefixlen/invalid/malformedB\rval: \"foobar\"\"#\n" +
+	"!\n" +
+	"\x1astring.ipv4_with_prefixlen\x12\x03val\x12^\n" +
+	"\x1eipv4_with_prefixlen/invalid/v6B\x17val: \"2001:db8:1::1/64\"\"#\n" +
+	"!\n" +
+	"\x1astring.ipv4_with_prefixlen\x12\x03val\"\xb9\x01\n" +
 	"\x1aStringNotIPv4WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x00R\x03val\"5\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd8\x01\x00R\x03val:\x7f\x82\xa6\x1d{\x123\n" +
+	"-ipv4_with_prefixlen/invalid/not_checked/emptyB\x00\x18\x01\x12D\n" +
+	"1ipv4_with_prefixlen/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\x87\x03\n" +
 	"\x17StringIPv6WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x01R\x03val\"8\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x01R\x03val:\xcf\x02\x82\xa6\x1d\xca\x02\x129\n" +
+	"\x1cipv6_with_prefixlen/valid/v6B\x17val: \"2001:db8:1::1/64\"\x18\x01\x12R\n" +
+	"#ipv6_with_prefixlen/invalid/invalidB\x00\")\n" +
+	"'\n" +
+	" string.ipv6_with_prefixlen_empty\x12\x03val\x12[\n" +
+	"%ipv6_with_prefixlen/invalid/malformedB\rval: \"foobar\"\"#\n" +
+	"!\n" +
+	"\x1astring.ipv6_with_prefixlen\x12\x03val\x12\\\n" +
+	"\x1eipv6_with_prefixlen/invalid/v4B\x15val: \"192.168.0.1/24\"\"#\n" +
+	"!\n" +
+	"\x1astring.ipv6_with_prefixlen\x12\x03val\"\xb9\x01\n" +
 	"\x1aStringNotIPv6WithPrefixLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x00R\x03val\",\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0\x01\x00R\x03val:\x7f\x82\xa6\x1d{\x123\n" +
+	"-ipv6_with_prefixlen/invalid/not_checked/emptyB\x00\x18\x01\x12D\n" +
+	"1ipv6_with_prefixlen/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\x9a\x02\n" +
 	"\x0eStringIPPrefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x01R\x03val\"/\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x01R\x03val:\xeb\x01\x82\xa6\x1d\xe6\x01\x12-\n" +
+	"\x12ip_prefix/valid/v4B\x15val: \"192.168.0.0/24\"\x18\x01\x12.\n" +
+	"\x12ip_prefix/valid/v6B\x16val: \"2001:db8:1::/48\"\x18\x01\x12<\n" +
+	"\x17ip_prefix/invalid/emptyB\x00\"\x1f\n" +
+	"\x1d\n" +
+	"\x16string.ip_prefix_empty\x12\x03val\x12G\n" +
+	"\x1bip_prefix/invalid/malformedB\rval: \"foobar\"\"\x19\n" +
+	"\x17\n" +
+	"\x10string.ip_prefix\x12\x03val\"\x9c\x01\n" +
 	"\x11StringNotIPPrefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x00R\x03val\".\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe8\x01\x00R\x03val:k\x82\xa6\x1dg\x12)\n" +
+	"#ip_prefix/invalid/not_checked/emptyB\x00\x18\x01\x12:\n" +
+	"'ip_prefix/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xa1\x03\n" +
 	"\x10StringIPv4Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x01R\x03val\"1\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x01R\x03val:\xf0\x02\x82\xa6\x1d\xeb\x02\x12,\n" +
+	"\x11ipv4_prefix/validB\x15val: \"192.168.0.0/24\"\x18\x01\x12@\n" +
+	"\x19ipv4_prefix/invalid/emptyB\x00\"!\n" +
+	"\x1f\n" +
+	"\x18string.ipv4_prefix_empty\x12\x03val\x12]\n" +
+	"'ipv4_prefix/invalid/not_network_addressB\x15val: \"192.168.0.1/24\"\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.ipv4_prefix\x12\x03val\x12K\n" +
+	"\x1dipv4_prefix/invalid/malformedB\rval: \"foobar\"\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.ipv4_prefix\x12\x03val\x12M\n" +
+	"\x16ipv4_prefix/invalid/v6B\x16val: \"2001:db8:1::/48\"\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.ipv4_prefix\x12\x03val\"\xa2\x01\n" +
 	"\x13StringNotIPv4Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x00R\x03val\".\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf0\x01\x00R\x03val:o\x82\xa6\x1dk\x12+\n" +
+	"%ipv4_prefix/invalid/not_checked/emptyB\x00\x18\x01\x12<\n" +
+	")ipv4_prefix/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xa6\x03\n" +
 	"\x10StringIPv6Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x01R\x03val\"1\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x01R\x03val:\xf5\x02\x82\xa6\x1d\xf0\x02\x120\n" +
+	"\x14ipv6_prefix/valid/v6B\x16val: \"2001:db8:1::/48\"\x18\x01\x12@\n" +
+	"\x19ipv6_prefix/invalid/emptyB\x00\"!\n" +
+	"\x1f\n" +
+	"\x18string.ipv6_prefix_empty\x12\x03val\x12_\n" +
+	"'ipv6_prefix/invalid/not_network_addressB\x17val: \"2001:db8:1::1/48\"\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.ipv6_prefix\x12\x03val\x12K\n" +
+	"\x1dipv6_prefix/invalid/malformedB\rval: \"foobar\"\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.ipv6_prefix\x12\x03val\x12L\n" +
+	"\x16ipv6_prefix/invalid/v4B\x15val: \"192.168.0.0/24\"\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.ipv6_prefix\x12\x03val\"\xa2\x01\n" +
 	"\x13StringNotIPv6Prefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x00R\x03val\"'\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x00R\x03val:o\x82\xa6\x1dk\x12+\n" +
+	"%ipv6_prefix/invalid/not_checked/emptyB\x00\x18\x01\x12<\n" +
+	")ipv6_prefix/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\x8a\a\n" +
 	"\tStringURI\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03val\"*\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03val:\xe0\x06\x82\xa6\x1d\xdb\x06\x12>\n" +
+	"\ruri/valid/urlB+val: \"https://example.com/foo/bar?baz=quux\"\x18\x01\x12-\n" +
+	"\ruri/valid/urnB\x1aval: \"urn:isbn:0451450523\"\x18\x01\x120\n" +
+	"\x11uri/invalid/emptyB\x00\"\x19\n" +
+	"\x17\n" +
+	"\x10string.uri_empty\x12\x03val\x12R\n" +
+	"\x18uri/invalid/urn/encodingB!val: \"urn:isbn:0451450523?baz=%x\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\x12I\n" +
+	"\x19uri/invalid/urn/no_schemeB\x17val: \":isbn:0451450523\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\x12=\n" +
+	"\x15uri/invalid/malformedB\x0fval: \"!@#$%^&*\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\x12I\n" +
+	"\x18uri/invalid/url/relativeB\x18val: \"/foo/bar?baz=quux\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\x12c\n" +
+	"!uri/invalid/url/absolute/encodingB)val: \"https://example.com/foo/bar?baz=%x\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\x12P\n" +
+	"!uri/invalid/url/relative/encodingB\x16val: \"/foo/bar?baz=%x\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\x121\n" +
+	"\x11uri_ref/valid/urnB\x1aval: \"urn:isbn:0451450523\"\x18\x01\x12V\n" +
+	"\x1curi_ref/invalid/urn/encodingB!val: \"urn:isbn:0451450523?baz=%x\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\x12M\n" +
+	"\x1duri_ref/invalid/urn/no_schemeB\x17val: \":isbn:0451450523\"\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"string.uri\x12\x03val\"\x8d\x01\n" +
 	"\fStringNotURI\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x00R\x03val\"*\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x00R\x03val:a\x82\xa6\x1d]\x12#\n" +
+	"\x1duri/invalid/not_checked/emptyB\x00\x18\x01\x126\n" +
+	"!uri/invalid/not_checked/malformedB\x0fval: \"!@#$%^&*\"\x18\x01\"\xfa\x01\n" +
 	"\fStringURIRef\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x01R\x03val\"-\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x01R\x03val:\xcd\x01\x82\xa6\x1d\xc8\x01\x12K\n" +
+	"\x1auri_ref/valid/url/absoluteB+val: \"https://example.com/foo/bar?baz=quux\"\x18\x01\x128\n" +
+	"\x1auri_ref/valid/url/relativeB\x18val: \"/foo/bar?baz=quux\"\x18\x01\x12?\n" +
+	"\x13uri_ref/invalid/urlB\x0fval: \"!@#$%^&*\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.uri_ref\x12\x03val\"\x98\x01\n" +
 	"\x0fStringNotURIRef\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x00R\x03val\"(\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x00R\x03val:i\x82\xa6\x1de\x12'\n" +
+	"!uri_ref/invalid/not_checked/emptyB\x00\x18\x01\x12:\n" +
+	"%uri_ref/invalid/not_checked/malformedB\x0fval: \"!@#$%^&*\"\x18\x01\"\xea\t\n" +
 	"\n" +
 	"StringUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x03val:\xbf\t\x82\xa6\x1d\xba\t\x12?\n" +
+	"\x0euuid/valid/nilB+val: \"00000000-0000-0000-0000-000000000000\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v1/lowercaseB+val: \"b45c0c80-8880-11e9-a5b1-000000000000\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v1/uppercaseB+val: \"B45C0C80-8880-11E9-A5B1-000000000000\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v2/lowercaseB+val: \"b45c0c80-8880-21e9-a5b1-000000000000\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v2/uppercaseB+val: \"B45C0C80-8880-21E9-A5B1-000000000000\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v3/lowercaseB+val: \"a3bb189e-8bf9-3888-9912-ace4e6543002\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v3/uppercaseB+val: \"A3BB189E-8BF9-3888-9912-ACE4E6543002\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v4/lowercaseB+val: \"8b208305-00e8-4460-a440-5e0dcd83bb0a\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v4/uppercaseB+val: \"8B208305-00E8-4460-A440-5E0DCD83BB0A\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v5/lowercaseB+val: \"a6edc906-2f9f-5fb2-a373-efac406f0ef2\"\x18\x01\x12H\n" +
+	"\x17uuid/valid/v5/uppercaseB+val: \"A6EDC906-2F9F-5FB2-A373-EFAC406F0EF2\"\x18\x01\x122\n" +
+	"\x12uuid/invalid/emptyB\x00\"\x1a\n" +
+	"\x18\n" +
+	"\x11string.uuid_empty\x12\x03val\x12=\n" +
+	"\x16uuid/invalid/malformedB\rval: \"foobar\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.uuid\x12\x03val\x12\\\n" +
+	"\x16uuid/invalid/erroneousB,val: \"ffffffff-ffff-ffff-ffff-fffffffffffff\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.uuid\x12\x03val\x12`\n" +
+	"\x1fuuid/invalid/dashless/uppercaseB'val: \"8B20830500E84460A4405E0DCD83BB0A\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.uuid\x12\x03val\x12`\n" +
+	"\x1fuuid/invalid/dashless/lowercaseB'val: \"8b20830500e84460a4405e0dcd83bb0a\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.uuid\x12\x03val\"\x8e\x01\n" +
 	"\rStringNotUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x00R\x03val\")\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x00R\x03val:a\x82\xa6\x1d]\x12$\n" +
+	"\x1euuid/invalid/not_checked/emptyB\x00\x18\x01\x125\n" +
+	"\"uuid/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xd6\t\n" +
 	"\vStringTUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x01R\x03val\",\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x01R\x03val:\xaa\t\x82\xa6\x1d\xa5\t\x12<\n" +
+	"\x0ftuuid/valid/nilB'val: \"00000000000000000000000000000000\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v1/lowercaseB'val: \"b45c0c80888011e9a5b1000000000000\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v1/uppercaseB'val: \"B45C0C80888011E9A5B1000000000000\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v2/lowercaseB'val: \"b45c0c80888021e9a5b1000000000000\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v2/uppercaseB'val: \"B45C0C80888021E9A5B1000000000000\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v3/lowercaseB'val: \"a3bb189e8bf938889912ace4e6543002\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v3/uppercaseB'val: \"A3BB189E8BF938889912ACE4E6543002\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v4/lowercaseB'val: \"8b20830500e84460a4405e0dcd83bb0a\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v4/uppercaseB'val: \"8B20830500E84460A4405E0DCD83BB0A\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v5/lowercaseB'val: \"a6edc9062f9f5fb2a373efac406f0ef2\"\x18\x01\x12E\n" +
+	"\x18tuuid/valid/v5/uppercaseB'val: \"A6EDC9062F9F5FB2A373EFAC406F0EF2\"\x18\x01\x124\n" +
+	"\x13tuuid/invalid/emptyB\x00\"\x1b\n" +
+	"\x19\n" +
+	"\x12string.tuuid_empty\x12\x03val\x12?\n" +
+	"\x17tuuid/invalid/malformedB\rval: \"foobar\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.tuuid\x12\x03val\x12Z\n" +
+	"\x17tuuid/invalid/erroneousB(val: \"fffffffffffffffffffffffffffffffff\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.tuuid\x12\x03val\x12e\n" +
+	"\x1ftuuid/invalid/dashful/uppercaseB+val: \"8B208305-00E8-4460-A440-5E0DCD83BB0A\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.tuuid\x12\x03val\x12e\n" +
+	"\x1ftuuid/invalid/dashful/lowercaseB+val: \"8b208305-00e8-4460-a440-5e0dcd83bb0a\"\"\x15\n" +
+	"\x13\n" +
+	"\fstring.tuuid\x12\x03val\"\x91\x01\n" +
 	"\x0eStringNotTUUID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x00R\x03val\"(\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x02\x00R\x03val:c\x82\xa6\x1d_\x12%\n" +
+	"\x1ftuuid/invalid/not_checked/emptyB\x00\x18\x01\x126\n" +
+	"#tuuid/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xc4\b\n" +
 	"\n" +
 	"StringULID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x01R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x01R\x03val:\x99\b\x82\xa6\x1d\x94\b\x12;\n" +
+	"\x14ulid/valid/lowercaseB!val: \"01arz3ndektsv4rrffq69g5fav\"\x18\x01\x12;\n" +
+	"\x14ulid/valid/uppercaseB!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAV\"\x18\x01\x12<\n" +
+	"\x15ulid/valid/mixed_caseB!val: \"01ArZ3NdEkTsV4RrFfQ69G5FaV\"\x18\x01\x126\n" +
+	"\x0fulid/valid/zeroB!val: \"00000000000000000000000000\"\x18\x01\x129\n" +
+	"\x12ulid/valid/maximumB!val: \"7ZZZZZZZZZZZZZZZZZZZZZZZZZ\"\x18\x01\x122\n" +
+	"\x12ulid/invalid/emptyB\x00\"\x1a\n" +
+	"\x18\n" +
+	"\x11string.ulid_empty\x12\x03val\x12=\n" +
+	"\x16ulid/invalid/malformedB\rval: \"foobar\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\x12P\n" +
+	"\x16ulid/invalid/too_shortB val: \"01ARZ3NDEKTSV4RRFFQ69G5FA\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\x12Q\n" +
+	"\x15ulid/invalid/too_longB\"val: \"01ARZ3NDEKTSV4RRFFQ69G5FAVX\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\x12\\\n" +
+	"!ulid/invalid/invalid_characters/iB!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAI\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\x12\\\n" +
+	"!ulid/invalid/invalid_characters/lB!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAL\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\x12\\\n" +
+	"!ulid/invalid/invalid_characters/oB!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAO\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\x12\\\n" +
+	"!ulid/invalid/invalid_characters/uB!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAU\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\x12W\n" +
+	"\x1culid/invalid/exceeds_maximumB!val: \"80000000000000000000000000\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\"\x8e\x01\n" +
 	"\rStringNotULID\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x00R\x03val\"1\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x00R\x03val:a\x82\xa6\x1d]\x12$\n" +
+	"\x1eulid/invalid/not_checked/emptyB\x00\x18\x01\x125\n" +
+	"\"ulid/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"1\n" +
 	"\x10StringULIDIgnore\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\x98\x02\x01R\x03val\"2\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\x98\x02\x01R\x03val\"\x92\x10\n" +
 	"\x14StringHttpHeaderName\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x01R\x03val\"3\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x01R\x03val:\xdd\x0f\x82\xa6\x1d\xd8\x0f\x12H\n" +
+	"0well_known_regex/header_name/strict/valid/headerB\x12val: \"clustername\"\x18\x01\x12N\n" +
+	"7well_known_regex/header_name/strict/valid/pseudo_headerB\x11val: \":authority\"\x18\x01\x12\xd4\x01\n" +
+	"3well_known_regex/header_name/strict/valid/all_chars\x12\x9a\x01\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName\x12O\n" +
+	"M0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&'*+-.^_|~`\x18\x01\x12E\n" +
+	"1well_known_regex/header_name/strict/valid/numbersB\x0eval: \"abc-123\"\x18\x01\x12J\n" +
+	"7well_known_regex/header_name/strict/valid/special_tokenB\rval: \"!+#&.%\"\x18\x01\x12D\n" +
+	"0well_known_regex/header_name/strict/valid/periodB\x0eval: \"FOO.BAR\"\x18\x01\x12i\n" +
+	"1well_known_regex/header_name/strict/invalid/emptyB\x00\"2\n" +
+	"0\n" +
+	")string.well_known_regex.header_name_empty\x12\x03val\x12p\n" +
+	"6well_known_regex/header_name/strict/invalid/solo_colonB\bval: \":\"\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12x\n" +
+	":well_known_regex/header_name/strict/invalid/trailing_colonB\fval: \":foo:\"\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12q\n" +
+	"1well_known_regex/header_name/strict/invalid/commaB\x0eval: \"foo,bar\"\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12q\n" +
+	"1well_known_regex/header_name/strict/invalid/spaceB\x0eval: \"foo bar\"\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12\xb4\x01\n" +
+	".well_known_regex/header_name/strict/invalid/cr\x12T\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName\x12\t\n" +
+	"\afoo\rbar\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12\xb4\x01\n" +
+	".well_known_regex/header_name/strict/invalid/lf\x12T\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName\x12\t\n" +
+	"\afoo\n" +
+	"bar\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12\xb5\x01\n" +
+	"/well_known_regex/header_name/strict/invalid/tab\x12T\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName\x12\t\n" +
+	"\afoo\tbar\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12\xb5\x01\n" +
+	"/well_known_regex/header_name/strict/invalid/nul\x12T\n" +
+	"Gtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderName\x12\t\n" +
+	"\afoo\x00bar\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12q\n" +
+	"1well_known_regex/header_name/strict/invalid/slashB\x0eval: \"foo/bar\"\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\"\xa6\n" +
+	"\n" +
 	"\x15StringHttpHeaderValue\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val\":\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val:\xf0\t\x82\xa6\x1d\xeb\t\x126\n" +
+	"0well_known_regex/header_value/strict/valid/emptyB\x00\x18\x01\x12J\n" +
+	"2well_known_regex/header_value/strict/valid/periodsB\x12val: \"foo.bar.baz\"\x18\x01\x12P\n" +
+	"4well_known_regex/header_value/strict/valid/uppercaseB\x16val: \"/TEST/SOME/PATH\"\x18\x01\x12J\n" +
+	"1well_known_regex/header_value/strict/valid/spacesB\x13val: \"cluster name\"\x18\x01\x12\x8e\x01\n" +
+	".well_known_regex/header_value/strict/valid/tab\x12Z\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\x0e\n" +
+	"\fcluster\tname\x18\x01\x12L\n" +
+	"8well_known_regex/header_value/strict/valid/special_tokenB\x0eval: \"!#%&./+\"\x18\x01\x12\xb8\x01\n" +
+	"0well_known_regex/header_value/strict/invalid/nul\x12U\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\t\n" +
+	"\afoo\x00bar\"-\n" +
+	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\x12\xb8\x01\n" +
+	"0well_known_regex/header_value/strict/invalid/bel\x12U\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\t\n" +
+	"\afoo\abar\"-\n" +
+	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\x12\xb7\x01\n" +
+	"/well_known_regex/header_value/strict/invalid/cr\x12U\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\t\n" +
+	"\afoo\rbar\"-\n" +
+	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\x12\xb7\x01\n" +
+	"/well_known_regex/header_value/strict/invalid/lf\x12U\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\t\n" +
+	"\afoo\n" +
+	"bar\"-\n" +
+	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\"\xc6\a\n" +
 	"\x19StringHttpHeaderNameLoose\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val\";\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val:\x89\a\x82\xa6\x1d\x84\a\x12B\n" +
+	".well_known_regex/header_name/loose/valid/slashB\x0eval: \"FOO/BAR\"\x18\x01\x12\x8b\x01\n" +
+	",well_known_regex/header_name/loose/valid/tab\x12Y\n" +
+	"Ltype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose\x12\t\n" +
+	"\aFOO\tBAR\x18\x01\x12B\n" +
+	".well_known_regex/header_name/loose/valid/spaceB\x0eval: \"FOO BAR\"\x18\x01\x12h\n" +
+	"0well_known_regex/header_name/loose/invalid/emptyB\x00\"2\n" +
+	"0\n" +
+	")string.well_known_regex.header_name_empty\x12\x03val\x12\xb8\x01\n" +
+	"-well_known_regex/header_name/loose/invalid/cr\x12Y\n" +
+	"Ltype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose\x12\t\n" +
+	"\afoo\rbar\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12\xb8\x01\n" +
+	"-well_known_regex/header_name/loose/invalid/lf\x12Y\n" +
+	"Ltype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose\x12\t\n" +
+	"\afoo\n" +
+	"bar\",\n" +
+	"*\n" +
+	"#string.well_known_regex.header_name\x12\x03val\x12\x8b\x01\n" +
+	",well_known_regex/header_name/loose/valid/bel\x12Y\n" +
+	"Ltype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose\x12\t\n" +
+	"\aFOO\aBAR\x18\x01\"\xf8\x04\n" +
 	"\x1aStringHttpHeaderValueLoose\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x02R\x03val\"1\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x02R\x03val:\xba\x04\x82\xa6\x1d\xb5\x04\x12\xb6\x01\n" +
+	"/well_known_regex/header_value/loose/invalid/nul\x12T\n" +
+	"Mtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValueLoose\x12\x03\n" +
+	"\x01\x00\"-\n" +
+	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\x12\xbb\x01\n" +
+	".well_known_regex/header_value/loose/invalid/cr\x12Z\n" +
+	"Mtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValueLoose\x12\t\n" +
+	"\afoo\rbar\"-\n" +
+	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\x12\xbb\x01\n" +
+	".well_known_regex/header_value/loose/invalid/lf\x12Z\n" +
+	"Mtype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValueLoose\x12\t\n" +
+	"\afoo\n" +
+	"bar\"-\n" +
+	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\"1\n" +
 	"\x10StringUUIDIgnore\x12\x1d\n" +
 	"\x03val\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\x03val\"7\n" +
 	"\rStringInOneof\x12\x1f\n" +
 	"\x03bar\x18\x01 \x01(\tB\v\xbaH\br\x06R\x01aR\x01bH\x00R\x03barB\x05\n" +
-	"\x03foo\"/\n" +
+	"\x03foo\"\xae\a\n" +
 	"\x11StringHostAndPort\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x02\x01R\x03val\"\xa4\x01\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x02\x01R\x03val:\xfc\x06\x82\xa6\x1d\xf7\x06\x127\n" +
+	"\x1chost_and_port/valid/hostnameB\x15val: \"localhost:1234\"\x18\x01\x124\n" +
+	"\x18host_and_port/valid/ipv4B\x16val: \"127.0.0.1:12345\"\x18\x01\x12/\n" +
+	"\x18host_and_port/valid/ipv6B\x11val: \"[::1]:8080\"\x18\x01\x12D\n" +
+	"\x1bhost_and_port/invalid/emptyB\x00\"#\n" +
+	"!\n" +
+	"\x1astring.host_and_port_empty\x12\x03val\x12U\n" +
+	"\"host_and_port/invalid/missing_portB\x10val: \"localhost\"\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.host_and_port\x12\x03val\x12Z\n" +
+	" host_and_port/invalid/whitespaceB\x17val: \" localhost:8080 \"\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.host_and_port\x12\x03val\x12]\n" +
+	"(host_and_port/invalid/malformed_hostnameB\x12val: \"abc#123:456\"\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.host_and_port\x12\x03val\x12b\n" +
+	"$host_and_port/invalid/malformed_ipv4B\x1bval: \"123.456.789.100:8080\"\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.host_and_port\x12\x03val\x12]\n" +
+	"$host_and_port/invalid/malformed_ipv6B\x16val: \"[1::jk::3]:8080\"\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.host_and_port\x12\x03val\x12X\n" +
+	"&host_and_port/invalid/unbracketed_ipv6B\x0fval: \"::1:8080\"\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.host_and_port\x12\x03val\x12`\n" +
+	"'host_and_port/invalid/port_out_of_rangeB\x16val: \"localhost:99999\"\"\x1d\n" +
+	"\x1b\n" +
+	"\x14string.host_and_port\x12\x03val\"\xd9\a\n" +
 	"\x19StringHostAndOptionalPort\x12\x86\x01\n" +
 	"\x03val\x18\x01 \x01(\tBt\xbaHq\xba\x01n\n" +
-	"\"string.host_and_port.optional_port\x12-value must be a host and (optional) port pair\x1a\x19this.isHostAndPort(false)R\x03val\"/\n" +
+	"\"string.host_and_port.optional_port\x12-value must be a host and (optional) port pair\x1a\x19this.isHostAndPort(false)R\x03val:\xb2\x06\x82\xa6\x1d\xad\x06\x12@\n" +
+	"*host_and_port/optional_port/valid/hostnameB\x10val: \"localhost\"\x18\x01\x12>\n" +
+	"&host_and_port/optional_port/valid/ipv4B\x12val: \"192.168.0.1\"\x18\x01\x12\\\n" +
+	"&host_and_port/optional_port/valid/ipv6B0val: \"[838e:3861:529f:0e68:2c40:906a:d7b6:4006]\"\x18\x01\x12N\n" +
+	"3host_and_port/optional_port/valid/hostname_and_portB\x15val: \"localhost:1234\"\x18\x01\x12K\n" +
+	"/host_and_port/optional_port/valid/ipv4_and_portB\x16val: \"127.0.0.1:12345\"\x18\x01\x12F\n" +
+	"/host_and_port/optional_port/valid/ipv6_and_portB\x11val: \"[::1]:8080\"\x18\x01\x12u\n" +
+	"6host_and_port/optional_port/invalid/malformed_hostnameB\x0eval: \"abc#123\"\"+\n" +
+	")\n" +
+	"\"string.host_and_port.optional_port\x12\x03val\x12y\n" +
+	"2host_and_port/optional_port/invalid/malformed_ipv4B\x16val: \"123.456.789.100\"\"+\n" +
+	")\n" +
+	"\"string.host_and_port.optional_port\x12\x03val\x12t\n" +
+	"2host_and_port/optional_port/invalid/malformed_ipv6B\x11val: \"[1::jk::3]\"\"+\n" +
+	")\n" +
+	"\"string.host_and_port.optional_port\x12\x03val\"\x91\x06\n" +
 	"\x11StringProtobufFQN\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x02\x01R\x03val\"2\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xa8\x02\x01R\x03val:\xdf\x05\x82\xa6\x1d\xda\x05\x128\n" +
+	"\x1fprotobuf_fqn/buf.validate/validB\x13val: \"buf.validate\"\x18\x01\x12H\n" +
+	"'protobuf_fqn/my_package.MyMessage/validB\x1bval: \"my_package.MyMessage\"\x18\x01\x12d\n" +
+	"5protobuf_fqn/_any_Crazy_CASE_with_01234_numbers/validB)val: \"_any_Crazy_CASE_with_01234_numbers\"\x18\x01\x12(\n" +
+	"\x17protobuf_fqn/c3p0/validB\vval: \"c3p0\"\x18\x01\x12K\n" +
+	" protobuf_fqn/leading_dot/invalidB\tval: \".x\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12B\n" +
+	"\x1aprotobuf_fqn/empty/invalidB\x00\"\"\n" +
+	" \n" +
+	"\x19string.protobuf_fqn_empty\x12\x03val\x12L\n" +
+	"!protobuf_fqn/trailing_dot/invalidB\tval: \"x.\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12L\n" +
+	"\x1fprotobuf_fqn/double_dot/invalidB\vval: \"a..b\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12M\n" +
+	"\"protobuf_fqn/leading_digit/invalidB\tval: \"1a\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x13string.protobuf_fqn\x12\x03val\x12H\n" +
+	"\x1dprotobuf_fqn/bad_char/invalidB\tval: \"a$\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x13string.protobuf_fqn\x12\x03val\"\xdb\x05\n" +
 	"\x14StringProtobufDotFQN\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x02\x01R\x03val\".\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x02\x01R\x03val:\xa6\x05\x82\xa6\x1d\xa1\x05\x12>\n" +
+	"$protobuf_dot_fqn/.buf.validate/validB\x14val: \".buf.validate\"\x18\x01\x12N\n" +
+	",protobuf_dot_fqn/.my_package.MyMessage/validB\x1cval: \".my_package.MyMessage\"\x18\x01\x12j\n" +
+	":protobuf_dot_fqn/._any_Crazy_CASE_with_01234_numbers/validB*val: \"._any_Crazy_CASE_with_01234_numbers\"\x18\x01\x12J\n" +
+	"\x1eprotobuf_dot_fqn/empty/invalidB\x00\"&\n" +
+	"$\n" +
+	"\x1dstring.protobuf_dot_fqn_empty\x12\x03val\x12U\n" +
+	"%protobuf_dot_fqn/trailing_dot/invalidB\n" +
+	"val: \".x.\"\" \n" +
+	"\x1e\n" +
+	"\x17string.protobuf_dot_fqn\x12\x03val\x12U\n" +
+	"#protobuf_dot_fqn/double_dot/invalidB\fval: \".a..b\"\" \n" +
+	"\x1e\n" +
+	"\x17string.protobuf_dot_fqn\x12\x03val\x12V\n" +
+	"&protobuf_dot_fqn/leading_digit/invalidB\n" +
+	"val: \".1a\"\" \n" +
+	"\x1e\n" +
+	"\x17string.protobuf_dot_fqn\x12\x03val\x12Q\n" +
+	"!protobuf_dot_fqn/bad_char/invalidB\n" +
+	"val: \".a$\"\" \n" +
+	"\x1e\n" +
+	"\x17string.protobuf_dot_fqn\x12\x03val\"V\n" +
 	"\rStringExample\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\x92\x02\x03fooR\x03valB\xa3\x02\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\x92\x02\x03fooR\x03val:&\x82\xa6\x1d\"\x12 \n" +
+	"\rexample/validB\rval: \"foobar\"\x18\x01B\xbc\x02\x8a\xa6\x1d\x15standard_rules/string\n" +
 	"\"com.buf.validate.conformance.casesB\fStringsProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (
