@@ -1073,34 +1073,78 @@ const file_buf_validate_conformance_cases_enums_proto_rawDesc = "" +
 	"\x1bexternal/defined_only/validB\x15val: ENUMERATED_VALUE\x18\x01\x12L\n" +
 	"\x1dexternal/defined_only/invalidB\x0fval: 2147483647\"\x1a\n" +
 	"\x18\n" +
-	"\x11enum.defined_only\x12\x03val\"}\n" +
+	"\x11enum.defined_only\x12\x03val\"\xb5\x02\n" +
 	"\rEnumExternal2\x12l\n" +
-	"\x03val\x18\x01 \x01(\x0e2P.buf.validate.conformance.cases.other_package.Embed.DoubleEmbed.DoubleEnumeratedB\b\xbaH\x05\x82\x01\x02\x10\x01R\x03val\"`\n" +
+	"\x03val\x18\x01 \x01(\x0e2P.buf.validate.conformance.cases.other_package.Embed.DoubleEmbed.DoubleEnumeratedB\b\xbaH\x05\x82\x01\x02\x10\x01R\x03val:\xb5\x01\x82\xa6\x1d\xb0\x01\n" +
+	"\x13standard_rules/enum\x12D\n" +
+	"\"external/nested/defined_only/validB\x1cval: DOUBLE_ENUMERATED_VALUE\x18\x01\x12S\n" +
+	"$external/nested/defined_only/invalidB\x0fval: 2147483647\"\x1a\n" +
+	"\x18\n" +
+	"\x11enum.defined_only\x12\x03val\"\xa5\x02\n" +
 	"\x13RepeatedEnumDefined\x12I\n" +
 	"\x03val\x18\x01 \x03(\x0e2(.buf.validate.conformance.cases.TestEnumB\r\xbaH\n" +
-	"\x92\x01\a\"\x05\x82\x01\x02\x10\x01R\x03val\"~\n" +
+	"\x92\x01\a\"\x05\x82\x01\x02\x10\x01R\x03val:\xc2\x01\x82\xa6\x1d\xbd\x01\n" +
+	"\x13standard_rules/enum\x12D\n" +
+	"\x1brepeated/defined_only/validB#val: [TEST_ENUM_ONE, TEST_ENUM_TWO]\x18\x01\x12`\n" +
+	"\x1drepeated/defined_only/invalidB val: [TEST_ENUM_ONE, 2147483647]\"\x1d\n" +
+	"\x1b\n" +
+	"\x11enum.defined_only\x12\x06val[1]\"\xcc\x02\n" +
 	"\x1bRepeatedExternalEnumDefined\x12_\n" +
 	"\x03val\x18\x01 \x03(\x0e2>.buf.validate.conformance.cases.other_package.Embed.EnumeratedB\r\xbaH\n" +
-	"\x92\x01\a\"\x05\x82\x01\x02\x10\x01R\x03val\"\x8e\x01\n" +
+	"\x92\x01\a\"\x05\x82\x01\x02\x10\x01R\x03val:\xcb\x01\x82\xa6\x1d\xc6\x01\n" +
+	"\x13standard_rules/enum\x12A\n" +
+	"$repeated/external/defined_only/validB\x17val: [ENUMERATED_VALUE]\x18\x01\x12l\n" +
+	"&repeated/external/defined_only/invalidB#val: [ENUMERATED_VALUE, 2147483647]\"\x1d\n" +
+	"\x1b\n" +
+	"\x11enum.defined_only\x12\x06val[1]\"\xf4\x02\n" +
 	"%RepeatedYetAnotherExternalEnumDefined\x12e\n" +
 	"\x03val\x18\x01 \x03(\x0e2D.buf.validate.conformance.cases.yet_another_package.Embed.EnumeratedB\r\xbaH\n" +
-	"\x92\x01\a\"\x05\x82\x01\x02\x10\x01R\x03val\"\xcc\x01\n" +
+	"\x92\x01\a\"\x05\x82\x01\x02\x10\x01R\x03val:\xe3\x01\x82\xa6\x1d\xde\x01\n" +
+	"\x13standard_rules/enum\x12M\n" +
+	"0repeated/yet_another_external/defined_only/validB\x17val: [ENUMERATED_VALUE]\x18\x01\x12x\n" +
+	"2repeated/yet_another_external/defined_only/invalidB#val: [2147483647, ENUMERATED_VALUE]\"\x1d\n" +
+	"\x1b\n" +
+	"\x11enum.defined_only\x12\x06val[0]\"\xb1\x03\n" +
 	"\x0eMapEnumDefined\x12X\n" +
 	"\x03val\x18\x01 \x03(\v27.buf.validate.conformance.cases.MapEnumDefined.ValEntryB\r\xbaH\n" +
 	"\x9a\x01\a*\x05\x82\x01\x02\x10\x01R\x03val\x1a`\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12>\n" +
-	"\x05value\x18\x02 \x01(\x0e2(.buf.validate.conformance.cases.TestEnumR\x05value:\x028\x01\"\xf2\x01\n" +
+	"\x05value\x18\x02 \x01(\x0e2(.buf.validate.conformance.cases.TestEnumR\x05value:\x028\x01:\xe2\x01\x82\xa6\x1d\xdd\x01\n" +
+	"\x13standard_rules/enum\x12B\n" +
+	"\x16map/defined_only/validB&val: [{key: \"a\" value: TEST_ENUM_ONE}]\x18\x01\x12\x81\x01\n" +
+	"\x18map/defined_only/invalidBDval: [{key: \"a\" value: TEST_ENUM_ONE}, {key: \"b\" value: 2147483647}]\"\x1f\n" +
+	"\x1d\n" +
+	"\x11enum.defined_only\x12\bval[\"b\"]\"\xca\x03\n" +
 	"\x16MapExternalEnumDefined\x12`\n" +
 	"\x03val\x18\x01 \x03(\v2?.buf.validate.conformance.cases.MapExternalEnumDefined.ValEntryB\r\xbaH\n" +
 	"\x9a\x01\a*\x05\x82\x01\x02\x10\x01R\x03val\x1av\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12T\n" +
-	"\x05value\x18\x02 \x01(\x0e2>.buf.validate.conformance.cases.other_package.Embed.EnumeratedR\x05value:\x028\x01\"\xb3\x01\n" +
+	"\x05value\x18\x02 \x01(\x0e2>.buf.validate.conformance.cases.other_package.Embed.EnumeratedR\x05value:\x028\x01:\xd5\x01\x82\xa6\x1d\xd0\x01\n" +
+	"\x13standard_rules/enum\x12N\n" +
+	"\x1fmap/external/defined_only/validB)val: [{key: \"a\" value: ENUMERATED_VALUE}]\x18\x01\x12i\n" +
+	"!map/external/defined_only/invalidB#val: [{key: \"a\" value: 2147483647}]\"\x1f\n" +
+	"\x1d\n" +
+	"\x11enum.defined_only\x12\bval[\"a\"]\"\xb9\x04\n" +
 	"\x0fEnumInsideOneof\x12F\n" +
 	"\x03val\x18\x01 \x01(\x0e2(.buf.validate.conformance.cases.TestEnumB\b\xbaH\x05\x82\x01\x02\x10\x01H\x00R\x03val\x12J\n" +
 	"\x04val2\x18\x02 \x01(\x0e2(.buf.validate.conformance.cases.TestEnumB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00H\x01R\x04val2B\x05\n" +
+	"\xbaH\a\x82\x01\x04\x10\x01 \x00H\x01R\x04val2:\x83\x03\x82\xa6\x1d\xfe\x02\n" +
+	"\x13standard_rules/enum\x12\x17\n" +
+	"\x11oneof/valid/unsetB\x00\x18\x01\x12;\n" +
+	"\x0foneof/valid/setB&val: TEST_ENUM_ONE val2: TEST_ENUM_TWO\x18\x01\x12I\n" +
+	"\x1aoneof/defined_only/invalidB\x0fval: 2147483647\"\x1a\n" +
+	"\x18\n" +
+	"\x11enum.defined_only\x12\x03val\x12J\n" +
+	"\x14oneof/not_in/invalidB\x1bval2: TEST_ENUM_UNSPECIFIED\"\x15\n" +
+	"\x13\n" +
+	"\venum.not_in\x12\x04val2\x12z\n" +
+	"\x1foneof/defined_only/invalid/bothB val: 2147483647 val2: 2147483647\"5\n" +
+	"\x18\n" +
+	"\x11enum.defined_only\x12\x03val\n" +
+	"\x19\n" +
+	"\x11enum.defined_only\x12\x04val2B\x05\n" +
 	"\x03fooB\x05\n" +
 	"\x03bar\"\x95\x01\n" +
 	"\vEnumExample\x12D\n" +

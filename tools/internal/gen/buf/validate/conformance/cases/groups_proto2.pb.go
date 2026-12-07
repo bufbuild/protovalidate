@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -400,19 +401,25 @@ var File_buf_validate_conformance_cases_groups_proto2_proto protoreflect.FileDes
 
 const file_buf_validate_conformance_cases_groups_proto2_proto_rawDesc = "" +
 	"\n" +
-	"2buf/validate/conformance/cases/groups_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x91\x01\n" +
+	"2buf/validate/conformance/cases/groups_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x91\x01\n" +
 	"\rGroupOptional\x12R\n" +
 	"\boptional\x18\x01 \x01(\n" +
 	"26.buf.validate.conformance.cases.GroupOptional.OptionalR\boptional\x1a,\n" +
 	"\bOptional\x12 \n" +
 	"\x05value\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
-	"\x03fooR\x05value\"\x8e\x01\n" +
+	"\x03fooR\x05value\"\xcb\x02\n" +
 	"\rGroupRepeated\x12R\n" +
 	"\brepeated\x18\x01 \x03(\n" +
 	"26.buf.validate.conformance.cases.GroupRepeated.RepeatedR\brepeated\x1a)\n" +
 	"\bRepeated\x12\x1d\n" +
-	"\x05value\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x05value\"\x8e\x01\n" +
+	"\x05value\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x05value:\xba\x01\x82\xa6\x1d\xb5\x01\n" +
+	"\x06groups\x12\x1a\n" +
+	"\x14repeated/valid/emptyB\x00\x18\x01\x126\n" +
+	"\x0erepeated/validB\"Repeated: [{value: 1}, {value: 2}]\x18\x01\x12W\n" +
+	"\x10repeated/invalidB\"Repeated: [{value: 1}, {value: 0}]\"\x1f\n" +
+	"\x1d\n" +
+	"\bint32.gt\x12\x11repeated[1].value\"\x8e\x01\n" +
 	"\rGroupRequired\x12R\n" +
 	"\brequired\x18\x01 \x02(\n" +
 	"26.buf.validate.conformance.cases.GroupRequired.RequiredR\brequired\x1a)\n" +

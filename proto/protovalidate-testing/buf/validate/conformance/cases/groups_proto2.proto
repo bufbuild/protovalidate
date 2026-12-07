@@ -16,6 +16,7 @@ syntax = "proto2";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
 message GroupOptional {
@@ -28,6 +29,34 @@ message GroupRepeated {
   repeated group Repeated = 1 {
     optional int32 value = 1 [(buf.validate.field).int32.gt = 0];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "groups"
+    cases: [
+      {
+        name: "repeated/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "repeated/valid"
+        text: 'Repeated: [{value: 1}, {value: 2}]'
+        valid: true
+      },
+      {
+        name: "repeated/invalid"
+        text: 'Repeated: [{value: 1}, {value: 0}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: 'repeated[1].value'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message GroupRequired {

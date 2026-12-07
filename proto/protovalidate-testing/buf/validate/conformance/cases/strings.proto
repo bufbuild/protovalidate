@@ -2388,6 +2388,33 @@ message StringULIDIgnore {
     (buf.validate.field).string = {ulid: true},
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "ulid/ignore_empty/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ulid/ignore_empty/valid"
+        text: 'val: "01ARZ3NDEKTSV4RRFFQ69G5FAV"'
+        valid: true
+      },
+      {
+        name: "ulid/ignore_empty/invalid"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.ulid"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringHttpHeaderName {
@@ -2791,6 +2818,33 @@ message StringUUIDIgnore {
     (buf.validate.field).string = {uuid: true},
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uuid/ignore_empty/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "uuid/ignore_empty/valid"
+        text: 'val: "8b208305-00e8-4460-a440-5e0dcd83bb0a"'
+        valid: true
+      },
+      {
+        name: "uuid/ignore_empty/invalid"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringInOneof {
@@ -2800,6 +2854,45 @@ message StringInOneof {
       in: "b"
     }];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "in/oneof/valid"
+        text: 'bar: "a"'
+        valid: true
+      },
+      {
+        name: "in/oneof/valid/unset"
+        text: ''
+        valid: true
+      },
+      {
+        name: "in/oneof/invalid"
+        text: 'bar: "c"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.in"
+              field_path: 'bar'
+            }
+          ]
+        }
+      },
+      {
+        name: "in/oneof/invalid/empty"
+        text: 'bar: ""'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.in"
+              field_path: 'bar'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StringHostAndPort {

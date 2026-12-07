@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -820,7 +821,7 @@ var File_buf_validate_conformance_cases_ignore_empty_proto_editions_proto protor
 
 const file_buf_validate_conformance_cases_ignore_empty_proto_editions_proto_rawDesc = "" +
 	"\n" +
-	"@buf/validate/conformance/cases/ignore_empty_proto_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"I\n" +
+	"@buf/validate/conformance/cases/ignore_empty_proto_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"I\n" +
 	")IgnoreEmptyEditionsScalarExplicitPresence\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val\"X\n" +
@@ -842,17 +843,27 @@ const file_buf_validate_conformance_cases_ignore_empty_proto_editions_proto_rawD
 	"\x03val\x18\x01 \x01(\v2W.buf.validate.conformance.cases.IgnoreEmptyEditionsMessageExplicitPresenceDelimited.MsgBH\xbaH@\xba\x01:\n" +
 	"\x1dignore_empty.editions.message\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01\xaa\x01\x02(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\xee\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val\"\xd2\x03\n" +
 	"(IgnoreEmptyEditionsMessageLegacyRequired\x12\xa8\x01\n" +
 	"\x03val\x18\x01 \x01(\v2L.buf.validate.conformance.cases.IgnoreEmptyEditionsMessageLegacyRequired.MsgBH\xbaH@\xba\x01:\n" +
 	"\x1dignore_empty.editions.message\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01\xaa\x01\x02\b\x03R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\x82\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xe1\x01\x82\xa6\x1d\xdc\x01\n" +
+	"\x1bstandard_rules/ignore_empty\x12Q\n" +
+	":proto/2023/message/legacy_required/length_prefixed/nonzeroB\x11val: {val: \"foo\"}\x18\x01\x12j\n" +
+	"7proto/2023/message/legacy_required/length_prefixed/zeroB\aval: {}\"&\n" +
+	"$\n" +
+	"\x1dignore_empty.editions.message\x12\x03val\"\xda\x03\n" +
 	"1IgnoreEmptyEditionsMessageLegacyRequiredDelimited\x12\xb3\x01\n" +
 	"\x03val\x18\x01 \x01(\v2U.buf.validate.conformance.cases.IgnoreEmptyEditionsMessageLegacyRequiredDelimited.MsgBJ\xbaH@\xba\x01:\n" +
 	"\x1dignore_empty.editions.message\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01\xaa\x01\x04\b\x03(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"?\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xd5\x01\x82\xa6\x1d\xd0\x01\n" +
+	"\x1bstandard_rules/ignore_empty\x12K\n" +
+	"4proto/2023/message/legacy_required/delimited/nonzeroB\x11val: {val: \"foo\"}\x18\x01\x12d\n" +
+	"1proto/2023/message/legacy_required/delimited/zeroB\aval: {}\"&\n" +
+	"$\n" +
+	"\x1dignore_empty.editions.message\x12\x03val\"?\n" +
 	"\x18IgnoreEmptyEditionsOneof\x12\x1e\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00H\x00R\x03valB\x03\n" +

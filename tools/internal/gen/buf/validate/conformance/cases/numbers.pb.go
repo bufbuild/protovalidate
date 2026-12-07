@@ -9994,11 +9994,13 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\x03val\x18\x01 \x01(\x0fB\x12\xbaH\x0f\xd8\x01\x01Z\n" +
 	"\x1d\x00\x01\x00\x00-\x80\x00\x00\x00R\x03val:?\x82\xa6\x1d;\n" +
 	"\x17standard_rules/sfixed32\x12 \n" +
-	"\x1aignore_empty/gte_lte/validB\x00\x18\x01\"5\n" +
+	"\x1aignore_empty/gte_lte/validB\x00\x18\x01\"\x95\x01\n" +
 	"\x15SFixed32IncorrectType\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
 	"\xbaH\a\n" +
-	"\x05%\x00\x00\x00\x00R\x03val\"i\n" +
+	"\x05%\x00\x00\x00\x00R\x03val:^\x82\xa6\x1dZ\n" +
+	"\x17standard_rules/sfixed32\x12?\n" +
+	"\x16compilation/wrong_typeB\bval: 123*\x1bdouble rules on float field\"i\n" +
 	"\x0fSFixed32Example\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
 	"\xbaH\aZ\x05E\x00\x00\x00\x00R\x03val:8\x82\xa6\x1d4\n" +
@@ -10129,17 +10131,25 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\x0eSFixed64Ignore\x12,\n" +
 	"\x03val\x18\x01 \x01(\x10B\x1a\xbaH\x17\xd8\x01\x01b\x12\x19\x00\x01\x00\x00\x00\x00\x00\x00)\x80\x00\x00\x00\x00\x00\x00\x00R\x03val:?\x82\xa6\x1d;\n" +
 	"\x17standard_rules/sfixed64\x12 \n" +
-	"\x1aignore_empty/gte_lte/validB\x00\x18\x01\"5\n" +
+	"\x1aignore_empty/gte_lte/validB\x00\x18\x01\"\x95\x01\n" +
 	"\x15SFixed64IncorrectType\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x10B\n" +
 	"\xbaH\a\n" +
-	"\x05%\x00\x00\x00\x00R\x03val\"m\n" +
+	"\x05%\x00\x00\x00\x00R\x03val:^\x82\xa6\x1dZ\n" +
+	"\x17standard_rules/sfixed64\x12?\n" +
+	"\x16compilation/wrong_typeB\bval: 123*\x1bdouble rules on float field\"m\n" +
 	"\x0fSFixed64Example\x12 \n" +
 	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\tA\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:8\x82\xa6\x1d4\n" +
 	"\x17standard_rules/sfixed64\x12\x19\n" +
-	"\rexample/validB\x06val: 1\x18\x01\":\n" +
+	"\rexample/validB\x06val: 1\x18\x01\"\xdc\x01\n" +
 	"\x10Int64LTEOptional\x12\x1e\n" +
-	"\x03val\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02\x18@H\x00R\x03val\x88\x01\x01B\x06\n" +
+	"\x03val\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02\x18@H\x00R\x03val\x88\x01\x01:\x9f\x01\x82\xa6\x1d\x9a\x01\n" +
+	"\x14standard_rules/int64\x12\x1e\n" +
+	"\x18lte_optional/valid/unsetB\x00\x18\x01\x12%\n" +
+	"\x18lte_optional/valid/equalB\aval: 64\x18\x01\x12;\n" +
+	"\x1clte_optional/invalid/greaterB\aval: 65\"\x12\n" +
+	"\x10\n" +
+	"\tint64.lte\x12\x03valB\x06\n" +
 	"\x04_valB\xa3\x02\n" +
 	"\"com.buf.validate.conformance.casesB\fNumbersProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 

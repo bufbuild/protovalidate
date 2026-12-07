@@ -6291,6 +6291,17 @@ message SFixed32Ignore {
 
 message SFixed32IncorrectType {
   sfixed32 val = 1 [(buf.validate.field).float.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/sfixed32"
+    cases: [
+      {
+        name: "compilation/wrong_type"
+        text: 'val: 123'
+        compilation_error: "double rules on float field"
+      }
+    ]
+  };
 }
 
 message SFixed32Example {
@@ -6817,6 +6828,17 @@ message SFixed64Ignore {
 
 message SFixed64IncorrectType {
   sfixed64 val = 1 [(buf.validate.field).float.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/sfixed64"
+    cases: [
+      {
+        name: "compilation/wrong_type"
+        text: 'val: 123'
+        compilation_error: "double rules on float field"
+      }
+    ]
+  };
 }
 
 message SFixed64Example {
@@ -6836,4 +6858,32 @@ message SFixed64Example {
 
 message Int64LTEOptional {
   optional int64 val = 1 [(buf.validate.field).int64.lte = 64];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int64"
+    cases: [
+      {
+        name: "lte_optional/valid/unset"
+        text: ''
+        valid: true
+      },
+      {
+        name: "lte_optional/valid/equal"
+        text: 'val: 64'
+        valid: true
+      },
+      {
+        name: "lte_optional/invalid/greater"
+        text: 'val: 65'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.lte"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }

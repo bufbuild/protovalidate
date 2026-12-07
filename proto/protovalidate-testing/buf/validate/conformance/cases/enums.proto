@@ -330,23 +330,161 @@ message EnumExternal {
 
 message EnumExternal2 {
   other_package.Embed.DoubleEmbed.DoubleEnumerated val = 1 [(buf.validate.field).enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "external/nested/defined_only/valid"
+        text: 'val: DOUBLE_ENUMERATED_VALUE'
+        valid: true
+      },
+      {
+        name: "external/nested/defined_only/invalid"
+        text: 'val: 2147483647'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message RepeatedEnumDefined {
   repeated TestEnum val = 1 [(buf.validate.field).repeated.items.enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "repeated/defined_only/valid"
+        text: 'val: [TEST_ENUM_ONE, TEST_ENUM_TWO]'
+        valid: true
+      },
+      {
+        name: "repeated/defined_only/invalid"
+        text: 'val: [TEST_ENUM_ONE, 2147483647]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val[1]'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RepeatedExternalEnumDefined {
   repeated other_package.Embed.Enumerated val = 1 [(buf.validate.field).repeated.items.enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "repeated/external/defined_only/valid"
+        text: 'val: [ENUMERATED_VALUE]'
+        valid: true
+      },
+      {
+        name: "repeated/external/defined_only/invalid"
+        text: 'val: [ENUMERATED_VALUE, 2147483647]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val[1]'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RepeatedYetAnotherExternalEnumDefined {
   repeated yet_another_package.Embed.Enumerated val = 1 [(buf.validate.field).repeated.items.enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "repeated/yet_another_external/defined_only/valid"
+        text: 'val: [ENUMERATED_VALUE]'
+        valid: true
+      },
+      {
+        name: "repeated/yet_another_external/defined_only/invalid"
+        text: 'val: [2147483647, ENUMERATED_VALUE]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val[0]'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MapEnumDefined {
   map<string, TestEnum> val = 1 [(buf.validate.field).map.values.enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "map/defined_only/valid"
+        text: 'val: [{key: "a" value: TEST_ENUM_ONE}]'
+        valid: true
+      },
+      {
+        name: "map/defined_only/invalid"
+        text: 'val: [{key: "a" value: TEST_ENUM_ONE}, {key: "b" value: 2147483647}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val["b"]'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message MapExternalEnumDefined {
   map<string, other_package.Embed.Enumerated> val = 1 [(buf.validate.field).map.values.enum.defined_only = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "map/external/defined_only/valid"
+        text: 'val: [{key: "a" value: ENUMERATED_VALUE}]'
+        valid: true
+      },
+      {
+        name: "map/external/defined_only/invalid"
+        text: 'val: [{key: "a" value: 2147483647}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val["a"]'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EnumInsideOneof {
@@ -360,6 +498,62 @@ message EnumInsideOneof {
       not_in: 0
     }];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/enum"
+    cases: [
+      {
+        name: "oneof/valid/unset"
+        text: ''
+        valid: true
+      },
+      {
+        name: "oneof/valid/set"
+        text: 'val: TEST_ENUM_ONE val2: TEST_ENUM_TWO'
+        valid: true
+      },
+      {
+        name: "oneof/defined_only/invalid"
+        text: 'val: 2147483647'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val'
+            }
+          ]
+        }
+      },
+      {
+        name: "oneof/not_in/invalid"
+        text: 'val2: TEST_ENUM_UNSPECIFIED'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.not_in"
+              field_path: 'val2'
+            }
+          ]
+        }
+      },
+      {
+        name: "oneof/defined_only/invalid/both"
+        text: 'val: 2147483647 val2: 2147483647'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val'
+            },
+            {
+              rule_id: "enum.defined_only"
+              field_path: 'val2'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EnumExample {

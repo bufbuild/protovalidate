@@ -3593,9 +3593,14 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\rStringNotULID\x12\x1a\n" +
 	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x02\x00R\x03val:a\x82\xa6\x1d]\x12$\n" +
 	"\x1eulid/invalid/not_checked/emptyB\x00\x18\x01\x125\n" +
-	"\"ulid/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"1\n" +
+	"\"ulid/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xe0\x01\n" +
 	"\x10StringULIDIgnore\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\x98\x02\x01R\x03val\"\x92\x10\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\x98\x02\x01R\x03val:\xac\x01\x82\xa6\x1d\xa7\x01\x12#\n" +
+	"\x1dulid/ignore_empty/valid/emptyB\x00\x18\x01\x12>\n" +
+	"\x17ulid/ignore_empty/validB!val: \"01ARZ3NDEKTSV4RRFFQ69G5FAV\"\x18\x01\x12@\n" +
+	"\x19ulid/ignore_empty/invalidB\rval: \"foobar\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.ulid\x12\x03val\"\x92\x10\n" +
 	"\x14StringHttpHeaderName\x12\x1a\n" +
 	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x01R\x03val:\xdd\x0f\x82\xa6\x1d\xd8\x0f\x12H\n" +
 	"0well_known_regex/header_name/strict/valid/headerB\x12val: \"clustername\"\x18\x01\x12N\n" +
@@ -3718,11 +3723,24 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\afoo\n" +
 	"bar\"-\n" +
 	"+\n" +
-	"$string.well_known_regex.header_value\x12\x03val\"1\n" +
+	"$string.well_known_regex.header_value\x12\x03val\"\xea\x01\n" +
 	"\x10StringUUIDIgnore\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\x03val\"7\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\x03val:\xb6\x01\x82\xa6\x1d\xb1\x01\x12#\n" +
+	"\x1duuid/ignore_empty/valid/emptyB\x00\x18\x01\x12H\n" +
+	"\x17uuid/ignore_empty/validB+val: \"8b208305-00e8-4460-a440-5e0dcd83bb0a\"\x18\x01\x12@\n" +
+	"\x19uuid/ignore_empty/invalidB\rval: \"foobar\"\"\x14\n" +
+	"\x12\n" +
+	"\vstring.uuid\x12\x03val\"\xe2\x01\n" +
 	"\rStringInOneof\x12\x1f\n" +
-	"\x03bar\x18\x01 \x01(\tB\v\xbaH\br\x06R\x01aR\x01bH\x00R\x03barB\x05\n" +
+	"\x03bar\x18\x01 \x01(\tB\v\xbaH\br\x06R\x01aR\x01bH\x00R\x03bar:\xa8\x01\x82\xa6\x1d\xa3\x01\x12\x1c\n" +
+	"\x0ein/oneof/validB\bbar: \"a\"\x18\x01\x12\x1a\n" +
+	"\x14in/oneof/valid/unsetB\x00\x18\x01\x120\n" +
+	"\x10in/oneof/invalidB\bbar: \"c\"\"\x12\n" +
+	"\x10\n" +
+	"\tstring.in\x12\x03bar\x125\n" +
+	"\x16in/oneof/invalid/emptyB\abar: \"\"\"\x12\n" +
+	"\x10\n" +
+	"\tstring.in\x12\x03barB\x05\n" +
 	"\x03foo\"\xae\a\n" +
 	"\x11StringHostAndPort\x12\x1a\n" +
 	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x80\x02\x01R\x03val:\xfc\x06\x82\xa6\x1d\xf7\x06\x127\n" +

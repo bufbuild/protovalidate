@@ -16,6 +16,7 @@ edition = "2023";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
 message IgnoreEmptyEditionsScalarExplicitPresence {
@@ -100,6 +101,29 @@ message IgnoreEmptyEditionsMessageLegacyRequired {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/ignore_empty"
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/zero"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "ignore_empty.editions.message"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsMessageLegacyRequiredDelimited {
@@ -116,6 +140,29 @@ message IgnoreEmptyEditionsMessageLegacyRequiredDelimited {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/ignore_empty"
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/delimited/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/zero"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "ignore_empty.editions.message"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsOneof {
