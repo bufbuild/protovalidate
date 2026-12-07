@@ -33,6 +33,7 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 	t.Parallel()
 	discovered := []oracle.Violation{
 		{RuleID: "int32.gt", FieldPath: "val[0]", RulePath: "repeated.items.int32.gt", Message: "must be greater than 0"},
+		{RuleID: "required", FieldPath: "o", Message: "exactly one field is required in oneof"},
 	}
 	tests := []struct {
 		name         string
@@ -57,6 +58,11 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 			expected: &conformancepb.ExpectedViolation{
 				RuleId: "required", FieldPath: proto.String("o"), RulePath: proto.String(""), Message: proto.String("exactly one field is required in oneof"),
 			},
+			wantRulePath: "",
+		},
+		{
+			name:         "no rule path when the oracle reports none",
+			expected:     &conformancepb.ExpectedViolation{RuleId: "required", FieldPath: proto.String("o")},
 			wantRulePath: "",
 		},
 		{

@@ -166,7 +166,9 @@ func expectedToViolation(expected *conformancepb.ExpectedViolation, discovered *
 	switch {
 	case expected.RulePath != nil:
 		rulePath = expected.GetRulePath()
-	case discovered != nil && discovered.RulePath != "":
+	case discovered != nil:
+		// An empty oracle rule path is meaningful: a oneof's required rule
+		// has none.
 		rulePath = discovered.RulePath
 	case expected.GetFieldPath() != "":
 		// Message-level rules (custom message CEL, message.oneof, etc.) have
