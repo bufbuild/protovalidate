@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
 message FloatNone {
@@ -178,10 +179,46 @@ message DoubleExample {
 
 message Int32None {
   int32 val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: 123'
+        valid: true
+      }
+    ]
+  };
 }
+
 message Int32Const {
   int32 val = 1 [(buf.validate.field).int32.const = 1];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "const/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "const/invalid"
+        text: 'val: 2'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32In {
   int32 val = 1 [(buf.validate.field).int32 = {
     in: [
@@ -189,48 +226,424 @@ message Int32In {
       3
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "in/valid"
+        text: 'val: 3'
+        valid: true
+      },
+      {
+        name: "in/invalid"
+        text: 'val: 5'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32NotIn {
   int32 val = 1 [(buf.validate.field).int32 = {
     not_in: [0]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "not_in/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "not_in/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32LT {
   int32 val = 1 [(buf.validate.field).int32.lt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "lt/valid/less"
+        text: 'val: -1'
+        valid: true
+      },
+      {
+        name: "lt/invalid/equal"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "lt/invalid/greater"
+        text: 'val: 1'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.lt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32LTE {
   int32 val = 1 [(buf.validate.field).int32.lte = 64];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "lte/valid/less"
+        text: 'val: 63'
+        valid: true
+      },
+      {
+        name: "lte/valid/equal"
+        text: 'val: 64'
+        valid: true
+      },
+      {
+        name: "lte/invalid/greater"
+        text: 'val: 65'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.lte"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32GT {
   int32 val = 1 [(buf.validate.field).int32.gt = 16];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "gt/valid/greater"
+        text: 'val: 17'
+        valid: true
+      },
+      {
+        name: "gt/invalid/equal"
+        text: 'val: 16'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt/invalid/less"
+        text: 'val: 15'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32GTE {
   int32 val = 1 [(buf.validate.field).int32.gte = 8];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "gte/valid/greater"
+        text: 'val: 9'
+        valid: true
+      },
+      {
+        name: "gte/valid/equal"
+        text: 'val: 8'
+        valid: true
+      },
+      {
+        name: "gte/invalid/less"
+        text: 'val: 7'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gte"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32GTLT {
   int32 val = 1 [(buf.validate.field).int32 = {
     gt: 0
     lt: 10
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "gt_lt/inclusive/valid/within"
+        text: 'val: 5'
+        valid: true
+      },
+      {
+        name: "gt_lt/inclusive/invalid/above"
+        text: 'val: 11'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/inclusive/invalid/below"
+        text: 'val: -1'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/inclusive/invalid/max"
+        text: 'val: 10'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/inclusive/invalid/min"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32ExLTGT {
   int32 val = 1 [(buf.validate.field).int32 = {
     lt: 0
     gt: 10
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "gt_lt/exclusive/valid/above"
+        text: 'val: 11'
+        valid: true
+      },
+      {
+        name: "gt_lt/exclusive/valid/below"
+        text: 'val: -1'
+        valid: true
+      },
+      {
+        name: "gt_lt/exclusive/invalid/within"
+        text: 'val: 5'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt_lt_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/exclusive/invalid/max"
+        text: 'val: 10'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt_lt_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/exclusive/invalid/min"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt_lt_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32GTELTE {
   int32 val = 1 [(buf.validate.field).int32 = {
     gte: 128
     lte: 256
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "gte_lte/inclusive/valid/within"
+        text: 'val: 200'
+        valid: true
+      },
+      {
+        name: "gte_lte/inclusive/valid/max"
+        text: 'val: 256'
+        valid: true
+      },
+      {
+        name: "gte_lte/inclusive/valid/min"
+        text: 'val: 128'
+        valid: true
+      },
+      {
+        name: "gte_lte/inclusive/invalid/above"
+        text: 'val: 300'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gte_lte"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gte_lte/inclusive/invalid/below"
+        text: 'val: 100'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gte_lte"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32ExGTELTE {
   int32 val = 1 [(buf.validate.field).int32 = {
     lte: 128
     gte: 256
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "gte_lte/exclusive/valid/above"
+        text: 'val: 300'
+        valid: true
+      },
+      {
+        name: "gte_lte/exclusive/valid/below"
+        text: 'val: 100'
+        valid: true
+      },
+      {
+        name: "gte_lte/exclusive/valid/max"
+        text: 'val: 256'
+        valid: true
+      },
+      {
+        name: "gte_lte/exclusive/valid/min"
+        text: 'val: 128'
+        valid: true
+      },
+      {
+        name: "gte_lte/exclusive/invalid/within"
+        text: 'val: 200'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gte_lte_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message Int32Ignore {
   int32 val = 1 [
     (buf.validate.field).int32 = {
@@ -239,14 +652,64 @@ message Int32Ignore {
     },
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "ignore_empty/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "ignore_empty/valid/within"
+        text: 'val: 200'
+        valid: true
+      },
+      {
+        name: "ignore_empty/invalid/above"
+        text: 'val: 300'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gte_lte"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Int32IncorrectType {
   int32 val = 1 [(buf.validate.field).float.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "compilation/wrong_type"
+        text: 'val: 123'
+        compilation_error: "double rules on float field"
+      }
+    ]
+  };
 }
 
 message Int32Example {
   int32 val = 1 [(buf.validate.field).int32.example = 10];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/int32"
+    cases: [
+      {
+        name: "example/valid"
+        text: 'val: 1'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Int64None {

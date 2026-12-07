@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -8313,7 +8314,7 @@ var File_buf_validate_conformance_cases_numbers_proto protoreflect.FileDescripto
 
 const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\n" +
-	",buf/validate/conformance/cases/numbers.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x1d\n" +
+	",buf/validate/conformance/cases/numbers.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x1d\n" +
 	"\tFloatNone\x12\x10\n" +
 	"\x03val\x18\x01 \x01(\x02R\x03val\"*\n" +
 	"\n" +
@@ -8416,44 +8417,145 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\xbaH\a\n" +
 	"\x05%\x00\x00\x00\x00R\x03val\"1\n" +
 	"\rDoubleExample\x12 \n" +
-	"\x03val\x18\x01 \x01(\x01B\x0e\xbaH\v\x12\tI\x00\x00\x00\x00\x00\x00\x00\x00R\x03val\"\x1d\n" +
+	"\x03val\x18\x01 \x01(\x01B\x0e\xbaH\v\x12\tI\x00\x00\x00\x00\x00\x00\x00\x00R\x03val\"S\n" +
 	"\tInt32None\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\x05R\x03val\"'\n" +
+	"\x03val\x18\x01 \x01(\x05R\x03val:4\x82\xa6\x1d0\n" +
+	"\x14standard_rules/int32\x12\x18\n" +
+	"\n" +
+	"none/validB\bval: 123\x18\x01\"\x8b\x01\n" +
 	"\n" +
 	"Int32Const\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02\b\x01R\x03val\"&\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02\b\x01R\x03val:b\x82\xa6\x1d^\n" +
+	"\x14standard_rules/int32\x12\x17\n" +
+	"\vconst/validB\x06val: 1\x18\x01\x12-\n" +
+	"\rconst/invalidB\x06val: 2\"\x14\n" +
+	"\x12\n" +
+	"\vint32.const\x12\x03val\"\x81\x01\n" +
 	"\aInt32In\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x040\x020\x03R\x03val\"'\n" +
+	"\x03val\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x040\x020\x03R\x03val:Y\x82\xa6\x1dU\n" +
+	"\x14standard_rules/int32\x12\x14\n" +
+	"\bin/validB\x06val: 3\x18\x01\x12'\n" +
+	"\n" +
+	"in/invalidB\x06val: 5\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.in\x12\x03val\"\x88\x01\n" +
 	"\n" +
 	"Int32NotIn\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x028\x00R\x03val\"$\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x028\x00R\x03val:_\x82\xa6\x1d[\n" +
+	"\x14standard_rules/int32\x12\x18\n" +
+	"\fnot_in/validB\x06val: 1\x18\x01\x12)\n" +
+	"\x0enot_in/invalidB\x00\"\x15\n" +
+	"\x13\n" +
+	"\fint32.not_in\x12\x03val\"\xb8\x01\n" +
 	"\aInt32LT\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02\x10\x00R\x03val\"%\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02\x10\x00R\x03val:\x91\x01\x82\xa6\x1d\x8c\x01\n" +
+	"\x14standard_rules/int32\x12\x1a\n" +
+	"\rlt/valid/lessB\aval: -1\x18\x01\x12'\n" +
+	"\x10lt/invalid/equalB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.lt\x12\x03val\x12/\n" +
+	"\x12lt/invalid/greaterB\x06val: 1\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.lt\x12\x03val\"\xb2\x01\n" +
 	"\bInt32LTE\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02\x18@R\x03val\"$\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02\x18@R\x03val:\x8a\x01\x82\xa6\x1d\x85\x01\n" +
+	"\x14standard_rules/int32\x12\x1b\n" +
+	"\x0elte/valid/lessB\aval: 63\x18\x01\x12\x1c\n" +
+	"\x0flte/valid/equalB\aval: 64\x18\x01\x122\n" +
+	"\x13lte/invalid/greaterB\aval: 65\"\x12\n" +
+	"\x10\n" +
+	"\tint32.lte\x12\x03val\"\xc0\x01\n" +
 	"\aInt32GT\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x10R\x03val\"%\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x10R\x03val:\x99\x01\x82\xa6\x1d\x94\x01\n" +
+	"\x14standard_rules/int32\x12\x1d\n" +
+	"\x10gt/valid/greaterB\aval: 17\x18\x01\x12.\n" +
+	"\x10gt/invalid/equalB\aval: 16\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12-\n" +
+	"\x0fgt/invalid/lessB\aval: 15\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xaf\x01\n" +
 	"\bInt32GTE\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\bR\x03val\"(\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\bR\x03val:\x87\x01\x82\xa6\x1d\x82\x01\n" +
+	"\x14standard_rules/int32\x12\x1d\n" +
+	"\x11gte/valid/greaterB\x06val: 9\x18\x01\x12\x1b\n" +
+	"\x0fgte/valid/equalB\x06val: 8\x18\x01\x12.\n" +
+	"\x10gte/invalid/lessB\x06val: 7\"\x12\n" +
+	"\x10\n" +
+	"\tint32.gte\x12\x03val\"\xe5\x02\n" +
 	"\tInt32GTLT\x12\x1b\n" +
 	"\x03val\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x10\n" +
-	" \x00R\x03val\"*\n" +
+	" \x00R\x03val:\xba\x02\x82\xa6\x1d\xb5\x02\n" +
+	"\x14standard_rules/int32\x12(\n" +
+	"\x1cgt_lt/inclusive/valid/withinB\x06val: 5\x18\x01\x12>\n" +
+	"\x1dgt_lt/inclusive/invalid/aboveB\aval: 11\"\x14\n" +
+	"\x12\n" +
+	"\vint32.gt_lt\x12\x03val\x12>\n" +
+	"\x1dgt_lt/inclusive/invalid/belowB\aval: -1\"\x14\n" +
+	"\x12\n" +
+	"\vint32.gt_lt\x12\x03val\x12<\n" +
+	"\x1bgt_lt/inclusive/invalid/maxB\aval: 10\"\x14\n" +
+	"\x12\n" +
+	"\vint32.gt_lt\x12\x03val\x125\n" +
+	"\x1bgt_lt/inclusive/invalid/minB\x00\"\x14\n" +
+	"\x12\n" +
+	"\vint32.gt_lt\x12\x03val\"\xef\x02\n" +
 	"\vInt32ExLTGT\x12\x1b\n" +
 	"\x03val\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x10\x00 \n" +
-	"R\x03val\",\n" +
+	"R\x03val:\xc2\x02\x82\xa6\x1d\xbd\x02\n" +
+	"\x14standard_rules/int32\x12(\n" +
+	"\x1bgt_lt/exclusive/valid/aboveB\aval: 11\x18\x01\x12(\n" +
+	"\x1bgt_lt/exclusive/valid/belowB\aval: -1\x18\x01\x12H\n" +
+	"\x1egt_lt/exclusive/invalid/withinB\x06val: 5\"\x1e\n" +
+	"\x1c\n" +
+	"\x15int32.gt_lt_exclusive\x12\x03val\x12F\n" +
+	"\x1bgt_lt/exclusive/invalid/maxB\aval: 10\"\x1e\n" +
+	"\x1c\n" +
+	"\x15int32.gt_lt_exclusive\x12\x03val\x12?\n" +
+	"\x1bgt_lt/exclusive/invalid/minB\x00\"\x1e\n" +
+	"\x1c\n" +
+	"\x15int32.gt_lt_exclusive\x12\x03val\"\xd8\x02\n" +
 	"\vInt32GTELTE\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x02(\x80\x01R\x03val\".\n" +
+	"\x03val\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x02(\x80\x01R\x03val:\xa9\x02\x82\xa6\x1d\xa4\x02\n" +
+	"\x14standard_rules/int32\x12,\n" +
+	"\x1egte_lte/inclusive/valid/withinB\bval: 200\x18\x01\x12)\n" +
+	"\x1bgte_lte/inclusive/valid/maxB\bval: 256\x18\x01\x12)\n" +
+	"\x1bgte_lte/inclusive/valid/minB\bval: 128\x18\x01\x12C\n" +
+	"\x1fgte_lte/inclusive/invalid/aboveB\bval: 300\"\x16\n" +
+	"\x14\n" +
+	"\rint32.gte_lte\x12\x03val\x12C\n" +
+	"\x1fgte_lte/inclusive/invalid/belowB\bval: 100\"\x16\n" +
+	"\x14\n" +
+	"\rint32.gte_lte\x12\x03val\"\xcc\x02\n" +
 	"\rInt32ExGTELTE\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x01(\x80\x02R\x03val\"/\n" +
+	"\x03val\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x01(\x80\x02R\x03val:\x9b\x02\x82\xa6\x1d\x96\x02\n" +
+	"\x14standard_rules/int32\x12+\n" +
+	"\x1dgte_lte/exclusive/valid/aboveB\bval: 300\x18\x01\x12+\n" +
+	"\x1dgte_lte/exclusive/valid/belowB\bval: 100\x18\x01\x12)\n" +
+	"\x1bgte_lte/exclusive/valid/maxB\bval: 256\x18\x01\x12)\n" +
+	"\x1bgte_lte/exclusive/valid/minB\bval: 128\x18\x01\x12N\n" +
+	" gte_lte/exclusive/invalid/withinB\bval: 200\" \n" +
+	"\x1e\n" +
+	"\x17int32.gte_lte_exclusive\x12\x03val\"\xd6\x01\n" +
 	"\vInt32Ignore\x12 \n" +
-	"\x03val\x18\x01 \x01(\x05B\x0e\xbaH\v\xd8\x01\x01\x1a\x06\x18\x80\x02(\x80\x01R\x03val\"2\n" +
+	"\x03val\x18\x01 \x01(\x05B\x0e\xbaH\v\xd8\x01\x01\x1a\x06\x18\x80\x02(\x80\x01R\x03val:\xa4\x01\x82\xa6\x1d\x9f\x01\n" +
+	"\x14standard_rules/int32\x12\x1e\n" +
+	"\x18ignore_empty/valid/emptyB\x00\x18\x01\x12'\n" +
+	"\x19ignore_empty/valid/withinB\bval: 200\x18\x01\x12>\n" +
+	"\x1aignore_empty/invalid/aboveB\bval: 300\"\x16\n" +
+	"\x14\n" +
+	"\rint32.gte_lte\x12\x03val\"\x8f\x01\n" +
 	"\x12Int32IncorrectType\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\n" +
-	"\x05%\x00\x00\x00\x00R\x03val\")\n" +
+	"\x05%\x00\x00\x00\x00R\x03val:[\x82\xa6\x1dW\n" +
+	"\x14standard_rules/int32\x12?\n" +
+	"\x16compilation/wrong_typeB\bval: 123*\x1bdouble rules on float field\"`\n" +
 	"\fInt32Example\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02@\n" +
-	"R\x03val\"\x1d\n" +
+	"R\x03val:5\x82\xa6\x1d1\n" +
+	"\x14standard_rules/int32\x12\x19\n" +
+	"\rexample/validB\x06val: 1\x18\x01\"\x1d\n" +
 	"\tInt64None\x12\x10\n" +
 	"\x03val\x18\x01 \x01(\x03R\x03val\"'\n" +
 	"\n" +
