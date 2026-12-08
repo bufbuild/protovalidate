@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -380,7 +381,7 @@ var File_buf_validate_conformance_cases_library_proto protoreflect.FileDescripto
 
 const file_buf_validate_conformance_cases_library_proto_rawDesc = "" +
 	"\n" +
-	",buf/validate/conformance/cases/library.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"Q\n" +
+	",buf/validate/conformance/cases/library.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"Q\n" +
 	"\n" +
 	"IsHostname\x12\x10\n" +
 	"\x03val\x18\x01 \x01(\tR\x03val:1\xbaH.\x1a,\n" +
@@ -403,10 +404,106 @@ const file_buf_validate_conformance_cases_library_proto_rawDesc = "" +
 	"\aversion\x18\x02 \x01(\x05H\x00R\aversion\x88\x01\x01:W\xbaHT\x1aR\n" +
 	"\rlibrary.is_ip\x1aAhas(this.version) ? this.val.isIp(this.version) : this.val.isIp()B\n" +
 	"\n" +
-	"\b_version\"H\n" +
+	"\b_version\"\xd3\x17\n" +
 	"\aIsEmail\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val:+\xbaH(\x1a&\n" +
-	"\x10library.is_email\x1a\x12this.val.isEmail()\"B\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xb5\x17\xbaH(\x1a&\n" +
+	"\x10library.is_email\x1a\x12this.val.isEmail()\x82\xa6\x1d\x85\x17\n" +
+	"\x10library/is_email\x12#\n" +
+	"\avalid/aB\x16val: \"foo@example.com\"\x18\x01\x12%\n" +
+	"\avalid/bB\x18val: \"foo+x@example.com\"\x18\x01\x12\x1f\n" +
+	"\avalid/cB\x12val: \"foo@example\"\x18\x01\x12>\n" +
+	"\x12invalid/missing_atB\x12val: \"example.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12@\n" +
+	"\x11invalid/non_asciiB\x15val: \"µ@example.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12D\n" +
+	"\x17invalid/left_side_emptyB\x13val: \"@example.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12.\n" +
+	"\x14invalid/empty_stringB\x00\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12F\n" +
+	"\x15invalid/leading_spaceB\x17val: \" foo@example.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12G\n" +
+	"\x16invalid/trailing_spaceB\x17val: \"foo@example.com \"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12\x84\x01\n" +
+	"\x17invalid/leading_newline\x12S\n" +
+	":type.googleapis.com/buf.validate.conformance.cases.IsEmail\x12\x15\n" +
+	"\x13\n" +
+	"foobar@example.com\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12\x85\x01\n" +
+	"\x18invalid/trailing_newline\x12S\n" +
+	":type.googleapis.com/buf.validate.conformance.cases.IsEmail\x12\x15\n" +
+	"\x13foobar@example.com\n" +
+	"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x124\n" +
+	"\x14valid/multiple_atextB\x1aval: \"foo.bar@example.com\"\x18\x01\x12+\n" +
+	"\x11valid/empty_atextB\x14val: \".@example.com\"\x18\x01\x126\n" +
+	"\x1avalid/multiple_empty_atextB\x16val: \"...@example.com\"\x18\x01\x12\xb7\x01\n" +
+	"\x13valid/exhaust_atext\x12\x9d\x01\n" +
+	":type.googleapis.com/buf.validate.conformance.cases.IsEmail\x12_\n" +
+	"]0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&'*+-/=?^_`{|}~@example.com\x18\x01\x12H\n" +
+	"\x17invalid/left_side_spaceB\x17val: \"foo @example.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12=\n" +
+	"\x18invalid/right_side_emptyB\vval: \"foo@\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12E\n" +
+	"\x14invalid/trailing_dotB\x17val: \"foo@example.com.\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12:\n" +
+	"\x13invalid/empty_labelB\rval: \"foo@.a\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12G\n" +
+	" invalid/label_starts_with_hyphenB\rval: \"foo@-a\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12E\n" +
+	"\x1einvalid/label_ends_with_hyphenB\rval: \"foo@a-\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x124\n" +
+	"\x1bvalid/label_interior_hyphenB\x13val: \"foo@a-b.a--b\"\x18\x01\x12m\n" +
+	"\x19valid/label_63_charactersBNval: \"foo@abc012345678901234567890123456789012345678901234567890123456789.com\"\x18\x01\x12\x84\x01\n" +
+	"\x1binvalid/label_64_charactersBOval: \"foo@abcd012345678901234567890123456789012345678901234567890123456789.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12:\n" +
+	"\x16valid/label_all_digitsB\x1eval: \"foo@0.1.2.3.4.5.6.7.8.9\"\x18\x01\x12\x8f\x01\n" +
+	"\x17valid/label_all_lettersBrval: \"foo@a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.u.v.w.x.y.z.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W.X.Y.Z\"\x18\x01\x12c\n" +
+	"\x13valid/exhaust_labelBJval: \"foo@abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\"\x18\x01\x12T\n" +
+	"%invalid/internationalized_domain_nameB\x15val: \"foo@你好.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12\x86\x01\n" +
+	"\x17invalid/quoted-string/a\x12U\n" +
+	":type.googleapis.com/buf.validate.conformance.cases.IsEmail\x12\x17\n" +
+	"\x15\"foo bar\"@example.com\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12\x87\x01\n" +
+	"\x17invalid/quoted-string/b\x12V\n" +
+	":type.googleapis.com/buf.validate.conformance.cases.IsEmail\x12\x18\n" +
+	"\x16\"foo..bar\"@example.com\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12\x86\x01\n" +
+	"\x17invalid/quoted-string/c\x12U\n" +
+	":type.googleapis.com/buf.validate.conformance.cases.IsEmail\x12\x17\n" +
+	"\x15\"foo@bar\"@example.com\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12A\n" +
+	"\rinvalid/spaceB\x1aval: \"foobar@ example.com\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12I\n" +
+	"\x0finvalid/commentB val: \"foo@example.com (comment)\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12K\n" +
+	"\x0finvalid/mailboxB\"val: \"John Doe <john@example.com>\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\x12O\n" +
+	"\x12invalid/ip_literalB#val: \"postmaster@[123.123.123.123]\"\"\x14\n" +
+	"\x12\n" +
+	"\x10library.is_email\"B\n" +
 	"\x05IsUri\x12\x10\n" +
 	"\x03val\x18\x01 \x01(\tR\x03val:'\xbaH$\x1a\"\n" +
 	"\x0elibrary.is_uri\x1a\x10this.val.isUri()\"L\n" +

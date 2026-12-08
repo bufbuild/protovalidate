@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
 message IsHostname {
@@ -55,6 +56,291 @@ message IsEmail {
   option (buf.validate.message).cel = {
     id: "library.is_email"
     expression: "this.val.isEmail()"
+  };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "library/is_email"
+    cases: [
+      {
+        name: "valid/a"
+        text: 'val: "foo@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/b"
+        text: 'val: "foo+x@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/c"
+        text: 'val: "foo@example"'
+        valid: true
+      },
+      {
+        name: "invalid/missing_at"
+        text: 'val: "example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/non_ascii"
+        text: 'val: "µ@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/left_side_empty"
+        text: 'val: "@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/empty_string"
+        text: ''
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/leading_space"
+        text: 'val: " foo@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/trailing_space"
+        text: 'val: "foo@example.com "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/leading_newline"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsEmail]: {val: "\nfoobar@example.com"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/trailing_newline"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsEmail]: {val: "foobar@example.com\n"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "valid/multiple_atext"
+        text: 'val: "foo.bar@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/empty_atext"
+        text: 'val: ".@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/multiple_empty_atext"
+        text: 'val: "...@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/exhaust_atext"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsEmail]: {val: "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&'*+-/=?^_`{|}~@example.com"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/left_side_space"
+        text: 'val: "foo @example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/right_side_empty"
+        text: 'val: "foo@"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/trailing_dot"
+        text: 'val: "foo@example.com."'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/empty_label"
+        text: 'val: "foo@.a"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/label_starts_with_hyphen"
+        text: 'val: "foo@-a"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/label_ends_with_hyphen"
+        text: 'val: "foo@a-"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "valid/label_interior_hyphen"
+        text: 'val: "foo@a-b.a--b"'
+        valid: true
+      },
+      {
+        name: "valid/label_63_characters"
+        text: 'val: "foo@abc012345678901234567890123456789012345678901234567890123456789.com"'
+        valid: true
+      },
+      {
+        name: "invalid/label_64_characters"
+        text: 'val: "foo@abcd012345678901234567890123456789012345678901234567890123456789.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "valid/label_all_digits"
+        text: 'val: "foo@0.1.2.3.4.5.6.7.8.9"'
+        valid: true
+      },
+      {
+        name: "valid/label_all_letters"
+        text: 'val: "foo@a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.u.v.w.x.y.z.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W.X.Y.Z"'
+        valid: true
+      },
+      {
+        name: "valid/exhaust_label"
+        text: 'val: "foo@abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"'
+        valid: true
+      },
+      {
+        name: "invalid/internationalized_domain_name"
+        text: 'val: "foo@你好.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/quoted-string/a"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsEmail]: {val: "\"foo bar\"@example.com"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/quoted-string/b"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsEmail]: {val: "\"foo..bar\"@example.com"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/quoted-string/c"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsEmail]: {val: "\"foo@bar\"@example.com"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/space"
+        text: 'val: "foobar@ example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/comment"
+        text: 'val: "foo@example.com (comment)"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/mailbox"
+        text: 'val: "John Doe <john@example.com>"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      },
+      {
+        name: "invalid/ip_literal"
+        text: 'val: "postmaster@[123.123.123.123]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_email"}
+          ]
+        }
+      }
+    ]
   };
 }
 message IsUri {
