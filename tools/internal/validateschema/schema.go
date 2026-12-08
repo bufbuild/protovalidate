@@ -38,15 +38,13 @@ import (
 // Schema is validate.proto, resolved.
 //
 // All slices and maps are populated once by Resolve and treated as
-// immutable thereafter; ByRuleID points into AllRules's backing array
-// and depends on that immutability.
+// immutable thereafter.
 type Schema struct {
 	Files              *protoregistry.Files
 	File               protoreflect.FileDescriptor
 	RulesMessages      []*RulesMessage
 	RuleFields         []*RuleField
 	AllRules           []Rule
-	ByRuleID           map[string]*Rule                        // ID → Rule
 	RulesMessageByDesc map[protoreflect.FullName]*RulesMessage // *Rules FQN → RulesMessage
 }
 
@@ -181,16 +179,6 @@ func ResolveFromFiles(files *protoregistry.Files) (*Schema, error) {
 		return nil, fmt.Errorf("NoCEL: %s not found in schema", name)
 	}
 
-	schema.ByRuleID = make(map[string]*Rule, len(schema.AllRules))
-	for i := range schema.AllRules {
-		rule := &schema.AllRules[i]
-		if rule.ID == "" {
-			continue
-		}
-		// Duplicates are reported separately by the static checker; here
-		// last-write-wins keeps the index well-formed.
-		schema.ByRuleID[rule.ID] = rule
-	}
 	schema.RulesMessageByDesc = make(map[protoreflect.FullName]*RulesMessage, len(schema.RulesMessages))
 	for _, rulesMsg := range schema.RulesMessages {
 		schema.RulesMessageByDesc[rulesMsg.Desc.FullName()] = rulesMsg

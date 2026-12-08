@@ -15,7 +15,7 @@
 package oracle
 
 import (
-	"errors"
+	"slices"
 	"testing"
 
 	annotatedpb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated"
@@ -33,72 +33,58 @@ func newForTest(t *testing.T) (*Oracle, error) {
 	return New(schema)
 }
 
-func TestOracleDerivesPredefinedMessages(t *testing.T) {
+func TestOracleViolationMessages(t *testing.T) {
 	t.Parallel()
 	o, err := newForTest(t)
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}
-
 	tests := []struct {
-		name      string
-		host      proto.Message
-		ruleID    string
-		fieldPath string
-		want      string
+		name   string
+		host   proto.Message
+		ruleID string
+		want   string
 	}{
 		{
-			name:      "string.email static message",
-			host:      &annotatedpb.StringEmailMaxLen{Val: "not-an-email"},
-			ruleID:    "string.email",
-			fieldPath: "val",
-			want:      "must be a valid email address",
+			name:   "string.email static message",
+			host:   &annotatedpb.StringEmailMaxLen{Val: "not-an-email"},
+			ruleID: "string.email",
+			want:   "must be a valid email address",
 		},
 		{
-			name:      "string.max_len dynamic format",
-			host:      &annotatedpb.StringEmailMaxLen{Val: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
-			ruleID:    "string.max_len",
-			fieldPath: "val",
-			want:      "must be at most 32 characters",
+			name:   "string.max_len dynamic format",
+			host:   &annotatedpb.StringEmailMaxLen{Val: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+			ruleID: "string.max_len",
+			want:   "must be at most 32 characters",
 		},
 		{
-			name:      "map.min_pairs dynamic format",
-			host:      &annotatedpb.InventoryStock{},
-			ruleID:    "map.min_pairs",
-			fieldPath: "stock",
-			want:      "map must be at least 1 entries",
+			name:   "map.min_pairs dynamic format",
+			host:   &annotatedpb.InventoryStock{},
+			ruleID: "map.min_pairs",
+			want:   "map must be at least 1 entries",
 		},
 		{
-			name:      "message-level user CEL",
-			host:      &annotatedpb.PersonNames{FirstName: "Jon"},
-			ruleID:    "first_name_requires_last_name",
-			fieldPath: "",
-			want:      "last_name must be present if first_name is present",
+			name:   "message-level user CEL",
+			host:   &annotatedpb.PersonNames{FirstName: "Jon"},
+			ruleID: "first_name_requires_last_name",
+			want:   "last_name must be present if first_name is present",
 		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			got, err := o.MessageFor(tc.host, tc.ruleID, tc.fieldPath)
+			got, err := o.Violations(tc.host)
 			if err != nil {
-				t.Fatalf("MessageFor: %v", err)
+				t.Fatalf("Violations: %v", err)
 			}
-			if got != tc.want {
-				t.Errorf("MessageFor:\n  got:  %q\n  want: %q", got, tc.want)
+			index := slices.IndexFunc(got, func(violation Violation) bool { return violation.RuleID == tc.ruleID })
+			if index < 0 {
+				t.Fatalf("no %s violation in %+v", tc.ruleID, got)
+			}
+			if got[index].Message != tc.want {
+				t.Errorf("Message:\n  got:  %q\n  want: %q", got[index].Message, tc.want)
 			}
 		})
-	}
-}
-
-func TestOracleNotDerivableForUnknownRule(t *testing.T) {
-	t.Parallel()
-	o, err := newForTest(t)
-	if err != nil {
-		t.Fatalf("New: %v", err)
-	}
-	_, err = o.MessageFor(&annotatedpb.StringEmailMaxLen{}, "definitely.not.a.rule", "val")
-	if !errors.Is(err, ErrNotDerivable) {
-		t.Errorf("expected ErrNotDerivable, got %v", err)
 	}
 }
 
@@ -187,7 +173,7 @@ func TestOracleViolationsWalker(t *testing.T) {
 }
 
 // equalViolations compares everything except Message (covered by
-// TestOracleDerivesPredefinedMessages) so tests don't have to repeat
+// TestOracleViolationMessages) so tests don't have to repeat
 // message strings the oracle already handles.
 func equalViolations(a, b []Violation) bool {
 	if len(a) != len(b) {
