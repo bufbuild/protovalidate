@@ -19,10 +19,39 @@ package buf.validate.conformance.cases;
 import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
+option (buf.validate.conformance.suite) = "groups";
+
 message GroupOptional {
   optional group Optional = 1 {
     optional string value = 1 [(buf.validate.field).string.const = "foo"];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "optional/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "optional/valid/populated"
+        text: 'Optional: {value: "foo"}'
+        valid: true
+      },
+      {
+        name: "optional/invalid"
+        text: 'Optional: {value: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "optional.value"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message GroupRepeated {
@@ -31,7 +60,6 @@ message GroupRepeated {
   }
 
   option (buf.validate.conformance.test_cases) = {
-    suite: "groups"
     cases: [
       {
         name: "repeated/valid/empty"
@@ -63,6 +91,28 @@ message GroupRequired {
   required group Required = 1 {
     optional bool value = 1 [(buf.validate.field).bool.const = true];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/valid"
+        text: 'Required: {value: true}'
+        valid: true
+      },
+      {
+        name: "required/invalid"
+        text: 'Required: {value: false}'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.const"
+              field_path: "required.value"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message GroupCustom {
@@ -75,4 +125,26 @@ message GroupCustom {
     optional int32 value = 1;
     optional int32 div = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "custom/valid"
+        text: 'Custom: {value: 4 div: 2}'
+        valid: true
+      },
+      {
+        name: "custom/invalid"
+        text: 'Custom: {value: 4 div: 3}'
+        violations: {
+          violations: [
+            {
+              rule_id: "group.custom.div"
+              field_path: "custom"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
