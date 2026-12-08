@@ -40,6 +40,10 @@ import (
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
+// testingProtoRoot is the testing module, relative to tools/, where the
+// Makefile runs this tool.
+const testingProtoRoot = "../proto/protovalidate-testing"
+
 func main() {
 	if err := run(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -61,6 +65,14 @@ func run() error {
 	problems := make([]string, 0, len(loadProblems))
 	for _, problem := range loadProblems {
 		problems = append(problems, problem.Error())
+	}
+	unregistered, err := annotated.UnregisteredFiles(testingProtoRoot)
+	if err != nil {
+		return err
+	}
+	for _, path := range unregistered {
+		problems = append(problems, fmt.Sprintf(
+			"%s declares test cases, but its Go package isn't imported here, so they aren't checked", path))
 	}
 	suiteNames := map[string]bool{}
 	for _, declaredCase := range declaredCases {

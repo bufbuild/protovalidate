@@ -23,6 +23,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/bufbuild/protovalidate/tools/internal/annotated"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/harness"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/cases"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/results"
@@ -30,6 +31,15 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+// TestDeclaredCaseFilesAreLinked guards against declared cases that never
+// run because the harness doesn't import their generated Go package.
+func TestDeclaredCaseFilesAreLinked(t *testing.T) {
+	t.Parallel()
+	unregistered, err := annotated.UnregisteredFiles("../../proto/protovalidate-testing")
+	require.NoError(t, err)
+	require.Empty(t, unregistered)
+}
 
 func TestProcessAllSuites(t *testing.T) {
 	t.Parallel()

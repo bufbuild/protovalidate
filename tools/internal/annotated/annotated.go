@@ -15,8 +15,12 @@
 package annotated
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -90,6 +94,38 @@ func Load() ([]*Case, []error) {
 		problems = append(problems, hostProblems...)
 	}
 	return cases, problems
+}
+
+// UnregisteredFiles returns the .proto files under root, relative to it, that
+// set the test_cases option but aren't linked into the running binary, so
+// their cases would be skipped without any error.
+func UnregisteredFiles(root string) ([]string, error) {
+	var unregistered []string
+	err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() || filepath.Ext(path) != ".proto" {
+			return err
+		}
+		content, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		if !bytes.Contains(content, []byte("(buf.validate.conformance.test_cases)")) {
+			return nil
+		}
+		relative, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		relative = filepath.ToSlash(relative)
+		if _, err := protoregistry.GlobalFiles.FindFileByPath(relative); err != nil {
+			unregistered = append(unregistered, relative)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("find files with test cases: %w", err)
+	}
+	return unregistered, nil
 }
 
 // CollectMessageDescriptors returns every message descriptor in the global

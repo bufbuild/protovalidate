@@ -15,6 +15,8 @@
 package annotated
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
@@ -208,4 +210,25 @@ func anyInput(t *testing.T, msg proto.Message) *conformancepb.Case_Value {
 	anyValue, err := anypb.New(msg)
 	require.NoError(t, err)
 	return &conformancepb.Case_Value{Value: anyValue}
+}
+
+func TestUnregisteredFiles(t *testing.T) {
+	t.Parallel()
+	root := t.TempDir()
+	write := func(path, content string) {
+		t.Helper()
+		fullPath := filepath.Join(root, filepath.FromSlash(path))
+		require.NoError(t, os.MkdirAll(filepath.Dir(fullPath), 0o755))
+		require.NoError(t, os.WriteFile(fullPath, []byte(content), 0o600))
+	}
+	declaration := "option (buf.validate.conformance.test_cases) = {};"
+	// Registered, because this test imports the annotated cases package.
+	write("buf/validate/conformance/cases/annotated/strings.proto", declaration)
+	write("unlinked/declares_cases.proto", declaration)
+	write("unlinked/no_cases.proto", "message NoCases {}")
+	write("unlinked/not_proto.txt", declaration)
+
+	unregistered, err := UnregisteredFiles(root)
+	require.NoError(t, err)
+	require.Equal(t, []string{"unlinked/declares_cases.proto"}, unregistered)
 }
