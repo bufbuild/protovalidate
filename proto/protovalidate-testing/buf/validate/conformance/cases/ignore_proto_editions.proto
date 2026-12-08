@@ -16,10 +16,52 @@ edition = "2023";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/ignore";
 
 message EditionsScalarExplicitPresenceIgnoreUnspecified {
   int32 val = 1 [(buf.validate.field).int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarExplicitPresenceIgnoreUnspecifiedWithDefault {
@@ -27,6 +69,57 @@ message EditionsScalarExplicitPresenceIgnoreUnspecifiedWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_unspecified/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_unspecified/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarExplicitPresenceIgnoreEmpty {
@@ -34,6 +127,45 @@ message EditionsScalarExplicitPresenceIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarExplicitPresenceIgnoreEmptyWithDefault {
@@ -42,6 +174,57 @@ message EditionsScalarExplicitPresenceIgnoreEmptyWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_empty/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_empty/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarExplicitPresenceIgnoreAlways {
@@ -49,6 +232,31 @@ message EditionsScalarExplicitPresenceIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsScalarExplicitPresenceIgnoreAlwaysWithDefault {
@@ -57,6 +265,36 @@ message EditionsScalarExplicitPresenceIgnoreAlwaysWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_always/valid/default_invalid_value"
+        text: 'val: -42'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/ignore_always/valid/zero_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsScalarImplicitPresenceIgnoreUnspecified {
@@ -64,6 +302,40 @@ message EditionsScalarImplicitPresenceIgnoreUnspecified {
     features.field_presence = IMPLICIT,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_unspecified/invalid/default"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarImplicitPresenceIgnoreEmpty {
@@ -72,6 +344,33 @@ message EditionsScalarImplicitPresenceIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_empty/valid/default"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsScalarImplicitPresenceIgnoreAlways {
@@ -80,6 +379,26 @@ message EditionsScalarImplicitPresenceIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/ignore_always/valid/default_invalid_value"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsScalarLegacyRequiredIgnoreUnspecified {
@@ -87,6 +406,40 @@ message EditionsScalarLegacyRequiredIgnoreUnspecified {
     features.field_presence = LEGACY_REQUIRED,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarLegacyRequiredIgnoreUnspecifiedWithDefault {
@@ -95,6 +448,52 @@ message EditionsScalarLegacyRequiredIgnoreUnspecifiedWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_unspecified/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_unspecified/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarLegacyRequiredIgnoreEmpty {
@@ -103,6 +502,40 @@ message EditionsScalarLegacyRequiredIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarLegacyRequiredIgnoreEmptyWithDefault {
@@ -112,6 +545,52 @@ message EditionsScalarLegacyRequiredIgnoreEmptyWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_empty/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_empty/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsScalarLegacyRequiredIgnoreAlways {
@@ -120,6 +599,26 @@ message EditionsScalarLegacyRequiredIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsScalarLegacyRequiredIgnoreAlwaysWithDefault {
@@ -129,6 +628,31 @@ message EditionsScalarLegacyRequiredIgnoreAlwaysWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_always/valid/default_invalid_value"
+        text: 'val: -42'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/required_with_default/ignore_always/valid/zero_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMessageExplicitPresenceIgnoreUnspecified {
@@ -140,6 +664,45 @@ message EditionsMessageExplicitPresenceIgnoreUnspecified {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageExplicitPresenceDelimitedIgnoreUnspecified {
@@ -154,6 +717,45 @@ message EditionsMessageExplicitPresenceDelimitedIgnoreUnspecified {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageExplicitPresenceIgnoreEmpty {
@@ -168,6 +770,45 @@ message EditionsMessageExplicitPresenceIgnoreEmpty {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageExplicitPresenceDelimitedIgnoreEmpty {
@@ -183,6 +824,45 @@ message EditionsMessageExplicitPresenceDelimitedIgnoreEmpty {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageExplicitPresenceIgnoreAlways {
@@ -197,6 +877,31 @@ message EditionsMessageExplicitPresenceIgnoreAlways {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/populated_valid_value"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/populated_invalid_value"
+        text: 'val: {val: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/default_invalid_value"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMessageExplicitPresenceDelimitedIgnoreAlways {
@@ -212,6 +917,31 @@ message EditionsMessageExplicitPresenceDelimitedIgnoreAlways {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_always/valid/populated_valid_value"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_always/valid/populated_invalid_value"
+        text: 'val: {val: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/ignore_always/valid/default_invalid_value"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMessageLegacyRequiredIgnoreUnspecified {
@@ -226,6 +956,40 @@ message EditionsMessageLegacyRequiredIgnoreUnspecified {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageLegacyRequiredDelimitedIgnoreUnspecified {
@@ -241,6 +1005,40 @@ message EditionsMessageLegacyRequiredDelimitedIgnoreUnspecified {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageLegacyRequiredIgnoreEmpty {
@@ -256,6 +1054,40 @@ message EditionsMessageLegacyRequiredIgnoreEmpty {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageLegacyRequiredDelimitedIgnoreEmpty {
@@ -272,6 +1104,40 @@ message EditionsMessageLegacyRequiredDelimitedIgnoreEmpty {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto.editions.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMessageLegacyRequiredIgnoreAlways {
@@ -287,6 +1153,26 @@ message EditionsMessageLegacyRequiredIgnoreAlways {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_always/valid/populated_valid_value"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_always/valid/populated_invalid_value"
+        text: 'val: {val: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/ignore_always/valid/default_invalid_value"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMessageLegacyRequiredDelimitedIgnoreAlways {
@@ -303,12 +1189,71 @@ message EditionsMessageLegacyRequiredDelimitedIgnoreAlways {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_always/valid/populated_valid_value"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_always/valid/populated_invalid_value"
+        text: 'val: {val: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/ignore_always/valid/default_invalid_value"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsOneofIgnoreUnspecified {
   oneof o {
     int32 val = 1 [(buf.validate.field).int32.gt = 0];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsOneofIgnoreUnspecifiedWithDefault {
@@ -318,6 +1263,57 @@ message EditionsOneofIgnoreUnspecifiedWithDefault {
       default = -42
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof_with_default/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_unspecified/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_unspecified/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsOneofIgnoreEmpty {
@@ -327,6 +1323,45 @@ message EditionsOneofIgnoreEmpty {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsOneofIgnoreEmptyWithDefault {
@@ -337,6 +1372,57 @@ message EditionsOneofIgnoreEmptyWithDefault {
       default = -42
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof_with_default/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_empty/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_empty/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsOneofIgnoreAlways {
@@ -346,6 +1432,31 @@ message EditionsOneofIgnoreAlways {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsOneofIgnoreAlwaysWithDefault {
@@ -356,10 +1467,74 @@ message EditionsOneofIgnoreAlwaysWithDefault {
       default = -42
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof_with_default/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_always/valid/default_invalid_value"
+        text: 'val: -42'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof_with_default/ignore_always/valid/zero_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedIgnoreUnspecified {
   repeated int32 val = 1 [(buf.validate.field).repeated.min_items = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/ignore_unspecified/invalid/unpopulated"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/compact/ignore_unspecified/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/compact/ignore_unspecified/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedExpandedIgnoreUnspecified {
@@ -367,6 +1542,40 @@ message EditionsRepeatedExpandedIgnoreUnspecified {
     features.repeated_field_encoding = EXPANDED,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/ignore_unspecified/invalid/unpopulated"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/expanded/ignore_unspecified/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/expanded/ignore_unspecified/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedIgnoreEmpty {
@@ -374,6 +1583,33 @@ message EditionsRepeatedIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/ignore_empty/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/compact/ignore_empty/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedExpandedIgnoreEmpty {
@@ -382,6 +1618,33 @@ message EditionsRepeatedExpandedIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/ignore_empty/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/expanded/ignore_empty/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedIgnoreAlways {
@@ -389,6 +1652,26 @@ message EditionsRepeatedIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/ignore_always/valid/populated_valid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/ignore_always/valid/populated_invalid_value"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedExpandedIgnoreAlways {
@@ -397,10 +1680,64 @@ message EditionsRepeatedExpandedIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/ignore_always/valid/populated_valid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/ignore_always/valid/populated_invalid_value"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMapIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.min_pairs = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/ignore_unspecified/invalid/unpopulated"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/ignore_unspecified/invalid/populated"
+        text: 'val: {key: 1 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMapIgnoreEmpty {
@@ -408,6 +1745,33 @@ message EditionsMapIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/map/ignore_empty/invalid/populated"
+        text: 'val: {key: 1 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMapIgnoreAlways {
@@ -415,10 +1779,64 @@ message EditionsMapIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto/2023/map/ignore_always/invalid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/ignore_always/valid/populated"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedItemIgnoreUnspecified {
   repeated int32 val = 1 [(buf.validate.field).repeated.items.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/items/ignore_unspecified/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/items/ignore_unspecified/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/compact/items/ignore_unspecified/invalid/zero"
+        text: 'val: [0]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedExpandedItemIgnoreUnspecified {
@@ -426,6 +1844,40 @@ message EditionsRepeatedExpandedItemIgnoreUnspecified {
     features.repeated_field_encoding = EXPANDED,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_unspecified/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_unspecified/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_unspecified/invalid/zero"
+        text: 'val: [0]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedItemIgnoreEmpty {
@@ -433,6 +1885,33 @@ message EditionsRepeatedItemIgnoreEmpty {
     (buf.validate.field).repeated.items.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/items/ignore_empty/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/items/ignore_empty/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/compact/items/ignore_empty/valid/zero"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedExpandedItemIgnoreEmpty {
@@ -441,6 +1920,33 @@ message EditionsRepeatedExpandedItemIgnoreEmpty {
     (buf.validate.field).repeated.items.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_empty/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_empty/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_empty/valid/zero"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedItemIgnoreAlways {
@@ -448,6 +1954,26 @@ message EditionsRepeatedItemIgnoreAlways {
     (buf.validate.field).repeated.items.ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/items/ignore_always/valid/populated_valid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/items/ignore_always/valid/populated_invalid_value"
+        text: 'val: [-42]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/items/ignore_always/valid/zero_invalid_value"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsRepeatedExpandedItemIgnoreAlways {
@@ -456,10 +1982,64 @@ message EditionsRepeatedExpandedItemIgnoreAlways {
     (buf.validate.field).repeated.items.ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_always/valid/populated_valid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_always/valid/populated_invalid_value"
+        text: 'val: [-42]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/items/ignore_always/valid/zero_invalid_value"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMapKeyIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.keys.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/keys/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/keys/ignore_unspecified/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/keys/ignore_unspecified/invalid/zero"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMapKeyIgnoreEmpty {
@@ -467,6 +2047,33 @@ message EditionsMapKeyIgnoreEmpty {
     (buf.validate.field).map.keys.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.keys.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/keys/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/keys/ignore_empty/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/keys/ignore_empty/valid/zero"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMapKeyIgnoreAlways {
@@ -474,10 +2081,64 @@ message EditionsMapKeyIgnoreAlways {
     (buf.validate.field).map.keys.ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.keys.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/keys/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/keys/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: -42 value: -42}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/keys/ignore_always/valid/zero_invalid_value"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMapValueIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.values.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/values/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/values/ignore_unspecified/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/values/ignore_unspecified/invalid/zero"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message EditionsMapValueIgnoreEmpty {
@@ -485,6 +2146,33 @@ message EditionsMapValueIgnoreEmpty {
     (buf.validate.field).map.values.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.values.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/values/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/values/ignore_empty/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/values/ignore_empty/valid/zero"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message EditionsMapValueIgnoreAlways {
@@ -492,4 +2180,24 @@ message EditionsMapValueIgnoreAlways {
     (buf.validate.field).map.values.ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.values.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/values/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/values/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: -42 value: -42}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/values/ignore_always/valid/zero_invalid_value"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
