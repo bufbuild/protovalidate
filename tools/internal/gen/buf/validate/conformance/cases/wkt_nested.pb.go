@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -172,13 +173,17 @@ var File_buf_validate_conformance_cases_wkt_nested_proto protoreflect.FileDescri
 
 const file_buf_validate_conformance_cases_wkt_nested_proto_rawDesc = "" +
 	"\n" +
-	"/buf/validate/conformance/cases/wkt_nested.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x84\x02\n" +
+	"/buf/validate/conformance/cases/wkt_nested.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xc9\x03\n" +
 	"\vWktLevelOne\x12Q\n" +
 	"\x03two\x18\x01 \x01(\v27.buf.validate.conformance.cases.WktLevelOne.WktLevelTwoB\x06\xbaH\x03\xc8\x01\x01R\x03two\x1a\xa1\x01\n" +
 	"\vWktLevelTwo\x12c\n" +
 	"\x05three\x18\x01 \x01(\v2E.buf.validate.conformance.cases.WktLevelOne.WktLevelTwo.WktLevelThreeB\x06\xbaH\x03\xc8\x01\x01R\x05three\x1a-\n" +
 	"\rWktLevelThree\x12\x1c\n" +
-	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuidB\xa5\x02\n" +
+	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid:\xc2\x01\x82\xa6\x1d\xbd\x01\x12V\n" +
+	"\x14wkt/uuid/field/validB<two: {three: {uuid: \"f81d16ef-40e2-40c6-bebc-89aaf5292f9a\"}}\x18\x01\x12c\n" +
+	"\x16wkt/uuid/field/invalidB(two: {three: {uuid: \"not-a-valid-uuid\"}}\"\x1f\n" +
+	"\x1d\n" +
+	"\vstring.uuid\x12\x0etwo.three.uuidB\xbe\x02\x8a\xa6\x1d\x15standard_rules/nested\n" +
 	"\"com.buf.validate.conformance.casesB\x0eWktNestedProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (
