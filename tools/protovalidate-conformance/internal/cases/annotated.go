@@ -26,6 +26,7 @@ import (
 	// them. Add a new line for each new annotated package.
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/custom_rules"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/results"

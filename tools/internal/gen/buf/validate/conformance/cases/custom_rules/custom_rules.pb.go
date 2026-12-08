@@ -22,6 +22,7 @@ package custom_rules
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -1852,12 +1853,14 @@ var File_buf_validate_conformance_cases_custom_rules_custom_rules_proto protoref
 
 const file_buf_validate_conformance_cases_custom_rules_custom_rules_proto_rawDesc = "" +
 	"\n" +
-	">buf/validate/conformance/cases/custom_rules/custom_rules.proto\x12+buf.validate.conformance.cases.custom_rules\x1a\x1bbuf/validate/validate.proto\"\xb9\x01\n" +
+	">buf/validate/conformance/cases/custom_rules/custom_rules.proto\x12+buf.validate.conformance.cases.custom_rules\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x90\x02\n" +
 	"\rNoExpressions\x12\f\n" +
 	"\x01a\x18\x01 \x01(\x05R\x01a\x12?\n" +
 	"\x01b\x18\x02 \x01(\x0e21.buf.validate.conformance.cases.custom_rules.EnumR\x01b\x12O\n" +
 	"\x01c\x18\x03 \x01(\v2A.buf.validate.conformance.cases.custom_rules.NoExpressions.NestedR\x01c\x1a\b\n" +
-	"\x06Nested\"\xab\x05\n" +
+	"\x06Nested:U\x82\xa6\x1dQ\x12\x1a\n" +
+	"\x14no_expressions/emptyB\x00\x18\x01\x123\n" +
+	"\x17no_expression/populatedB\x16a: 1 b: ENUM_ONE c: {}\x18\x01\"\xd3\b\n" +
 	"\x12MessageExpressions\x12\f\n" +
 	"\x01a\x18\x01 \x01(\x05R\x01a\x12\f\n" +
 	"\x01b\x18\x02 \x01(\x05R\x01b\x12?\n" +
@@ -1868,92 +1871,177 @@ const file_buf_validate_conformance_cases_custom_rules_custom_rules_proto_rawDes
 	"\x06Nested\x12\f\n" +
 	"\x01a\x18\x01 \x01(\x05R\x01a\x12\f\n" +
 	"\x01b\x18\x02 \x01(\x05R\x01b:R\xbaHO\x1aM\n" +
-	"\x19message_expression_nested\x1a0this.a > this.b ? '': 'a must be greater than b':\xd0\x01\xbaH\xcc\x01\x1aC\n" +
+	"\x19message_expression_nested\x1a0this.a > this.b ? '': 'a must be greater than b':\xf8\x04\xbaH\xcc\x01\x1aC\n" +
 	"\x19message_expression_scalar\x12\x15a must be less than b\x1a\x0fthis.a < this.b\x1a?\n" +
 	"\x17message_expression_enum\x12\x12c must not equal d\x1a\x10this.c != this.d\x1aD\n" +
-	"\x18message_expression_embed\x12\x12e.a must equal f.a\x1a\x14this.e.a == this.f.a\"6\n" +
+	"\x18message_expression_embed\x12\x12e.a must equal f.a\x1a\x14this.e.a == this.f.a\x82\xa6\x1d\xa3\x03\x12W\n" +
+	"\x19message_expressions/emptyB\x00\"8\n" +
+	"\x19\n" +
+	"\x17message_expression_enum\n" +
+	"\x1b\n" +
+	"\x19message_expression_scalar\x12Q\n" +
+	"\x18message_expression/validB3a: 3 b: 4 c: ENUM_ONE e: {a: 4 b: 3} f: {a: 4 b: 2}\x18\x01\x12\xf4\x01\n" +
+	"\x1amessage_expression/invalidB?a: 5 b: 4 c: ENUM_ONE d: ENUM_ONE e: {a: 3 b: 3} f: {a: 4 b: 5}\"\x94\x01\n" +
+	"\x1a\n" +
+	"\x18message_expression_embed\n" +
+	"\x19\n" +
+	"\x17message_expression_enum\n" +
+	"\x1e\n" +
+	"\x19message_expression_nested\x12\x01e\n" +
+	"\x1e\n" +
+	"\x19message_expression_nested\x12\x01f\n" +
+	"\x1b\n" +
+	"\x19message_expression_scalar\"\xb6\x01\n" +
 	"\x15MessageExpressionOnly\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a:\x0f\xbaH\f*\n" +
-	"this.a > 0\"R\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\x8e\x01\xbaH\f*\n" +
+	"this.a > 0\x82\xa6\x1d{\x12'\n" +
+	"\x1dmessage_expression_only/validB\x04a: 1\x18\x01\x12P\n" +
+	"\x1fmessage_expression_only/invalidB\x00\"+\n" +
+	")\n" +
+	"\n" +
+	"this.a > 0\x1a\x1b\"this.a > 0\" returned false\"\xaa\x01\n" +
 	"\fMissingField\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a:4\xbaH1\x1a/\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\x8b\x01\xbaH1\x1a/\n" +
 	"\rmissing_field\x12\x12b must be positive\x1a\n" +
-	"this.b > 0\"g\n" +
+	"this.b > 0\x82\xa6\x1dS\x12Q\n" +
+	"\x19compilation/missing_fieldB\x06a: 123*,expression references a non-existent field b\"\xcc\x01\n" +
 	"\rIncorrectType\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a:H\xbaHE\x1aC\n" +
-	"\x0eincorrect_type\x12\x17a must start with 'foo'\x1a\x18this.a.startsWith('foo')\"}\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\xac\x01\xbaHE\x1aC\n" +
+	"\x0eincorrect_type\x12\x17a must start with 'foo'\x1a\x18this.a.startsWith('foo')\x82\xa6\x1d`\x12^\n" +
+	"\x1acompilation/incorrect_typeB\x06a: 123*8expression incorrectly treats an int32 field as a string\"\xe1\x01\n" +
 	"\x0fDynRuntimeError\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a:\\\xbaHY\x1aW\n" +
-	"\x0fdyn_runtime_err\x12.dynamic type tries to use a non-existent field\x1a\x14dyn(this).b == 'foo'\"\\\n" +
-	"\fNowEqualsNow:L\xbaHI\x1aG\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\xbf\x01\xbaHY\x1aW\n" +
+	"\x0fdyn_runtime_err\x12.dynamic type tries to use a non-existent field\x1a\x14dyn(this).b == 'foo'\x82\xa6\x1d_\x12]\n" +
+	"\x1aruntime/dyn_incorrect_typeB\x06a: 12327dynamic type field access results in runtime type error\"t\n" +
+	"\fNowEqualsNow:d\xbaHI\x1aG\n" +
 	"\x0enow_equals_now\x12)now should equal now within an expression\x1a\n" +
-	"now == now\"8\n" +
+	"now == now\x82\xa6\x1d\x14\x12\x12\n" +
+	"\fnow/equalityB\x00\x18\x01\"\xbc\x01\n" +
 	"\x13FieldExpressionOnly\x12!\n" +
-	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\f\xea\x01\tthis > 42R\x03val\"\xdf\x02\n" +
+	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\f\xea\x01\tthis > 42R\x03val:\x81\x01\x82\xa6\x1d}\x12(\n" +
+	"\x1bfield_expression_only/validB\aval: 43\x18\x01\x12Q\n" +
+	"\x1dfield_expression_only/invalidB\x00\".\n" +
+	",\n" +
+	"\tthis > 42\x12\x03val\x1a\x1a\"this > 42\" returned false\"\x8b\x05\n" +
 	"\x1dFieldExpressionMultipleScalar\x12\xbd\x02\n" +
 	"\x03val\x18\x01 \x01(\x05B\xaa\x02\xbaH\xa6\x02\xba\x01_\n" +
 	"\"field_expression.multiple.scalar.1\x12/test message field_expression.multiple.scalar.1\x1a\bthis > 0\xba\x01_\n" +
 	"\"field_expression.multiple.scalar.2\x12/test message field_expression.multiple.scalar.2\x1a\bthis > 1\xba\x01_\n" +
-	"\"field_expression.multiple.scalar.3\x12/test message field_expression.multiple.scalar.3\x1a\bthis > 2R\x03val\"y\n" +
+	"\"field_expression.multiple.scalar.3\x12/test message field_expression.multiple.scalar.3\x1a\bthis > 2R\x03val:\xa9\x02\x82\xa6\x1d\xa4\x02\x122\n" +
+	"&field_expression/multiple/scalar/validB\x06val: 3\x18\x01\x12\xed\x01\n" +
+	"(field_expression/multiple/scalar/invalidB\x06val: 1\"\xb8\x01\n" +
+	"Z\n" +
+	"\"field_expression.multiple.scalar.2\x12\x03val\x1a/test message field_expression.multiple.scalar.2\n" +
+	"Z\n" +
+	"\"field_expression.multiple.scalar.3\x12\x03val\x1a/test message field_expression.multiple.scalar.3\"\xc9\x02\n" +
 	"\x1bFieldExpressionNestedScalar\x12Z\n" +
-	"\x06nested\x18\x01 \x01(\v2B.buf.validate.conformance.cases.custom_rules.FieldExpressionScalarR\x06nested\"\xa2\x01\n" +
+	"\x06nested\x18\x01 \x01(\v2B.buf.validate.conformance.cases.custom_rules.FieldExpressionScalarR\x06nested:\xcd\x01\x82\xa6\x1d\xc8\x01\x12:\n" +
+	"$field_expression/nested/scalar/validB\x10nested: {val: 1}\x18\x01\x12\x89\x01\n" +
+	"&field_expression/nested/scalar/invalidB\x10nested: {val: 2}\"M\n" +
+	"K\n" +
+	"\x17field_expression.scalar\x12\n" +
+	"nested.val\x1a$test message field_expression.scalar\"\xe2\x01\n" +
 	"\x1dFieldExpressionOptionalScalar\x12y\n" +
 	"\x03val\x18\x01 \x01(\x05Bb\xbaH_\xba\x01\\\n" +
-	" field_expression.optional.scalar\x12-test message field_expression.optional.scalar\x1a\tthis == 1H\x00R\x03val\x88\x01\x01B\x06\n" +
-	"\x04_val\"{\n" +
+	" field_expression.optional.scalar\x12-test message field_expression.optional.scalar\x1a\tthis == 1H\x00R\x03val\x88\x01\x01:>\x82\xa6\x1d:\x128\n" +
+	"2field_expression/optional/scalar/unpopulated/validB\x00\x18\x01B\x06\n" +
+	"\x04_val\"\x9a\x03\n" +
 	"\x15FieldExpressionScalar\x12b\n" +
 	"\x03val\x18\x01 \x01(\x05BP\xbaHM\xba\x01J\n" +
-	"\x17field_expression.scalar\x12$test message field_expression.scalar\x1a\tthis == 1R\x03val\"\xa9\x01\n" +
+	"\x17field_expression.scalar\x12$test message field_expression.scalar\x1a\tthis == 1R\x03val:\x9c\x02\x82\xa6\x1d\x97\x02\x12w\n" +
+	"+field_expression/scalar/unpopulated/invalidB\x00\"F\n" +
+	"D\n" +
+	"\x17field_expression.scalar\x12\x03val\x1a$test message field_expression.scalar\x12)\n" +
+	"\x1dfield_expression/scalar/validB\x06val: 1\x18\x01\x12q\n" +
+	"\x1ffield_expression/scalar/invalidB\x06val: 2\"F\n" +
+	"D\n" +
+	"\x17field_expression.scalar\x12\x03val\x1a$test message field_expression.scalar\"\xc8\x02\n" +
 	"\x13FieldExpressionEnum\x12\x91\x01\n" +
 	"\x03val\x18\x01 \x01(\x0e21.buf.validate.conformance.cases.custom_rules.EnumBL\xbaHI\xba\x01F\n" +
-	"\x15field_expression.enum\x12\"test message field_expression.enum\x1a\tthis == 1R\x03val\"\xdf\x01\n" +
+	"\x15field_expression.enum\x12\"test message field_expression.enum\x1a\tthis == 1R\x03val:\x9c\x01\x82\xa6\x1d\x97\x01\x12.\n" +
+	"\x1bfield_expression/enum/validB\rval: ENUM_ONE\x18\x01\x12e\n" +
+	"\x1dfield_expression/enum/invalidB\x00\"B\n" +
+	"@\n" +
+	"\x15field_expression.enum\x12\x03val\x1a\"test message field_expression.enum\"\x93\x03\n" +
 	"\x16FieldExpressionMessage\x12\xaf\x01\n" +
 	"\x03val\x18\x01 \x01(\v2G.buf.validate.conformance.cases.custom_rules.FieldExpressionMessage.MsgBT\xbaHQ\xba\x01N\n" +
 	"\x18field_expression.message\x12%test message field_expression.message\x1a\vthis.a == 1R\x03val\x1a\x13\n" +
 	"\x03Msg\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a\"\x8f\x02\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\xb1\x01\x82\xa6\x1d\xac\x01\x12/\n" +
+	"\x1efield_expression/message/validB\vval: {a: 1}\x18\x01\x12y\n" +
+	" field_expression/message/invalidB\vval: {a: 2}\"H\n" +
+	"F\n" +
+	"\x18field_expression.message\x12\x03val\x1a%test message field_expression.message\"\x84\x04\n" +
 	"\x17FieldExpressionMapInt32\x12\xbb\x01\n" +
 	"\x03val\x18\x01 \x03(\v2M.buf.validate.conformance.cases.custom_rules.FieldExpressionMapInt32.ValEntryBZ\xbaHW\xba\x01T\n" +
 	"\x1afield_expression.map.int32\x12\x1ball map values must equal 1\x1a\x19this.all(k, this[k] == 1)R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\x8f\x02\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xf2\x01\x82\xa6\x1d\xed\x01\x12<\n" +
+	" field_expression/map/int32/validB\x16val: {key: 1 value: 1}\x18\x01\x12\xac\x01\n" +
+	"\"field_expression/map/int32/invalidBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}\"@\n" +
+	">\n" +
+	"\x1afield_expression.map.int32\x12\x03val\x1a\x1ball map values must equal 1\"\x84\x04\n" +
 	"\x17FieldExpressionMapInt64\x12\xbb\x01\n" +
 	"\x03val\x18\x01 \x03(\v2M.buf.validate.conformance.cases.custom_rules.FieldExpressionMapInt64.ValEntryBZ\xbaHW\xba\x01T\n" +
 	"\x1afield_expression.map.int64\x12\x1ball map values must equal 1\x1a\x19this.all(k, this[k] == 1)R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x03R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"\x98\x02\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01:\xf2\x01\x82\xa6\x1d\xed\x01\x12<\n" +
+	" field_expression/map/int64/validB\x16val: {key: 1 value: 1}\x18\x01\x12\xac\x01\n" +
+	"\"field_expression/map/int64/invalidBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}\"@\n" +
+	">\n" +
+	"\x1afield_expression.map.int64\x12\x03val\x1a\x1ball map values must equal 1\"\x90\x04\n" +
 	"\x18FieldExpressionMapUint32\x12\xc3\x01\n" +
 	"\x03val\x18\x01 \x03(\v2N.buf.validate.conformance.cases.custom_rules.FieldExpressionMapUint32.ValEntryBa\xbaH^\xba\x01[\n" +
 	"\x1bfield_expression.map.uint32\x12\x1ball map values must equal 1\x1a\x1fthis.all(k, this[k] == uint(1))R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\rR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\rR\x05value:\x028\x01\"\x98\x02\n" +
+	"\x05value\x18\x02 \x01(\rR\x05value:\x028\x01:\xf5\x01\x82\xa6\x1d\xf0\x01\x12=\n" +
+	"!field_expression/map/uint32/validB\x16val: {key: 1 value: 1}\x18\x01\x12\xae\x01\n" +
+	"#field_expression/map/uint32/invalidBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}\"A\n" +
+	"?\n" +
+	"\x1bfield_expression.map.uint32\x12\x03val\x1a\x1ball map values must equal 1\"\x90\x04\n" +
 	"\x18FieldExpressionMapUint64\x12\xc3\x01\n" +
 	"\x03val\x18\x01 \x03(\v2N.buf.validate.conformance.cases.custom_rules.FieldExpressionMapUint64.ValEntryBa\xbaH^\xba\x01[\n" +
 	"\x1bfield_expression.map.uint64\x12\x1ball map values must equal 1\x1a\x1fthis.all(k, this[k] == uint(1))R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x04R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\"\x94\x02\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01:\xf5\x01\x82\xa6\x1d\xf0\x01\x12=\n" +
+	"!field_expression/map/uint64/validB\x16val: {key: 1 value: 1}\x18\x01\x12\xae\x01\n" +
+	"#field_expression/map/uint64/invalidBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}\"A\n" +
+	"?\n" +
+	"\x1bfield_expression.map.uint64\x12\x03val\x1a\x1ball map values must equal 1\"\x88\x04\n" +
 	"\x16FieldExpressionMapBool\x12\xc1\x01\n" +
 	"\x03val\x18\x01 \x03(\v2L.buf.validate.conformance.cases.custom_rules.FieldExpressionMapBool.ValEntryBa\xbaH^\xba\x01[\n" +
 	"\x19field_expression.map.bool\x12\x1fall map values must equal false\x1a\x1dthis.all(k, this[k] == false)R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\bR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"\x9a\x02\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01:\xf1\x01\x82\xa6\x1d\xec\x01\x12B\n" +
+	"\x1ffield_expression/map/bool/validB\x1dval: {key: true value: false}\x18\x01\x12\xa5\x01\n" +
+	"!field_expression/map/bool/invalidB;val: {key: false value: true} val: {key: true value: false}\"C\n" +
+	"A\n" +
+	"\x19field_expression.map.bool\x12\x03val\x1a\x1fall map values must equal false\"\x99\x04\n" +
 	"\x18FieldExpressionMapString\x12\xc5\x01\n" +
 	"\x03val\x18\x01 \x03(\v2N.buf.validate.conformance.cases.custom_rules.FieldExpressionMapString.ValEntryBc\xbaH`\xba\x01]\n" +
 	"\x1bfield_expression.map.string\x12\x1fall map values must equal 'foo'\x1a\x1dthis.all(k, this[k] == 'foo')R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xca\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\xfc\x01\x82\xa6\x1d\xf7\x01\x12F\n" +
+	"!field_expression/map/string/validB\x1fval: {key: \"test\" value: \"foo\"}\x18\x01\x12\xac\x01\n" +
+	"#field_expression/map/string/invalidB>val: {key: \"bar\" value: \"baz\"} val: {key: \"test\" value: \"foo\"}\"E\n" +
+	"C\n" +
+	"\x1bfield_expression.map.string\x12\x03val\x1a\x1fall map values must equal 'foo'\"\x8a\x05\n" +
 	"\x16FieldExpressionMapEnum\x12\xc4\x01\n" +
 	"\x03val\x18\x01 \x03(\v2L.buf.validate.conformance.cases.custom_rules.FieldExpressionMapEnum.ValEntryBd\xbaHa\xba\x01^\n" +
 	"\x19field_expression.map.enum\x12&test message field_expression.map.enum\x1a\x19this.all(k, this[k] == 1)R\x03val\x1ai\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12G\n" +
-	"\x05value\x18\x02 \x01(\x0e21.buf.validate.conformance.cases.custom_rules.EnumR\x05value:\x028\x01\"\x87\x03\n" +
+	"\x05value\x18\x02 \x01(\x0e21.buf.validate.conformance.cases.custom_rules.EnumR\x05value:\x028\x01:\xbd\x02\x82\xa6\x1d\xb8\x02\x12`\n" +
+	"\x1ffield_expression/map/enum/validB;val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_ONE}\x18\x01\x12\xd3\x01\n" +
+	"!field_expression/map/enum/invalidBbval: {key: 12 value: ENUM_ONE} val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_UNSPECIFIED}\"J\n" +
+	"H\n" +
+	"\x19field_expression.map.enum\x12\x03val\x1a&test message field_expression.map.enum\"\xc1\x05\n" +
 	"\x19FieldExpressionMapMessage\x12\xcf\x01\n" +
 	"\x03val\x18\x01 \x03(\v2O.buf.validate.conformance.cases.custom_rules.FieldExpressionMapMessage.ValEntryBl\xbaHi\xba\x01f\n" +
 	"\x1cfield_expression.map.message\x12)test message field_expression.map.message\x1a\x1bthis.all(k, this[k].a == 1)R\x03val\x1a\x82\x01\n" +
@@ -1961,25 +2049,41 @@ const file_buf_validate_conformance_cases_custom_rules_custom_rules_proto_rawDes
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12`\n" +
 	"\x05value\x18\x02 \x01(\v2J.buf.validate.conformance.cases.custom_rules.FieldExpressionMapMessage.MsgR\x05value:\x028\x01\x1a\x13\n" +
 	"\x03Msg\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a\"\x99\x02\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\xb7\x02\x82\xa6\x1d\xb2\x02\x12_\n" +
+	"\"field_expression/map/message/validB7val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 1}}\x18\x01\x12\xce\x01\n" +
+	"$field_expression/map/message/invalidBTval: {key: 12 value: {a: 1}} val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 2}}\"P\n" +
+	"N\n" +
+	"\x1cfield_expression.map.message\x12\x03val\x1a)test message field_expression.map.message\"\x99\x04\n" +
 	"\x16FieldExpressionMapKeys\x12\xc6\x01\n" +
 	"\x03val\x18\x01 \x03(\v2L.buf.validate.conformance.cases.custom_rules.FieldExpressionMapKeys.ValEntryBf\xbaHc\x9a\x01`\"^\xba\x01[\n" +
 	"\x19field_expression.map.keys\x12&test message field_expression.map.keys\x1a\x16this == 4 || this == 8R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xae\x02\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xfd\x01\x82\xa6\x1d\xf8\x01\x12R\n" +
+	"\x1ffield_expression/map/keys/validB-val: {key: 4 value: 0} val: {key: 8 value: 0}\x18\x01\x12\xa1\x01\n" +
+	"!field_expression/map/keys/invalidB-val: {key: 4 value: 0} val: {key: 9 value: 0}\"M\n" +
+	"K\n" +
+	"\x19field_expression.map.keys\x12\x06val[9]\x1a&test message field_expression.map.keys\"\xea\x04\n" +
 	"\x1eFieldExpressionMapScalarValues\x12\xd3\x01\n" +
 	"\x03val\x18\x01 \x03(\v2T.buf.validate.conformance.cases.custom_rules.FieldExpressionMapScalarValues.ValEntryBk\xbaHh\x9a\x01e*c\xba\x01`\n" +
 	"\"field_expression.map.scalar.values\x12/test message field_expression.map.scalar.values\x1a\tthis == 1R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xd9\x02\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xb9\x02\x82\xa6\x1d\xb4\x02\x12[\n" +
+	"(field_expression/map/scalar/values/validB-val: {key: 4 value: 1} val: {key: 8 value: 1}\x18\x01\x12\xd4\x01\n" +
+	"*field_expression/map/scalar/values/invalidBEval: {key: 12 value: 1} val: {key: 4 value: 1} val: {key: 8 value: 0}\"_\n" +
+	"]\n" +
+	"\"field_expression.map.scalar.values\x12\x06val[8]\x1a/test message field_expression.map.scalar.values\"\xb8\x05\n" +
 	"\x1cFieldExpressionMapEnumValues\x12\xcd\x01\n" +
 	"\x03val\x18\x01 \x03(\v2R.buf.validate.conformance.cases.custom_rules.FieldExpressionMapEnumValues.ValEntryBg\xbaHd\x9a\x01a*_\xba\x01\\\n" +
 	" field_expression.map.enum.values\x12-test message field_expression.map.enum.values\x1a\tthis == 1R\x03val\x1ai\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12G\n" +
-	"\x05value\x18\x02 \x01(\x0e21.buf.validate.conformance.cases.custom_rules.EnumR\x05value:\x028\x01\"\x9c\x03\n" +
+	"\x05value\x18\x02 \x01(\x0e21.buf.validate.conformance.cases.custom_rules.EnumR\x05value:\x028\x01:\xdc\x02\x82\xa6\x1d\xd7\x02\x12g\n" +
+	"&field_expression/map/enum/values/validB;val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_ONE}\x18\x01\x12\xeb\x01\n" +
+	"(field_expression/map/enum/values/invalidBbval: {key: 12 value: ENUM_ONE} val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_UNSPECIFIED}\"[\n" +
+	"Y\n" +
+	" field_expression.map.enum.values\x12\x06val[8]\x1a-test message field_expression.map.enum.values\"\xf6\x05\n" +
 	"\x1fFieldExpressionMapMessageValues\x12\xd8\x01\n" +
 	"\x03val\x18\x01 \x03(\v2U.buf.validate.conformance.cases.custom_rules.FieldExpressionMapMessageValues.ValEntryBo\xbaHl\x9a\x01i*g\xba\x01d\n" +
 	"#field_expression.map.message.values\x120test message field_expression.map.message.values\x1a\vthis.a == 1R\x03val\x1a\x88\x01\n" +
@@ -1987,32 +2091,60 @@ const file_buf_validate_conformance_cases_custom_rules_custom_rules_proto_rawDes
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12f\n" +
 	"\x05value\x18\x02 \x01(\v2P.buf.validate.conformance.cases.custom_rules.FieldExpressionMapMessageValues.MsgR\x05value:\x028\x01\x1a\x13\n" +
 	"\x03Msg\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a\"\x9f\x01\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\xd7\x02\x82\xa6\x1d\xd2\x02\x12f\n" +
+	")field_expression/map/message/values/validB7val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 1}}\x18\x01\x12\xe7\x01\n" +
+	",field_expression/map/message/values//invalidBTval: {key: 12 value: {a: 1}} val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 2}}\"a\n" +
+	"_\n" +
+	"#field_expression.map.message.values\x12\x06val[8]\x1a0test message field_expression.map.message.values\"\xf7\x02\n" +
 	"\x1dFieldExpressionRepeatedScalar\x12~\n" +
 	"\x03val\x18\x01 \x03(\x05Bl\xbaHi\xba\x01f\n" +
-	" field_expression.repeated.scalar\x12-test message field_expression.repeated.scalar\x1a\x13this.all(e, e == 1)R\x03val\"\xcd\x01\n" +
+	" field_expression.repeated.scalar\x12-test message field_expression.repeated.scalar\x1a\x13this.all(e, e == 1)R\x03val:\xd5\x01\x82\xa6\x1d\xd0\x01\x127\n" +
+	"&field_expression/repeated/scalar/validB\vval: [1, 1]\x18\x01\x12\x94\x01\n" +
+	"(field_expression/repeated/scalar/invalidB\x0eval: [1, 2, 1]\"X\n" +
+	"V\n" +
+	" field_expression.repeated.scalar\x12\x03val\x1a-test message field_expression.repeated.scalar\"\xc8\x03\n" +
 	"\x1bFieldExpressionRepeatedEnum\x12\xad\x01\n" +
 	"\x03val\x18\x01 \x03(\x0e21.buf.validate.conformance.cases.custom_rules.EnumBh\xbaHe\xba\x01b\n" +
-	"\x1efield_expression.repeated.enum\x12+test message field_expression.repeated.enum\x1a\x13this.all(e, e == 1)R\x03val\"\x8b\x02\n" +
+	"\x1efield_expression.repeated.enum\x12+test message field_expression.repeated.enum\x1a\x13this.all(e, e == 1)R\x03val:\xf8\x01\x82\xa6\x1d\xf3\x01\x12C\n" +
+	"$field_expression/repeated/enum/validB\x19val: [ENUM_ONE, ENUM_ONE]\x18\x01\x12\xab\x01\n" +
+	"&field_expression/repeated/enum/invalidB+val: [ENUM_ONE, ENUM_UNSPECIFIED, ENUM_ONE]\"T\n" +
+	"R\n" +
+	"\x1efield_expression.repeated.enum\x12\x03val\x1a+test message field_expression.repeated.enum\"\x80\x04\n" +
 	"\x1eFieldExpressionRepeatedMessage\x12\xd3\x01\n" +
 	"\x03val\x18\x01 \x03(\v2O.buf.validate.conformance.cases.custom_rules.FieldExpressionRepeatedMessage.MsgBp\xbaHm\xba\x01j\n" +
 	"!field_expression.repeated.message\x12.test message field_expression.repeated.message\x1a\x15this.all(e, e.a == 1)R\x03val\x1a\x13\n" +
 	"\x03Msg\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a\"\xac\x01\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\xf2\x01\x82\xa6\x1d\xed\x01\x12B\n" +
+	"'field_expression/repeated/message/validB\x15val: [{a: 1}, {a: 1}]\x18\x01\x12\xa6\x01\n" +
+	")field_expression/repeated/message/invalidB\x1dval: [{a: 1}, {a: 2}, {a: 1}]\"Z\n" +
+	"X\n" +
+	"!field_expression.repeated.message\x12\x03val\x1a.test message field_expression.repeated.message\"\x9f\x03\n" +
 	"\"FieldExpressionRepeatedScalarItems\x12\x85\x01\n" +
 	"\x03val\x18\x01 \x03(\x05Bs\xbaHp\x92\x01m\"k\xba\x01h\n" +
-	"&field_expression.repeated.scalar.items\x123test message field_expression.repeated.scalar.items\x1a\tthis == 1R\x03val\"\xd9\x01\n" +
+	"&field_expression.repeated.scalar.items\x123test message field_expression.repeated.scalar.items\x1a\tthis == 1R\x03val:\xf0\x01\x82\xa6\x1d\xeb\x01\x12=\n" +
+	",field_expression/repeated/scalar/items/validB\vval: [1, 1]\x18\x01\x12\xa9\x01\n" +
+	".field_expression/repeated/scalar/items/invalidB\x0eval: [1, 2, 1]\"g\n" +
+	"e\n" +
+	"&field_expression.repeated.scalar.items\x12\x06val[1]\x1a3test message field_expression.repeated.scalar.items\"\xe5\x03\n" +
 	" FieldExpressionRepeatedEnumItems\x12\xb4\x01\n" +
 	"\x03val\x18\x01 \x03(\x0e21.buf.validate.conformance.cases.custom_rules.EnumBo\xbaHl\x92\x01i\"g\xba\x01d\n" +
-	"$field_expression.repeated.enum.items\x121test message field_expression.repeated.enum.items\x1a\tthis == 1R\x03val\"\x9c\x02\n" +
+	"$field_expression.repeated.enum.items\x121test message field_expression.repeated.enum.items\x1a\tthis == 1R\x03val:\x89\x02\x82\xa6\x1d\x84\x02\x12I\n" +
+	"*field_expression/repeated/enum/items/validB\x19val: [ENUM_ONE, ENUM_ONE]\x18\x01\x12\xb6\x01\n" +
+	",field_expression/repeated/enum/items/invalidB!val: [ENUM_ONE, ENUM_UNSPECIFIED]\"c\n" +
+	"a\n" +
+	"$field_expression.repeated.enum.items\x12\x06val[1]\x1a1test message field_expression.repeated.enum.items\"\xac\x04\n" +
 	"#FieldExpressionRepeatedMessageItems\x12\xdf\x01\n" +
 	"\x03val\x18\x01 \x03(\v2T.buf.validate.conformance.cases.custom_rules.FieldExpressionRepeatedMessageItems.MsgBw\xbaHt\x92\x01q\"o\xba\x01l\n" +
 	"'field_expression.repeated.message.items\x124test message field_expression.repeated.message.items\x1a\vthis.a == 1R\x03val\x1a\x13\n" +
 	"\x03Msg\x12\f\n" +
-	"\x01a\x18\x01 \x01(\x05R\x01a**\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a:\x8d\x02\x82\xa6\x1d\x88\x02\x12H\n" +
+	"-field_expression/repeated/message/items/validB\x15val: [{a: 1}, {a: 1}]\x18\x01\x12\xbb\x01\n" +
+	"/field_expression/repeated/message/items/invalidB\x1dval: [{a: 1}, {a: 2}, {a: 1}]\"i\n" +
+	"g\n" +
+	"'field_expression.repeated.message.items\x12\x06val[1]\x1a4test message field_expression.repeated.message.items**\n" +
 	"\x04Enum\x12\x14\n" +
 	"\x10ENUM_UNSPECIFIED\x10\x00\x12\f\n" +
-	"\bENUM_ONE\x10\x01B\xf3\x02\n" +
+	"\bENUM_ONE\x10\x01B\x83\x03\x8a\xa6\x1d\fcustom_rules\n" +
 	"/com.buf.validate.conformance.cases.custom_rulesB\x10CustomRulesProtoP\x01Z`github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/custom_rules\xa2\x02\x05BVCCC\xaa\x02*Buf.Validate.Conformance.Cases.CustomRules\xca\x02*Buf\\Validate\\Conformance\\Cases\\CustomRules\xe2\x026Buf\\Validate\\Conformance\\Cases\\CustomRules\\GPBMetadata\xea\x02.Buf::Validate::Conformance::Cases::CustomRulesb\x06proto3"
 
 var (

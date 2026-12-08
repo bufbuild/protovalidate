@@ -34,6 +34,7 @@ import (
 	// Mirrors the list in tools/protovalidate-conformance/internal/cases/annotated.go.
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/annotated"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/custom_rules"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
 	"google.golang.org/protobuf/reflect/protoregistry"
