@@ -25,6 +25,255 @@ message IsHostname {
     id: "library.is_hostname"
     expression: "this.val.isHostname()"
   };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "library/is_hostname"
+    cases: [
+      {
+        name: "valid/basic_rfc1034_example_1"
+        text: 'val: "A.ISI.EDU"'
+        valid: true
+      },
+      {
+        name: "valid/basic_rfc1034_example_2"
+        text: 'val: "XX.LCS.MIT.EDU"'
+        valid: true
+      },
+      {
+        name: "valid/basic_rfc1034_example_3"
+        text: 'val: "SRI-NIC.ARPA"'
+        valid: true
+      },
+      {
+        name: "valid/basic_example"
+        text: 'val: "example.com"'
+        valid: true
+      },
+      {
+        name: "valid/basic/basic_example_with_hyphen"
+        text: 'val: "foo-bar.com"'
+        valid: true
+      },
+      {
+        name: "invalid/empty_string"
+        text: ''
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/leading_space"
+        text: 'val: " example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/trailing_space"
+        text: 'val: "example.com "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/underscore"
+        text: 'val: "foo_bar.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/internationalized_domain_name"
+        text: 'val: "你好.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "valid/label_all_characters"
+        text: 'val: "abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"'
+        valid: true
+      },
+      {
+        name: "valid/name_253_characters"
+        text: 'val: "123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.abc"'
+        valid: true
+      },
+      {
+        name: "valid/name_253_characters_plus_trailing_dot"
+        text: 'val: "123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.abc."'
+        valid: true
+      },
+      {
+        name: "invalid/name_254_characters"
+        text: 'val: "123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.abcd"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/single_dot"
+        text: 'val: "."'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "valid/trailing_dot"
+        text: 'val: "a."'
+        valid: true
+      },
+      {
+        name: "invalid/empty_label"
+        text: 'val: ".a"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/empty_label_trailing_dot"
+        text: 'val: ".."'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/empty_interior_label"
+        text: 'val: "a..b"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "valid/label_interior_hyphen"
+        text: 'val: "a-b.a--b"'
+        valid: true
+      },
+      {
+        name: "invalid/label_starts_with_hyphen"
+        text: 'val: "-a"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/label_ends_with_hyphen"
+        text: 'val: "a-"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "valid/label_can_start_and_end_with_letter"
+        text: 'val: "a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.u.v.w.x.y.z.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W.X.Y.Z"'
+        valid: true
+      },
+      {
+        name: "valid/labels_can_start_and_end_with_digits_but_last_label_must_not_be_all_digits"
+        text: 'val: "0.1.2.3.4.5.6.7.8.9.com"'
+        valid: true
+      },
+      {
+        name: "valid/single_label_must_not_be_all_digits"
+        text: 'val: "com1"'
+        valid: true
+      },
+      {
+        name: "invalid/last_label_must_not_be_all_digits"
+        text: 'val: "a.1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "valid/label_must_end_with_letter_or_digit"
+        text: 'val: "a.a0.a1.a2.a3.a4.a5.a6.a7.a8.a9"'
+        valid: true
+      },
+      {
+        name: "valid/label_must_start_with_letter_or_digit"
+        text: 'val: "0.1.2.3.4.5.6.7.8.9.0a.1a.2a.3a.4a.5a.6a.7a.8a.9a"'
+        valid: true
+      },
+      {
+        name: "valid/first_label_63_characters"
+        text: 'val: "abc012345678901234567890123456789012345678901234567890123456789.com"'
+        valid: true
+      },
+      {
+        name: "valid/last_label_63_characters"
+        text: 'val: "foo.abc012345678901234567890123456789012345678901234567890123456789"'
+        valid: true
+      },
+      {
+        name: "valid/interior_label_63_characters"
+        text: 'val: "foo.abc012345678901234567890123456789012345678901234567890123456789.com"'
+        valid: true
+      },
+      {
+        name: "invalid/first_label_64_characters"
+        text: 'val: "abcd012345678901234567890123456789012345678901234567890123456789.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/last_label_64_characters"
+        text: 'val: "foo.abcd012345678901234567890123456789012345678901234567890123456789"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/interior_label_64_characters"
+        text: 'val: "foo.abcd012345678901234567890123456789012345678901234567890123456789.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      },
+      {
+        name: "invalid/fuzz1"
+        text: 'val: "İ"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_hostname"}
+          ]
+        }
+      }
+    ]
+  };
 }
 message IsHostAndPort {
   string val = 1;
@@ -32,6 +281,436 @@ message IsHostAndPort {
   option (buf.validate.message).cel = {
     id: "library.is_host_and_port"
     expression: "this.val.isHostAndPort(this.port_required)"
+  };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "library/is_host_and_port"
+    cases: [
+      {
+        name: "port_required/false/valid/example"
+        text: 'val: "example.com"'
+        valid: true
+      },
+      {
+        name: "port_required/true/valid/example"
+        text: 'val: "example.com:8080" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/trailing_dot"
+        text: 'val: "a."'
+        valid: true
+      },
+      {
+        name: "port_required/false/invalid/empty_string"
+        text: ''
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/leading_space"
+        text: 'val: " example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/trailing_space"
+        text: 'val: "example.com "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/empty_string"
+        text: 'port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/leading_space"
+        text: 'val: " example.com" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/trailing_space"
+        text: 'val: "example.com " port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/internationalized_domain_name"
+        text: 'val: "你好.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/missing_port"
+        text: 'val: "example.com" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/missing_port_number"
+        text: 'val: "example.com:" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/missing_port_number"
+        text: 'val: "example.com:"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/valid/port_zero"
+        text: 'val: "example.com:0" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/true/invalid/port_double_zero"
+        text: 'val: "example.com:00" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/port_leading_zero"
+        text: 'val: "example.com:080" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/port_double_zero"
+        text: 'val: "example.com:00"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/port_leading_zero"
+        text: 'val: "example.com:080"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/port_number_sign"
+        text: 'val: "example.com:+0" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/port_number_sign"
+        text: 'val: "example.com:+0"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/port_number_0x"
+        text: 'val: "example.com:0xFA"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/port_number_0x"
+        text: 'val: "example.com:0xFA" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/valid/port_65535"
+        text: 'val: "example.com:65535"'
+        valid: true
+      },
+      {
+        name: "port_required/true/valid/port_65535"
+        text: 'val: "example.com:65535" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/false/invalid/port_65536"
+        text: 'val: "example.com:65536"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/port_65536"
+        text: 'val: "example.com:65536" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/valid/ipv4"
+        text: 'val: "192.168.0.1"'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv4_min"
+        text: 'val: "0.0.0.0"'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv4_max"
+        text: 'val: "255.255.255.255"'
+        valid: true
+      },
+      {
+        name: "port_required/false/invalid/ipv4_octet_too_big"
+        text: 'val: "256.0.0.0"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/ipv4_missing_octet"
+        text: 'val: "127.0.0"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/ipv4_empty_octet"
+        text: 'val: "127..0.1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/valid/ipv4_port_zero"
+        text: 'val: "192.168.0.1:0" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv4_port_zero"
+        text: 'val: "192.168.0.1:0"'
+        valid: true
+      },
+      {
+        name: "port_required/true/valid/ipv4_port_8080"
+        text: 'val: "192.168.0.1:8080" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv4_port_8080"
+        text: 'val: "192.168.0.1:8080"'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv4_port_65535"
+        text: 'val: "192.168.0.1:65535"'
+        valid: true
+      },
+      {
+        name: "port_required/true/invalid/ipv4_port_65536"
+        text: 'val: "192.168.0.1:65536" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/ipv4_missing_port"
+        text: 'val: "192.168.0.1" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/valid/ipv4_missing_port"
+        text: 'val: "192.168.0.1"'
+        valid: true
+      },
+      {
+        name: "port_required/true/invalid/ipv4_missing_port_number"
+        text: 'val: "192.168.0.1:" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/ipv4_missing_port_number"
+        text: 'val: "192.168.0.1:"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/valid/ipv6"
+        text: 'val: "[::1]"'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv6_with_zone-id"
+        text: 'val: "[::1%foo]"'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv6_min"
+        text: 'val: "[0:0:0:0:0:0:0:0]"'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv6_max"
+        text: 'val: "[ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff]"'
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv6_embedded_ipv4"
+        text: 'val: "[0:0:0:0:0:ffff:192.1.56.10]"'
+        valid: true
+      },
+      {
+        name: "port_required/false/invalid/ipv6_zone-id_too_short"
+        text: 'val: "[::1%]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/valid/ipv6_zone-id_any_non_null_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsHostAndPort]: {val: "[::1%% :x\037]"}
+        }
+        valid: true
+      },
+      {
+        name: "port_required/false/valid/ipv6_zone-id_any_non_null_character_2"
+        text: 'val: "[::0%00]]"'
+        valid: true
+      },
+      {
+        name: "port_required/false/invalid/ipv4_in_brackets"
+        text: 'val: "[127.0.0.1]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/false/invalid/name_in_brackets"
+        text: 'val: "[example.com]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/valid/ipv6_port_0"
+        text: 'val: "[::1]:0" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/true/valid/ipv6_port_8080"
+        text: 'val: "[::1]:8080" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/true/valid/ipv6_port_65535"
+        text: 'val: "[::1]:65535" port_required: true'
+        valid: true
+      },
+      {
+        name: "port_required/true/invalid/ipv6_port_65536"
+        text: 'val: "[::1]:65536" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/ipv6_missing_port"
+        text: 'val: "[::1]" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      },
+      {
+        name: "port_required/true/invalid/ipv6_missing_port_number"
+        text: 'val: "[::1]:" port_required: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_host_and_port"}
+          ]
+        }
+      }
+    ]
   };
 }
 message IsIpPrefix {
@@ -42,6 +721,880 @@ message IsIpPrefix {
     id: "library.is_ip_prefix"
     expression: "has(this.version) && has(this.strict) ? this.val.isIpPrefix(this.version, this.strict) : has(this.version) ? this.val.isIpPrefix(this.version) : has(this.strict) ? this.val.isIpPrefix(this.strict) : this.val.isIpPrefix()"
   };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "library/is_ip_prefix"
+    cases: [
+      {
+        name: "version/4/strict/false/valid/example"
+        text: 'val: "192.168.5.21/16" version: 4 strict: false'
+        valid: true
+      },
+      {
+        name: "version/6/strict/false/valid/example"
+        text: 'val: "2001:0DB8:ABCD:0012::F1/64" version: 6 strict: false'
+        valid: true
+      },
+      {
+        name: "version/4/strict/true/valid/example"
+        text: 'val: "192.168.0.0/16" version: 4 strict: true'
+        valid: true
+      },
+      {
+        name: "version/6/strict/true/valid/example"
+        text: 'val: "2001:0DB8:ABCD:0012::0/64" version: 6 strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_prefix"
+        text: 'val: "::1/64"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_prefix"
+        text: 'val: "127.0.0.1/16"'
+        valid: true
+      },
+      {
+        name: "version/0/strict/omitted/valid/ipv6_prefix"
+        text: 'val: "::1/64" version: 0'
+        valid: true
+      },
+      {
+        name: "version/0/strict/omitted/valid/ipv4_prefix"
+        text: 'val: "127.0.0.1/16" version: 0'
+        valid: true
+      },
+      {
+        name: "version/6/strict/omitted/valid/ipv6_prefix"
+        text: 'val: "::1/64" version: 6'
+        valid: true
+      },
+      {
+        name: "version/4/strict/omitted/valid/ipv4_prefix"
+        text: 'val: "127.0.0.1/16" version: 4'
+        valid: true
+      },
+      {
+        name: "version/6/strict/omitted/invalid/ipv4_prefix"
+        text: 'val: "127.0.0.1/16" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/4/strict/omitted/invalid/ipv6_prefix"
+        text: 'val: "::1/64" version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/5/strict/omitted/invalid/ipv6_prefix"
+        text: 'val: "::1/64" version: 5'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/7/strict/omitted/invalid/ipv6_prefix"
+        text: 'val: "::1/64" version: 7'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix"
+        text: 'val: "2001:0DB8:ABCD:0012:0:0:0:0/64" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix"
+        text: 'val: "255.255.0.0/16" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_prefix"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix"
+        text: 'val: "255.255.128.0/16" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/false/valid/ipv6_prefix"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64" strict: false'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/false/valid/ipv4_prefix"
+        text: 'val: "255.255.128.0/16" strict: false'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_prefix/a"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_prefix/b"
+        text: 'val: "2001:0DB8:ABCD:0012:0:0:0:0/64"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/empty_string"
+        text: ''
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/1/strict/omitted/invalid/empty_string"
+        text: 'version: 1'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/4/strict/omitted/invalid/empty_string"
+        text: 'version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/6/strict/omitted/invalid/empty_string"
+        text: 'version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_prefix_leading_space"
+        text: 'val: " ::1/64"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_prefix_trailing_space"
+        text: 'val: "::1/64 "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv4_prefix_leading_space"
+        text: 'val: " 127.0.0.1/16"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv4_prefix_trailing_space"
+        text: 'val: "127.0.0.1/16 "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_prefix_16/a"
+        text: 'val: "255.255.128.0/16"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_prefix_16/b"
+        text: 'val: "255.255.0.0/16"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_prefix_24"
+        text: 'val: "192.168.1.0/24"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_prefix_0"
+        text: 'val: "192.168.1.0/0"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_0_prefix_0"
+        text: 'val: "0.0.0.0/0"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_0"
+        text: 'val: "1.0.0.0/0" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_prefix_32/a"
+        text: 'val: "255.255.255.255/32"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv4_prefix_32/b"
+        text: 'val: "192.168.1.0/32"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv4_prefix_33"
+        text: 'val: "192.168.1.0/33"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv4_bad_leading_zero_in_prefix-length"
+        text: 'val: "192.168.1.0/024"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv4_bad_prefix-length"
+        text: 'val: "192.168.1.0/12345678901234567890"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv4_missing_prefix-length"
+        text: 'val: "192.168.1.0/"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv4_missing_prefix"
+        text: 'val: "192.168.1.0"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_0"
+        text: 'val: "0.0.0.0/0" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_0/a"
+        text: 'val: "1.0.0.0/0" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_0/b"
+        text: 'val: "128.0.0.0/0" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_1/a"
+        text: 'val: "0.0.0.0/1" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_1/b"
+        text: 'val: "128.0.0.0/1" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_1/a"
+        text: 'val: "127.0.0.0/1" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_1/b"
+        text: 'val: "129.0.0.0/1" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_1/c"
+        text: 'val: "1.0.0.0/1" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_2/a"
+        text: 'val: "192.0.0.0/2" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_2/b"
+        text: 'val: "64.0.0.0/2" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_2/c"
+        text: 'val: "0.0.0.0/2" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_2/a"
+        text: 'val: "193.0.0.0/2" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_2/b"
+        text: 'val: "224.0.0.0/2" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_7/a"
+        text: 'val: "254.0.0.0/7" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_7/b"
+        text: 'val: "0.0.0.0/7" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_7/a"
+        text: 'val: "255.0.0.0/7" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_8/a"
+        text: 'val: "255.0.0.0/8" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_8/b"
+        text: 'val: "128.0.0.0/8" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_8/c"
+        text: 'val: "0.0.0.0/8" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_8/a"
+        text: 'val: "255.128.0.0/8" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_9"
+        text: 'val: "255.128.0.0/9" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_15"
+        text: 'val: "255.254.0.0/15" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_16/a"
+        text: 'val: "255.255.0.0/16" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_16/b"
+        text: 'val: "0.0.0.0/16" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_16/a"
+        text: 'val: "255.255.128.0/16" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_16/b"
+        text: 'val: "255.255.0.128/16" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_17"
+        text: 'val: "255.255.128.0/17" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_23/a"
+        text: 'val: "255.255.254.0/23" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_23/b"
+        text: 'val: "0.0.0.0/23" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_23/a"
+        text: 'val: "255.255.255.0/23" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_23/b"
+        text: 'val: "255.255.254.128/23" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_24/a"
+        text: 'val: "255.255.255.0/24" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_24/b"
+        text: 'val: "0.0.0.0/24" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_24"
+        text: 'val: "255.255.255.128/24" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_25/a"
+        text: 'val: "255.255.255.128/25" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_25/b"
+        text: 'val: "0.0.0.0/25" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_25"
+        text: 'val: "255.255.255.129/25" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_31/a"
+        text: 'val: "255.255.255.254/31" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_31/b"
+        text: 'val: "0.0.0.0/31" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv4_prefix_31"
+        text: 'val: "255.255.255.255/31" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_32/a"
+        text: 'val: "255.255.255.255/32" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv4_prefix_32/b"
+        text: 'val: "0.0.0.0/32" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_prefix_64"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_compressed_prefix/a"
+        text: 'val: "::1/64"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_compressed_prefix/b"
+        text: 'val: "::2:3:4:5:6:7:8/128"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_compressed_prefix/c"
+        text: 'val: "1:2:3:4::6:7:8/128"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_compressed_prefix/d"
+        text: 'val: "1::8/128"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_compressed_prefix/e"
+        text: 'val: "1:2:3:4:5:6:7::/128"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_compressed_prefix/f"
+        text: 'val: "1::/128"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_compressed_prefix/g"
+        text: 'val: "::/128"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_prefix-length_0"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/0"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/valid/ipv6_prefix-length_128"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/128"'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_prefix-length_129"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/129"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_bad_leading_zero_in_prefix-length"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/024"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_bad_prefix-length"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/12345678901234567890"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_missing_prefix-length"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_missing_prefix"
+        text: 'val: "2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_zone-id/a"
+        text: 'val: "::1%en1/64"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/omitted/invalid/ipv6_zone-id/b"
+        text: 'val: "::1/64%en1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_0"
+        text: 'val: "0:0:0:0:0:0:0:0/0" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_prefix_0"
+        text: 'val: "1:0:0:0:0:0:0:0/0" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_1/a"
+        text: 'val: "0:0:0:0:0:0:0:0/1" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_1/b"
+        text: 'val: "8000:0:0:0:0:0:0:0/1" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_prefix_1"
+        text: 'val: "c000:0:0:0:0:0:0:0/1" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_8/a"
+        text: 'val: "0:0:0:0:0:0:0:0/8" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_8/b"
+        text: 'val: "ff00:0:0:0:0:0:0:0/8" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_prefix_8/a"
+        text: 'val: "ff80:0:0:0:0:0:0:0/8" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_64/a"
+        text: 'val: "1:2:3:4:0:0:0:0/64" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_64/b"
+        text: 'val: "ffff:ffff:ffff:ffff:0:0:0:0/64" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_prefix_64"
+        text: 'val: "ffff:ffff:ffff:ffff:8000:0:0:0/64" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_112/a"
+        text: 'val: "1:2:3:4:5:6:7:0/112" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_112/b"
+        text: 'val: "ffff:ffff:ffff:ffff:ffff:ffff:ffff:0/112" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_prefix_112"
+        text: 'val: "ffff:ffff:ffff:ffff:ffff:ffff:ffff:8000/112" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_127/a"
+        text: 'val: "ffff:ffff:ffff:ffff:ffff:ffff:ffff:0/127" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_127/b"
+        text: 'val: "ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe/127" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_prefix_127"
+        text: 'val: "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/127" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_128/a"
+        text: 'val: "1:2:3:4:5:6:7:8/128" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_128/b"
+        text: 'val: "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_prefix_128/c"
+        text: 'val: "0:0:0:0:0:0:0:0/128" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_dotted_decimal_prefix_128"
+        text: 'val: "0:0:0:0:0:ffff:192.1.56.10/128" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_dotted_decimal_prefix_112"
+        text: 'val: "0:0:0:0:0:ffff:192.1.0.0/112" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_dotted_decimal_prefix_112"
+        text: 'val: "0:0:0:0:0:ffff:192.1.0.128/112" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/false/valid/ipv6_dotted_decimal_prefix_112"
+        text: 'val: "0:0:0:0:0:ffff:192.1.0.128/112" strict: false'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_dotted_decimal_prefix_96"
+        text: 'val: "0:0:0:0:0:ffff:0.0.0.0/96" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_dotted_decimal_prefix_96"
+        text: 'val: "0:0:0:0:0:ffff:0.0.128.0/96" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/false/valid/ipv6_dotted_decimal_prefix_96"
+        text: 'val: "0:0:0:0:0:ffff:0.0.128.0/96" strict: false'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/valid/ipv6_dotted_decimal_double_colon"
+        text: 'val: "::ffff:192.1.0.0/112" strict: true'
+        valid: true
+      },
+      {
+        name: "version/omitted/strict/true/invalid/ipv6_dotted_decimal_double_colon"
+        text: 'val: "::ffff:192.1.128.0/112" strict: true'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip_prefix"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/strict/false/valid/ipv6_dotted_decimal_double_colon"
+        text: 'val: "::ffff:192.1.128.0/112" strict: false'
+        valid: true
+      }
+    ]
+  };
 }
 message IsIp {
   string val = 1;
@@ -49,6 +1602,714 @@ message IsIp {
   option (buf.validate.message).cel = {
     id: "library.is_ip"
     expression: "has(this.version) ? this.val.isIp(this.version) : this.val.isIp()"
+  };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "library/is_ip"
+    cases: [
+      {
+        name: "version/4/valid/example"
+        text: 'val: "192.168.5.21" version: 4'
+        valid: true
+      },
+      {
+        name: "version/6/valid/example"
+        text: 'val: "2001:0DB8:ABCD:0012::F1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6"
+        text: 'val: "::1"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv4"
+        text: 'val: "127.0.0.1"'
+        valid: true
+      },
+      {
+        name: "version/0/valid/ipv6"
+        text: 'val: "::1" version: 0'
+        valid: true
+      },
+      {
+        name: "version/0/valid/ipv4"
+        text: 'val: "127.0.0.1" version: 0'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6"
+        text: 'val: "::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/4/valid/ipv4"
+        text: 'val: "127.0.0.1" version: 4'
+        valid: true
+      },
+      {
+        name: "version/4/invalid/ipv6"
+        text: 'val: "::1" version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/invalid/ipv4"
+        text: 'val: "127.0.0.1" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/4/invalid/ipv4_prefix"
+        text: 'val: "127.0.0.1/16" version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/4/invalid/ipv4_leading_space"
+        text: 'val: " 127.0.0.1" version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/4/invalid/ipv4_trailing_space"
+        text: 'val: "127.0.0.1 " version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv4_leading_space"
+        text: 'val: " 127.0.0.1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv4_trailing_space"
+        text: 'val: "127.0.0.1 "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/invalid/ipv6_prefix"
+        text: 'val: "::1/64" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/4/invalid/ipv4_literal"
+        text: 'val: "[127.0.0.1]" version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/invalid/ipv6_literal"
+        text: 'val: "[::1]" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/invalid/ipv6_leading_space"
+        text: 'val: " ::1" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/invalid/ipv6_trailing_space"
+        text: 'val: "::1 " version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6_leading_space"
+        text: 'val: " ::1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6_trailing_space"
+        text: 'val: "::1 "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/1/invalid/ipv6"
+        text: 'val: "::1" version: 1'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/1/invalid/ipv4"
+        text: 'val: "127.0.0.1" version: 1'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/5/invalid/ipv6"
+        text: 'val: "::1" version: 5'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/5/invalid/ipv4"
+        text: 'val: "127.0.0.1" version: 5'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/7/invalid/ipv6"
+        text: 'val: "::1" version: 7'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/7/invalid/ipv4"
+        text: 'val: "127.0.0.1" version: 7'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/empty_string"
+        text: ''
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/1/invalid/empty_string"
+        text: 'version: 1'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/4/invalid/empty_string"
+        text: 'version: 4'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/invalid/empty_string"
+        text: 'version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/valid/ipv6/a"
+        text: 'val: "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6/b"
+        text: 'val: "fd7a:115c:a1e0:ab12:4843:cd96:626b:430b"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6/c"
+        text: 'val: "d7a:115c:a1e0:ab12:4843:cd96:626b:430b"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6/d"
+        text: 'val: "7a:115c:a1e0:ab12:4843:cd96:626b:430b"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6/e"
+        text: 'val: "a:115c:a1e0:ab12:4843:cd96:626b:430b"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6/f"
+        text: 'val: "1:2:3:4:5:6:7:8"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6/g"
+        text: 'val: "0:0:0:0:0:0:0:0"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6/j"
+        text: 'val: "0:00::000:0000"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv6_embedded_ipv4"
+        text: 'val: "0:0:0:0:0:ffff:192.1.56.10"'
+        valid: true
+      },
+      {
+        name: "version/omitted/invalid/ipv6_embedded_ipv4/a"
+        text: 'val: "0:0:0:0:0:ffff:256.1.56.10"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6_embedded_ipv4/b"
+        text: 'val: "0:0:0:0:0:ffff:192.x.56.10"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6_embedded_ipv4/c"
+        text: 'val: "0:0:0:0:0:ffff:192..56.10"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6_embedded_ipv4/d"
+        text: 'val: "0:0:0:0:0:ffff:192.1.56."'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6_embedded_ipv4/e"
+        text: 'val: "0:0:0:0:0:ffff:192.1.56"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/valid/ipv6_zone-id"
+        text: 'val: "::1%foo"'
+        valid: true
+      },
+      {
+        name: "version/omitted/invalid/ipv6_zone-id"
+        text: 'val: "::1%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/valid/ipv6_zone-id_any_non_null_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsIp]: {val: "::1%% :x\037"}
+        }
+        valid: true
+      },
+      {
+        name: "version/omitted/invalid/ipv6/a"
+        text: 'val: ":2:3:4:5:6:7:8"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/b"
+        text: 'val: "12345:2:3:4:5:6:7:8"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/c"
+        text: 'val: "g:2:3:4:5:6:7:8"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/d"
+        text: 'val: ":::1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/e"
+        text: 'val: "1::3:4::6:7:8"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/f"
+        text: 'val: "1::3:4::6:7:8"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/g"
+        text: 'val: ":0::0"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/h"
+        text: 'val: "0::0:"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/i"
+        text: 'val: "0::0:"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv6/j"
+        text: 'val: "::0000ffff"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/valid/ipv4/a"
+        text: 'val: "127.0.0.1"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv4/b"
+        text: 'val: "255.255.255.255"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv4/c"
+        text: 'val: "0.0.0.0"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv4/d"
+        text: 'val: "127.0.0.1"'
+        valid: true
+      },
+      {
+        name: "version/omitted/valid/ipv4/e"
+        text: 'val: "127.0.0.1"'
+        valid: true
+      },
+      {
+        name: "version/omitted/invalid/ipv4/a"
+        text: 'val: "127.0.1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv4/b"
+        text: 'val: "127.0.1."'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv4/c"
+        text: 'val: "127..0.1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv4/d"
+        text: 'val: "127.0.0.0.1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv4/e"
+        text: 'val: "256.0.0.0"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/omitted/invalid/ipv4/f"
+        text: 'val: "0x0.0.0.0"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon"
+        text: 'val: "::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/1h16_double_colon"
+        text: 'val: "1::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/2h16_double_colon"
+        text: 'val: "1:2::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/3h16_double_colon"
+        text: 'val: "1:2:3::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/4h16_double_colon"
+        text: 'val: "1:2:3:4::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/5h16_double_colon"
+        text: 'val: "1:2:3:4:5::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/6h16_double_colon"
+        text: 'val: "1:2:3:4:5:6::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/7h16_double_colon"
+        text: 'val: "1:2:3:4:5:6:7::" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/invalid/ipv6/7h16_double_colon"
+        text: 'val: "1:2:3:4:5:6:7:8::" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/valid/ipv6/1h16_double_colon_1h16"
+        text: 'val: "1::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/2h16_double_colon_1h16"
+        text: 'val: "1:2::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/3h16_double_colon_1h16"
+        text: 'val: "1:2:3::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/4h16_double_colon_1h16"
+        text: 'val: "1:2:3:4::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/5h16_double_colon_1h16"
+        text: 'val: "1:2:3:4:5::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/6h16_double_colon_1h16"
+        text: 'val: "1:2:3:4:5:6::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/invalid/ipv6/7h16_double_colon_1h16"
+        text: 'val: "1:2:3:4:5:6:7::1" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon_1h16"
+        text: 'val: "::1" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon_2h16"
+        text: 'val: "::1:2" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon_3h16"
+        text: 'val: "::1:2:3" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon_4h16"
+        text: 'val: "::1:2:3:4" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon_5h16"
+        text: 'val: "::1:2:3:4:5" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon_6h16"
+        text: 'val: "::1:2:3:4:5:6" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/double_colon_7h16"
+        text: 'val: "::1:2:3:4:5:6:7" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/invalid/ipv6/double_colon_8h16"
+        text: 'val: "::1:2:3:4:5:6:7:8" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      },
+      {
+        name: "version/6/valid/ipv6/1h16_double_colon_2h16"
+        text: 'val: "1::1:2" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/1h16_double_colon_3h16"
+        text: 'val: "1::1:2:3" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/1h16_double_colon_4h16"
+        text: 'val: "1::1:2:3:4" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/1h16_double_colon_5h16"
+        text: 'val: "1::1:2:3:4:5" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/valid/ipv6/1h16_double_colon_6h16"
+        text: 'val: "1::1:2:3:4:5:6" version: 6'
+        valid: true
+      },
+      {
+        name: "version/6/invalid/ipv6/1h16_double_colon_7h16"
+        text: 'val: "1::1:2:3:4:5:6:7" version: 6'
+        violations: {
+          violations: [
+            {rule_id: "library.is_ip"}
+          ]
+        }
+      }
+    ]
   };
 }
 message IsEmail {
@@ -349,11 +2610,1941 @@ message IsUri {
     id: "library.is_uri"
     expression: "this.val.isUri()"
   };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "library/is_uri"
+    cases: [
+      {
+        name: "valid/example"
+        text: 'val: "https://example.com"'
+        valid: true
+      },
+      {
+        name: "valid/example_with_path_segment"
+        text: 'val: "https://example.com/foo"'
+        valid: true
+      },
+      {
+        name: "valid/example_with_path_segments"
+        text: 'val: "https://example.com/foo/bar"'
+        valid: true
+      },
+      {
+        name: "valid/example_with_path_query_fragment"
+        text: 'val: "https://example.com/foo/bar?baz=quux#frag"'
+        valid: true
+      },
+      {
+        name: "valid/example_with_userinfo"
+        text: 'val: "https://joe@example.com/foo"'
+        valid: true
+      },
+      {
+        name: "invalid/empty_string"
+        text: ''
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/space"
+        text: 'val: " "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/leading_space"
+        text: 'val: " https://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/trailing_space"
+        text: 'val: "https://example.com "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/relative-ref"
+        text: 'val: "./"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/relative-ref_with_authority"
+        text: 'val: "//example.com/foo"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/extreme"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "scheme0123456789azAZ+-.://userinfo0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@host!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789/path0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20//foo/?query0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?#fragment0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/scheme_ftp"
+        text: 'val: "ftp://example.com"'
+        valid: true
+      },
+      {
+        name: "valid/scheme_exhaust"
+        text: 'val: "foo0123456789azAZ+-.://example.com"'
+        valid: true
+      },
+      {
+        name: "invalid/scheme/a"
+        text: 'val: "1foo://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/scheme/b"
+        text: 'val: "-foo://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/scheme/c"
+        text: 'val: ".foo://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/scheme/d"
+        text: 'val: ":foo://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/scheme/e"
+        text: 'val: "foo%20bar://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/scheme/f"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo\037bar://example.com"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/scheme/g"
+        text: 'val: "foo^bar://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/userinfo_name"
+        text: 'val: "https://user@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_name_password"
+        text: 'val: "https://user:password@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_pct-encoded_ascii"
+        text: 'val: "https://%61%20%23@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_pct-encoded_utf8"
+        text: 'val: "https://%c3%963@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_pct-encoded_invalid-utf8"
+        text: 'val: "https://%c3x%963@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_unreserved"
+        text: 'val: "https://0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_sub-delims"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://!$&'()*+,;=@example.com"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/userinfo_extra"
+        text: 'val: "https://:@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_multiple_colons"
+        text: 'val: "https://:::@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_reserved_slash_parses_as_path-abempty"
+        text: 'val: "https:///@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_reserved_questionmark_parses_as_query"
+        text: 'val: "https://?@example.com"'
+        valid: true
+      },
+      {
+        name: "valid/userinfo_reserved_hash_parses_as_fragment"
+        text: 'val: "https://#@example.com"'
+        valid: true
+      },
+      {
+        name: "invalid/userinfo_reserved_square_bracket_open"
+        text: 'val: "https://[@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/userinfo_reserved_square_bracket_close"
+        text: 'val: "https://]@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/userinfo_reserved_at"
+        text: 'val: "https://@@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/userinfo_bad_pct-encoded/a"
+        text: 'val: "https://%@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/userinfo_bad_pct-encoded/b"
+        text: 'val: "https://%2x@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/userinfo_exhaust"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@example.com"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/userinfo_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://\037@example.com"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/userinfo_caret"
+        text: 'val: "https://^@example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/host_reg-name"
+        text: 'val: "https://foo"'
+        valid: true
+      },
+      {
+        name: "valid/host_reg-name_exhaust"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/host_reg-name_empty"
+        text: 'val: "https://:8080"'
+        valid: true
+      },
+      {
+        name: "valid/host_reg-name_pct-encoded_ascii"
+        text: 'val: "https://foo%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/host_reg-name_pct-encoded_utf8"
+        text: 'val: "https://foo%c3%96"'
+        valid: true
+      },
+      {
+        name: "invalid/host_reg-name_pct-encoded_invalid_utf8"
+        text: 'val: "https://foo%c3x%96"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host_reg-name_bad_pct-encoded/a"
+        text: 'val: "https://foo%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host_reg-name_bad_pct-encoded/b"
+        text: 'val: "https://foo%2x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/host_ipv4"
+        text: 'val: "https://127.0.0.1"'
+        valid: true
+      },
+      {
+        name: "valid/host_ip4v_bad_octet"
+        text: 'val: "https://256.0.0.1"'
+        valid: true
+      },
+      {
+        name: "valid/host_ipv6"
+        text: 'val: "https://[2001:0db8:85a3:0000:0000:8a2e:0370:7334]"'
+        valid: true
+      },
+      {
+        name: "invalid/host_ipv6/a"
+        text: 'val: "https://2001:0db8:85a3:0000:0000:8a2e:0370:7334"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host_ipv6/b"
+        text: 'val: "https://[2001::0370::7334]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/host_ipfuture_short"
+        text: 'val: "https://[v1.x]"'
+        valid: true
+      },
+      {
+        name: "valid/host_ipfuture_long"
+        text: 'val: "https://[v1234AF.x]"'
+        valid: true
+      },
+      {
+        name: "valid/host_ipfuture_exhaust"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://[vF.-!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/host_ipfuture"
+        text: 'val: "https://[v1x]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host/a"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://\037.com"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host/b"
+        text: 'val: "https://^.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host/c"
+        text: 'val: "https://foo@你好.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/host_ipv6_zone-id"
+        text: 'val: "https://[::1%25eth0]"'
+        valid: true
+      },
+      {
+        name: "valid/host_ipv6_zone-id_pct-encoded_ascii"
+        text: 'val: "https://[::1%25foo%61%20%23]"'
+        valid: true
+      },
+      {
+        name: "valid/host_ipv6_zone-id_pct-encoded_utf8"
+        text: 'val: "https://[::1%25foo%c3%96]"'
+        valid: true
+      },
+      {
+        name: "invalid/host_ipv6_zone-id_pct-encoded_invalid_utf8"
+        text: 'val: "https://[::1%25foo%c3x%96]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host_ipv6_zone-id_empty"
+        text: 'val: "https://[::1%25]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host_ipv6_zone-id_unquoted"
+        text: 'val: "https://[::1%eth0]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host_ipv6_zone-id_bad_pct-encoded/a"
+        text: 'val: "https://[::1%25foo%]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/host_ipv6_zone-id_bad_pct-encoded/b"
+        text: 'val: "https://[::1%25foo%2x]"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/port_8080"
+        text: 'val: "https://example.com:8080"'
+        valid: true
+      },
+      {
+        name: "valid/port_65535"
+        text: 'val: "https://example.com:65535"'
+        valid: true
+      },
+      {
+        name: "valid/port_65536"
+        text: 'val: "https://example.com:65536"'
+        valid: true
+      },
+      {
+        name: "valid/port_0"
+        text: 'val: "https://example.com:0"'
+        valid: true
+      },
+      {
+        name: "valid/port_1"
+        text: 'val: "https://example.com:1"'
+        valid: true
+      },
+      {
+        name: "valid/port_empty"
+        text: 'val: "https://example.com:"'
+        valid: true
+      },
+      {
+        name: "valid/port_empty_reg-name_empty"
+        text: 'val: "https://:"'
+        valid: true
+      },
+      {
+        name: "invalid/port/a"
+        text: 'val: "https://example.com:8a"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/port/b"
+        text: 'val: "https://example.com:x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/port/c"
+        text: 'val: "https://example.com: 1"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/path_simple"
+        text: 'val: "https://example.com/foo"'
+        valid: true
+      },
+      {
+        name: "valid/path_simple_nested"
+        text: 'val: "https://example.com/foo/bar"'
+        valid: true
+      },
+      {
+        name: "valid/path_simple_nested_trailing_slash"
+        text: 'val: "https://example.com/foo/bar/"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute"
+        text: 'val: "foo:/nz"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_segment"
+        text: 'val: "foo:/nz/a"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_segments"
+        text: 'val: "foo:/nz//segment//segment/"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_empty_pchar"
+        text: 'val: "foo:/nz/"'
+        valid: true
+      },
+      {
+        name: "invalid/path-absolute_segment-nz-bad_caret"
+        text: 'val: "foo:/^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment-nz-bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo:/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment-nz-bad_pct-encoded"
+        text: 'val: "foo:/%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-absolute_segment-nz-pct-encoded_ascii"
+        text: 'val: "foo:/%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment-nz-pct-encoded_utf8"
+        text: 'val: "foo:/%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment-nz-pct-encoded_invalid_utf8"
+        text: 'val: "foo:/%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_exhaust_segment"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo:/nz/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-absolute_segment_bad_caret"
+        text: 'val: "foo:/nz/^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo:/nz/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment_bad_pct-encoded"
+        text: 'val: "foo:/nz/%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-absolute_segment_pct-encoded_ascii"
+        text: 'val: "foo:/nz/%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment_pct-encoded_utf8"
+        text: 'val: "foo:/nz/%c3%96%c3"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment_pct-encoded_invalid_utf8"
+        text: 'val: "foo:/nz/%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_exhaust_segment-nz"
+        text: 'val: "foo:/@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~:"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_query_and_fragment"
+        text: 'val: "foo:/nz?q#f"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless"
+        text: 'val: "foo:nz"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_with_segment"
+        text: 'val: "foo:nz/a"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_with_segments"
+        text: 'val: "foo:nz//segment//segment/"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_segment_empty_pchar"
+        text: 'val: "foo:nz/"'
+        valid: true
+      },
+      {
+        name: "invalid/path-rootless_segment-nz_bad_caret"
+        text: 'val: "foo:^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-rootless_segment-nz_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo:\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-rootless_segment-nz_bad_pct-encoded"
+        text: 'val: "foo:%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-rootless_segment-nz_pct-encoded_ascii"
+        text: 'val: "foo:%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_segment-nz_pct-encoded_utf8"
+        text: 'val: "foo:%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_segment-nz_pct-encoded_invalid_utf8"
+        text: 'val: "foo:%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_segment-nz_exhaust"
+        text: 'val: "foo:@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~:"'
+        valid: true
+      },
+      {
+        name: "invalid/path-rootless_segment_bad_caret"
+        text: 'val: "foo:nz/^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-rootless_segment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo:nz/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-rootless_segment_bad_pct-encoded"
+        text: 'val: "foo:nz/%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-rootless_segment_pct-encoded_ascii"
+        text: 'val: "foo:nz/%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_segment_pct-encoded_utf8"
+        text: 'val: "foo:nz/%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_segment_pct-encoded_invalid_utf8"
+        text: 'val: "foo:nz/%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_segment_exhaust"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo:nz/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/path-rootless_with_query_and_fragment"
+        text: 'val: "foo:nz?q#f"'
+        valid: true
+      },
+      {
+        name: "valid/path-empty"
+        text: 'val: "foo:"'
+        valid: true
+      },
+      {
+        name: "valid/path-empty_with_query_and_fragment"
+        text: 'val: "foo:?q#f"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty"
+        text: 'val: "foo://example.com"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_with_segment"
+        text: 'val: "foo://example.com/a"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_with_segments"
+        text: 'val: "foo://example.com/segment//segment/"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_segment_empty_pchar"
+        text: 'val: "foo://example.com/"'
+        valid: true
+      },
+      {
+        name: "invalid/authority_path-abempty_segment_bad_caret"
+        text: 'val: "foo://example.com/^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/authority_path-abempty_segment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo://example.com/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/authority_path-abempty_segment_bad_pct-encoded"
+        text: 'val: "foo://example.com/%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/authority_path-abempty_segment_pct-encoded_ascii"
+        text: 'val: "foo://example.com/%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_segment_pct-encoded_utf8"
+        text: 'val: "foo://example.com/%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_segment_pct-encoded_invalid_utf8"
+        text: 'val: "foo://example.com/%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_segment_exhaust"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo://example.com/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_with_query_and_fragment"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "foo://example.com/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/query"
+        text: 'val: "https://example.com?baz=quux"'
+        valid: true
+      },
+      {
+        name: "valid/query_pct-encoded_ascii"
+        text: 'val: "https://example.com?%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/query_pct-encoded_utf8"
+        text: 'val: "https://example.com?%c3%96%c3"'
+        valid: true
+      },
+      {
+        name: "valid/query_pct-encoded_invalid_utf8"
+        text: 'val: "https://example.com?%c3x%96"'
+        valid: true
+      },
+      {
+        name: "invalid/query_bad_pct-encoded"
+        text: 'val: "https://example.com?%2x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/query_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://example.com?\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/query_bad_caret"
+        text: 'val: "https://example.com?^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/query_sub-delims"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://example.com?!$&'()*+,="}
+        }
+        valid: true
+      },
+      {
+        name: "valid/query_sub-delim_semicolon"
+        text: 'val: "https://example.com?;"'
+        valid: true
+      },
+      {
+        name: "valid/query_pchar_extra"
+        text: 'val: "https://example.com?:@"'
+        valid: true
+      },
+      {
+        name: "valid/query_extra"
+        text: 'val: "https://example.com?/?"'
+        valid: true
+      },
+      {
+        name: "valid/query_unusual_key_value_structure"
+        text: 'val: "https://example.com?a=b&c&&=1&=="'
+        valid: true
+      },
+      {
+        name: "valid/query_exhaust"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://example.com?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/fragment"
+        text: 'val: "https://example.com?#frag"'
+        valid: true
+      },
+      {
+        name: "valid/fragment_pct-encoded_ascii"
+        text: 'val: "https://example.com#%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/fragment_pct-encoded_utf8"
+        text: 'val: "https://example.com#%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/fragment_pct-encoded_invalid_utf8"
+        text: 'val: "https://example.com#%c3x%96"'
+        valid: true
+      },
+      {
+        name: "invalid/fragment_bad_pct-encoded/a"
+        text: 'val: "https://example.com#%2x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/fragment_bad_pct-encoded/b"
+        text: 'val: "https://example.com#%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/fragment_sub-delims"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://example.com#!$&'()*+,;="}
+        }
+        valid: true
+      },
+      {
+        name: "valid/fragment_pchar_extra"
+        text: 'val: "https://example.com#/?"'
+        valid: true
+      },
+      {
+        name: "invalid/fragment_bad_hash"
+        text: 'val: "https://example.com##"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/fragment_bad_caret"
+        text: 'val: "https://example.com#^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "invalid/fragment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://example.com#\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri"}
+          ]
+        }
+      },
+      {
+        name: "valid/fragment_exhaust"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUri]: {val: "https://example.com/#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/fuzz1"
+        text: 'val: "A://"'
+        valid: true
+      }
+    ]
+  };
 }
 message IsUriRef {
   string val = 1;
   option (buf.validate.message).cel = {
     id: "library.is_uri_ref"
     expression: "this.val.isUriRef()"
+  };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "library/is_uri_ref"
+    cases: [
+      {
+        name: "valid/path-noscheme_with_segment"
+        text: 'val: "./foo"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_with_segment_query_fragment"
+        text: 'val: "./foo/bar?baz=quux#frag"'
+        valid: true
+      },
+      {
+        name: "valid/empty_string"
+        text: ''
+        valid: true
+      },
+      {
+        name: "valid/extreme"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "//userinfo0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@host!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789/path0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20//foo/?query0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?#fragment0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/space"
+        text: 'val: " "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/leading_space"
+        text: 'val: " ./foo"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/trailing_space"
+        text: 'val: "./foo "'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/bad_relative-part"
+        text: 'val: ":"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/uri_with_bad_scheme"
+        text: 'val: "1foo://example.com"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/authority_path-abempty"
+        text: 'val: "//host"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_with_segment_query_fragment"
+        text: 'val: "//host/foo?baz=quux#frag"'
+        valid: true
+      },
+      {
+        name: "valid/authority_path-abempty_segment_empty_pchar"
+        text: 'val: "//host/"'
+        valid: true
+      },
+      {
+        name: "invalid/authority_path-abempty_segment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "//host/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-abempty_segment_bad_pct-encoded"
+        text: 'val: "//host/%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-abempty_segment_pct-encoded_ascii"
+        text: 'val: "//host/%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_segment_pct-encoded_utf-8"
+        text: 'val: "//host/%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_segment_pct-encoded_invalid_utf-8"
+        text: 'val: "//host/%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_exhaust_segment"
+        text: 'val: "//host/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&()*+,;=:@"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_multiple_segments/a"
+        text: 'val: "//host//"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_multiple_segments/b"
+        text: 'val: "//host/a/b/c"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_multiple_segments/c"
+        text: 'val: "//host/a/b/c/"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_with_query/a"
+        text: 'val: "//host?baz=quux"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_with_query/b"
+        text: 'val: "//host/foo/bar?baz=quux"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_with_fragment/a"
+        text: 'val: "//host#frag"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_with_fragment/b"
+        text: 'val: "//host/foo/bar#frag"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_exhaust_fragment"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "//host#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-abempty_fragment_bad_fragment"
+        text: 'val: "//host##"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-abempty_fragment_bad_caret"
+        text: 'val: "//host#^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-abempty_fragment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "//host#\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-abempty_fragment_bad_pct-encoding"
+        text: 'val: "//host#%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-abempty_exhaust_query"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "//host?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-abempty_query_bad_caret"
+        text: 'val: "//host?^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-abempty_query_bad_pct-encoded"
+        text: 'val: "//host?%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-abempty_query_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "//host?\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-abempty_exhaust_userinfo"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "//0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@example.com"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_port"
+        text: 'val: "//host:8080"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_ipv4"
+        text: 'val: "//127.0.0.1"'
+        valid: true
+      },
+      {
+        name: "valid/path-abempty_ipv6"
+        text: 'val: "//[::1]"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute"
+        text: 'val: "/"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment-nz"
+        text: 'val: "/nz"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment-nz_matches_colon"
+        text: 'val: "/:"'
+        valid: true
+      },
+      {
+        name: "invalid/path-absolute_segment-nz_bad_caret"
+        text: 'val: "/^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment-nz_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment-nz_bad_pct-encoded"
+        text: 'val: "/%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-absolute_segment-nz_pct-encoded_ascii"
+        text: 'val: "/%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment-nz_pct-encoded_utf-8"
+        text: 'val: "/%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment-nz_pct-encoded_invalid_utf-8"
+        text: 'val: "/%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_exhaust_segment-nz"
+        text: 'val: "/@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~:"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment_empty_pchar"
+        text: 'val: "/nz/"'
+        valid: true
+      },
+      {
+        name: "invalid/path-absolute_segment_bad_caret"
+        text: 'val: "/nz/^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "/nz/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_segment_bad_pct-encoded"
+        text: 'val: "/nz/%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-absolute_segment_pct-encoded_ascii"
+        text: 'val: "/nz/%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment_pct-encoded_utf-8"
+        text: 'val: "/nz/%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_segment_pct-encoded_invalid_utf-8"
+        text: 'val: "/nz/%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_exhaust_segment"
+        text: 'val: "/nz/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&()*+,;=:@"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_query/a"
+        text: 'val: "/?baz=quux"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_query/b"
+        text: 'val: "/foo/bar?baz=quux"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_fragment/a"
+        text: 'val: "/#frag"'
+        valid: true
+      },
+      {
+        name: "valid/path-absolute_with_fragment/b"
+        text: 'val: "/foo/bar#frag"'
+        valid: true
+      },
+      {
+        name: "invalid/path-absolute_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "/foo/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-absolute_exhaust_fragment"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "/#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-absolute_fragment_bad_fragment"
+        text: 'val: "/##"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_fragment_bad_caret"
+        text: 'val: "/#^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_fragment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "/#\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_fragment_bad_pct-encoding"
+        text: 'val: "/#%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-absolute_exhaust_query"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "/?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-absolute_query_bad_caret"
+        text: 'val: "/?^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_query_bad_pct-encoded"
+        text: 'val: "/?%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-absolute_query_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "/?\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-noscheme/a"
+        text: 'val: "./foo/bar"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme/b"
+        text: 'val: "*"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme/c"
+        text: 'val: "./foo"'
+        valid: true
+      },
+      {
+        name: "invalid/path-noscheme_segment-nz_bad_colon"
+        text: 'val: ":"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_segment-nz_bad_caret"
+        text: 'val: "^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_segment-nz_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_segment-nz_bad_pct-encoded"
+        text: 'val: "%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-noscheme_segment-nz_pct-encoded_ascii"
+        text: 'val: "%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_segment-nz_pct-encoded_utf-8"
+        text: 'val: "%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_segment-nz_pct-encoded_invalid_utf-8"
+        text: 'val: "%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_exhaust_segment-nz-nc"
+        text: 'val: "@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_segment_empty_pchar"
+        text: 'val: "./"'
+        valid: true
+      },
+      {
+        name: "invalid/path-noscheme_segment_bad_caret"
+        text: 'val: "./^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_segment-bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "./\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_segment_bad_pct-encoded"
+        text: 'val: "./%x"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-noscheme_segment_pct-encoded_ascii"
+        text: 'val: "./%61%20%23"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_segment_pct-encoded_utf-8"
+        text: 'val: "./%c3%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_segment_pct-encoded_invalid_utf-8"
+        text: 'val: "./%c3x%96"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_exhaust_segment"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "./0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20"}
+        }
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_multiple_segments/a"
+        text: 'val: ".///"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_multiple_segments/b"
+        text: 'val: "./a/b/c"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_multiple_segments/c"
+        text: 'val: "./a/b/c/"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_with_query/a"
+        text: 'val: ".?baz=quux"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_with_query/b"
+        text: 'val: "./foo/bar?baz=quux"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_with_fragment/a"
+        text: 'val: ".#frag"'
+        valid: true
+      },
+      {
+        name: "valid/path-noscheme_with_fragment/b"
+        text: 'val: "./foo/bar#frag"'
+        valid: true
+      },
+      {
+        name: "invalid/path-noscheme_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "./foo/\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-noscheme_exhaust_fragment"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: ".#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-noscheme_fragment_bad_fragment"
+        text: 'val: ".##"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_fragment_bad_caret"
+        text: 'val: ".#^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_fragment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: ".#\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_fragment_bad_pct-encoded"
+        text: 'val: ".#%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-noscheme_exhaust_query"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: ".?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-noscheme_query_bad_caret"
+        text: 'val: ".?^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_query_bad_pct-encoded"
+        text: 'val: ".?%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-noscheme_query_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: ".?\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "valid/path-empty_exhaust_fragment"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-empty_fragment_bad_fragment"
+        text: 'val: "##"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-empty_fragment_bad_caret"
+        text: 'val: "#^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-empty_fragment_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "#\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-empty_fragment_bad_pct-encoded"
+        text: 'val: "#%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "valid/path-empty_exhaust_query"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?"}
+        }
+        valid: true
+      },
+      {
+        name: "invalid/path-empty_query_bad_caret"
+        text: 'val: "?^"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-empty_query_bad_pct-encoded"
+        text: 'val: "?%"'
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      },
+      {
+        name: "invalid/path-empty_query_bad_control_character"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.IsUriRef]: {val: "?\037"}
+        }
+        violations: {
+          violations: [
+            {rule_id: "library.is_uri_ref"}
+          ]
+        }
+      }
+    ]
   };
 }

@@ -381,28 +381,673 @@ var File_buf_validate_conformance_cases_library_proto protoreflect.FileDescripto
 
 const file_buf_validate_conformance_cases_library_proto_rawDesc = "" +
 	"\n" +
-	",buf/validate/conformance/cases/library.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"Q\n" +
+	",buf/validate/conformance/cases/library.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xe6\x1c\n" +
 	"\n" +
 	"IsHostname\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val:1\xbaH.\x1a,\n" +
-	"\x13library.is_hostname\x1a\x15this.val.isHostname()\"\x93\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xc5\x1c\xbaH.\x1a,\n" +
+	"\x13library.is_hostname\x1a\x15this.val.isHostname()\x82\xa6\x1d\x8f\x1c\n" +
+	"\x13library/is_hostname\x123\n" +
+	"\x1dvalid/basic_rfc1034_example_1B\x10val: \"A.ISI.EDU\"\x18\x01\x128\n" +
+	"\x1dvalid/basic_rfc1034_example_2B\x15val: \"XX.LCS.MIT.EDU\"\x18\x01\x126\n" +
+	"\x1dvalid/basic_rfc1034_example_3B\x13val: \"SRI-NIC.ARPA\"\x18\x01\x12+\n" +
+	"\x13valid/basic_exampleB\x12val: \"example.com\"\x18\x01\x12=\n" +
+	"%valid/basic/basic_example_with_hyphenB\x12val: \"foo-bar.com\"\x18\x01\x121\n" +
+	"\x14invalid/empty_stringB\x00\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12E\n" +
+	"\x15invalid/leading_spaceB\x13val: \" example.com\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12F\n" +
+	"\x16invalid/trailing_spaceB\x13val: \"example.com \"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12A\n" +
+	"\x12invalid/underscoreB\x12val: \"foo_bar.com\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12S\n" +
+	"%invalid/internationalized_domain_nameB\x11val: \"你好.com\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12f\n" +
+	"\x1avalid/label_all_charactersBFval: \"abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\"\x18\x01\x12\xa4\x02\n" +
+	"\x19valid/name_253_charactersB\x84\x02val: \"123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.abc\"\x18\x01\x12\xb7\x02\n" +
+	"+valid/name_253_characters_plus_trailing_dotB\x85\x02val: \"123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.abc.\"\x18\x01\x12\xbe\x02\n" +
+	"\x1binvalid/name_254_charactersB\x85\x02val: \"123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.abcd\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x127\n" +
+	"\x12invalid/single_dotB\bval: \".\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12!\n" +
+	"\x12valid/trailing_dotB\tval: \"a.\"\x18\x01\x129\n" +
+	"\x13invalid/empty_labelB\tval: \".a\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12F\n" +
+	" invalid/empty_label_trailing_dotB\tval: \"..\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12D\n" +
+	"\x1cinvalid/empty_interior_labelB\vval: \"a..b\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x120\n" +
+	"\x1bvalid/label_interior_hyphenB\x0fval: \"a-b.a--b\"\x18\x01\x12F\n" +
+	" invalid/label_starts_with_hyphenB\tval: \"-a\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12D\n" +
+	"\x1einvalid/label_ends_with_hyphenB\tval: \"a-\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12\x9d\x01\n" +
+	")valid/label_can_start_and_end_with_letterBnval: \"a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.u.v.w.x.y.z.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W.X.Y.Z\"\x18\x01\x12t\n" +
+	"Pvalid/labels_can_start_and_end_with_digits_but_last_label_must_not_be_all_digitsB\x1eval: \"0.1.2.3.4.5.6.7.8.9.com\"\x18\x01\x12:\n" +
+	")valid/single_label_must_not_be_all_digitsB\vval: \"com1\"\x18\x01\x12P\n" +
+	")invalid/last_label_must_not_be_all_digitsB\n" +
+	"val: \"a.1\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12U\n" +
+	")valid/label_must_end_with_letter_or_digitB&val: \"a.a0.a1.a2.a3.a4.a5.a6.a7.a8.a9\"\x18\x01\x12i\n" +
+	"+valid/label_must_start_with_letter_or_digitB8val: \"0.1.2.3.4.5.6.7.8.9.0a.1a.2a.3a.4a.5a.6a.7a.8a.9a\"\x18\x01\x12o\n" +
+	"\x1fvalid/first_label_63_charactersBJval: \"abc012345678901234567890123456789012345678901234567890123456789.com\"\x18\x01\x12n\n" +
+	"\x1evalid/last_label_63_charactersBJval: \"foo.abc012345678901234567890123456789012345678901234567890123456789\"\x18\x01\x12v\n" +
+	"\"valid/interior_label_63_charactersBNval: \"foo.abc012345678901234567890123456789012345678901234567890123456789.com\"\x18\x01\x12\x89\x01\n" +
+	"!invalid/first_label_64_charactersBKval: \"abcd012345678901234567890123456789012345678901234567890123456789.com\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12\x88\x01\n" +
+	" invalid/last_label_64_charactersBKval: \"foo.abcd012345678901234567890123456789012345678901234567890123456789\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x12\x90\x01\n" +
+	"$invalid/interior_label_64_charactersBOval: \"foo.abcd012345678901234567890123456789012345678901234567890123456789.com\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\x123\n" +
+	"\rinvalid/fuzz1B\tval: \"İ\"\"\x17\n" +
+	"\x15\n" +
+	"\x13library.is_hostname\"\x8b,\n" +
 	"\rIsHostAndPort\x12\x10\n" +
 	"\x03val\x18\x01 \x01(\tR\x03val\x12#\n" +
-	"\rport_required\x18\x02 \x01(\bR\fportRequired:K\xbaHH\x1aF\n" +
-	"\x18library.is_host_and_port\x1a*this.val.isHostAndPort(this.port_required)\"\xf0\x02\n" +
+	"\rport_required\x18\x02 \x01(\bR\fportRequired:\xc2+\xbaHH\x1aF\n" +
+	"\x18library.is_host_and_port\x1a*this.val.isHostAndPort(this.port_required)\x82\xa6\x1d\xf2*\n" +
+	"\x18library/is_host_and_port\x129\n" +
+	"!port_required/false/valid/exampleB\x12val: \"example.com\"\x18\x01\x12Q\n" +
+	" port_required/true/valid/exampleB+val: \"example.com:8080\" port_required: true\x18\x01\x125\n" +
+	"&port_required/false/valid/trailing_dotB\tval: \"a.\"\x18\x01\x12J\n" +
+	"(port_required/false/invalid/empty_stringB\x00\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12^\n" +
+	")port_required/false/invalid/leading_spaceB\x13val: \" example.com\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12_\n" +
+	"*port_required/false/invalid/trailing_spaceB\x13val: \"example.com \"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12\\\n" +
+	"'port_required/true/invalid/empty_stringB\x13port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12q\n" +
+	"(port_required/true/invalid/leading_spaceB'val: \" example.com\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12r\n" +
+	")port_required/true/invalid/trailing_spaceB'val: \"example.com \" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12l\n" +
+	"9port_required/false/invalid/internationalized_domain_nameB\x11val: \"你好.com\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12o\n" +
+	"'port_required/true/invalid/missing_portB&val: \"example.com\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12w\n" +
+	".port_required/true/invalid/missing_port_numberB'val: \"example.com:\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12d\n" +
+	"/port_required/false/invalid/missing_port_numberB\x13val: \"example.com:\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12P\n" +
+	"\"port_required/true/valid/port_zeroB(val: \"example.com:0\" port_required: true\x18\x01\x12v\n" +
+	"+port_required/true/invalid/port_double_zeroB)val: \"example.com:00\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12x\n" +
+	",port_required/true/invalid/port_leading_zeroB*val: \"example.com:080\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12c\n" +
+	",port_required/false/invalid/port_double_zeroB\x15val: \"example.com:00\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12e\n" +
+	"-port_required/false/invalid/port_leading_zeroB\x16val: \"example.com:080\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12v\n" +
+	"+port_required/true/invalid/port_number_signB)val: \"example.com:+0\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12c\n" +
+	",port_required/false/invalid/port_number_signB\x15val: \"example.com:+0\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12c\n" +
+	"*port_required/false/invalid/port_number_0xB\x17val: \"example.com:0xFA\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12v\n" +
+	")port_required/true/invalid/port_number_0xB+val: \"example.com:0xFA\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12B\n" +
+	"$port_required/false/valid/port_65535B\x18val: \"example.com:65535\"\x18\x01\x12U\n" +
+	"#port_required/true/valid/port_65535B,val: \"example.com:65535\" port_required: true\x18\x01\x12`\n" +
+	"&port_required/false/invalid/port_65536B\x18val: \"example.com:65536\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12s\n" +
+	"%port_required/true/invalid/port_65536B,val: \"example.com:65536\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x126\n" +
+	"\x1eport_required/false/valid/ipv4B\x12val: \"192.168.0.1\"\x18\x01\x126\n" +
+	"\"port_required/false/valid/ipv4_minB\x0eval: \"0.0.0.0\"\x18\x01\x12>\n" +
+	"\"port_required/false/valid/ipv4_maxB\x16val: \"255.255.255.255\"\x18\x01\x12`\n" +
+	".port_required/false/invalid/ipv4_octet_too_bigB\x10val: \"256.0.0.0\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12^\n" +
+	".port_required/false/invalid/ipv4_missing_octetB\x0eval: \"127.0.0\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12]\n" +
+	",port_required/false/invalid/ipv4_empty_octetB\x0fval: \"127..0.1\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12U\n" +
+	"'port_required/true/valid/ipv4_port_zeroB(val: \"192.168.0.1:0\" port_required: true\x18\x01\x12B\n" +
+	"(port_required/false/valid/ipv4_port_zeroB\x14val: \"192.168.0.1:0\"\x18\x01\x12X\n" +
+	"'port_required/true/valid/ipv4_port_8080B+val: \"192.168.0.1:8080\" port_required: true\x18\x01\x12E\n" +
+	"(port_required/false/valid/ipv4_port_8080B\x17val: \"192.168.0.1:8080\"\x18\x01\x12G\n" +
+	")port_required/false/valid/ipv4_port_65535B\x18val: \"192.168.0.1:65535\"\x18\x01\x12x\n" +
+	"*port_required/true/invalid/ipv4_port_65536B,val: \"192.168.0.1:65536\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12t\n" +
+	",port_required/true/invalid/ipv4_missing_portB&val: \"192.168.0.1\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12C\n" +
+	"+port_required/false/valid/ipv4_missing_portB\x12val: \"192.168.0.1\"\x18\x01\x12|\n" +
+	"3port_required/true/invalid/ipv4_missing_port_numberB'val: \"192.168.0.1:\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12i\n" +
+	"4port_required/false/invalid/ipv4_missing_port_numberB\x13val: \"192.168.0.1:\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x120\n" +
+	"\x1eport_required/false/valid/ipv6B\fval: \"[::1]\"\x18\x01\x12A\n" +
+	"+port_required/false/valid/ipv6_with_zone-idB\x10val: \"[::1%foo]\"\x18\x01\x12@\n" +
+	"\"port_required/false/valid/ipv6_minB\x18val: \"[0:0:0:0:0:0:0:0]\"\x18\x01\x12X\n" +
+	"\"port_required/false/valid/ipv6_maxB0val: \"[ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff]\"\x18\x01\x12U\n" +
+	",port_required/false/valid/ipv6_embedded_ipv4B#val: \"[0:0:0:0:0:ffff:192.1.56.10]\"\x18\x01\x12a\n" +
+	"2port_required/false/invalid/ipv6_zone-id_too_shortB\rval: \"[::1%]\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12\x94\x01\n" +
+	"=port_required/false/valid/ipv6_zone-id_any_non_null_character\x12Q\n" +
+	"@type.googleapis.com/buf.validate.conformance.cases.IsHostAndPort\x12\r\n" +
+	"\v[::1%% :x\x1f]\x18\x01\x12U\n" +
+	"?port_required/false/valid/ipv6_zone-id_any_non_null_character_2B\x10val: \"[::0%00]]\"\x18\x01\x12`\n" +
+	",port_required/false/invalid/ipv4_in_bracketsB\x12val: \"[127.0.0.1]\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12b\n" +
+	",port_required/false/invalid/name_in_bracketsB\x14val: \"[example.com]\"\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12L\n" +
+	"$port_required/true/valid/ipv6_port_0B\"val: \"[::1]:0\" port_required: true\x18\x01\x12R\n" +
+	"'port_required/true/valid/ipv6_port_8080B%val: \"[::1]:8080\" port_required: true\x18\x01\x12T\n" +
+	"(port_required/true/valid/ipv6_port_65535B&val: \"[::1]:65535\" port_required: true\x18\x01\x12r\n" +
+	"*port_required/true/invalid/ipv6_port_65536B&val: \"[::1]:65536\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12n\n" +
+	",port_required/true/invalid/ipv6_missing_portB val: \"[::1]\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\x12v\n" +
+	"3port_required/true/invalid/ipv6_missing_port_numberB!val: \"[::1]:\" port_required: true\"\x1c\n" +
+	"\x1a\n" +
+	"\x18library.is_host_and_port\"\xd9n\n" +
 	"\n" +
 	"IsIpPrefix\x12\x10\n" +
 	"\x03val\x18\x01 \x01(\tR\x03val\x12\x1d\n" +
 	"\aversion\x18\x02 \x01(\x05H\x00R\aversion\x88\x01\x01\x12\x1b\n" +
-	"\x06strict\x18\x03 \x01(\bH\x01R\x06strict\x88\x01\x01:\xfc\x01\xbaH\xf8\x01\x1a\xf5\x01\n" +
-	"\x14library.is_ip_prefix\x1a\xdc\x01has(this.version) && has(this.strict) ? this.val.isIpPrefix(this.version, this.strict) : has(this.version) ? this.val.isIpPrefix(this.version) : has(this.strict) ? this.val.isIpPrefix(this.strict) : this.val.isIpPrefix()B\n" +
+	"\x06strict\x18\x03 \x01(\bH\x01R\x06strict\x88\x01\x01:\xe5m\xbaH\xf8\x01\x1a\xf5\x01\n" +
+	"\x14library.is_ip_prefix\x1a\xdc\x01has(this.version) && has(this.strict) ? this.val.isIpPrefix(this.version, this.strict) : has(this.version) ? this.val.isIpPrefix(this.version) : has(this.strict) ? this.val.isIpPrefix(this.strict) : this.val.isIpPrefix()\x82\xa6\x1d\xe4k\n" +
+	"\x14library/is_ip_prefix\x12Y\n" +
+	"$version/4/strict/false/valid/exampleB/val: \"192.168.5.21/16\" version: 4 strict: false\x18\x01\x12d\n" +
+	"$version/6/strict/false/valid/exampleB:val: \"2001:0DB8:ABCD:0012::F1/64\" version: 6 strict: false\x18\x01\x12V\n" +
+	"#version/4/strict/true/valid/exampleB-val: \"192.168.0.0/16\" version: 4 strict: true\x18\x01\x12a\n" +
+	"#version/6/strict/true/valid/exampleB8val: \"2001:0DB8:ABCD:0012::0/64\" version: 6 strict: true\x18\x01\x12C\n" +
+	"0version/omitted/strict/omitted/valid/ipv6_prefixB\rval: \"::1/64\"\x18\x01\x12I\n" +
+	"0version/omitted/strict/omitted/valid/ipv4_prefixB\x13val: \"127.0.0.1/16\"\x18\x01\x12H\n" +
+	"*version/0/strict/omitted/valid/ipv6_prefixB\x18val: \"::1/64\" version: 0\x18\x01\x12N\n" +
+	"*version/0/strict/omitted/valid/ipv4_prefixB\x1eval: \"127.0.0.1/16\" version: 0\x18\x01\x12H\n" +
+	"*version/6/strict/omitted/valid/ipv6_prefixB\x18val: \"::1/64\" version: 6\x18\x01\x12N\n" +
+	"*version/4/strict/omitted/valid/ipv4_prefixB\x1eval: \"127.0.0.1/16\" version: 4\x18\x01\x12h\n" +
+	",version/6/strict/omitted/invalid/ipv4_prefixB\x1eval: \"127.0.0.1/16\" version: 6\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12b\n" +
+	",version/4/strict/omitted/invalid/ipv6_prefixB\x18val: \"::1/64\" version: 4\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12b\n" +
+	",version/5/strict/omitted/invalid/ipv6_prefixB\x18val: \"::1/64\" version: 5\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12b\n" +
+	",version/7/strict/omitted/invalid/ipv6_prefixB\x18val: \"::1/64\" version: 7\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12e\n" +
+	"-version/omitted/strict/true/valid/ipv6_prefixB2val: \"2001:0DB8:ABCD:0012:0:0:0:0/64\" strict: true\x18\x01\x12U\n" +
+	"-version/omitted/strict/true/valid/ipv4_prefixB\"val: \"255.255.0.0/16\" strict: true\x18\x01\x12\x8b\x01\n" +
+	"/version/omitted/strict/true/invalid/ipv6_prefixB>val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12q\n" +
+	"/version/omitted/strict/true/invalid/ipv4_prefixB$val: \"255.255.128.0/16\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12s\n" +
+	".version/omitted/strict/false/valid/ipv6_prefixB?val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64\" strict: false\x18\x01\x12Y\n" +
+	".version/omitted/strict/false/valid/ipv4_prefixB%val: \"255.255.128.0/16\" strict: false\x18\x01\x12i\n" +
+	"2version/omitted/strict/omitted/valid/ipv6_prefix/aB1val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64\"\x18\x01\x12]\n" +
+	"2version/omitted/strict/omitted/valid/ipv6_prefix/bB%val: \"2001:0DB8:ABCD:0012:0:0:0:0/64\"\x18\x01\x12Q\n" +
+	"3version/omitted/strict/omitted/invalid/empty_stringB\x00\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12U\n" +
+	"-version/1/strict/omitted/invalid/empty_stringB\n" +
+	"version: 1\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12U\n" +
+	"-version/4/strict/omitted/invalid/empty_stringB\n" +
+	"version: 4\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12U\n" +
+	"-version/6/strict/omitted/invalid/empty_stringB\n" +
+	"version: 6\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12l\n" +
+	"@version/omitted/strict/omitted/invalid/ipv6_prefix_leading_spaceB\x0eval: \" ::1/64\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12m\n" +
+	"Aversion/omitted/strict/omitted/invalid/ipv6_prefix_trailing_spaceB\x0eval: \"::1/64 \"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12r\n" +
+	"@version/omitted/strict/omitted/invalid/ipv4_prefix_leading_spaceB\x14val: \" 127.0.0.1/16\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12s\n" +
+	"Aversion/omitted/strict/omitted/invalid/ipv4_prefix_trailing_spaceB\x14val: \"127.0.0.1/16 \"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12R\n" +
+	"5version/omitted/strict/omitted/valid/ipv4_prefix_16/aB\x17val: \"255.255.128.0/16\"\x18\x01\x12P\n" +
+	"5version/omitted/strict/omitted/valid/ipv4_prefix_16/bB\x15val: \"255.255.0.0/16\"\x18\x01\x12N\n" +
+	"3version/omitted/strict/omitted/valid/ipv4_prefix_24B\x15val: \"192.168.1.0/24\"\x18\x01\x12L\n" +
+	"2version/omitted/strict/omitted/valid/ipv4_prefix_0B\x14val: \"192.168.1.0/0\"\x18\x01\x12J\n" +
+	"4version/omitted/strict/omitted/valid/ipv4_0_prefix_0B\x10val: \"0.0.0.0/0\"\x18\x01\x12l\n" +
+	"1version/omitted/strict/true/invalid/ipv4_prefix_0B\x1dval: \"1.0.0.0/0\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12T\n" +
+	"5version/omitted/strict/omitted/valid/ipv4_prefix_32/aB\x19val: \"255.255.255.255/32\"\x18\x01\x12P\n" +
+	"5version/omitted/strict/omitted/valid/ipv4_prefix_32/bB\x15val: \"192.168.1.0/32\"\x18\x01\x12h\n" +
+	"5version/omitted/strict/omitted/invalid/ipv4_prefix_33B\x15val: \"192.168.1.0/33\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\x81\x01\n" +
+	"Mversion/omitted/strict/omitted/invalid/ipv4_bad_leading_zero_in_prefix-lengthB\x16val: \"192.168.1.0/024\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\x82\x01\n" +
+	"=version/omitted/strict/omitted/invalid/ipv4_bad_prefix-lengthB'val: \"192.168.1.0/12345678901234567890\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12r\n" +
+	"Aversion/omitted/strict/omitted/invalid/ipv4_missing_prefix-lengthB\x13val: \"192.168.1.0/\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12j\n" +
+	":version/omitted/strict/omitted/invalid/ipv4_missing_prefixB\x12val: \"192.168.1.0\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12R\n" +
+	"/version/omitted/strict/true/valid/ipv4_prefix_0B\x1dval: \"0.0.0.0/0\" strict: true\x18\x01\x12n\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_0/aB\x1dval: \"1.0.0.0/0\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12p\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_0/bB\x1fval: \"128.0.0.0/0\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12T\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_1/aB\x1dval: \"0.0.0.0/1\" strict: true\x18\x01\x12V\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_1/bB\x1fval: \"128.0.0.0/1\" strict: true\x18\x01\x12p\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_1/aB\x1fval: \"127.0.0.0/1\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12p\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_1/bB\x1fval: \"129.0.0.0/1\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12n\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_1/cB\x1dval: \"1.0.0.0/1\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12V\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_2/aB\x1fval: \"192.0.0.0/2\" strict: true\x18\x01\x12U\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_2/bB\x1eval: \"64.0.0.0/2\" strict: true\x18\x01\x12T\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_2/cB\x1dval: \"0.0.0.0/2\" strict: true\x18\x01\x12p\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_2/aB\x1fval: \"193.0.0.0/2\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12p\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_2/bB\x1fval: \"224.0.0.0/2\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12V\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_7/aB\x1fval: \"254.0.0.0/7\" strict: true\x18\x01\x12T\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_7/bB\x1dval: \"0.0.0.0/7\" strict: true\x18\x01\x12p\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_7/aB\x1fval: \"255.0.0.0/7\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12V\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_8/aB\x1fval: \"255.0.0.0/8\" strict: true\x18\x01\x12V\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_8/bB\x1fval: \"128.0.0.0/8\" strict: true\x18\x01\x12T\n" +
+	"1version/omitted/strict/true/valid/ipv4_prefix_8/cB\x1dval: \"0.0.0.0/8\" strict: true\x18\x01\x12r\n" +
+	"3version/omitted/strict/true/invalid/ipv4_prefix_8/aB!val: \"255.128.0.0/8\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12V\n" +
+	"/version/omitted/strict/true/valid/ipv4_prefix_9B!val: \"255.128.0.0/9\" strict: true\x18\x01\x12X\n" +
+	"0version/omitted/strict/true/valid/ipv4_prefix_15B\"val: \"255.254.0.0/15\" strict: true\x18\x01\x12Z\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_16/aB\"val: \"255.255.0.0/16\" strict: true\x18\x01\x12V\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_16/bB\x1eval: \"0.0.0.0/16\" strict: true\x18\x01\x12v\n" +
+	"4version/omitted/strict/true/invalid/ipv4_prefix_16/aB$val: \"255.255.128.0/16\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12v\n" +
+	"4version/omitted/strict/true/invalid/ipv4_prefix_16/bB$val: \"255.255.0.128/16\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12Z\n" +
+	"0version/omitted/strict/true/valid/ipv4_prefix_17B$val: \"255.255.128.0/17\" strict: true\x18\x01\x12\\\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_23/aB$val: \"255.255.254.0/23\" strict: true\x18\x01\x12V\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_23/bB\x1eval: \"0.0.0.0/23\" strict: true\x18\x01\x12v\n" +
+	"4version/omitted/strict/true/invalid/ipv4_prefix_23/aB$val: \"255.255.255.0/23\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12x\n" +
+	"4version/omitted/strict/true/invalid/ipv4_prefix_23/bB&val: \"255.255.254.128/23\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\\\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_24/aB$val: \"255.255.255.0/24\" strict: true\x18\x01\x12V\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_24/bB\x1eval: \"0.0.0.0/24\" strict: true\x18\x01\x12v\n" +
+	"2version/omitted/strict/true/invalid/ipv4_prefix_24B&val: \"255.255.255.128/24\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12^\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_25/aB&val: \"255.255.255.128/25\" strict: true\x18\x01\x12V\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_25/bB\x1eval: \"0.0.0.0/25\" strict: true\x18\x01\x12v\n" +
+	"2version/omitted/strict/true/invalid/ipv4_prefix_25B&val: \"255.255.255.129/25\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12^\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_31/aB&val: \"255.255.255.254/31\" strict: true\x18\x01\x12V\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_31/bB\x1eval: \"0.0.0.0/31\" strict: true\x18\x01\x12v\n" +
+	"2version/omitted/strict/true/invalid/ipv4_prefix_31B&val: \"255.255.255.255/31\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12^\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_32/aB&val: \"255.255.255.255/32\" strict: true\x18\x01\x12V\n" +
+	"2version/omitted/strict/true/valid/ipv4_prefix_32/bB\x1eval: \"0.0.0.0/32\" strict: true\x18\x01\x12j\n" +
+	"3version/omitted/strict/omitted/valid/ipv6_prefix_64B1val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/64\"\x18\x01\x12P\n" +
+	"=version/omitted/strict/omitted/valid/ipv6_compressed_prefix/aB\rval: \"::1/64\"\x18\x01\x12]\n" +
+	"=version/omitted/strict/omitted/valid/ipv6_compressed_prefix/bB\x1aval: \"::2:3:4:5:6:7:8/128\"\x18\x01\x12\\\n" +
+	"=version/omitted/strict/omitted/valid/ipv6_compressed_prefix/cB\x19val: \"1:2:3:4::6:7:8/128\"\x18\x01\x12R\n" +
+	"=version/omitted/strict/omitted/valid/ipv6_compressed_prefix/dB\x0fval: \"1::8/128\"\x18\x01\x12]\n" +
+	"=version/omitted/strict/omitted/valid/ipv6_compressed_prefix/eB\x1aval: \"1:2:3:4:5:6:7::/128\"\x18\x01\x12Q\n" +
+	"=version/omitted/strict/omitted/valid/ipv6_compressed_prefix/fB\x0eval: \"1::/128\"\x18\x01\x12P\n" +
+	"=version/omitted/strict/omitted/valid/ipv6_compressed_prefix/gB\rval: \"::/128\"\x18\x01\x12o\n" +
+	"9version/omitted/strict/omitted/valid/ipv6_prefix-length_0B0val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/0\"\x18\x01\x12s\n" +
+	";version/omitted/strict/omitted/valid/ipv6_prefix-length_128B2val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/128\"\x18\x01\x12\x8d\x01\n" +
+	"=version/omitted/strict/omitted/invalid/ipv6_prefix-length_129B2val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/129\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\x9d\x01\n" +
+	"Mversion/omitted/strict/omitted/invalid/ipv6_bad_leading_zero_in_prefix-lengthB2val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/024\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\x9e\x01\n" +
+	"=version/omitted/strict/omitted/invalid/ipv6_bad_prefix-lengthBCval: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/12345678901234567890\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\x8e\x01\n" +
+	"Aversion/omitted/strict/omitted/invalid/ipv6_missing_prefix-lengthB/val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF/\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\x86\x01\n" +
+	":version/omitted/strict/omitted/invalid/ipv6_missing_prefixB.val: \"2001:0DB8:ABCD:0012:FFFF:FFFF:FFFF:FFFF\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12d\n" +
+	"5version/omitted/strict/omitted/invalid/ipv6_zone-id/aB\x11val: \"::1%en1/64\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12d\n" +
+	"5version/omitted/strict/omitted/invalid/ipv6_zone-id/bB\x11val: \"::1/64%en1\"\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12Z\n" +
+	"/version/omitted/strict/true/valid/ipv6_prefix_0B%val: \"0:0:0:0:0:0:0:0/0\" strict: true\x18\x01\x12t\n" +
+	"1version/omitted/strict/true/invalid/ipv6_prefix_0B%val: \"1:0:0:0:0:0:0:0/0\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\\\n" +
+	"1version/omitted/strict/true/valid/ipv6_prefix_1/aB%val: \"0:0:0:0:0:0:0:0/1\" strict: true\x18\x01\x12_\n" +
+	"1version/omitted/strict/true/valid/ipv6_prefix_1/bB(val: \"8000:0:0:0:0:0:0:0/1\" strict: true\x18\x01\x12w\n" +
+	"1version/omitted/strict/true/invalid/ipv6_prefix_1B(val: \"c000:0:0:0:0:0:0:0/1\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12\\\n" +
+	"1version/omitted/strict/true/valid/ipv6_prefix_8/aB%val: \"0:0:0:0:0:0:0:0/8\" strict: true\x18\x01\x12_\n" +
+	"1version/omitted/strict/true/valid/ipv6_prefix_8/bB(val: \"ff00:0:0:0:0:0:0:0/8\" strict: true\x18\x01\x12y\n" +
+	"3version/omitted/strict/true/invalid/ipv6_prefix_8/aB(val: \"ff80:0:0:0:0:0:0:0/8\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12^\n" +
+	"2version/omitted/strict/true/valid/ipv6_prefix_64/aB&val: \"1:2:3:4:0:0:0:0/64\" strict: true\x18\x01\x12j\n" +
+	"2version/omitted/strict/true/valid/ipv6_prefix_64/bB2val: \"ffff:ffff:ffff:ffff:0:0:0:0/64\" strict: true\x18\x01\x12\x85\x01\n" +
+	"2version/omitted/strict/true/invalid/ipv6_prefix_64B5val: \"ffff:ffff:ffff:ffff:8000:0:0:0/64\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12`\n" +
+	"3version/omitted/strict/true/valid/ipv6_prefix_112/aB'val: \"1:2:3:4:5:6:7:0/112\" strict: true\x18\x01\x12u\n" +
+	"3version/omitted/strict/true/valid/ipv6_prefix_112/bB<val: \"ffff:ffff:ffff:ffff:ffff:ffff:ffff:0/112\" strict: true\x18\x01\x12\x90\x01\n" +
+	"3version/omitted/strict/true/invalid/ipv6_prefix_112B?val: \"ffff:ffff:ffff:ffff:ffff:ffff:ffff:8000/112\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12u\n" +
+	"3version/omitted/strict/true/valid/ipv6_prefix_127/aB<val: \"ffff:ffff:ffff:ffff:ffff:ffff:ffff:0/127\" strict: true\x18\x01\x12x\n" +
+	"3version/omitted/strict/true/valid/ipv6_prefix_127/bB?val: \"ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe/127\" strict: true\x18\x01\x12\x90\x01\n" +
+	"3version/omitted/strict/true/invalid/ipv6_prefix_127B?val: \"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/127\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12`\n" +
+	"3version/omitted/strict/true/valid/ipv6_prefix_128/aB'val: \"1:2:3:4:5:6:7:8/128\" strict: true\x18\x01\x12x\n" +
+	"3version/omitted/strict/true/valid/ipv6_prefix_128/bB?val: \"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128\" strict: true\x18\x01\x12`\n" +
+	"3version/omitted/strict/true/valid/ipv6_prefix_128/cB'val: \"0:0:0:0:0:0:0:0/128\" strict: true\x18\x01\x12x\n" +
+	"@version/omitted/strict/true/valid/ipv6_dotted_decimal_prefix_128B2val: \"0:0:0:0:0:ffff:192.1.56.10/128\" strict: true\x18\x01\x12v\n" +
+	"@version/omitted/strict/true/valid/ipv6_dotted_decimal_prefix_112B0val: \"0:0:0:0:0:ffff:192.1.0.0/112\" strict: true\x18\x01\x12\x92\x01\n" +
+	"Bversion/omitted/strict/true/invalid/ipv6_dotted_decimal_prefix_112B2val: \"0:0:0:0:0:ffff:192.1.0.128/112\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12z\n" +
+	"Aversion/omitted/strict/false/valid/ipv6_dotted_decimal_prefix_112B3val: \"0:0:0:0:0:ffff:192.1.0.128/112\" strict: false\x18\x01\x12r\n" +
+	"?version/omitted/strict/true/valid/ipv6_dotted_decimal_prefix_96B-val: \"0:0:0:0:0:ffff:0.0.0.0/96\" strict: true\x18\x01\x12\x8e\x01\n" +
+	"Aversion/omitted/strict/true/invalid/ipv6_dotted_decimal_prefix_96B/val: \"0:0:0:0:0:ffff:0.0.128.0/96\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12v\n" +
+	"@version/omitted/strict/false/valid/ipv6_dotted_decimal_prefix_96B0val: \"0:0:0:0:0:ffff:0.0.128.0/96\" strict: false\x18\x01\x12p\n" +
+	"Bversion/omitted/strict/true/valid/ipv6_dotted_decimal_double_colonB(val: \"::ffff:192.1.0.0/112\" strict: true\x18\x01\x12\x8c\x01\n" +
+	"Dversion/omitted/strict/true/invalid/ipv6_dotted_decimal_double_colonB*val: \"::ffff:192.1.128.0/112\" strict: true\"\x18\n" +
+	"\x16\n" +
+	"\x14library.is_ip_prefix\x12t\n" +
+	"Cversion/omitted/strict/false/valid/ipv6_dotted_decimal_double_colonB+val: \"::ffff:192.1.128.0/112\" strict: false\x18\x01B\n" +
 	"\n" +
 	"\b_versionB\t\n" +
-	"\a_strict\"\x9c\x01\n" +
+	"\a_strict\"\xc7;\n" +
 	"\x04IsIp\x12\x10\n" +
 	"\x03val\x18\x01 \x01(\tR\x03val\x12\x1d\n" +
-	"\aversion\x18\x02 \x01(\x05H\x00R\aversion\x88\x01\x01:W\xbaHT\x1aR\n" +
-	"\rlibrary.is_ip\x1aAhas(this.version) ? this.val.isIp(this.version) : this.val.isIp()B\n" +
+	"\aversion\x18\x02 \x01(\x05H\x00R\aversion\x88\x01\x01:\x81;\xbaHT\x1aR\n" +
+	"\rlibrary.is_ip\x1aAhas(this.version) ? this.val.isIp(this.version) : this.val.isIp()\x82\xa6\x1d\xa5:\n" +
+	"\rlibrary/is_ip\x12;\n" +
+	"\x17version/4/valid/exampleB\x1eval: \"192.168.5.21\" version: 4\x18\x01\x12F\n" +
+	"\x17version/6/valid/exampleB)val: \"2001:0DB8:ABCD:0012::F1\" version: 6\x18\x01\x12*\n" +
+	"\x1aversion/omitted/valid/ipv6B\n" +
+	"val: \"::1\"\x18\x01\x120\n" +
+	"\x1aversion/omitted/valid/ipv4B\x10val: \"127.0.0.1\"\x18\x01\x12/\n" +
+	"\x14version/0/valid/ipv6B\x15val: \"::1\" version: 0\x18\x01\x125\n" +
+	"\x14version/0/valid/ipv4B\x1bval: \"127.0.0.1\" version: 0\x18\x01\x12/\n" +
+	"\x14version/6/valid/ipv6B\x15val: \"::1\" version: 6\x18\x01\x125\n" +
+	"\x14version/4/valid/ipv4B\x1bval: \"127.0.0.1\" version: 4\x18\x01\x12B\n" +
+	"\x16version/4/invalid/ipv6B\x15val: \"::1\" version: 4\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12H\n" +
+	"\x16version/6/invalid/ipv4B\x1bval: \"127.0.0.1\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12R\n" +
+	"\x1dversion/4/invalid/ipv4_prefixB\x1eval: \"127.0.0.1/16\" version: 4\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12W\n" +
+	"$version/4/invalid/ipv4_leading_spaceB\x1cval: \" 127.0.0.1\" version: 4\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12X\n" +
+	"%version/4/invalid/ipv4_trailing_spaceB\x1cval: \"127.0.0.1 \" version: 4\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12R\n" +
+	"*version/omitted/invalid/ipv4_leading_spaceB\x11val: \" 127.0.0.1\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12S\n" +
+	"+version/omitted/invalid/ipv4_trailing_spaceB\x11val: \"127.0.0.1 \"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12L\n" +
+	"\x1dversion/6/invalid/ipv6_prefixB\x18val: \"::1/64\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12R\n" +
+	"\x1eversion/4/invalid/ipv4_literalB\x1dval: \"[127.0.0.1]\" version: 4\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12L\n" +
+	"\x1eversion/6/invalid/ipv6_literalB\x17val: \"[::1]\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12Q\n" +
+	"$version/6/invalid/ipv6_leading_spaceB\x16val: \" ::1\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12R\n" +
+	"%version/6/invalid/ipv6_trailing_spaceB\x16val: \"::1 \" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12L\n" +
+	"*version/omitted/invalid/ipv6_leading_spaceB\vval: \" ::1\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12M\n" +
+	"+version/omitted/invalid/ipv6_trailing_spaceB\vval: \"::1 \"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12B\n" +
+	"\x16version/1/invalid/ipv6B\x15val: \"::1\" version: 1\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12H\n" +
+	"\x16version/1/invalid/ipv4B\x1bval: \"127.0.0.1\" version: 1\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12B\n" +
+	"\x16version/5/invalid/ipv6B\x15val: \"::1\" version: 5\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12H\n" +
+	"\x16version/5/invalid/ipv4B\x1bval: \"127.0.0.1\" version: 5\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12B\n" +
+	"\x16version/7/invalid/ipv6B\x15val: \"::1\" version: 7\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12H\n" +
+	"\x16version/7/invalid/ipv4B\x1bval: \"127.0.0.1\" version: 7\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12;\n" +
+	"$version/omitted/invalid/empty_stringB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12?\n" +
+	"\x1eversion/1/invalid/empty_stringB\n" +
+	"version: 1\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12?\n" +
+	"\x1eversion/4/invalid/empty_stringB\n" +
+	"version: 4\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12?\n" +
+	"\x1eversion/6/invalid/empty_stringB\n" +
+	"version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12P\n" +
+	"\x1cversion/omitted/valid/ipv6/aB.val: \"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff\"\x18\x01\x12P\n" +
+	"\x1cversion/omitted/valid/ipv6/bB.val: \"fd7a:115c:a1e0:ab12:4843:cd96:626b:430b\"\x18\x01\x12O\n" +
+	"\x1cversion/omitted/valid/ipv6/cB-val: \"d7a:115c:a1e0:ab12:4843:cd96:626b:430b\"\x18\x01\x12N\n" +
+	"\x1cversion/omitted/valid/ipv6/dB,val: \"7a:115c:a1e0:ab12:4843:cd96:626b:430b\"\x18\x01\x12M\n" +
+	"\x1cversion/omitted/valid/ipv6/eB+val: \"a:115c:a1e0:ab12:4843:cd96:626b:430b\"\x18\x01\x128\n" +
+	"\x1cversion/omitted/valid/ipv6/fB\x16val: \"1:2:3:4:5:6:7:8\"\x18\x01\x128\n" +
+	"\x1cversion/omitted/valid/ipv6/gB\x16val: \"0:0:0:0:0:0:0:0\"\x18\x01\x127\n" +
+	"\x1cversion/omitted/valid/ipv6/jB\x15val: \"0:00::000:0000\"\x18\x01\x12O\n" +
+	"(version/omitted/valid/ipv6_embedded_ipv4B!val: \"0:0:0:0:0:ffff:192.1.56.10\"\x18\x01\x12d\n" +
+	",version/omitted/invalid/ipv6_embedded_ipv4/aB!val: \"0:0:0:0:0:ffff:256.1.56.10\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12d\n" +
+	",version/omitted/invalid/ipv6_embedded_ipv4/bB!val: \"0:0:0:0:0:ffff:192.x.56.10\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12c\n" +
+	",version/omitted/invalid/ipv6_embedded_ipv4/cB val: \"0:0:0:0:0:ffff:192..56.10\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12b\n" +
+	",version/omitted/invalid/ipv6_embedded_ipv4/dB\x1fval: \"0:0:0:0:0:ffff:192.1.56.\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12a\n" +
+	",version/omitted/invalid/ipv6_embedded_ipv4/eB\x1eval: \"0:0:0:0:0:ffff:192.1.56\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x126\n" +
+	"\"version/omitted/valid/ipv6_zone-idB\x0eval: \"::1%foo\"\x18\x01\x12F\n" +
+	"$version/omitted/invalid/ipv6_zone-idB\vval: \"::1%\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12\x85\x01\n" +
+	"9version/omitted/valid/ipv6_zone-id_any_non_null_character\x12F\n" +
+	"7type.googleapis.com/buf.validate.conformance.cases.IsIp\x12\v\n" +
+	"\t::1%% :x\x1f\x18\x01\x12J\n" +
+	"\x1eversion/omitted/invalid/ipv6/aB\x15val: \":2:3:4:5:6:7:8\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12O\n" +
+	"\x1eversion/omitted/invalid/ipv6/bB\x1aval: \"12345:2:3:4:5:6:7:8\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12K\n" +
+	"\x1eversion/omitted/invalid/ipv6/cB\x16val: \"g:2:3:4:5:6:7:8\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12@\n" +
+	"\x1eversion/omitted/invalid/ipv6/dB\vval: \":::1\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12I\n" +
+	"\x1eversion/omitted/invalid/ipv6/eB\x14val: \"1::3:4::6:7:8\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12I\n" +
+	"\x1eversion/omitted/invalid/ipv6/fB\x14val: \"1::3:4::6:7:8\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12A\n" +
+	"\x1eversion/omitted/invalid/ipv6/gB\fval: \":0::0\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12A\n" +
+	"\x1eversion/omitted/invalid/ipv6/hB\fval: \"0::0:\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12A\n" +
+	"\x1eversion/omitted/invalid/ipv6/iB\fval: \"0::0:\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12F\n" +
+	"\x1eversion/omitted/invalid/ipv6/jB\x11val: \"::0000ffff\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x122\n" +
+	"\x1cversion/omitted/valid/ipv4/aB\x10val: \"127.0.0.1\"\x18\x01\x128\n" +
+	"\x1cversion/omitted/valid/ipv4/bB\x16val: \"255.255.255.255\"\x18\x01\x120\n" +
+	"\x1cversion/omitted/valid/ipv4/cB\x0eval: \"0.0.0.0\"\x18\x01\x122\n" +
+	"\x1cversion/omitted/valid/ipv4/dB\x10val: \"127.0.0.1\"\x18\x01\x122\n" +
+	"\x1cversion/omitted/valid/ipv4/eB\x10val: \"127.0.0.1\"\x18\x01\x12C\n" +
+	"\x1eversion/omitted/invalid/ipv4/aB\x0eval: \"127.0.1\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12D\n" +
+	"\x1eversion/omitted/invalid/ipv4/bB\x0fval: \"127.0.1.\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12D\n" +
+	"\x1eversion/omitted/invalid/ipv4/cB\x0fval: \"127..0.1\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12G\n" +
+	"\x1eversion/omitted/invalid/ipv4/dB\x12val: \"127.0.0.0.1\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12E\n" +
+	"\x1eversion/omitted/invalid/ipv4/eB\x10val: \"256.0.0.0\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12E\n" +
+	"\x1eversion/omitted/invalid/ipv4/fB\x10val: \"0x0.0.0.0\"\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12;\n" +
+	"!version/6/valid/ipv6/double_colonB\x14val: \"::\" version: 6\x18\x01\x12A\n" +
+	"&version/6/valid/ipv6/1h16_double_colonB\x15val: \"1::\" version: 6\x18\x01\x12C\n" +
+	"&version/6/valid/ipv6/2h16_double_colonB\x17val: \"1:2::\" version: 6\x18\x01\x12E\n" +
+	"&version/6/valid/ipv6/3h16_double_colonB\x19val: \"1:2:3::\" version: 6\x18\x01\x12G\n" +
+	"&version/6/valid/ipv6/4h16_double_colonB\x1bval: \"1:2:3:4::\" version: 6\x18\x01\x12I\n" +
+	"&version/6/valid/ipv6/5h16_double_colonB\x1dval: \"1:2:3:4:5::\" version: 6\x18\x01\x12K\n" +
+	"&version/6/valid/ipv6/6h16_double_colonB\x1fval: \"1:2:3:4:5:6::\" version: 6\x18\x01\x12M\n" +
+	"&version/6/valid/ipv6/7h16_double_colonB!val: \"1:2:3:4:5:6:7::\" version: 6\x18\x01\x12b\n" +
+	"(version/6/invalid/ipv6/7h16_double_colonB#val: \"1:2:3:4:5:6:7:8::\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12G\n" +
+	"+version/6/valid/ipv6/1h16_double_colon_1h16B\x16val: \"1::1\" version: 6\x18\x01\x12I\n" +
+	"+version/6/valid/ipv6/2h16_double_colon_1h16B\x18val: \"1:2::1\" version: 6\x18\x01\x12K\n" +
+	"+version/6/valid/ipv6/3h16_double_colon_1h16B\x1aval: \"1:2:3::1\" version: 6\x18\x01\x12M\n" +
+	"+version/6/valid/ipv6/4h16_double_colon_1h16B\x1cval: \"1:2:3:4::1\" version: 6\x18\x01\x12O\n" +
+	"+version/6/valid/ipv6/5h16_double_colon_1h16B\x1eval: \"1:2:3:4:5::1\" version: 6\x18\x01\x12Q\n" +
+	"+version/6/valid/ipv6/6h16_double_colon_1h16B val: \"1:2:3:4:5:6::1\" version: 6\x18\x01\x12f\n" +
+	"-version/6/invalid/ipv6/7h16_double_colon_1h16B\"val: \"1:2:3:4:5:6:7::1\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12A\n" +
+	"&version/6/valid/ipv6/double_colon_1h16B\x15val: \"::1\" version: 6\x18\x01\x12C\n" +
+	"&version/6/valid/ipv6/double_colon_2h16B\x17val: \"::1:2\" version: 6\x18\x01\x12E\n" +
+	"&version/6/valid/ipv6/double_colon_3h16B\x19val: \"::1:2:3\" version: 6\x18\x01\x12G\n" +
+	"&version/6/valid/ipv6/double_colon_4h16B\x1bval: \"::1:2:3:4\" version: 6\x18\x01\x12I\n" +
+	"&version/6/valid/ipv6/double_colon_5h16B\x1dval: \"::1:2:3:4:5\" version: 6\x18\x01\x12K\n" +
+	"&version/6/valid/ipv6/double_colon_6h16B\x1fval: \"::1:2:3:4:5:6\" version: 6\x18\x01\x12M\n" +
+	"&version/6/valid/ipv6/double_colon_7h16B!val: \"::1:2:3:4:5:6:7\" version: 6\x18\x01\x12b\n" +
+	"(version/6/invalid/ipv6/double_colon_8h16B#val: \"::1:2:3:4:5:6:7:8\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ip\x12I\n" +
+	"+version/6/valid/ipv6/1h16_double_colon_2h16B\x18val: \"1::1:2\" version: 6\x18\x01\x12K\n" +
+	"+version/6/valid/ipv6/1h16_double_colon_3h16B\x1aval: \"1::1:2:3\" version: 6\x18\x01\x12M\n" +
+	"+version/6/valid/ipv6/1h16_double_colon_4h16B\x1cval: \"1::1:2:3:4\" version: 6\x18\x01\x12O\n" +
+	"+version/6/valid/ipv6/1h16_double_colon_5h16B\x1eval: \"1::1:2:3:4:5\" version: 6\x18\x01\x12Q\n" +
+	"+version/6/valid/ipv6/1h16_double_colon_6h16B val: \"1::1:2:3:4:5:6\" version: 6\x18\x01\x12f\n" +
+	"-version/6/invalid/ipv6/1h16_double_colon_7h16B\"val: \"1::1:2:3:4:5:6:7\" version: 6\"\x11\n" +
+	"\x0f\n" +
+	"\rlibrary.is_ipB\n" +
 	"\n" +
 	"\b_version\"\xd3\x17\n" +
 	"\aIsEmail\x12\x10\n" +
@@ -503,13 +1148,626 @@ const file_buf_validate_conformance_cases_library_proto_rawDesc = "" +
 	"\x10library.is_email\x12O\n" +
 	"\x12invalid/ip_literalB#val: \"postmaster@[123.123.123.123]\"\"\x14\n" +
 	"\x12\n" +
-	"\x10library.is_email\"B\n" +
+	"\x10library.is_email\"\x96p\n" +
 	"\x05IsUri\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val:'\xbaH$\x1a\"\n" +
-	"\x0elibrary.is_uri\x1a\x10this.val.isUri()\"L\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xfao\xbaH$\x1a\"\n" +
+	"\x0elibrary.is_uri\x1a\x10this.val.isUri()\x82\xa6\x1d\xceo\n" +
+	"\x0elibrary/is_uri\x12-\n" +
+	"\rvalid/exampleB\x1aval: \"https://example.com\"\x18\x01\x12C\n" +
+	"\x1fvalid/example_with_path_segmentB\x1eval: \"https://example.com/foo\"\x18\x01\x12H\n" +
+	" valid/example_with_path_segmentsB\"val: \"https://example.com/foo/bar\"\x18\x01\x12\\\n" +
+	"&valid/example_with_path_query_fragmentB0val: \"https://example.com/foo/bar?baz=quux#frag\"\x18\x01\x12C\n" +
+	"\x1bvalid/example_with_userinfoB\"val: \"https://joe@example.com/foo\"\x18\x01\x12,\n" +
+	"\x14invalid/empty_stringB\x00\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12-\n" +
+	"\rinvalid/spaceB\bval: \" \"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12H\n" +
+	"\x15invalid/leading_spaceB\x1bval: \" https://example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12I\n" +
+	"\x16invalid/trailing_spaceB\x1bval: \"https://example.com \"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x125\n" +
+	"\x14invalid/relative-refB\tval: \"./\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12S\n" +
+	"#invalid/relative-ref_with_authorityB\x18val: \"//example.com/foo\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\xb3\x04\n" +
+	"\rvalid/extreme\x12\x9f\x04\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\xe2\x03\n" +
+	"\xdf\x03scheme0123456789azAZ+-.://userinfo0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@host!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789/path0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20//foo/?query0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?#fragment0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/\x18\x01\x12.\n" +
+	"\x10valid/scheme_ftpB\x18val: \"ftp://example.com\"\x18\x01\x12C\n" +
+	"\x14valid/scheme_exhaustB)val: \"foo0123456789azAZ+-.://example.com\"\x18\x01\x12A\n" +
+	"\x10invalid/scheme/aB\x19val: \"1foo://example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12A\n" +
+	"\x10invalid/scheme/bB\x19val: \"-foo://example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12A\n" +
+	"\x10invalid/scheme/cB\x19val: \".foo://example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12A\n" +
+	"\x10invalid/scheme/dB\x19val: \":foo://example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12F\n" +
+	"\x10invalid/scheme/eB\x1eval: \"foo%20bar://example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12{\n" +
+	"\x10invalid/scheme/f\x12S\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\x17\n" +
+	"\x15foo\x1fbar://example.com\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12D\n" +
+	"\x10invalid/scheme/gB\x1cval: \"foo^bar://example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x128\n" +
+	"\x13valid/userinfo_nameB\x1fval: \"https://user@example.com\"\x18\x01\x12J\n" +
+	"\x1cvalid/userinfo_name_passwordB(val: \"https://user:password@example.com\"\x18\x01\x12J\n" +
+	" valid/userinfo_pct-encoded_asciiB$val: \"https://%61%20%23@example.com\"\x18\x01\x12G\n" +
+	"\x1fvalid/userinfo_pct-encoded_utf8B\"val: \"https://%c3%963@example.com\"\x18\x01\x12P\n" +
+	"'valid/userinfo_pct-encoded_invalid-utf8B#val: \"https://%c3x%963@example.com\"\x18\x01\x12|\n" +
+	"\x19valid/userinfo_unreservedB]val: \"https://0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~@example.com\"\x18\x01\x12|\n" +
+	"\x19valid/userinfo_sub-delims\x12]\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12!\n" +
+	"\x1fhttps://!$&'()*+,;=@example.com\x18\x01\x126\n" +
+	"\x14valid/userinfo_extraB\x1cval: \"https://:@example.com\"\x18\x01\x12B\n" +
+	"\x1evalid/userinfo_multiple_colonsB\x1eval: \"https://:::@example.com\"\x18\x01\x12V\n" +
+	"4valid/userinfo_reserved_slash_parses_as_path-abemptyB\x1cval: \"https:///@example.com\"\x18\x01\x12V\n" +
+	"4valid/userinfo_reserved_questionmark_parses_as_queryB\x1cval: \"https://?@example.com\"\x18\x01\x12Q\n" +
+	"/valid/userinfo_reserved_hash_parses_as_fragmentB\x1cval: \"https://#@example.com\"\x18\x01\x12a\n" +
+	"-invalid/userinfo_reserved_square_bracket_openB\x1cval: \"https://[@example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12b\n" +
+	".invalid/userinfo_reserved_square_bracket_closeB\x1cval: \"https://]@example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12P\n" +
+	"\x1cinvalid/userinfo_reserved_atB\x1cval: \"https://@@example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12V\n" +
+	"\"invalid/userinfo_bad_pct-encoded/aB\x1cval: \"https://%@example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12X\n" +
+	"\"invalid/userinfo_bad_pct-encoded/bB\x1eval: \"https://%2x@example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\xbe\x01\n" +
+	"\x16valid/userinfo_exhaust\x12\xa1\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12e\n" +
+	"chttps://0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@example.com\x18\x01\x12\x8d\x01\n" +
+	"\"invalid/userinfo_control_character\x12S\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\x17\n" +
+	"\x15https://\x1f@example.com\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12J\n" +
+	"\x16invalid/userinfo_caretB\x1cval: \"https://^@example.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12+\n" +
+	"\x13valid/host_reg-nameB\x12val: \"https://foo\"\x18\x01\x12\xb4\x01\n" +
+	"\x1bvalid/host_reg-name_exhaust\x12\x92\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12V\n" +
+	"Thttps://!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\x18\x01\x123\n" +
+	"\x19valid/host_reg-name_emptyB\x14val: \"https://:8080\"\x18\x01\x12F\n" +
+	"%valid/host_reg-name_pct-encoded_asciiB\x1bval: \"https://foo%61%20%23\"\x18\x01\x12B\n" +
+	"$valid/host_reg-name_pct-encoded_utf8B\x18val: \"https://foo%c3%96\"\x18\x01\x12_\n" +
+	".invalid/host_reg-name_pct-encoded_invalid_utf8B\x19val: \"https://foo%c3x%96\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12R\n" +
+	"'invalid/host_reg-name_bad_pct-encoded/aB\x13val: \"https://foo%\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12T\n" +
+	"'invalid/host_reg-name_bad_pct-encoded/bB\x15val: \"https://foo%2x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12-\n" +
+	"\x0fvalid/host_ipv4B\x18val: \"https://127.0.0.1\"\x18\x01\x127\n" +
+	"\x19valid/host_ip4v_bad_octetB\x18val: \"https://256.0.0.1\"\x18\x01\x12M\n" +
+	"\x0fvalid/host_ipv6B8val: \"https://[2001:0db8:85a3:0000:0000:8a2e:0370:7334]\"\x18\x01\x12a\n" +
+	"\x13invalid/host_ipv6/aB6val: \"https://2001:0db8:85a3:0000:0000:8a2e:0370:7334\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12L\n" +
+	"\x13invalid/host_ipv6/bB!val: \"https://[2001::0370::7334]\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x124\n" +
+	"\x19valid/host_ipfuture_shortB\x15val: \"https://[v1.x]\"\x18\x01\x128\n" +
+	"\x18valid/host_ipfuture_longB\x1aval: \"https://[v1234AF.x]\"\x18\x01\x12\xba\x01\n" +
+	"\x1bvalid/host_ipfuture_exhaust\x12\x98\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\\\n" +
+	"Zhttps://[vF.-!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]\x18\x01\x12A\n" +
+	"\x15invalid/host_ipfutureB\x14val: \"https://[v1x]\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12q\n" +
+	"\x0einvalid/host/a\x12K\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\x0f\n" +
+	"\rhttps://\x1f.com\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12:\n" +
+	"\x0einvalid/host/bB\x14val: \"https://^.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12C\n" +
+	"\x0einvalid/host/cB\x1dval: \"https://foo@你好.com\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x128\n" +
+	"\x17valid/host_ipv6_zone-idB\x1bval: \"https://[::1%25eth0]\"\x18\x01\x12R\n" +
+	")valid/host_ipv6_zone-id_pct-encoded_asciiB#val: \"https://[::1%25foo%61%20%23]\"\x18\x01\x12N\n" +
+	"(valid/host_ipv6_zone-id_pct-encoded_utf8B val: \"https://[::1%25foo%c3%96]\"\x18\x01\x12k\n" +
+	"2invalid/host_ipv6_zone-id_pct-encoded_invalid_utf8B!val: \"https://[::1%25foo%c3x%96]\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12N\n" +
+	"\x1finvalid/host_ipv6_zone-id_emptyB\x17val: \"https://[::1%25]\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12S\n" +
+	"\"invalid/host_ipv6_zone-id_unquotedB\x19val: \"https://[::1%eth0]\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12^\n" +
+	"+invalid/host_ipv6_zone-id_bad_pct-encoded/aB\x1bval: \"https://[::1%25foo%]\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12`\n" +
+	"+invalid/host_ipv6_zone-id_bad_pct-encoded/bB\x1dval: \"https://[::1%25foo%2x]\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x124\n" +
+	"\x0fvalid/port_8080B\x1fval: \"https://example.com:8080\"\x18\x01\x126\n" +
+	"\x10valid/port_65535B val: \"https://example.com:65535\"\x18\x01\x126\n" +
+	"\x10valid/port_65536B val: \"https://example.com:65536\"\x18\x01\x12.\n" +
+	"\fvalid/port_0B\x1cval: \"https://example.com:0\"\x18\x01\x12.\n" +
+	"\fvalid/port_1B\x1cval: \"https://example.com:1\"\x18\x01\x121\n" +
+	"\x10valid/port_emptyB\x1bval: \"https://example.com:\"\x18\x01\x125\n" +
+	"\x1fvalid/port_empty_reg-name_emptyB\x10val: \"https://:\"\x18\x01\x12C\n" +
+	"\x0einvalid/port/aB\x1dval: \"https://example.com:8a\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12B\n" +
+	"\x0einvalid/port/bB\x1cval: \"https://example.com:x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12C\n" +
+	"\x0einvalid/port/cB\x1dval: \"https://example.com: 1\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x125\n" +
+	"\x11valid/path_simpleB\x1eval: \"https://example.com/foo\"\x18\x01\x12@\n" +
+	"\x18valid/path_simple_nestedB\"val: \"https://example.com/foo/bar\"\x18\x01\x12P\n" +
+	"'valid/path_simple_nested_trailing_slashB#val: \"https://example.com/foo/bar/\"\x18\x01\x12'\n" +
+	"\x13valid/path-absoluteB\x0eval: \"foo:/nz\"\x18\x01\x126\n" +
+	" valid/path-absolute_with_segmentB\x10val: \"foo:/nz/a\"\x18\x01\x12H\n" +
+	"!valid/path-absolute_with_segmentsB!val: \"foo:/nz//segment//segment/\"\x18\x01\x129\n" +
+	"$valid/path-absolute_with_empty_pcharB\x0fval: \"foo:/nz/\"\x18\x01\x12O\n" +
+	"*invalid/path-absolute_segment-nz-bad_caretB\rval: \"foo:/^\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\x92\x01\n" +
+	"6invalid/path-absolute_segment-nz-bad_control_character\x12D\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\b\n" +
+	"\x06foo:/\x1f\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12V\n" +
+	"0invalid/path-absolute_segment-nz-bad_pct-encodedB\x0eval: \"foo:/%x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12K\n" +
+	"0valid/path-absolute_segment-nz-pct-encoded_asciiB\x15val: \"foo:/%61%20%23\"\x18\x01\x12G\n" +
+	"/valid/path-absolute_segment-nz-pct-encoded_utf8B\x12val: \"foo:/%c3%96\"\x18\x01\x12P\n" +
+	"7valid/path-absolute_segment-nz-pct-encoded_invalid_utf8B\x13val: \"foo:/%c3x%96\"\x18\x01\x12\xc1\x01\n" +
+	"#valid/path-absolute_exhaust_segment\x12\x97\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12[\n" +
+	"Yfoo:/nz/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20\x18\x01\x12O\n" +
+	"'invalid/path-absolute_segment_bad_caretB\x10val: \"foo:/nz/^\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\x92\x01\n" +
+	"3invalid/path-absolute_segment_bad_control_character\x12G\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\v\n" +
+	"\tfoo:/nz/\x1f\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12V\n" +
+	"-invalid/path-absolute_segment_bad_pct-encodedB\x11val: \"foo:/nz/%x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12K\n" +
+	"-valid/path-absolute_segment_pct-encoded_asciiB\x18val: \"foo:/nz/%61%20%23\"\x18\x01\x12J\n" +
+	",valid/path-absolute_segment_pct-encoded_utf8B\x18val: \"foo:/nz/%c3%96%c3\"\x18\x01\x12P\n" +
+	"4valid/path-absolute_segment_pct-encoded_invalid_utf8B\x16val: \"foo:/nz/%c3x%96\"\x18\x01\x12\x89\x01\n" +
+	"&valid/path-absolute_exhaust_segment-nzB]val: \"foo:/@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~:\"\x18\x01\x12C\n" +
+	"+valid/path-absolute_with_query_and_fragmentB\x12val: \"foo:/nz?q#f\"\x18\x01\x12&\n" +
+	"\x13valid/path-rootlessB\rval: \"foo:nz\"\x18\x01\x125\n" +
+	" valid/path-rootless_with_segmentB\x0fval: \"foo:nz/a\"\x18\x01\x12G\n" +
+	"!valid/path-rootless_with_segmentsB val: \"foo:nz//segment//segment/\"\x18\x01\x12;\n" +
+	"'valid/path-rootless_segment_empty_pcharB\x0eval: \"foo:nz/\"\x18\x01\x12N\n" +
+	"*invalid/path-rootless_segment-nz_bad_caretB\fval: \"foo:^\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\x91\x01\n" +
+	"6invalid/path-rootless_segment-nz_bad_control_character\x12C\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\a\n" +
+	"\x05foo:\x1f\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12U\n" +
+	"0invalid/path-rootless_segment-nz_bad_pct-encodedB\rval: \"foo:%x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12J\n" +
+	"0valid/path-rootless_segment-nz_pct-encoded_asciiB\x14val: \"foo:%61%20%23\"\x18\x01\x12F\n" +
+	"/valid/path-rootless_segment-nz_pct-encoded_utf8B\x11val: \"foo:%c3%96\"\x18\x01\x12O\n" +
+	"7valid/path-rootless_segment-nz_pct-encoded_invalid_utf8B\x12val: \"foo:%c3x%96\"\x18\x01\x12\x88\x01\n" +
+	"&valid/path-rootless_segment-nz_exhaustB\\val: \"foo:@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~:\"\x18\x01\x12N\n" +
+	"'invalid/path-rootless_segment_bad_caretB\x0fval: \"foo:nz/^\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\x91\x01\n" +
+	"3invalid/path-rootless_segment_bad_control_character\x12F\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\n" +
+	"\n" +
+	"\bfoo:nz/\x1f\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12U\n" +
+	"-invalid/path-rootless_segment_bad_pct-encodedB\x10val: \"foo:nz/%x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12J\n" +
+	"-valid/path-rootless_segment_pct-encoded_asciiB\x17val: \"foo:nz/%61%20%23\"\x18\x01\x12F\n" +
+	",valid/path-rootless_segment_pct-encoded_utf8B\x14val: \"foo:nz/%c3%96\"\x18\x01\x12O\n" +
+	"4valid/path-rootless_segment_pct-encoded_invalid_utf8B\x15val: \"foo:nz/%c3x%96\"\x18\x01\x12\xc0\x01\n" +
+	"#valid/path-rootless_segment_exhaust\x12\x96\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12Z\n" +
+	"Xfoo:nz/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20\x18\x01\x12B\n" +
+	"+valid/path-rootless_with_query_and_fragmentB\x11val: \"foo:nz?q#f\"\x18\x01\x12!\n" +
+	"\x10valid/path-emptyB\vval: \"foo:\"\x18\x01\x12=\n" +
+	"(valid/path-empty_with_query_and_fragmentB\x0fval: \"foo:?q#f\"\x18\x01\x12:\n" +
+	"\x1cvalid/authority_path-abemptyB\x18val: \"foo://example.com\"\x18\x01\x12I\n" +
+	")valid/authority_path-abempty_with_segmentB\x1aval: \"foo://example.com/a\"\x18\x01\x12Z\n" +
+	"*valid/authority_path-abempty_with_segmentsB*val: \"foo://example.com/segment//segment/\"\x18\x01\x12O\n" +
+	"0valid/authority_path-abempty_segment_empty_pcharB\x19val: \"foo://example.com/\"\x18\x01\x12b\n" +
+	"0invalid/authority_path-abempty_segment_bad_caretB\x1aval: \"foo://example.com/^\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\xa5\x01\n" +
+	"<invalid/authority_path-abempty_segment_bad_control_character\x12Q\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\x15\n" +
+	"\x13foo://example.com/\x1f\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12i\n" +
+	"6invalid/authority_path-abempty_segment_bad_pct-encodedB\x1bval: \"foo://example.com/%x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12^\n" +
+	"6valid/authority_path-abempty_segment_pct-encoded_asciiB\"val: \"foo://example.com/%61%20%23\"\x18\x01\x12Z\n" +
+	"5valid/authority_path-abempty_segment_pct-encoded_utf8B\x1fval: \"foo://example.com/%c3%96\"\x18\x01\x12c\n" +
+	"=valid/authority_path-abempty_segment_pct-encoded_invalid_utf8B val: \"foo://example.com/%c3x%96\"\x18\x01\x12\xd4\x01\n" +
+	",valid/authority_path-abempty_segment_exhaust\x12\xa1\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12e\n" +
+	"cfoo://example.com/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20\x18\x01\x12\xdc\x01\n" +
+	"4valid/authority_path-abempty_with_query_and_fragment\x12\xa1\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12e\n" +
+	"cfoo://example.com/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20\x18\x01\x124\n" +
+	"\vvalid/queryB#val: \"https://example.com?baz=quux\"\x18\x01\x12G\n" +
+	"\x1dvalid/query_pct-encoded_asciiB$val: \"https://example.com?%61%20%23\"\x18\x01\x12F\n" +
+	"\x1cvalid/query_pct-encoded_utf8B$val: \"https://example.com?%c3%96%c3\"\x18\x01\x12L\n" +
+	"$valid/query_pct-encoded_invalid_utf8B\"val: \"https://example.com?%c3x%96\"\x18\x01\x12S\n" +
+	"\x1dinvalid/query_bad_pct-encodedB\x1eval: \"https://example.com?%2x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\x8e\x01\n" +
+	"#invalid/query_bad_control_character\x12S\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\x17\n" +
+	"\x15https://example.com?\x1f\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12K\n" +
+	"\x17invalid/query_bad_caretB\x1cval: \"https://example.com?^\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12x\n" +
+	"\x16valid/query_sub-delims\x12\\\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12 \n" +
+	"\x1ehttps://example.com?!$&'()*+,=\x18\x01\x12A\n" +
+	"\x1fvalid/query_sub-delim_semicolonB\x1cval: \"https://example.com?;\"\x18\x01\x12:\n" +
+	"\x17valid/query_pchar_extraB\x1dval: \"https://example.com?:@\"\x18\x01\x124\n" +
+	"\x11valid/query_extraB\x1dval: \"https://example.com?/?\"\x18\x01\x12T\n" +
+	"'valid/query_unusual_key_value_structureB'val: \"https://example.com?a=b&c&&=1&==\"\x18\x01\x12\xbf\x01\n" +
+	"\x13valid/query_exhaust\x12\xa5\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12i\n" +
+	"ghttps://example.com?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?\x18\x01\x124\n" +
+	"\x0evalid/fragmentB val: \"https://example.com?#frag\"\x18\x01\x12J\n" +
+	" valid/fragment_pct-encoded_asciiB$val: \"https://example.com#%61%20%23\"\x18\x01\x12F\n" +
+	"\x1fvalid/fragment_pct-encoded_utf8B!val: \"https://example.com#%c3%96\"\x18\x01\x12O\n" +
+	"'valid/fragment_pct-encoded_invalid_utf8B\"val: \"https://example.com#%c3x%96\"\x18\x01\x12X\n" +
+	"\"invalid/fragment_bad_pct-encoded/aB\x1eval: \"https://example.com#%2x\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12V\n" +
+	"\"invalid/fragment_bad_pct-encoded/bB\x1cval: \"https://example.com#%\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12|\n" +
+	"\x19valid/fragment_sub-delims\x12]\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12!\n" +
+	"\x1fhttps://example.com#!$&'()*+,;=\x18\x01\x12=\n" +
+	"\x1avalid/fragment_pchar_extraB\x1dval: \"https://example.com#/?\"\x18\x01\x12M\n" +
+	"\x19invalid/fragment_bad_hashB\x1cval: \"https://example.com##\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12N\n" +
+	"\x1ainvalid/fragment_bad_caretB\x1cval: \"https://example.com#^\"\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\x91\x01\n" +
+	"&invalid/fragment_bad_control_character\x12S\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12\x17\n" +
+	"\x15https://example.com#\x1f\"\x12\n" +
+	"\x10\n" +
+	"\x0elibrary.is_uri\x12\xc4\x01\n" +
+	"\x16valid/fragment_exhaust\x12\xa7\x01\n" +
+	"8type.googleapis.com/buf.validate.conformance.cases.IsUri\x12k\n" +
+	"ihttps://example.com/#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/\x18\x01\x12\x1c\n" +
+	"\vvalid/fuzz1B\vval: \"A://\"\x18\x01\"\xd2X\n" +
 	"\bIsUriRef\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val:.\xbaH+\x1a)\n" +
-	"\x12library.is_uri_ref\x1a\x13this.val.isUriRef()B\xa3\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xb3X\xbaH+\x1a)\n" +
+	"\x12library.is_uri_ref\x1a\x13this.val.isUriRef()\x82\xa6\x1d\x80X\n" +
+	"\x12library/is_uri_ref\x122\n" +
+	" valid/path-noscheme_with_segmentB\fval: \"./foo\"\x18\x01\x12S\n" +
+	"/valid/path-noscheme_with_segment_query_fragmentB\x1eval: \"./foo/bar?baz=quux#frag\"\x18\x01\x12\x18\n" +
+	"\x12valid/empty_stringB\x00\x18\x01\x12\x9e\x04\n" +
+	"\rvalid/extreme\x12\x8a\x04\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\xca\x03\n" +
+	"\xc7\x03//userinfo0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@host!$&'()*+,;=._~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789/path0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20//foo/?query0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?#fragment0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/\x18\x01\x121\n" +
+	"\rinvalid/spaceB\bval: \" \"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12>\n" +
+	"\x15invalid/leading_spaceB\rval: \" ./foo\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12?\n" +
+	"\x16invalid/trailing_spaceB\rval: \"./foo \"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12=\n" +
+	"\x19invalid/bad_relative-partB\bval: \":\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12P\n" +
+	"\x1binvalid/uri_with_bad_schemeB\x19val: \"1foo://example.com\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12/\n" +
+	"\x1cvalid/authority_path-abemptyB\rval: \"//host\"\x18\x01\x12]\n" +
+	"8valid/authority_path-abempty_with_segment_query_fragmentB\x1fval: \"//host/foo?baz=quux#frag\"\x18\x01\x12D\n" +
+	"0valid/authority_path-abempty_segment_empty_pcharB\x0eval: \"//host/\"\x18\x01\x12\xa1\x01\n" +
+	"<invalid/authority_path-abempty_segment_bad_control_character\x12I\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\n" +
+	"\n" +
+	"\b//host/\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12X\n" +
+	",invalid/path-abempty_segment_bad_pct-encodedB\x10val: \"//host/%x\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12I\n" +
+	",valid/path-abempty_segment_pct-encoded_asciiB\x17val: \"//host/%61%20%23\"\x18\x01\x12F\n" +
+	",valid/path-abempty_segment_pct-encoded_utf-8B\x14val: \"//host/%c3%96\"\x18\x01\x12O\n" +
+	"4valid/path-abempty_segment_pct-encoded_invalid_utf-8B\x15val: \"//host/%c3x%96\"\x18\x01\x12\x83\x01\n" +
+	"\"valid/path-abempty_exhaust_segmentB[val: \"//host/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&()*+,;=:@\"\x18\x01\x12;\n" +
+	"&valid/path-abempty_multiple_segments/aB\x0fval: \"//host//\"\x18\x01\x12?\n" +
+	"&valid/path-abempty_multiple_segments/bB\x13val: \"//host/a/b/c\"\x18\x01\x12@\n" +
+	"&valid/path-abempty_multiple_segments/cB\x14val: \"//host/a/b/c/\"\x18\x01\x12;\n" +
+	"\x1fvalid/path-abempty_with_query/aB\x16val: \"//host?baz=quux\"\x18\x01\x12C\n" +
+	"\x1fvalid/path-abempty_with_query/bB\x1eval: \"//host/foo/bar?baz=quux\"\x18\x01\x12:\n" +
+	"\"valid/path-abempty_with_fragment/aB\x12val: \"//host#frag\"\x18\x01\x12B\n" +
+	"\"valid/path-abempty_with_fragment/bB\x1aval: \"//host/foo/bar#frag\"\x18\x01\x12\xc6\x01\n" +
+	"#valid/path-abempty_exhaust_fragment\x12\x9c\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12]\n" +
+	"[//host#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/\x18\x01\x12U\n" +
+	"*invalid/path-abempty_fragment_bad_fragmentB\x0fval: \"//host##\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12R\n" +
+	"'invalid/path-abempty_fragment_bad_caretB\x0fval: \"//host#^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x98\x01\n" +
+	"3invalid/path-abempty_fragment_bad_control_character\x12I\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\n" +
+	"\n" +
+	"\b//host#\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12Y\n" +
+	".invalid/path-abempty_fragment_bad_pct-encodingB\x0fval: \"//host#%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\xc2\x01\n" +
+	" valid/path-abempty_exhaust_query\x12\x9b\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\\\n" +
+	"Z//host?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?\x18\x01\x12O\n" +
+	"$invalid/path-abempty_query_bad_caretB\x0fval: \"//host?^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12U\n" +
+	"*invalid/path-abempty_query_bad_pct-encodedB\x0fval: \"//host?%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x95\x01\n" +
+	"0invalid/path-abempty_query_bad_control_character\x12I\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\n" +
+	"\n" +
+	"\b//host?\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\xc8\x01\n" +
+	"#valid/path-abempty_exhaust_userinfo\x12\x9e\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12_\n" +
+	"]//0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~!$&'()*+,;=::@example.com\x18\x01\x12/\n" +
+	"\x17valid/path-abempty_portB\x12val: \"//host:8080\"\x18\x01\x12/\n" +
+	"\x17valid/path-abempty_ipv4B\x12val: \"//127.0.0.1\"\x18\x01\x12+\n" +
+	"\x17valid/path-abempty_ipv6B\x0eval: \"//[::1]\"\x18\x01\x12!\n" +
+	"\x13valid/path-absoluteB\bval: \"/\"\x18\x01\x12.\n" +
+	"\x1evalid/path-absolute_segment-nzB\n" +
+	"val: \"/nz\"\x18\x01\x12;\n" +
+	",valid/path-absolute_segment-nz_matches_colonB\tval: \"/:\"\x18\x01\x12O\n" +
+	"*invalid/path-absolute_segment-nz_bad_caretB\tval: \"/^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x95\x01\n" +
+	"6invalid/path-absolute_segment-nz_bad_control_character\x12C\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x04\n" +
+	"\x02/\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12V\n" +
+	"0invalid/path-absolute_segment-nz_bad_pct-encodedB\n" +
+	"val: \"/%x\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12G\n" +
+	"0valid/path-absolute_segment-nz_pct-encoded_asciiB\x11val: \"/%61%20%23\"\x18\x01\x12D\n" +
+	"0valid/path-absolute_segment-nz_pct-encoded_utf-8B\x0eval: \"/%c3%96\"\x18\x01\x12M\n" +
+	"8valid/path-absolute_segment-nz_pct-encoded_invalid_utf-8B\x0fval: \"/%c3x%96\"\x18\x01\x12\x85\x01\n" +
+	"&valid/path-absolute_exhaust_segment-nzBYval: \"/@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~:\"\x18\x01\x128\n" +
+	"'valid/path-absolute_segment_empty_pcharB\vval: \"/nz/\"\x18\x01\x12O\n" +
+	"'invalid/path-absolute_segment_bad_caretB\fval: \"/nz/^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x95\x01\n" +
+	"3invalid/path-absolute_segment_bad_control_character\x12F\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\a\n" +
+	"\x05/nz/\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12V\n" +
+	"-invalid/path-absolute_segment_bad_pct-encodedB\rval: \"/nz/%x\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12G\n" +
+	"-valid/path-absolute_segment_pct-encoded_asciiB\x14val: \"/nz/%61%20%23\"\x18\x01\x12D\n" +
+	"-valid/path-absolute_segment_pct-encoded_utf-8B\x11val: \"/nz/%c3%96\"\x18\x01\x12M\n" +
+	"5valid/path-absolute_segment_pct-encoded_invalid_utf-8B\x12val: \"/nz/%c3x%96\"\x18\x01\x12\x81\x01\n" +
+	"#valid/path-absolute_exhaust_segmentBXval: \"/nz/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&()*+,;=:@\"\x18\x01\x127\n" +
+	" valid/path-absolute_with_query/aB\x11val: \"/?baz=quux\"\x18\x01\x12>\n" +
+	" valid/path-absolute_with_query/bB\x18val: \"/foo/bar?baz=quux\"\x18\x01\x126\n" +
+	"#valid/path-absolute_with_fragment/aB\rval: \"/#frag\"\x18\x01\x12=\n" +
+	"#valid/path-absolute_with_fragment/bB\x14val: \"/foo/bar#frag\"\x18\x01\x12\x8e\x01\n" +
+	"+invalid/path-absolute_bad_control_character\x12G\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\b\n" +
+	"\x06/foo/\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\xc2\x01\n" +
+	"$valid/path-absolute_exhaust_fragment\x12\x97\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12X\n" +
+	"V/#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/\x18\x01\x12Q\n" +
+	"+invalid/path-absolute_fragment_bad_fragmentB\n" +
+	"val: \"/##\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12N\n" +
+	"(invalid/path-absolute_fragment_bad_caretB\n" +
+	"val: \"/#^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x94\x01\n" +
+	"4invalid/path-absolute_fragment_bad_control_character\x12D\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x05\n" +
+	"\x03/#\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12U\n" +
+	"/invalid/path-absolute_fragment_bad_pct-encodingB\n" +
+	"val: \"/#%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\xbe\x01\n" +
+	"!valid/path-absolute_exhaust_query\x12\x96\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12W\n" +
+	"U/?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?\x18\x01\x12K\n" +
+	"%invalid/path-absolute_query_bad_caretB\n" +
+	"val: \"/?^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12Q\n" +
+	"+invalid/path-absolute_query_bad_pct-encodedB\n" +
+	"val: \"/?%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x91\x01\n" +
+	"1invalid/path-absolute_query_bad_control_character\x12D\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x05\n" +
+	"\x03/?\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12+\n" +
+	"\x15valid/path-noscheme/aB\x10val: \"./foo/bar\"\x18\x01\x12#\n" +
+	"\x15valid/path-noscheme/bB\bval: \"*\"\x18\x01\x12'\n" +
+	"\x15valid/path-noscheme/cB\fval: \"./foo\"\x18\x01\x12N\n" +
+	"*invalid/path-noscheme_segment-nz_bad_colonB\bval: \":\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12N\n" +
+	"*invalid/path-noscheme_segment-nz_bad_caretB\bval: \"^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x94\x01\n" +
+	"6invalid/path-noscheme_segment-nz_bad_control_character\x12B\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x03\n" +
+	"\x01\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12U\n" +
+	"0invalid/path-noscheme_segment-nz_bad_pct-encodedB\tval: \"%x\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12F\n" +
+	"0valid/path-noscheme_segment-nz_pct-encoded_asciiB\x10val: \"%61%20%23\"\x18\x01\x12C\n" +
+	"0valid/path-noscheme_segment-nz_pct-encoded_utf-8B\rval: \"%c3%96\"\x18\x01\x12L\n" +
+	"8valid/path-noscheme_segment-nz_pct-encoded_invalid_utf-8B\x0eval: \"%c3x%96\"\x18\x01\x12\x86\x01\n" +
+	")valid/path-noscheme_exhaust_segment-nz-ncBWval: \"@%20!$&()*+,;=0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~\"\x18\x01\x126\n" +
+	"'valid/path-noscheme_segment_empty_pcharB\tval: \"./\"\x18\x01\x12M\n" +
+	"'invalid/path-noscheme_segment_bad_caretB\n" +
+	"val: \"./^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x93\x01\n" +
+	"3invalid/path-noscheme_segment-bad_control_character\x12D\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x05\n" +
+	"\x03./\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12T\n" +
+	"-invalid/path-noscheme_segment_bad_pct-encodedB\vval: \"./%x\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12E\n" +
+	"-valid/path-noscheme_segment_pct-encoded_asciiB\x12val: \"./%61%20%23\"\x18\x01\x12B\n" +
+	"-valid/path-noscheme_segment_pct-encoded_utf-8B\x0fval: \"./%c3%96\"\x18\x01\x12K\n" +
+	"5valid/path-noscheme_segment_pct-encoded_invalid_utf-8B\x10val: \"./%c3x%96\"\x18\x01\x12\xbe\x01\n" +
+	"#valid/path-noscheme_exhaust_segment\x12\x94\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12U\n" +
+	"S./0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20!$&'()*+,;=:@%20\x18\x01\x128\n" +
+	"'valid/path-noscheme_multiple_segments/aB\vval: \".///\"\x18\x01\x12;\n" +
+	"'valid/path-noscheme_multiple_segments/bB\x0eval: \"./a/b/c\"\x18\x01\x12<\n" +
+	"'valid/path-noscheme_multiple_segments/cB\x0fval: \"./a/b/c/\"\x18\x01\x127\n" +
+	" valid/path-noscheme_with_query/aB\x11val: \".?baz=quux\"\x18\x01\x12?\n" +
+	" valid/path-noscheme_with_query/bB\x19val: \"./foo/bar?baz=quux\"\x18\x01\x126\n" +
+	"#valid/path-noscheme_with_fragment/aB\rval: \".#frag\"\x18\x01\x12>\n" +
+	"#valid/path-noscheme_with_fragment/bB\x15val: \"./foo/bar#frag\"\x18\x01\x12\x8f\x01\n" +
+	"+invalid/path-noscheme_bad_control_character\x12H\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\t\n" +
+	"\a./foo/\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\xc2\x01\n" +
+	"$valid/path-noscheme_exhaust_fragment\x12\x97\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12X\n" +
+	"V.#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/\x18\x01\x12Q\n" +
+	"+invalid/path-noscheme_fragment_bad_fragmentB\n" +
+	"val: \".##\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12N\n" +
+	"(invalid/path-noscheme_fragment_bad_caretB\n" +
+	"val: \".#^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x94\x01\n" +
+	"4invalid/path-noscheme_fragment_bad_control_character\x12D\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x05\n" +
+	"\x03.#\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12T\n" +
+	".invalid/path-noscheme_fragment_bad_pct-encodedB\n" +
+	"val: \".#%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\xbe\x01\n" +
+	"!valid/path-noscheme_exhaust_query\x12\x96\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12W\n" +
+	"U.?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?\x18\x01\x12K\n" +
+	"%invalid/path-noscheme_query_bad_caretB\n" +
+	"val: \".?^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12Q\n" +
+	"+invalid/path-noscheme_query_bad_pct-encodedB\n" +
+	"val: \".?%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x91\x01\n" +
+	"1invalid/path-noscheme_query_bad_control_character\x12D\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x05\n" +
+	"\x03.?\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x16\n" +
+	"\x10valid/path-emptyB\x00\x18\x01\x12\xbe\x01\n" +
+	"!valid/path-empty_exhaust_fragment\x12\x96\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12W\n" +
+	"U#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?/\x18\x01\x12M\n" +
+	"(invalid/path-empty_fragment_bad_fragmentB\tval: \"##\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12J\n" +
+	"%invalid/path-empty_fragment_bad_caretB\tval: \"#^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x90\x01\n" +
+	"1invalid/path-empty_fragment_bad_control_character\x12C\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x04\n" +
+	"\x02#\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12P\n" +
+	"+invalid/path-empty_fragment_bad_pct-encodedB\tval: \"#%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\xba\x01\n" +
+	"\x1evalid/path-empty_exhaust_query\x12\x95\x01\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12V\n" +
+	"T?0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~%20!$&'()*+,=;:@?\x18\x01\x12G\n" +
+	"\"invalid/path-empty_query_bad_caretB\tval: \"?^\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12M\n" +
+	"(invalid/path-empty_query_bad_pct-encodedB\tval: \"?%\"\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_ref\x12\x8d\x01\n" +
+	".invalid/path-empty_query_bad_control_character\x12C\n" +
+	";type.googleapis.com/buf.validate.conformance.cases.IsUriRef\x12\x04\n" +
+	"\x02?\x1f\"\x16\n" +
+	"\x14\n" +
+	"\x12library.is_uri_refB\xa3\x02\n" +
 	"\"com.buf.validate.conformance.casesB\fLibraryProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (
