@@ -206,11 +206,13 @@ func (c *Checker) checkRules() {
 			c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d].expression must not be blank", fieldDesc.FullName(), celRule.Index))
 			continue
 		}
+		// Runtimes declare repeated rule fields as list(dyn); the element type
+		// here also catches element type mistakes in validate.proto itself.
 		env, err := celenv.New(
 			c.schema.Files,
 			rulesMsg.ThisType.CELType,
 			rulesMsg.RulesCELType,
-			field.RuleCELType,
+			celenv.ProtoFieldToType(fieldDesc, false, false),
 		)
 		if err != nil {
 			c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d]: %v", fieldDesc.FullName(), celRule.Index, err))
