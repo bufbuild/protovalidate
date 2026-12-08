@@ -154,7 +154,7 @@ func buildViolations(
 // ExpectedViolation. Explicit rule_path and for_key values win; otherwise
 // discovered, the oracle violation matched to it, supplies them, along with
 // the message. Without a match the contributor must supply the message, and
-// a field-level violation uses its rule_id as the rule path.
+// for a field-level violation the rule path.
 func expectedToViolation(expected *conformancepb.ExpectedViolation, discovered *oracle.Violation) (*validate.Violation, error) {
 	out := &validate.Violation{
 		RuleId: proto.String(expected.GetRuleId()),
@@ -171,9 +171,11 @@ func expectedToViolation(expected *conformancepb.ExpectedViolation, discovered *
 		// has none.
 		rulePath = discovered.RulePath
 	case expected.GetFieldPath() != "":
-		// Message-level rules (custom message CEL, message.oneof, etc.) have
-		// no rule path, matching the pattern in cases_message.go.
-		rulePath = expected.GetRuleId()
+		// The rule_id can't stand in for the rule path, which may carry a
+		// prefix such as repeated.items. or be cel[0].
+		return nil, fmt.Errorf(
+			"%w (the oracle did not produce this violation; set rule_path, or check rule_id and field_path)",
+			oracle.ErrNotDerivable)
 	}
 	if rulePath != "" {
 		out.Rule = results.FieldPath(rulePath)

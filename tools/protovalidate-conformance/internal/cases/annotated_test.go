@@ -40,6 +40,7 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 		expected     *conformancepb.ExpectedViolation
 		wantRulePath string // "" means no rule path
 		wantForKey   bool
+		wantErr      bool
 	}{
 		{
 			name:         "oracle rule path when unset",
@@ -66,11 +67,19 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 			wantRulePath: "",
 		},
 		{
-			name: "rule_id is the rule path for an unmatched field-level rule",
+			name: "unmatched field-level rule needs an explicit rule path",
 			expected: &conformancepb.ExpectedViolation{
-				RuleId: "required", FieldPath: proto.String("val"), Message: proto.String("value is required"),
+				RuleId: "string.min_len", FieldPath: proto.String("val[0]"), Message: proto.String("must be at least 1 characters"),
 			},
-			wantRulePath: "required",
+			wantErr: true,
+		},
+		{
+			name: "unmatched field-level rule with an explicit rule path",
+			expected: &conformancepb.ExpectedViolation{
+				RuleId: "string.min_len", FieldPath: proto.String("val[0]"), Message: proto.String("must be at least 1 characters"),
+				RulePath: proto.String("repeated.items.string.min_len"),
+			},
+			wantRulePath: "repeated.items.string.min_len",
 		},
 		{
 			name: "explicit for_key",
@@ -87,6 +96,10 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 			t.Parallel()
 			matches, _ := annotated.MatchViolations([]*conformancepb.ExpectedViolation{tc.expected}, discovered)
 			violation, err := expectedToViolation(tc.expected, matches[0])
+			if tc.wantErr {
+				require.ErrorIs(t, err, oracle.ErrNotDerivable)
+				return
+			}
 			require.NoError(t, err)
 			if tc.wantRulePath == "" {
 				require.Nil(t, violation.GetRule())
