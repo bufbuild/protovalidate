@@ -119,9 +119,9 @@ func (o *Oracle) walkMessage(out *[]Violation, msg protoreflect.Message, fieldPa
 		fieldDescriptor := fields.Get(i)
 		fieldRules, _ := proto.GetExtension(fieldDescriptor.Options(), validate.E_Field).(*validate.FieldRules)
 		ignore := fieldRules.GetIgnore()
-		if fieldRules.GetIgnore() == validate.Ignore_IGNORE_UNSPECIFIED && oneofFields[string(fieldDescriptor.Name())] {
-			// Fields named in a message-level oneof rule default to
-			// IGNORE_IF_ZERO_VALUE, per MessageRules.oneof in validate.proto.
+		if fieldRules != nil && fieldRules.Ignore == nil && oneofFields[string(fieldDescriptor.Name())] {
+			// Message oneof fields default to IGNORE_IF_ZERO_VALUE unless
+			// ignore is set explicitly, even to IGNORE_UNSPECIFIED.
 			ignore = validate.Ignore_IGNORE_IF_ZERO_VALUE
 		}
 		if ignore == validate.Ignore_IGNORE_ALWAYS {

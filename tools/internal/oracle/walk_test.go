@@ -15,12 +15,19 @@
 package oracle
 
 import (
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/custom_rules"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protodesc"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/reflect/protoregistry"
+	"google.golang.org/protobuf/types/descriptorpb"
+	"google.golang.org/protobuf/types/dynamicpb"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -236,4 +243,83 @@ func TestViolationsUsesOracleClock(t *testing.T) {
 	if !equalViolations(got, want) {
 		t.Errorf("Violations:\n  got:  %+v\n  want: %+v", got, want)
 	}
+}
+
+func TestViolationsMessageOneofExplicitIgnore(t *testing.T) {
+	t.Parallel()
+	o, err := newForTest(t)
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	tests := []struct {
+		name   string
+		pkg    string
+		ignore *validate.Ignore
+		want   []Violation
+	}{
+		{
+			name:   "unset ignore defaults to IGNORE_IF_ZERO_VALUE",
+			pkg:    "oracle_test.ignore_unset",
+			ignore: nil,
+			want:   nil,
+		},
+		{
+			name:   "explicit IGNORE_UNSPECIFIED runs rules on the zero value",
+			pkg:    "oracle_test.ignore_unspecified",
+			ignore: validate.Ignore_IGNORE_UNSPECIFIED.Enum(),
+			want:   []Violation{{RuleID: "string.min_len", FieldPath: "a", RulePath: "string.min_len"}},
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			host := dynamicpb.NewMessage(messageOneofHost(t, tc.pkg, tc.ignore))
+			got, err := o.Violations(host)
+			if err != nil {
+				t.Fatalf("Violations: %v", err)
+			}
+			if !equalViolations(got, tc.want) {
+				t.Errorf("Violations:\n  got:  %+v\n  want: %+v", got, tc.want)
+			}
+		})
+	}
+}
+
+// messageOneofHost builds pkg.Host: a oneof rule over a and b, a with min_len 1
+// and ignore. The oracle caches by message name, so each call needs its own pkg.
+func messageOneofHost(t *testing.T, pkg string, ignore *validate.Ignore) protoreflect.MessageDescriptor {
+	t.Helper()
+	fieldOptions := &descriptorpb.FieldOptions{}
+	proto.SetExtension(fieldOptions, validate.E_Field, &validate.FieldRules{
+		Ignore: ignore,
+		Type:   &validate.FieldRules_String_{String_: &validate.StringRules{MinLen: proto.Uint64(1)}},
+	})
+	messageOptions := &descriptorpb.MessageOptions{}
+	proto.SetExtension(messageOptions, validate.E_Message, &validate.MessageRules{
+		Oneof: []*validate.MessageOneofRule{{Fields: []string{"a", "b"}}},
+	})
+	stringField := func(name string, number int32, options *descriptorpb.FieldOptions) *descriptorpb.FieldDescriptorProto {
+		return &descriptorpb.FieldDescriptorProto{
+			Name:     proto.String(name),
+			JsonName: proto.String(name),
+			Number:   proto.Int32(number),
+			Label:    descriptorpb.FieldDescriptorProto_LABEL_OPTIONAL.Enum(),
+			Type:     descriptorpb.FieldDescriptorProto_TYPE_STRING.Enum(),
+			Options:  options,
+		}
+	}
+	file, err := protodesc.NewFile(&descriptorpb.FileDescriptorProto{
+		Name:    proto.String(strings.ReplaceAll(pkg, ".", "/") + ".proto"),
+		Package: proto.String(pkg),
+		Syntax:  proto.String("proto3"),
+		MessageType: []*descriptorpb.DescriptorProto{{
+			Name:    proto.String("Host"),
+			Options: messageOptions,
+			Field:   []*descriptorpb.FieldDescriptorProto{stringField("a", 1, fieldOptions), stringField("b", 2, nil)},
+		}},
+	}, protoregistry.GlobalFiles)
+	if err != nil {
+		t.Fatalf("NewFile: %v", err)
+	}
+	return file.Messages().Get(0)
 }
