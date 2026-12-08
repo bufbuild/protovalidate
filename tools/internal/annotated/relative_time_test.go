@@ -173,6 +173,11 @@ func TestLoadRelativeToNowCases(t *testing.T) {
 		"within/invalid/above",
 		"lt_now/within/valid",
 		"lt_now/within/invalid/lt",
+		"lt_now/invalid",
+		"lt_now/invalid/not_checked",
+		"gt_now/valid",
+		"gt_now/within/valid",
+		"gt_now/within/invalid/within",
 	}, names)
 }
 

@@ -26,62 +26,553 @@ option (buf.validate.conformance.suite) = "standard_rules/well_known_types/times
 
 message TimestampNone {
   google.protobuf.Timestamp val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: {seconds: 123}'
+        valid: true
+      }
+    ]
+  };
 }
 message TimestampRequired {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/valid"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "required/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampConst {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.const = {seconds: 3}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "const/valid"
+        text: 'val: {seconds: 3}'
+        valid: true
+      },
+      {
+        name: "const/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "const/invalid"
+        text: 'val: {nanos: 3}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message TimestampLT {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.lt = {}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "lt/valid"
+        text: 'val: {seconds: -1}'
+        valid: true
+      },
+      {
+        name: "lt/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "lt/invalid/equal"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "lt/invalid"
+        text: 'val: {seconds: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.lt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampLTE {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.lte = {seconds: 1}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "lte/valid"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "lte/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "lte/valid/equal"
+        text: 'val: {seconds: 1}'
+        valid: true
+      },
+      {
+        name: "lte/invalid"
+        text: 'val: {seconds: 1 nanos: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.lte"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampGT {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.gt = {nanos: 1000}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "gt/valid"
+        text: 'val: {seconds: 1}'
+        valid: true
+      },
+      {
+        name: "gt/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "gt/invalid/equal"
+        text: 'val: {nanos: 1000}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampGTE {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.gte = {nanos: 1000000}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "gte/valid"
+        text: 'val: {seconds: 3}'
+        valid: true
+      },
+      {
+        name: "gte/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "gte/valid/equal"
+        text: 'val: {nanos: 1000000}'
+        valid: true
+      },
+      {
+        name: "gte/invalid"
+        text: 'val: {seconds: -1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gte"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampGTLT {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp = {
     gt: {}
     lt: {seconds: 1}
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "gt_lt/valid"
+        text: 'val: {nanos: 1000}'
+        valid: true
+      },
+      {
+        name: "gt_lt/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "gt_lt/invalid/above"
+        text: 'val: {seconds: 1000}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/invalid/below"
+        text: 'val: {seconds: -1000}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/invalid/max"
+        text: 'val: {seconds: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_lt/invalid/min"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_lt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampExLTGT {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp = {
     lt: {}
     gt: {seconds: 1}
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "exclusive/gt_lt/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "exclusive/gt_lt/valid/above"
+        text: 'val: {seconds: 2}'
+        valid: true
+      },
+      {
+        name: "exclusive/gt_lt/valid/below"
+        text: 'val: {seconds: -1}'
+        valid: true
+      },
+      {
+        name: "exclusive/gt_lt/invalid"
+        text: 'val: {nanos: 1000}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_lt_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "exclusive/gt_lt/invalid/max"
+        text: 'val: {seconds: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_lt_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "exclusive/gt_lt/invalid/min"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_lt_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampGTELTE {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp = {
     gte: {seconds: 60}
     lte: {seconds: 3600}
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "gte_lte/valid"
+        text: 'val: {seconds: 60 nanos: 1}'
+        valid: true
+      },
+      {
+        name: "gte_lte/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "gte_lte/valid/max"
+        text: 'val: {seconds: 3600}'
+        valid: true
+      },
+      {
+        name: "gte_lte/valid/min"
+        text: 'val: {seconds: 60}'
+        valid: true
+      },
+      {
+        name: "gte_lte/invalid/above"
+        text: 'val: {seconds: 3600 nanos: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gte_lte"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gte_lte/invalid/below"
+        text: 'val: {seconds: 59}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gte_lte"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampExGTELTE {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp = {
     lte: {seconds: 60}
     gte: {seconds: 3600}
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "exclusive/gte_lte/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "exclusive/gte_lte/valid/above"
+        text: 'val: {seconds: 3601}'
+        valid: true
+      },
+      {
+        name: "exclusive/gte_lte/valid/below"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "exclusive/gte_lte/valid/max"
+        text: 'val: {seconds: 3600}'
+        valid: true
+      },
+      {
+        name: "exclusive/gte_lte/valid/min"
+        text: 'val: {seconds: 60}'
+        valid: true
+      },
+      {
+        name: "exclusive/gte_lte/invalid"
+        text: 'val: {seconds: 61}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gte_lte_exclusive"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message TimestampLTNow {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.lt_now = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "lt_now/valid"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "lt_now/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "lt_now/invalid"
+        relative_to_now: true
+        // val is two hours from now.
+        text: 'val: {seconds: 7200}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.lt_now"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampNotLTNow {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.lt_now = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "lt_now/invalid/not_checked"
+        relative_to_now: true
+        // val is two hours from now.
+        text: 'val: {seconds: 7200}'
+        valid: true
+      }
+    ]
+  };
 }
 message TimestampGTNow {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.gt_now = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "gt_now/valid"
+        relative_to_now: true
+        // val is two hours from now.
+        text: 'val: {seconds: 7200}'
+        valid: true
+      },
+      {
+        name: "gt_now/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "gt_now/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_now"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message TimestampNotGTNow {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.gt_now = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "gt_now/invalid/not_checked"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message TimestampWithin {
@@ -95,6 +586,23 @@ message TimestampWithin {
         // val is now.
         text: 'val: {}'
         valid: true
+      },
+      {
+        name: "within/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "within/invalid/below"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.within"
+              field_path: "val"
+            }
+          ]
+        }
       },
       {
         name: "within/invalid/above"
@@ -130,6 +638,11 @@ message TimestampLTNowWithin {
         valid: true
       },
       {
+        name: "lt_now/within/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
         name: "lt_now/within/invalid/lt"
         relative_to_now: true
         // val is 30 minutes from now.
@@ -138,6 +651,19 @@ message TimestampLTNowWithin {
           violations: [
             {
               rule_id: "timestamp.lt_now"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "lt_now/within/invalid/within"
+        // val is a day after the Unix epoch, far in the past.
+        text: 'val: {seconds: 86400}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.within"
               field_path: "val"
             }
           ]
@@ -151,15 +677,83 @@ message TimestampGTNowWithin {
     gt_now: true
     within: {seconds: 3600}
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "gt_now/within/valid"
+        relative_to_now: true
+        // val is 30 minutes from now.
+        text: 'val: {seconds: 1800}'
+        valid: true
+      },
+      {
+        name: "gt_now/within/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "gt_now/within/invalid/gt"
+        // val is a day after the Unix epoch, far in the past.
+        text: 'val: {seconds: 86400}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.gt_now"
+              field_path: "val"
+            },
+            {
+              rule_id: "timestamp.within"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "gt_now/within/invalid/within"
+        relative_to_now: true
+        // val is two hours from now.
+        text: 'val: {seconds: 7200}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.within"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message TimestampExample {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.example = {seconds: 3}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "example/valid"
+        text: 'val: {seconds: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 // The below messages should throw compilation errors due to rules being applied toincorrect types.
 message TimestampWrongTypeScalar {
   int32 val = 1 [(buf.validate.field).timestamp.lt_now = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/scalar"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }
 
 message TimestampWrongTypeMessage {
@@ -167,12 +761,42 @@ message TimestampWrongTypeMessage {
     int32 val = 1;
   }
   WrongType val = 1 [(buf.validate.field).timestamp.lt_now = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/message"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }
 
 message TimestampWrongTypeWrapper {
   google.protobuf.Int32Value val = 1 [(buf.validate.field).timestamp.lt_now = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/wrapper"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }
 
 message TimestampWrongTypeWKT {
   google.protobuf.Duration val = 1 [(buf.validate.field).timestamp.lt_now = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/wkt"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }

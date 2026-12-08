@@ -16,26 +16,142 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/any.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/wrappers.proto";
 
+option (buf.validate.conformance.suite) = "standard_rules/well_known_types/any";
+
 message AnyNone {
   google.protobuf.Any val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid/known"
+        text: 'val: {[type.googleapis.com/google.protobuf.Duration]: {seconds: 1}}'
+        valid: true
+      },
+      {
+        name: "none/valid/unknown"
+        text: 'val: {type_url: "type.googleapis.com/foo.Bar"}'
+        valid: true
+      }
+    ]
+  };
 }
 message AnyRequired {
   google.protobuf.Any val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/valid/known"
+        text: 'val: {[type.googleapis.com/google.protobuf.Timestamp]: {}}'
+        valid: true
+      },
+      {
+        name: "required/valid/unknown"
+        text: 'val: {type_url: "type.googleapis.com/foo.Bar"}'
+        valid: true
+      },
+      {
+        name: "require/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message AnyIn {
   google.protobuf.Any val = 1 [(buf.validate.field).any = {
     in: ["type.googleapis.com/google.protobuf.Duration"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "in/valid/allowed"
+        text: 'val: {[type.googleapis.com/google.protobuf.Duration]: {seconds: 1}}'
+        valid: true
+      },
+      {
+        name: "in/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "in/invalid/known"
+        text: 'val: {[type.googleapis.com/google.protobuf.Timestamp]: {}}'
+        violations: {
+          violations: [
+            {
+              rule_id: "any.in"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "in/invalid/unknown"
+        text: 'val: {type_url: "type.googleapis.com/foo.Bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "any.in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message AnyNotIn {
   google.protobuf.Any val = 1 [(buf.validate.field).any = {
     not_in: ["type.googleapis.com/google.protobuf.Timestamp"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "not_in/valid/known"
+        text: 'val: {[type.googleapis.com/google.protobuf.Duration]: {seconds: 1}}'
+        valid: true
+      },
+      {
+        name: "not_in/valid/unknown"
+        text: 'val: {type_url: "type.googleapis.com/foo.Bar"}'
+        valid: true
+      },
+      {
+        name: "not_in/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "not_in/invalid/known"
+        text: 'val: {[type.googleapis.com/google.protobuf.Timestamp]: {}}'
+        violations: {
+          violations: [
+            {
+              rule_id: "any.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 // The below messages should throw compilation errors due to incorrect types.
@@ -43,6 +159,16 @@ message AnyWrongTypeScalar {
   string val = 1 [(buf.validate.field).any = {
     not_in: ["type.googleapis.com/google.protobuf.Timestamp"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/scalar"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }
 message AnyWrongTypeMessage {
   message WrongType {
@@ -51,15 +177,45 @@ message AnyWrongTypeMessage {
   WrongType val = 1 [(buf.validate.field).any = {
     not_in: ["type.googleapis.com/google.protobuf.Timestamp"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/message"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }
 message AnyWrongTypeWrapper {
   google.protobuf.Int32Value val = 1 [(buf.validate.field).any = {
     not_in: ["type.googleapis.com/google.protobuf.Timestamp"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/wrapper"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }
 
 message AnyWrongTypeWKT {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).any = {
     not_in: ["type.googleapis.com/google.protobuf.Timestamp"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/wrong_type/wkt"
+        text: ''
+        compilation_error: "mismatched rule type and field type"
+      }
+    ]
+  };
 }
