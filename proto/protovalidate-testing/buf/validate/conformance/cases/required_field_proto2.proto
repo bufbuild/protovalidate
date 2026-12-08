@@ -16,16 +16,56 @@ syntax = "proto2";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/required";
 
 message RequiredProto2ScalarOptional {
   optional string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional/nonzero"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/zero"
+        text: 'val: ""'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto2ScalarOptionalIgnoreAlways {
   optional string val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto2ScalarOptionalDefault {
@@ -33,6 +73,38 @@ message RequiredProto2ScalarOptionalDefault {
     (buf.validate.field).required = true,
     default = "foo"
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional_with_default/nonzero"
+        text: 'val: "bar"'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/zero"
+        text: 'val: ""'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/default"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto2ScalarOptionalDefaultIgnoreAlways {
   optional string val = 1 [
@@ -40,10 +112,35 @@ message RequiredProto2ScalarOptionalDefaultIgnoreAlways {
     default = "foo",
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional_with_default/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto2ScalarRequired {
   required string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required/nonzero"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required/zero"
+        text: 'val: ""'
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto2Message {
@@ -51,6 +148,33 @@ message RequiredProto2Message {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/zero"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "proto2/message/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto2MessageIgnoreAlways {
   optional Msg val = 1 [
@@ -60,6 +184,16 @@ message RequiredProto2MessageIgnoreAlways {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto2Oneof {
@@ -67,6 +201,45 @@ message RequiredProto2Oneof {
     string a = 1 [(buf.validate.field).required = true];
     string b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof/nonzero"
+        text: 'a: "foo"'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/zero"
+        text: 'a: ""'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/other_member"
+        text: 'b: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto2OneofIgnoreAlways {
   oneof val {
@@ -76,24 +249,103 @@ message RequiredProto2OneofIgnoreAlways {
     ];
     string b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof/other_member/ignore_always"
+        text: 'b: "foo"'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto2Repeated {
   repeated string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/nonempty"
+        text: 'val: ["foo"]'
+        valid: true
+      },
+      {
+        name: "proto2/repeated/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto2RepeatedIgnoreAlways {
   repeated string val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/empty/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto2Map {
   map<string, string> val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/nonempty"
+        text: 'val: {key: "foo" value: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto2/map/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto2MapIgnoreAlways {
   map<string, string> val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/empty/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
