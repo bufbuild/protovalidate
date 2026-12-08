@@ -50,3 +50,18 @@ func TestViolationsMatchInAnyOrder(t *testing.T) {
 		ValidationError: &validate.Violations{Violations: []*validate.Violation{gotValue}},
 	}}), &harness.ResultOptions{}), "a missing violation fails")
 }
+
+func TestUnexpectedErrorNeverSucceeds(t *testing.T) {
+	t.Parallel()
+	want := UnexpectedError("annotated case load: %s", "bad annotation")
+	assert.Equal(t, "unexpected error: annotated case load: bad annotation", want.String())
+	for _, got := range []Result{
+		Success(true),
+		Success(false),
+		CompilationError("bad rules"),
+		RuntimeError("eval failed"),
+		UnexpectedError("missing results on response"),
+	} {
+		assert.False(t, want.IsSuccessWith(got, &harness.ResultOptions{}), "actual %s", got)
+	}
+}
