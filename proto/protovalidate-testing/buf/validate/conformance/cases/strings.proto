@@ -2652,6 +2652,20 @@ message StringHttpHeaderValue {
         }
       },
       {
+        name: "well_known_regex/header_value/strict/invalid/del"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue]: {val: "foo\177bar"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "string.well_known_regex.header_value"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
         name: "well_known_regex/header_value/strict/invalid/cr"
         value: {
           [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue]: {val: "foo\rbar"}
@@ -2752,6 +2766,13 @@ message StringHttpHeaderNameLoose {
         name: "well_known_regex/header_name/loose/valid/bel"
         value: {
           [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose]: {val: "FOO\007BAR"}
+        }
+        valid: true
+      },
+      {
+        name: "well_known_regex/header_name/loose/valid/del"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose]: {val: "FOO\177BAR"}
         }
         valid: true
       }

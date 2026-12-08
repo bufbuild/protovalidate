@@ -1748,6 +1748,16 @@ func stringSuite() suites.Suite {
 				},
 			),
 		},
+		"well_known_regex/header_value/strict/invalid/del": {
+			Message: &cases.StringHttpHeaderValue{Val: "foo\177bar"},
+			Expected: results.Violations(
+				&validate.Violation{
+					Field:  results.FieldPath("val"),
+					Rule:   results.FieldPath("string.well_known_regex"),
+					RuleId: proto.String("string.well_known_regex.header_value"),
+				},
+			),
+		},
 		"well_known_regex/header_value/strict/invalid/cr": {
 			Message: &cases.StringHttpHeaderValue{Val: "foo\rbar"},
 			Expected: results.Violations(
@@ -1770,6 +1780,10 @@ func stringSuite() suites.Suite {
 		},
 		"well_known_regex/header_name/loose/valid/bel": {
 			Message:  &cases.StringHttpHeaderNameLoose{Val: "FOO\007BAR"},
+			Expected: results.Success(true),
+		},
+		"well_known_regex/header_name/loose/valid/del": {
+			Message:  &cases.StringHttpHeaderNameLoose{Val: "FOO\177BAR"},
 			Expected: results.Success(true),
 		},
 		"well_known_regex/header_value/loose/invalid/nul": {

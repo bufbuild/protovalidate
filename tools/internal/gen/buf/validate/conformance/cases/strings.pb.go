@@ -3649,10 +3649,9 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"#string.well_known_regex.header_name\x12\x03val\x12q\n" +
 	"1well_known_regex/header_name/strict/invalid/slashB\x0eval: \"foo/bar\"\",\n" +
 	"*\n" +
-	"#string.well_known_regex.header_name\x12\x03val\"\xa6\n" +
-	"\n" +
+	"#string.well_known_regex.header_name\x12\x03val\"\xe1\v\n" +
 	"\x15StringHttpHeaderValue\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val:\xf0\t\x82\xa6\x1d\xeb\t\x126\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc0\x01\x02R\x03val:\xab\v\x82\xa6\x1d\xa6\v\x126\n" +
 	"0well_known_regex/header_value/strict/valid/emptyB\x00\x18\x01\x12J\n" +
 	"2well_known_regex/header_value/strict/valid/periodsB\x12val: \"foo.bar.baz\"\x18\x01\x12P\n" +
 	"4well_known_regex/header_value/strict/valid/uppercaseB\x16val: \"/TEST/SOME/PATH\"\x18\x01\x12J\n" +
@@ -3670,6 +3669,11 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\t\n" +
 	"\afoo\abar\"-\n" +
 	"+\n" +
+	"$string.well_known_regex.header_value\x12\x03val\x12\xb8\x01\n" +
+	"0well_known_regex/header_value/strict/invalid/del\x12U\n" +
+	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\t\n" +
+	"\afoo\x7fbar\"-\n" +
+	"+\n" +
 	"$string.well_known_regex.header_value\x12\x03val\x12\xb7\x01\n" +
 	"/well_known_regex/header_value/strict/invalid/cr\x12U\n" +
 	"Htype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderValue\x12\t\n" +
@@ -3681,9 +3685,9 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\afoo\n" +
 	"bar\"-\n" +
 	"+\n" +
-	"$string.well_known_regex.header_value\x12\x03val\"\xc6\a\n" +
+	"$string.well_known_regex.header_value\x12\x03val\"\xd4\b\n" +
 	"\x19StringHttpHeaderNameLoose\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val:\x89\a\x82\xa6\x1d\x84\a\x12B\n" +
+	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x01R\x03val:\x97\b\x82\xa6\x1d\x92\b\x12B\n" +
 	".well_known_regex/header_name/loose/valid/slashB\x0eval: \"FOO/BAR\"\x18\x01\x12\x8b\x01\n" +
 	",well_known_regex/header_name/loose/valid/tab\x12Y\n" +
 	"Ltype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose\x12\t\n" +
@@ -3705,7 +3709,10 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"#string.well_known_regex.header_name\x12\x03val\x12\x8b\x01\n" +
 	",well_known_regex/header_name/loose/valid/bel\x12Y\n" +
 	"Ltype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose\x12\t\n" +
-	"\aFOO\aBAR\x18\x01\"\xf8\x04\n" +
+	"\aFOO\aBAR\x18\x01\x12\x8b\x01\n" +
+	",well_known_regex/header_name/loose/valid/del\x12Y\n" +
+	"Ltype.googleapis.com/buf.validate.conformance.cases.StringHttpHeaderNameLoose\x12\t\n" +
+	"\aFOO\x7fBAR\x18\x01\"\xf8\x04\n" +
 	"\x1aStringHttpHeaderValueLoose\x12\x1d\n" +
 	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\xc8\x01\x00\xc0\x01\x02R\x03val:\xba\x04\x82\xa6\x1d\xb5\x04\x12\xb6\x01\n" +
 	"/well_known_regex/header_value/loose/invalid/nul\x12T\n" +
