@@ -43,12 +43,19 @@ func TestLoadHostSuite(t *testing.T) {
 		Expected: &conformancepb.Case_Valid{Valid: true},
 	}
 
-	cases, problems := loadHost(host, &conformancepb.TestCases{Cases: []*conformancepb.Case{validCase}}, "file/suite", map[string]bool{})
+	cases, problems := loadHost(
+		host, &conformancepb.TestCases{Cases: []*conformancepb.Case{validCase}}, "file/suite", map[string]bool{},
+	)
 	require.Empty(t, problems)
 	require.Len(t, cases, 1)
 	require.Equal(t, "file/suite", cases[0].Suite)
 
-	cases, problems = loadHost(host, &conformancepb.TestCases{Suite: "message/suite", Cases: []*conformancepb.Case{validCase}}, "file/suite", map[string]bool{})
+	cases, problems = loadHost(
+		host,
+		&conformancepb.TestCases{Suite: "message/suite", Cases: []*conformancepb.Case{validCase}},
+		"file/suite",
+		map[string]bool{},
+	)
 	require.Empty(t, problems)
 	require.Len(t, cases, 1)
 	require.Equal(t, "message/suite", cases[0].Suite)
@@ -179,7 +186,9 @@ func TestLoadHostRejectsDuplicateNames(t *testing.T) {
 	}
 	seen := map[string]bool{}
 
-	cases, problems := loadHost(host, &conformancepb.TestCases{Cases: []*conformancepb.Case{newCase(), newCase()}}, "suite", seen)
+	cases, problems := loadHost(
+		host, &conformancepb.TestCases{Cases: []*conformancepb.Case{newCase(), newCase()}}, "suite", seen,
+	)
 	require.Len(t, cases, 1)
 	require.Len(t, problems, 1)
 	require.ErrorContains(t, problems[0], `duplicate case name in suite "suite"`)

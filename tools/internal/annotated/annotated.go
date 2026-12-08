@@ -204,11 +204,11 @@ func location(host protoreflect.MessageDescriptor, index int, name string) strin
 	return fmt.Sprintf("%s cases[%d] %q", host.FullName(), index, name)
 }
 
-// visitMessages walks msgs and any nested messages, calling fn for each.
-func visitMessages(msgs protoreflect.MessageDescriptors, fn func(protoreflect.MessageDescriptor)) {
-	for i := range msgs.Len() {
-		msg := msgs.Get(i)
-		fn(msg)
-		visitMessages(msg.Messages(), fn)
+// visitMessages walks messages and any nested messages, calling visit for each.
+func visitMessages(messages protoreflect.MessageDescriptors, visit func(protoreflect.MessageDescriptor)) {
+	for i := range messages.Len() {
+		message := messages.Get(i)
+		visit(message)
+		visitMessages(message.Messages(), visit)
 	}
 }

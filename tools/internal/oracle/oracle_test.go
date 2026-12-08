@@ -163,9 +163,9 @@ func TestOracleViolationsWalker(t *testing.T) {
 			// equalViolations skips Message comparison (see its doc), so
 			// without this assertion a walker bug that zeroed Message would
 			// pass silently.
-			for _, v := range got {
-				if v.Message == "" {
-					t.Errorf("violation %q at %q has empty Message", v.RuleID, v.FieldPath)
+			for _, violation := range got {
+				if violation.Message == "" {
+					t.Errorf("violation %q at %q has empty Message", violation.RuleID, violation.FieldPath)
 				}
 			}
 		})
@@ -175,15 +175,15 @@ func TestOracleViolationsWalker(t *testing.T) {
 // equalViolations compares everything except Message (covered by
 // TestOracleViolationMessages) so tests don't have to repeat
 // message strings the oracle already handles.
-func equalViolations(a, b []Violation) bool {
-	if len(a) != len(b) {
+func equalViolations(got, want []Violation) bool {
+	if len(got) != len(want) {
 		return false
 	}
-	for i := range a {
-		if a[i].RuleID != b[i].RuleID ||
-			a[i].FieldPath != b[i].FieldPath ||
-			a[i].RulePath != b[i].RulePath ||
-			a[i].ForKey != b[i].ForKey {
+	for i := range got {
+		if got[i].RuleID != want[i].RuleID ||
+			got[i].FieldPath != want[i].FieldPath ||
+			got[i].RulePath != want[i].RulePath ||
+			got[i].ForKey != want[i].ForKey {
 			return false
 		}
 	}

@@ -48,7 +48,7 @@ func TestCheckAllAnnotatedCases(t *testing.T) {
 	if err != nil {
 		t.Fatalf("schema resolve: %v", err)
 	}
-	orcl, err := oracle.New(schema)
+	oracleInstance, err := oracle.New(schema)
 	if err != nil {
 		t.Fatalf("oracle init: %v", err)
 	}
@@ -58,10 +58,11 @@ func TestCheckAllAnnotatedCases(t *testing.T) {
 		t.Errorf("load: %v", problem)
 	}
 	if len(declaredCases) == 0 {
-		t.Fatal("expected at least one annotated case to be registered; blank-import of generated annotated package may be missing")
+		t.Fatal("expected at least one annotated case to be registered; " +
+			"blank-import of generated annotated package may be missing")
 	}
 	for _, declaredCase := range declaredCases {
-		problems := checkCase(orcl, declaredCase)
+		problems := checkCase(oracleInstance, declaredCase)
 		if len(problems) > 0 {
 			t.Errorf("%s reported %d problem(s):\n  %s",
 				declaredCase.Location(), len(problems), strings.Join(problems, "\n  "))
@@ -263,7 +264,7 @@ func TestCheckCaseErrors(t *testing.T) {
 	t.Parallel()
 	schema, err := validateschema.ResolveFromFiles(protoregistry.GlobalFiles)
 	require.NoError(t, err)
-	orcl, err := oracle.New(schema)
+	oracleInstance, err := oracle.New(schema)
 	require.NoError(t, err)
 	compilationError := &conformancepb.Case{Expected: &conformancepb.Case_CompilationError{CompilationError: "wrong type"}}
 	runtimeError := &conformancepb.Case{Expected: &conformancepb.Case_RuntimeError{RuntimeError: "dyn type"}}
@@ -276,13 +277,18 @@ func TestCheckCaseErrors(t *testing.T) {
 		{name: "compilation error the oracle reports", spec: compilationError, value: &cases.AnyWrongTypeMessage{}},
 		{name: "compilation error on a valid value", spec: compilationError, value: &cases.StringNone{}, wantProblems: true},
 		{name: "runtime error the oracle reports", spec: runtimeError, value: &custom_rules.DynRuntimeError{A: 123}},
-		{name: "runtime error the oracle reports as compilation", spec: runtimeError, value: &cases.AnyWrongTypeMessage{}, wantProblems: true},
+		{
+			name:         "runtime error the oracle reports as compilation",
+			spec:         runtimeError,
+			value:        &cases.AnyWrongTypeMessage{},
+			wantProblems: true,
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			declaredCase := &annotated.Case{Host: tc.value.ProtoReflect().Descriptor(), Spec: tc.spec, Value: tc.value}
-			problems := checkCase(orcl, declaredCase)
+			problems := checkCase(oracleInstance, declaredCase)
 			assert.Equal(t, tc.wantProblems, len(problems) > 0, "problems: %v", problems)
 		})
 	}

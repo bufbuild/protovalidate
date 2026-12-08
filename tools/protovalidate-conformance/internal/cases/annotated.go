@@ -155,7 +155,10 @@ func buildViolations(
 // discovered, the oracle violation matched to it, supplies them, along with
 // the message. Without a match the contributor must supply the message, and
 // for a field-level violation the rule path.
-func expectedToViolation(expected *conformancepb.ExpectedViolation, discovered *oracle.Violation) (*validate.Violation, error) {
+func expectedToViolation(
+	expected *conformancepb.ExpectedViolation,
+	discovered *oracle.Violation,
+) (*validate.Violation, error) {
 	out := &validate.Violation{
 		RuleId: proto.String(expected.GetRuleId()),
 	}

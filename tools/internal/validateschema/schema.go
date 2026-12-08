@@ -97,8 +97,8 @@ type ThisType struct {
 // Resolve resolves the full validate.proto schema from a FileDescriptorSet.
 // Returns an error on structural schema errors or out-of-sync exemption
 // maps in this package's exempt.go.
-func Resolve(fds *descriptorpb.FileDescriptorSet) (*Schema, error) {
-	files, err := protodesc.NewFiles(fds)
+func Resolve(fileDescriptorSet *descriptorpb.FileDescriptorSet) (*Schema, error) {
+	files, err := protodesc.NewFiles(fileDescriptorSet)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create registry: %w", err)
 	}

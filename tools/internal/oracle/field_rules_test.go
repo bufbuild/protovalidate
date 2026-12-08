@@ -112,7 +112,9 @@ func TestViolationsPredefinedExtensionRules(t *testing.T) {
 		},
 		{
 			name: "wrapped list item",
-			host: &cases.PredefinedRepeatedWrappedFloatRuleProto2{Val: []*wrapperspb.FloatValue{wrapperspb.Float(1), wrapperspb.Float(-2)}},
+			host: &cases.PredefinedRepeatedWrappedFloatRuleProto2{
+				Val: []*wrapperspb.FloatValue{wrapperspb.Float(1), wrapperspb.Float(-2)},
+			},
 			want: []Violation{{
 				RuleID:    "float.abs_range.proto2",
 				FieldPath: "val[1]",
@@ -191,7 +193,9 @@ func TestViolationsRulesWithoutCEL(t *testing.T) {
 		{
 			name: "any.in",
 			host: &cases.AnyIn{Val: timestampAny},
-			want: []Violation{{RuleID: "any.in", FieldPath: "val", RulePath: "any.in", Message: "type URL must be in the allow list"}},
+			want: []Violation{{
+				RuleID: "any.in", FieldPath: "val", RulePath: "any.in", Message: "type URL must be in the allow list",
+			}},
 		},
 		{
 			name: "any.in passes",

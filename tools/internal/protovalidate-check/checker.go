@@ -29,8 +29,8 @@ type Checker struct {
 	failures []Failure
 }
 
-func NewChecker(fds *descriptorpb.FileDescriptorSet) (*Checker, error) {
-	schema, err := validateschema.Resolve(fds)
+func NewChecker(fileDescriptorSet *descriptorpb.FileDescriptorSet) (*Checker, error) {
+	schema, err := validateschema.Resolve(fileDescriptorSet)
 	if err != nil {
 		return nil, err
 	}

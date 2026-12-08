@@ -57,7 +57,8 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 		{
 			name: "empty rule path means none",
 			expected: &conformancepb.ExpectedViolation{
-				RuleId: "required", FieldPath: proto.String("o"), RulePath: proto.String(""), Message: proto.String("exactly one field is required in oneof"),
+				RuleId: "required", FieldPath: proto.String("o"), RulePath: proto.String(""),
+				Message: proto.String("exactly one field is required in oneof"),
 			},
 			wantRulePath: "",
 		},
@@ -85,7 +86,8 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 			name: "explicit for_key",
 			expected: &conformancepb.ExpectedViolation{
 				RuleId: "enum.defined_only", FieldPath: proto.String("val[1]"), ForKey: proto.Bool(true),
-				RulePath: proto.String("map.keys.enum.defined_only"), Message: proto.String("value must be one of the defined enum values"),
+				RulePath: proto.String("map.keys.enum.defined_only"),
+				Message:  proto.String("value must be one of the defined enum values"),
 			},
 			wantRulePath: "map.keys.enum.defined_only",
 			wantForKey:   true,
@@ -134,7 +136,8 @@ func TestGlobalSuitesRunsRelativeToNowCasesBesideGoCases(t *testing.T) {
 	before := time.Now()
 	timestampCases := GlobalSuites()["standard_rules/well_known_types/timestamp"]
 	require.NotNil(t, timestampCases)
-	for _, name := range []string{"within/valid", "within/invalid/above", "lt_now/within/valid", "lt_now/within/invalid/lt"} {
+	names := []string{"within/valid", "within/invalid/above", "lt_now/within/valid", "lt_now/within/invalid/lt"}
+	for _, name := range names {
 		require.Contains(t, timestampCases, name, "the Go case must still run")
 		require.Contains(t, timestampCases, annotatedCaseNamePrefix+name)
 	}

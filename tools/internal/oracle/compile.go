@@ -114,7 +114,11 @@ func (o *Oracle) compileMessageRules(desc protoreflect.MessageDescriptor) error 
 
 // compileValue checks the rules of a field, list item, map key, or map value
 // (nil when there are none). forItems selects a list's item type.
-func (o *Oracle) compileValue(element protoreflect.FieldDescriptor, fieldRules *validate.FieldRules, forItems bool) error {
+func (o *Oracle) compileValue(
+	element protoreflect.FieldDescriptor,
+	fieldRules *validate.FieldRules,
+	forItems bool,
+) error {
 	if fieldRules.GetIgnore() == validate.Ignore_IGNORE_ALWAYS {
 		return nil
 	}
@@ -150,7 +154,11 @@ func (o *Oracle) compileValue(element protoreflect.FieldDescriptor, fieldRules *
 
 // compileStandardRules checks that the set *Rules type applies to element,
 // and compiles the CEL of its set rules and predefined rule extensions.
-func (o *Oracle) compileStandardRules(element protoreflect.FieldDescriptor, fieldRules *validate.FieldRules, forItems bool) error {
+func (o *Oracle) compileStandardRules(
+	element protoreflect.FieldDescriptor,
+	fieldRules *validate.FieldRules,
+	forItems bool,
+) error {
 	if fieldRules == nil {
 		return nil
 	}
@@ -180,7 +188,9 @@ func (o *Oracle) compileStandardRules(element protoreflect.FieldDescriptor, fiel
 	}
 	for _, ruleField := range ruleFields {
 		for _, rule := range ruleField.Rules {
-			if err := o.compileExpression(rule.ID, rule.Expression, thisType, rulesMessage.RulesCELType, ruleField.RuleCELType); err != nil {
+			if err := o.compileExpression(
+				rule.ID, rule.Expression, thisType, rulesMessage.RulesCELType, ruleField.RuleCELType,
+			); err != nil {
 				return err
 			}
 		}

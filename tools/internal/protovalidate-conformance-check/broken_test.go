@@ -89,7 +89,7 @@ func TestCheckReportsBrokenCases(t *testing.T) {
 	host := compileHost(t, stringConstBroken, "StringConstBroken")
 	schema, err := validateschema.ResolveFromFiles(protoregistry.GlobalFiles)
 	require.NoError(t, err)
-	orcl, err := oracle.New(schema)
+	oracleInstance, err := oracle.New(schema)
 	require.NoError(t, err)
 
 	testCases, ok := proto.GetExtension(host.Options(), conformancepb.E_TestCases).(*conformancepb.TestCases)
@@ -99,7 +99,7 @@ func TestCheckReportsBrokenCases(t *testing.T) {
 		value := dynamicpb.NewMessage(host)
 		require.NoError(t, prototext.Unmarshal([]byte(spec.GetText()), value))
 		declaredCase := &annotated.Case{Host: host, Index: index, Spec: spec, Value: value}
-		problems = append(problems, checkCase(orcl, declaredCase)...)
+		problems = append(problems, checkCase(oracleInstance, declaredCase)...)
 	}
 	want := []string{
 		`"StringConstBroken/good/0": declared valid but oracle fired: rule_id="string.const" field_path="val"`,

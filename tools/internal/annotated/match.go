@@ -25,7 +25,10 @@ import (
 // Declarations that set rule_path, for_key, or message are paired first,
 // with an oracle violation that agrees, so that a map key and its value
 // failing the same rule are told apart.
-func MatchViolations(declared []*conformancepb.ExpectedViolation, got []oracle.Violation) ([]*oracle.Violation, []oracle.Violation) {
+func MatchViolations(
+	declared []*conformancepb.ExpectedViolation,
+	got []oracle.Violation,
+) ([]*oracle.Violation, []oracle.Violation) {
 	used := make([]bool, len(got))
 	matches := make([]*oracle.Violation, len(declared))
 	pick := func(declaredIndex int, mustAgree bool) {

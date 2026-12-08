@@ -25,10 +25,14 @@ import (
 
 func TestMatchViolations(t *testing.T) {
 	t.Parallel()
-	keyViolation := oracle.Violation{RuleID: "string.min_len", FieldPath: `m[""]`, RulePath: "map.keys.string.min_len", ForKey: true}
+	keyViolation := oracle.Violation{
+		RuleID: "string.min_len", FieldPath: `m[""]`, RulePath: "map.keys.string.min_len", ForKey: true,
+	}
 	valueViolation := oracle.Violation{RuleID: "string.min_len", FieldPath: `m[""]`, RulePath: "map.values.string.min_len"}
 	declareValue := &conformancepb.ExpectedViolation{RuleId: "string.min_len", FieldPath: proto.String(`m[""]`)}
-	declareKey := &conformancepb.ExpectedViolation{RuleId: "string.min_len", FieldPath: proto.String(`m[""]`), ForKey: proto.Bool(true)}
+	declareKey := &conformancepb.ExpectedViolation{
+		RuleId: "string.min_len", FieldPath: proto.String(`m[""]`), ForKey: proto.Bool(true),
+	}
 	tests := []struct {
 		name          string
 		declared      []*conformancepb.ExpectedViolation

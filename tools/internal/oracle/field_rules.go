@@ -45,7 +45,9 @@ func (o *Oracle) evalLeafRules(
 	val protoreflect.Value,
 	ctx walkCtx,
 ) error {
-	if err := o.evalFieldCEL(out, "cel_expression", expressionsToRules(fieldRules.GetCelExpression()), val, ctx); err != nil {
+	if err := o.evalFieldCEL(
+		out, "cel_expression", expressionsToRules(fieldRules.GetCelExpression()), val, ctx,
+	); err != nil {
 		return err
 	}
 	if err := o.evalFieldCEL(out, "cel", fieldRules.GetCel(), val, ctx); err != nil {
@@ -67,7 +69,9 @@ func (o *Oracle) evalLeafRules(
 		if !rulesMsg.Has(ruleField.Desc) {
 			continue
 		}
-		if err := o.evalRuleField(out, ruleField, rulesMsg, val, ctx, rulePathPrefix+string(ruleField.Desc.Name())); err != nil {
+		if err := o.evalRuleField(
+			out, ruleField, rulesMsg, val, ctx, rulePathPrefix+string(ruleField.Desc.Name()),
+		); err != nil {
 			return err
 		}
 	}
@@ -153,7 +157,10 @@ func (o *Oracle) evalExtensionRules(
 
 // extensionRuleFields returns the predefined rule extensions set on rulesMsg,
 // in field number order, as rule fields of rulesMessage.
-func extensionRuleFields(rulesMessage *validateschema.RulesMessage, rulesMsg protoreflect.Message) []*validateschema.RuleField {
+func extensionRuleFields(
+	rulesMessage *validateschema.RulesMessage,
+	rulesMsg protoreflect.Message,
+) []*validateschema.RuleField {
 	var extensions []protoreflect.FieldDescriptor
 	rulesMsg.Range(func(field protoreflect.FieldDescriptor, _ protoreflect.Value) bool {
 		if field.IsExtension() {

@@ -51,7 +51,7 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("schema resolve: %w", err)
 	}
-	orcl, err := oracle.New(schema)
+	oracleInstance, err := oracle.New(schema)
 	if err != nil {
 		return fmt.Errorf("oracle init: %w", err)
 	}
@@ -64,7 +64,7 @@ func run() error {
 	suiteNames := map[string]bool{}
 	for _, declaredCase := range declaredCases {
 		suiteNames[declaredCase.Suite] = true
-		problems = append(problems, checkCase(orcl, declaredCase)...)
+		problems = append(problems, checkCase(oracleInstance, declaredCase)...)
 	}
 
 	if len(problems) > 0 {
@@ -78,11 +78,11 @@ func run() error {
 }
 
 // checkCase compares one declared case with the oracle.
-func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case) []string {
+func checkCase(oracleInstance *oracle.Oracle, declaredCase *annotated.Case) []string {
 	location := declaredCase.Location()
 	switch expected := declaredCase.Spec.GetExpected().(type) {
 	case *conformancepb.Case_Valid:
-		got, err := declaredCase.Violations(orcl)
+		got, err := declaredCase.Violations(oracleInstance)
 		if err != nil {
 			return []string{fmt.Sprintf("%s: oracle walk: %v", location, err)}
 		}
@@ -90,15 +90,15 @@ func checkCase(orcl *oracle.Oracle, declaredCase *annotated.Case) []string {
 			return []string{fmt.Sprintf("%s: declared valid but oracle fired: %s", location, formatViolations(got))}
 		}
 	case *conformancepb.Case_Violations:
-		got, err := declaredCase.Violations(orcl)
+		got, err := declaredCase.Violations(oracleInstance)
 		if err != nil {
 			return []string{fmt.Sprintf("%s: oracle walk: %v", location, err)}
 		}
 		return diffBad(location, expected.Violations.GetViolations(), got)
 	case *conformancepb.Case_CompilationError:
-		return checkError(orcl, declaredCase, oracle.ErrCompilation)
+		return checkError(oracleInstance, declaredCase, oracle.ErrCompilation)
 	case *conformancepb.Case_RuntimeError:
-		return checkError(orcl, declaredCase, oracle.ErrRuntime)
+		return checkError(oracleInstance, declaredCase, oracle.ErrRuntime)
 	}
 	return nil
 }
@@ -110,8 +110,8 @@ type violationKey struct {
 	FieldPath string
 }
 
-func keyFor(v oracle.Violation) violationKey {
-	return violationKey{RuleID: v.RuleID, FieldPath: v.FieldPath}
+func keyFor(violation oracle.Violation) violationKey {
+	return violationKey{RuleID: violation.RuleID, FieldPath: violation.FieldPath}
 }
 
 // diffBad compares the declared violations for one case with the oracle's,
@@ -126,7 +126,8 @@ func diffBad(location string, declared []*conformancepb.ExpectedViolation, got [
 		discovered := matches[index]
 		if discovered == nil {
 			problems = append(problems, fmt.Sprintf(
-				"%s: declared violation %s not produced by oracle (typo, wrong field_path, declared more times than produced, or value doesn't actually trip this rule)",
+				"%s: declared violation %s not produced by oracle (typo, wrong field_path, "+
+					"declared more times than produced, or value doesn't actually trip this rule)",
 				location, formatKey(key)))
 			continue
 		}
@@ -151,25 +152,25 @@ func diffBad(location string, declared []*conformancepb.ExpectedViolation, got [
 	return problems
 }
 
-func formatKey(v violationKey) string {
-	if v.FieldPath == "" {
-		return fmt.Sprintf("rule_id=%q (message-level)", v.RuleID)
+func formatKey(key violationKey) string {
+	if key.FieldPath == "" {
+		return fmt.Sprintf("rule_id=%q (message-level)", key.RuleID)
 	}
-	return fmt.Sprintf("rule_id=%q field_path=%q", v.RuleID, v.FieldPath)
+	return fmt.Sprintf("rule_id=%q field_path=%q", key.RuleID, key.FieldPath)
 }
 
-func formatViolations(vs []oracle.Violation) string {
-	parts := make([]string, len(vs))
-	for i, v := range vs {
-		parts[i] = formatKey(keyFor(v))
+func formatViolations(violations []oracle.Violation) string {
+	parts := make([]string, len(violations))
+	for index, violation := range violations {
+		parts[index] = formatKey(keyFor(violation))
 	}
 	return strings.Join(parts, ", ")
 }
 
 // checkError reports a case declared to fail with an error of the given kind
 // that the oracle does not fail with that kind of error.
-func checkError(orcl *oracle.Oracle, declaredCase *annotated.Case, kind error) []string {
-	_, err := declaredCase.Violations(orcl)
+func checkError(oracleInstance *oracle.Oracle, declaredCase *annotated.Case, kind error) []string {
+	_, err := declaredCase.Violations(oracleInstance)
 	switch {
 	case err == nil:
 		return []string{fmt.Sprintf("%s: declared a %v but the oracle validated the value without error",

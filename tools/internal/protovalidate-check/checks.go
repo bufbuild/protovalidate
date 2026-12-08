@@ -146,7 +146,8 @@ func (c *Checker) checkExampleFields() {
 				c.fail(exampleField, fmt.Sprintf("%s: (predefined).cel.expression must be \"true\"", exampleField.FullName()))
 			}
 			if !strings.HasSuffix(exampleRule.ID, ".example") {
-				c.fail(exampleField, fmt.Sprintf("%s: (predefined).cel.id %q must end with .example", exampleField.FullName(), exampleRule.ID))
+				c.fail(exampleField, fmt.Sprintf(
+					"%s: (predefined).cel.id %q must end with .example", exampleField.FullName(), exampleRule.ID))
 			}
 			if exampleRule.Message != "" {
 				c.fail(exampleField, fmt.Sprintf("%s: must not have (predefined).cel.message", exampleField.FullName()))
@@ -171,7 +172,8 @@ func (c *Checker) checkRules() {
 		for _, field := range rulesMsg.Fields {
 			exempt := field.NoCEL
 			if len(field.Rules) > 0 && exempt {
-				c.fail(field.Desc, fmt.Sprintf("%s must not have (predefined).cel: this rule is validated by implementations directly", field.Desc.FullName()))
+				c.fail(field.Desc, fmt.Sprintf(
+					"%s must not have (predefined).cel: this rule is validated by implementations directly", field.Desc.FullName()))
 			}
 			if len(field.Rules) == 0 && !exempt {
 				c.fail(field.Desc, fmt.Sprintf("%s must have (predefined).cel", field.Desc.FullName()))
@@ -190,10 +192,12 @@ func (c *Checker) checkRules() {
 		}
 		wantPrefix := string(rulesMsg.Parent.Name()) + "."
 		if !strings.HasPrefix(celRule.ID, wantPrefix) {
-			c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d].id must start with %q", fieldDesc.FullName(), celRule.Index, wantPrefix))
+			c.fail(fieldDesc, fmt.Sprintf(
+				"%s: (predefined).cel[%d].id must start with %q", fieldDesc.FullName(), celRule.Index, wantPrefix))
 		}
 		if prev, ok := idsSeen[celRule.ID]; ok {
-			c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d].id duplicates id on %s", fieldDesc.FullName(), celRule.Index, prev))
+			c.fail(fieldDesc, fmt.Sprintf(
+				"%s: (predefined).cel[%d].id duplicates id on %s", fieldDesc.FullName(), celRule.Index, prev))
 		}
 		idsSeen[celRule.ID] = fieldDesc.FullName()
 	}
@@ -203,7 +207,8 @@ func (c *Checker) checkRules() {
 		rulesMsg := field.Parent
 		fieldDesc := field.Desc
 		if celRule.Expression == "" {
-			c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d].expression must not be blank", fieldDesc.FullName(), celRule.Index))
+			c.fail(fieldDesc, fmt.Sprintf(
+				"%s: (predefined).cel[%d].expression must not be blank", fieldDesc.FullName(), celRule.Index))
 			continue
 		}
 		// Runtimes declare repeated rule fields as list(dyn); the element type
@@ -220,8 +225,9 @@ func (c *Checker) checkRules() {
 		}
 		ast, issues := env.Compile(celRule.Expression)
 		if issues != nil && issues.Err() != nil {
-			for _, e := range issues.Errors() {
-				c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d]: %s", fieldDesc.FullName(), celRule.Index, e.Message))
+			for _, celError := range issues.Errors() {
+				c.fail(fieldDesc, fmt.Sprintf(
+					"%s: (predefined).cel[%d]: %s", fieldDesc.FullName(), celRule.Index, celError.Message))
 			}
 			continue
 		}
@@ -232,11 +238,15 @@ func (c *Checker) checkRules() {
 		outType := ast.OutputType()
 		if celRule.Message != "" {
 			if !outType.IsEquivalentType(cel.BoolType) {
-				c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d]: must return bool when message is set, got %s", fieldDesc.FullName(), celRule.Index, outType))
+				c.fail(fieldDesc, fmt.Sprintf(
+					"%s: (predefined).cel[%d]: must return bool when message is set, got %s",
+					fieldDesc.FullName(), celRule.Index, outType))
 			}
 		} else {
 			if !outType.IsEquivalentType(cel.StringType) {
-				c.fail(fieldDesc, fmt.Sprintf("%s: (predefined).cel[%d]: must return string when message is not set, got %s", fieldDesc.FullName(), celRule.Index, outType))
+				c.fail(fieldDesc, fmt.Sprintf(
+					"%s: (predefined).cel[%d]: must return string when message is not set, got %s",
+					fieldDesc.FullName(), celRule.Index, outType))
 			}
 		}
 		// check RE2 literals

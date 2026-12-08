@@ -41,7 +41,11 @@ func TestViolationsCompilationErrors(t *testing.T) {
 		{name: "any rules on a scalar", host: &cases.AnyWrongTypeScalar{}, want: "rules do not apply"},
 		{name: "any rules on an unset message", host: &cases.AnyWrongTypeMessage{}, want: "rules do not apply"},
 		{name: "any rules on an unset wrapper", host: &cases.AnyWrongTypeWrapper{}, want: "rules do not apply"},
-		{name: "any rules on a set wrapper", host: &cases.AnyWrongTypeWrapper{Val: wrapperspb.Int32(1)}, want: "rules do not apply"},
+		{
+			name: "any rules on a set wrapper",
+			host: &cases.AnyWrongTypeWrapper{Val: wrapperspb.Int32(1)},
+			want: "rules do not apply",
+		},
 		{name: "any rules on an unset WKT", host: &cases.AnyWrongTypeWKT{}, want: "rules do not apply"},
 		{name: "any rules on a set WKT", host: &cases.AnyWrongTypeWKT{Val: timestamppb.Now()}, want: "rules do not apply"},
 		{name: "duration rules on an unset message", host: &cases.DurationWrongTypeMessage{}, want: "rules do not apply"},
