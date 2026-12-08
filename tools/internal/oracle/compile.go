@@ -191,15 +191,11 @@ func (o *Oracle) compileStandardRules(element protoreflect.FieldDescriptor, fiel
 // compileExpression compiles expression the way runtimes do, which also
 // requires it to return a bool or a string.
 func (o *Oracle) compileExpression(ruleID, expression string, thisType, rulesType, ruleType *cel.Type) error {
-	env, err := celenv.New(o.schema.Files, thisType, rulesType, ruleType)
-	if err != nil {
-		return err
+	compiled := o.program(expression, thisType, rulesType, ruleType)
+	if compiled.err != nil {
+		return fmt.Errorf("compile expression %s: %w", ruleID, compiled.err)
 	}
-	ast, issues := env.Compile(expression)
-	if issues != nil && issues.Err() != nil {
-		return fmt.Errorf("compile expression %s: %w", ruleID, issues.Err())
-	}
-	outputType := ast.OutputType()
+	outputType := compiled.outputType
 	if !outputType.IsAssignableType(cel.BoolType) && !outputType.IsAssignableType(cel.StringType) {
 		return fmt.Errorf("expression %s outputs %s, want bool or string", ruleID, outputType)
 	}

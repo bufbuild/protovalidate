@@ -57,6 +57,10 @@ type Oracle struct {
 	now func() time.Time
 	// compiled caches checkMessage results by message full name.
 	compiled sync.Map
+	// envs caches CEL envs by celEnvKey.
+	envs sync.Map
+	// programs caches compiled CEL expressions by celProgramKey.
+	programs sync.Map
 }
 
 // New constructs an oracle from a resolved validate.proto schema.
@@ -242,12 +246,9 @@ func (o *Oracle) evalPredefined(
 	rulesMsg protoreflect.Message,
 	now time.Time,
 ) (bool, string, error) {
-	env, err := celenv.New(o.schema.Files, thisType, rule.Parent.Parent.RulesCELType, rule.Parent.RuleCELType)
-	if err != nil {
-		return false, "", err
-	}
+	compiled := o.program(rule.Expression, thisType, rule.Parent.Parent.RulesCELType, rule.Parent.RuleCELType)
 	ruleVal := rulesMsg.Get(rule.Parent.Desc)
-	return runCEL(env, rule.Expression, rule.Message, map[string]any{
+	return runCEL(compiled, rule.Expression, rule.Message, map[string]any{
 		"this":  toCEL(val),
 		"rules": rulesMsg.Interface(),
 		"rule":  toCEL(ruleVal),
