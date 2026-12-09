@@ -22,6 +22,7 @@ import (
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
 	conformancepb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	casespb "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases"
+	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/harness"
 	"github.com/bufbuild/protovalidate/tools/internal/oracle"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/results"
 	"github.com/bufbuild/protovalidate/tools/protovalidate-conformance/internal/suites"
@@ -167,11 +168,14 @@ func TestGlobalSuitesCarriesAlternateMessages(t *testing.T) {
 	violations := constInvalid.Expected.ToProto().GetValidationError().GetViolations()
 	require.Len(t, violations, 1)
 	require.Equal(t, "must equal 1.2300000190734863", violations[0].GetMessage(), "the derived message stays preferred")
-	alternateMessages := results.WantedAlternateMessages(constInvalid.Expected)
-	require.Len(t, alternateMessages, 1)
-	require.Equal(t, []string{"must equal 1.23"}, alternateMessages[0].GetMessages())
-
-	inValid, ok := floatCases[annotatedCaseNamePrefix+"in/valid"]
-	require.True(t, ok)
-	require.Nil(t, results.WantedAlternateMessages(inValid.Expected))
+	got := func(message string) results.Result {
+		gotViolation := proto.CloneOf(violations[0])
+		gotViolation.Message = proto.String(message)
+		return results.FromProto(&harness.TestResult{Result: &harness.TestResult_ValidationError{
+			ValidationError: &validate.Violations{Violations: []*validate.Violation{gotViolation}},
+		}})
+	}
+	strict := &harness.ResultOptions{StrictMessage: true}
+	require.True(t, constInvalid.Expected.IsSuccessWith(got("must equal 1.23"), strict), "the declared alternate")
+	require.False(t, constInvalid.Expected.IsSuccessWith(got("must equal 1.2"), strict), "an undeclared message")
 }

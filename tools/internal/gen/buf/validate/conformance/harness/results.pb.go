@@ -308,12 +308,8 @@ type CaseResult struct {
 	Input *anypb.Any `protobuf:"bytes,5,opt,name=input,proto3" json:"input,omitempty"`
 	// Denotes if the test is expected to fail. True, if the test case was expected to fail.
 	ExpectedFailure bool `protobuf:"varint,6,opt,name=expected_failure,json=expectedFailure,proto3" json:"expected_failure,omitempty"`
-	// Other messages accepted for each violation in wanted, in the same order
-	// as wanted.validation_error.violations. Empty when no wanted violation has
-	// an alternate message.
-	WantedAlternateMessages []*AlternateMessages `protobuf:"bytes,7,rep,name=wanted_alternate_messages,json=wantedAlternateMessages,proto3" json:"wanted_alternate_messages,omitempty"`
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CaseResult) Reset() {
@@ -388,59 +384,6 @@ func (x *CaseResult) GetExpectedFailure() bool {
 	return false
 }
 
-func (x *CaseResult) GetWantedAlternateMessages() []*AlternateMessages {
-	if x != nil {
-		return x.WantedAlternateMessages
-	}
-	return nil
-}
-
-// AlternateMessages lists the messages accepted in place of one wanted
-// violation's message.
-type AlternateMessages struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Messages      []string               `protobuf:"bytes,1,rep,name=messages,proto3" json:"messages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AlternateMessages) Reset() {
-	*x = AlternateMessages{}
-	mi := &file_buf_validate_conformance_harness_results_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AlternateMessages) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AlternateMessages) ProtoMessage() {}
-
-func (x *AlternateMessages) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_harness_results_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AlternateMessages.ProtoReflect.Descriptor instead.
-func (*AlternateMessages) Descriptor() ([]byte, []int) {
-	return file_buf_validate_conformance_harness_results_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *AlternateMessages) GetMessages() []string {
-	if x != nil {
-		return x.Messages
-	}
-	return nil
-}
-
 var File_buf_validate_conformance_harness_results_proto protoreflect.FileDescriptor
 
 const file_buf_validate_conformance_harness_results_proto_rawDesc = "" +
@@ -465,7 +408,7 @@ const file_buf_validate_conformance_harness_results_proto_rawDesc = "" +
 	"\bfailures\x18\x03 \x01(\x05R\bfailures\x12B\n" +
 	"\x05cases\x18\x04 \x03(\v2,.buf.validate.conformance.harness.CaseResultR\x05cases\x128\n" +
 	"\x05fdset\x18\x05 \x01(\v2\".google.protobuf.FileDescriptorSetR\x05fdset\x12+\n" +
-	"\x11expected_failures\x18\x06 \x01(\x05R\x10expectedFailures\"\x88\x03\n" +
+	"\x11expected_failures\x18\x06 \x01(\x05R\x10expectedFailures\"\x97\x02\n" +
 	"\n" +
 	"CaseResult\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
@@ -473,10 +416,7 @@ const file_buf_validate_conformance_harness_results_proto_rawDesc = "" +
 	"\x06wanted\x18\x03 \x01(\v2,.buf.validate.conformance.harness.TestResultR\x06wanted\x12>\n" +
 	"\x03got\x18\x04 \x01(\v2,.buf.validate.conformance.harness.TestResultR\x03got\x12*\n" +
 	"\x05input\x18\x05 \x01(\v2\x14.google.protobuf.AnyR\x05input\x12)\n" +
-	"\x10expected_failure\x18\x06 \x01(\bR\x0fexpectedFailure\x12o\n" +
-	"\x19wanted_alternate_messages\x18\a \x03(\v23.buf.validate.conformance.harness.AlternateMessagesR\x17wantedAlternateMessages\"/\n" +
-	"\x11AlternateMessages\x12\x1a\n" +
-	"\bmessages\x18\x01 \x03(\tR\bmessagesB\xaf\x02\n" +
+	"\x10expected_failure\x18\x06 \x01(\bR\x0fexpectedFailureB\xaf\x02\n" +
 	"$com.buf.validate.conformance.harnessB\fResultsProtoP\x01ZUgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/harness\xa2\x02\x04BVCH\xaa\x02 Buf.Validate.Conformance.Harness\xca\x02 Buf\\Validate\\Conformance\\Harness\xe2\x02,Buf\\Validate\\Conformance\\Harness\\GPBMetadata\xea\x02#Buf::Validate::Conformance::Harnessb\x06proto3"
 
 var (
@@ -491,31 +431,29 @@ func file_buf_validate_conformance_harness_results_proto_rawDescGZIP() []byte {
 	return file_buf_validate_conformance_harness_results_proto_rawDescData
 }
 
-var file_buf_validate_conformance_harness_results_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_buf_validate_conformance_harness_results_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_buf_validate_conformance_harness_results_proto_goTypes = []any{
 	(*ResultOptions)(nil),                  // 0: buf.validate.conformance.harness.ResultOptions
 	(*ResultSet)(nil),                      // 1: buf.validate.conformance.harness.ResultSet
 	(*SuiteResults)(nil),                   // 2: buf.validate.conformance.harness.SuiteResults
 	(*CaseResult)(nil),                     // 3: buf.validate.conformance.harness.CaseResult
-	(*AlternateMessages)(nil),              // 4: buf.validate.conformance.harness.AlternateMessages
-	(*descriptorpb.FileDescriptorSet)(nil), // 5: google.protobuf.FileDescriptorSet
-	(*TestResult)(nil),                     // 6: buf.validate.conformance.harness.TestResult
-	(*anypb.Any)(nil),                      // 7: google.protobuf.Any
+	(*descriptorpb.FileDescriptorSet)(nil), // 4: google.protobuf.FileDescriptorSet
+	(*TestResult)(nil),                     // 5: buf.validate.conformance.harness.TestResult
+	(*anypb.Any)(nil),                      // 6: google.protobuf.Any
 }
 var file_buf_validate_conformance_harness_results_proto_depIdxs = []int32{
 	2, // 0: buf.validate.conformance.harness.ResultSet.suites:type_name -> buf.validate.conformance.harness.SuiteResults
 	0, // 1: buf.validate.conformance.harness.ResultSet.options:type_name -> buf.validate.conformance.harness.ResultOptions
 	3, // 2: buf.validate.conformance.harness.SuiteResults.cases:type_name -> buf.validate.conformance.harness.CaseResult
-	5, // 3: buf.validate.conformance.harness.SuiteResults.fdset:type_name -> google.protobuf.FileDescriptorSet
-	6, // 4: buf.validate.conformance.harness.CaseResult.wanted:type_name -> buf.validate.conformance.harness.TestResult
-	6, // 5: buf.validate.conformance.harness.CaseResult.got:type_name -> buf.validate.conformance.harness.TestResult
-	7, // 6: buf.validate.conformance.harness.CaseResult.input:type_name -> google.protobuf.Any
-	4, // 7: buf.validate.conformance.harness.CaseResult.wanted_alternate_messages:type_name -> buf.validate.conformance.harness.AlternateMessages
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	4, // 3: buf.validate.conformance.harness.SuiteResults.fdset:type_name -> google.protobuf.FileDescriptorSet
+	5, // 4: buf.validate.conformance.harness.CaseResult.wanted:type_name -> buf.validate.conformance.harness.TestResult
+	5, // 5: buf.validate.conformance.harness.CaseResult.got:type_name -> buf.validate.conformance.harness.TestResult
+	6, // 6: buf.validate.conformance.harness.CaseResult.input:type_name -> google.protobuf.Any
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_buf_validate_conformance_harness_results_proto_init() }
@@ -530,7 +468,7 @@ func file_buf_validate_conformance_harness_results_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_buf_validate_conformance_harness_results_proto_rawDesc), len(file_buf_validate_conformance_harness_results_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

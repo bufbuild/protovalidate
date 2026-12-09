@@ -108,18 +108,4 @@ func TestViolationsAcceptAlternateMessages(t *testing.T) {
 		"another violation's alternate message")
 	assert.True(t, want.IsSuccessWith(got("must equal 1.2", listMessage), &harness.ResultOptions{}),
 		"any message without strict_message")
-	assert.Contains(t, want.String(), `alternate message: "must equal 1.23"`)
-
-	wantedAlternateMessages := WantedAlternateMessages(want)
-	assert.Len(t, wantedAlternateMessages, 2)
-	assert.Empty(t, wantedAlternateMessages[0].GetMessages())
-	assert.Equal(t, []string{alternateMessage}, wantedAlternateMessages[1].GetMessages())
-	assert.Nil(t, WantedAlternateMessages(Violations(&validate.Violation{RuleId: proto.String("float.const")})))
-
-	// Failure output is built from the case result, not the expected result.
-	printed := wantedResult(&harness.CaseResult{
-		Wanted:                  want.ToProto(),
-		WantedAlternateMessages: wantedAlternateMessages,
-	})
-	assert.Equal(t, want.String(), printed.String())
 }

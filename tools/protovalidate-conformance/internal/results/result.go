@@ -162,9 +162,6 @@ func (v violationsResult) String() string {
 		if violation.Message != nil {
 			_, _ = fmt.Fprintf(bldr, "\n%s      message: %#v", resultPadding, violation.GetMessage())
 		}
-		for _, alternateMessage := range v.alternateMessagesAt(i) {
-			_, _ = fmt.Fprintf(bldr, "\n%s      alternate message: %#v", resultPadding, alternateMessage)
-		}
 		//nolint:protogetter
 		if violation.Field != nil {
 			_, _ = fmt.Fprintf(bldr, "\n%s      field: %#v %s", resultPadding, fieldpath.Marshal(violation.GetField()), violation.GetField())
@@ -294,39 +291,7 @@ func (u unexpectedErrorResult) IsSuccessWith(_ Result, _ *harness.ResultOptions)
 // SortViolations sorts violations into a canonical order, so that lists with
 // the same violations in any order compare equal element by element.
 func SortViolations(violations []*validate.Violation) {
-	// Stable, so wanted violations keep the order their alternate messages
-	// were recorded in when a case result is sorted again for printing.
-	slices.SortStableFunc(violations, compareViolations)
-}
-
-// WantedAlternateMessages returns the alternate messages of an expected
-// result's violations, as CaseResult.wanted_alternate_messages holds them.
-// It returns nil when no violation has any.
-func WantedAlternateMessages(result Result) []*harness.AlternateMessages {
-	violations, ok := result.(violationsResult)
-	if !ok || violations.alternateMessages == nil {
-		return nil
-	}
-	out := make([]*harness.AlternateMessages, len(violations.alternateMessages))
-	for index, alternateMessages := range violations.alternateMessages {
-		out[index] = &harness.AlternateMessages{Messages: slices.Clone(alternateMessages)}
-	}
-	return out
-}
-
-// wantedResult returns a case result's expected result, with the alternate
-// messages of its violations.
-func wantedResult(caseResult *harness.CaseResult) Result {
-	wanted := FromProto(caseResult.GetWanted())
-	violations, ok := wanted.(violationsResult)
-	if !ok || len(caseResult.GetWantedAlternateMessages()) == 0 {
-		return wanted
-	}
-	violations.alternateMessages = make([][]string, len(caseResult.GetWantedAlternateMessages()))
-	for index, alternateMessages := range caseResult.GetWantedAlternateMessages() {
-		violations.alternateMessages[index] = alternateMessages.GetMessages()
-	}
-	return violations
+	slices.SortFunc(violations, compareViolations)
 }
 
 func compareViolations(a, b *validate.Violation) int {
