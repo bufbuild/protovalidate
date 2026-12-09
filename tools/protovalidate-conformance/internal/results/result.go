@@ -233,7 +233,7 @@ func UnexpectedError(format string, args ...any) Result {
 	wrapper := wrapResult(&harness.TestResult{
 		Result: &harness.TestResult_UnexpectedError{UnexpectedError: msg},
 	})
-	return compilationErrorResult{wrapper: wrapper}
+	return unexpectedErrorResult{wrapper: wrapper}
 }
 
 func (u unexpectedErrorResult) String() string {
