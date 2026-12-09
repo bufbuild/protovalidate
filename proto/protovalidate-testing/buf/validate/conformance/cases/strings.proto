@@ -1132,7 +1132,7 @@ message StringNotIP {
     cases: [
       {
         name: "ip/invalid/not_checked/empty"
-        text: 'val: "foobar"'
+        text: ''
         valid: true
       },
       {
@@ -1833,35 +1833,6 @@ message StringURI {
             }
           ]
         }
-      },
-      {
-        name: "uri_ref/valid/urn"
-        text: 'val: "urn:isbn:0451450523"'
-        valid: true
-      },
-      {
-        name: "uri_ref/invalid/urn/encoding"
-        text: 'val: "urn:isbn:0451450523?baz=%x"'
-        violations: {
-          violations: [
-            {
-              rule_id: "string.uri"
-              field_path: "val"
-            }
-          ]
-        }
-      },
-      {
-        name: "uri_ref/invalid/urn/no_scheme"
-        text: 'val: ":isbn:0451450523"'
-        violations: {
-          violations: [
-            {
-              rule_id: "string.uri"
-              field_path: "val"
-            }
-          ]
-        }
       }
     ]
   };
@@ -1904,6 +1875,35 @@ message StringURIRef {
       {
         name: "uri_ref/invalid/url"
         text: 'val: "!@#$%^&*"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri_ref"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri_ref/valid/urn"
+        text: 'val: "urn:isbn:0451450523"'
+        valid: true
+      },
+      {
+        name: "uri_ref/invalid/urn/encoding"
+        text: 'val: "urn:isbn:0451450523?baz=%x"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uri_ref"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uri_ref/invalid/urn/no_scheme"
+        text: 'val: ":isbn:0451450523"'
         violations: {
           violations: [
             {

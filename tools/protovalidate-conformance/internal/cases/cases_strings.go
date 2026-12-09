@@ -645,7 +645,7 @@ func stringSuite() suites.Suite {
 			),
 		},
 		"ip/invalid/not_checked/empty": {
-			Message:  &cases.StringNotIP{Val: "foobar"},
+			Message:  &cases.StringNotIP{Val: ""},
 			Expected: results.Success(true),
 		},
 		"ip/invalid/not_checked/malformed": {
@@ -1117,7 +1117,7 @@ func stringSuite() suites.Suite {
 			),
 		},
 		"uri_ref/valid/urn": {
-			Message:  &cases.StringURI{Val: "urn:isbn:0451450523"},
+			Message:  &cases.StringURIRef{Val: "urn:isbn:0451450523"},
 			Expected: results.Success(true),
 		},
 		"uri_ref/valid/url/absolute": {
@@ -1139,22 +1139,22 @@ func stringSuite() suites.Suite {
 			),
 		},
 		"uri_ref/invalid/urn/encoding": {
-			Message: &cases.StringURI{Val: "urn:isbn:0451450523?baz=%x"},
+			Message: &cases.StringURIRef{Val: "urn:isbn:0451450523?baz=%x"},
 			Expected: results.Violations(
 				&validate.Violation{
 					Field:  results.FieldPath("val"),
-					Rule:   results.FieldPath("string.uri"),
-					RuleId: proto.String("string.uri"),
+					Rule:   results.FieldPath("string.uri_ref"),
+					RuleId: proto.String("string.uri_ref"),
 				},
 			),
 		},
 		"uri_ref/invalid/urn/no_scheme": {
-			Message: &cases.StringURI{Val: ":isbn:0451450523"},
+			Message: &cases.StringURIRef{Val: ":isbn:0451450523"},
 			Expected: results.Violations(
 				&validate.Violation{
 					Field:  results.FieldPath("val"),
-					Rule:   results.FieldPath("string.uri"),
-					RuleId: proto.String("string.uri"),
+					Rule:   results.FieldPath("string.uri_ref"),
+					RuleId: proto.String("string.uri_ref"),
 				},
 			),
 		},

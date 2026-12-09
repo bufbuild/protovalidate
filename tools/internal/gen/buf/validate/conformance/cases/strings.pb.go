@@ -3290,10 +3290,10 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\tstring.ip\x12\x03val\x12.\n" +
 	"\x10ip/invalid/emptyB\x00\"\x18\n" +
 	"\x16\n" +
-	"\x0fstring.ip_empty\x12\x03val\"\x94\x01\n" +
+	"\x0fstring.ip_empty\x12\x03val\"\x87\x01\n" +
 	"\vStringNotIP\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x00R\x03val:j\x82\xa6\x1df\x12/\n" +
-	"\x1cip/invalid/not_checked/emptyB\rval: \"foobar\"\x18\x01\x123\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02p\x00R\x03val:]\x82\xa6\x1dY\x12\"\n" +
+	"\x1cip/invalid/not_checked/emptyB\x00\x18\x01\x123\n" +
 	" ip/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xc0\x02\n" +
 	"\n" +
 	"StringIPv4\x12\x19\n" +
@@ -3434,9 +3434,9 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\x13StringNotIPv6Prefix\x12\x1a\n" +
 	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xf8\x01\x00R\x03val:o\x82\xa6\x1dk\x12+\n" +
 	"%ipv6_prefix/invalid/not_checked/emptyB\x00\x18\x01\x12<\n" +
-	")ipv6_prefix/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\x8a\a\n" +
+	")ipv6_prefix/invalid/not_checked/malformedB\rval: \"foobar\"\x18\x01\"\xb0\x05\n" +
 	"\tStringURI\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03val:\xe0\x06\x82\xa6\x1d\xdb\x06\x12>\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03val:\x86\x05\x82\xa6\x1d\x81\x05\x12>\n" +
 	"\ruri/valid/urlB+val: \"https://example.com/foo/bar?baz=quux\"\x18\x01\x12-\n" +
 	"\ruri/valid/urnB\x1aval: \"urn:isbn:0451450523\"\x18\x01\x120\n" +
 	"\x11uri/invalid/emptyB\x00\"\x19\n" +
@@ -3465,25 +3465,23 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"!uri/invalid/url/relative/encodingB\x16val: \"/foo/bar?baz=%x\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.uri\x12\x03val\x121\n" +
-	"\x11uri_ref/valid/urnB\x1aval: \"urn:isbn:0451450523\"\x18\x01\x12V\n" +
-	"\x1curi_ref/invalid/urn/encodingB!val: \"urn:isbn:0451450523?baz=%x\"\"\x13\n" +
-	"\x11\n" +
-	"\n" +
-	"string.uri\x12\x03val\x12M\n" +
-	"\x1duri_ref/invalid/urn/no_schemeB\x17val: \":isbn:0451450523\"\"\x13\n" +
-	"\x11\n" +
-	"\n" +
 	"string.uri\x12\x03val\"\x8d\x01\n" +
 	"\fStringNotURI\x12\x1a\n" +
 	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x00R\x03val:a\x82\xa6\x1d]\x12#\n" +
 	"\x1duri/invalid/not_checked/emptyB\x00\x18\x01\x126\n" +
-	"!uri/invalid/not_checked/malformedB\x0fval: \"!@#$%^&*\"\x18\x01\"\xfa\x01\n" +
+	"!uri/invalid/not_checked/malformedB\x0fval: \"!@#$%^&*\"\x18\x01\"\xdc\x03\n" +
 	"\fStringURIRef\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x01R\x03val:\xcd\x01\x82\xa6\x1d\xc8\x01\x12K\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x90\x01\x01R\x03val:\xaf\x03\x82\xa6\x1d\xaa\x03\x12K\n" +
 	"\x1auri_ref/valid/url/absoluteB+val: \"https://example.com/foo/bar?baz=quux\"\x18\x01\x128\n" +
 	"\x1auri_ref/valid/url/relativeB\x18val: \"/foo/bar?baz=quux\"\x18\x01\x12?\n" +
 	"\x13uri_ref/invalid/urlB\x0fval: \"!@#$%^&*\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.uri_ref\x12\x03val\x121\n" +
+	"\x11uri_ref/valid/urnB\x1aval: \"urn:isbn:0451450523\"\x18\x01\x12Z\n" +
+	"\x1curi_ref/invalid/urn/encodingB!val: \"urn:isbn:0451450523?baz=%x\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.uri_ref\x12\x03val\x12Q\n" +
+	"\x1duri_ref/invalid/urn/no_schemeB\x17val: \":isbn:0451450523\"\"\x17\n" +
 	"\x15\n" +
 	"\x0estring.uri_ref\x12\x03val\"\x98\x01\n" +
 	"\x0fStringNotURIRef\x12\x1a\n" +
