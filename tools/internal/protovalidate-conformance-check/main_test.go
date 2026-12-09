@@ -190,6 +190,40 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 			},
 		},
 		{
+			name: "alternate messages that differ from the derived message: no problems",
+			declared: []*conformancepb.ExpectedViolation{
+				{
+					RuleId:            "float.const",
+					FieldPath:         proto.String("val"),
+					AlternateMessages: []string{"must equal 1.23", "must equal 1.230000"},
+				},
+			},
+			got: []oracle.Violation{
+				{RuleID: "float.const", FieldPath: "val", Message: "must equal 1.2300000190734863"},
+			},
+			wantSubs: nil,
+		},
+		{
+			name: "alternate messages that are empty, repeated, or the derived message reported",
+			declared: []*conformancepb.ExpectedViolation{
+				{
+					RuleId:    "float.const",
+					FieldPath: proto.String("val"),
+					AlternateMessages: []string{
+						"", "must equal 1.2300000190734863", "must equal 1.23", "must equal 1.23",
+					},
+				},
+			},
+			got: []oracle.Violation{
+				{RuleID: "float.const", FieldPath: "val", Message: "must equal 1.2300000190734863"},
+			},
+			wantSubs: []string{
+				`has an empty alternate message`,
+				`has alternate message "must equal 1.2300000190734863", which is the message the oracle derived`,
+				`repeats alternate message "must equal 1.23"`,
+			},
+		},
+		{
 			name: "violation the oracle produces twice but declared once reported as extra",
 			declared: []*conformancepb.ExpectedViolation{
 				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`), ForKey: proto.Bool(true)},

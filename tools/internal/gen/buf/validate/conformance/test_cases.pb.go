@@ -371,9 +371,15 @@ type ExpectedViolation struct {
 	RulePath *string `protobuf:"bytes,4,opt,name=rule_path,json=rulePath,proto3,oneof" json:"rule_path,omitempty"`
 	// Whether the violation is for a map key rather than its value. When
 	// unset, the harness uses the value it derives by evaluating the rule.
-	ForKey        *bool `protobuf:"varint,5,opt,name=for_key,json=forKey,proto3,oneof" json:"for_key,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ForKey *bool `protobuf:"varint,5,opt,name=for_key,json=forKey,proto3,oneof" json:"for_key,omitempty"`
+	// Other messages an implementation may report instead of the expected
+	// message, for a known difference in how runtimes render a value, such as
+	// the digits a float is printed with. The expected message is still
+	// preferred. Each must be non-empty, unique, and differ from the derived
+	// message.
+	AlternateMessages []string `protobuf:"bytes,6,rep,name=alternate_messages,json=alternateMessages,proto3" json:"alternate_messages,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ExpectedViolation) Reset() {
@@ -441,6 +447,13 @@ func (x *ExpectedViolation) GetForKey() bool {
 	return false
 }
 
+func (x *ExpectedViolation) GetAlternateMessages() []string {
+	if x != nil {
+		return x.AlternateMessages
+	}
+	return nil
+}
+
 var file_buf_validate_conformance_test_cases_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.FileOptions)(nil),
@@ -503,14 +516,15 @@ const file_buf_validate_conformance_test_cases_proto_rawDesc = "" +
 	"\x12ExpectedViolations\x12K\n" +
 	"\n" +
 	"violations\x18\x01 \x03(\v2+.buf.validate.conformance.ExpectedViolationR\n" +
-	"violations\"\xe4\x01\n" +
+	"violations\"\x93\x02\n" +
 	"\x11ExpectedViolation\x12\x17\n" +
 	"\arule_id\x18\x01 \x01(\tR\x06ruleId\x12\"\n" +
 	"\n" +
 	"field_path\x18\x02 \x01(\tH\x00R\tfieldPath\x88\x01\x01\x12\x1d\n" +
 	"\amessage\x18\x03 \x01(\tH\x01R\amessage\x88\x01\x01\x12 \n" +
 	"\trule_path\x18\x04 \x01(\tH\x02R\brulePath\x88\x01\x01\x12\x1c\n" +
-	"\afor_key\x18\x05 \x01(\bH\x03R\x06forKey\x88\x01\x01B\r\n" +
+	"\afor_key\x18\x05 \x01(\bH\x03R\x06forKey\x88\x01\x01\x12-\n" +
+	"\x12alternate_messages\x18\x06 \x03(\tR\x11alternateMessagesB\r\n" +
 	"\v_field_pathB\n" +
 	"\n" +
 	"\b_messageB\f\n" +

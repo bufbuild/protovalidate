@@ -157,3 +157,21 @@ func TestGlobalSuitesRunsRelativeToNowCasesBesideGoCases(t *testing.T) {
 	}
 	require.True(t, proto.Equal(want, violations[0]), "got %v", violations[0])
 }
+
+func TestGlobalSuitesCarriesAlternateMessages(t *testing.T) {
+	t.Parallel()
+	floatCases := GlobalSuites()["standard_rules/float"]
+	require.NotNil(t, floatCases)
+	constInvalid, ok := floatCases[annotatedCaseNamePrefix+"const/invalid"]
+	require.True(t, ok)
+	violations := constInvalid.Expected.ToProto().GetValidationError().GetViolations()
+	require.Len(t, violations, 1)
+	require.Equal(t, "must equal 1.2300000190734863", violations[0].GetMessage(), "the derived message stays preferred")
+	alternateMessages := results.WantedAlternateMessages(constInvalid.Expected)
+	require.Len(t, alternateMessages, 1)
+	require.Equal(t, []string{"must equal 1.23"}, alternateMessages[0].GetMessages())
+
+	inValid, ok := floatCases[annotatedCaseNamePrefix+"in/valid"]
+	require.True(t, ok)
+	require.Nil(t, results.WantedAlternateMessages(inValid.Expected))
+}

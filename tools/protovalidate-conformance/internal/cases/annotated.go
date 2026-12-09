@@ -121,32 +121,36 @@ func buildCase(declaredCase *annotated.Case, oracleInstance *oracle.Oracle, now 
 		if err != nil {
 			return errorCase(fmt.Errorf("%s: %w", declaredCase.Location(), err))
 		}
-		return suites.Case{Message: value, Expected: results.Violations(violations...)}
+		return suites.Case{Message: value, Expected: results.ViolationsWithAlternates(violations...)}
 	default:
 		return errorCase(fmt.Errorf("%s: no expected result", declaredCase.Location()))
 	}
 }
 
-// buildViolations returns the declared violations as the expected set. The
-// oracle fills in rule_path, message, and for_key for entries it matches, and
-// a declared entry the oracle can't match must carry a literal message.
+// buildViolations returns the declared violations as the expected set, each
+// with its alternate messages. The oracle fills in rule_path, message, and
+// for_key for entries it matches, and a declared entry the oracle can't match
+// must carry a literal message.
 func buildViolations(
 	declaredCase *annotated.Case,
 	declared []*conformancepb.ExpectedViolation,
 	oracleInstance *oracle.Oracle,
-) ([]*validate.Violation, error) {
+) ([]results.ExpectedViolation, error) {
 	discoveredViolations, err := declaredCase.Violations(oracleInstance)
 	if err != nil {
 		return nil, fmt.Errorf("oracle walk: %w", err)
 	}
 	matches, _ := annotated.MatchViolations(declared, discoveredViolations)
-	violations := make([]*validate.Violation, 0, len(declared))
+	violations := make([]results.ExpectedViolation, 0, len(declared))
 	for index, expected := range declared {
 		violation, err := expectedToViolation(expected, matches[index])
 		if err != nil {
 			return nil, fmt.Errorf("violations[%d] (rule %q): %w", index, expected.GetRuleId(), err)
 		}
-		violations = append(violations, violation)
+		violations = append(violations, results.ExpectedViolation{
+			Violation:         violation,
+			AlternateMessages: expected.GetAlternateMessages(),
+		})
 	}
 	return violations, nil
 }

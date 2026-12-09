@@ -129,8 +129,9 @@ func keyFor(violation oracle.Violation) violationKey {
 
 // diffBad compares the declared violations for one case with the oracle's,
 // as lists whose order does not matter. Reports unknown rule_ids (typos),
-// missing and extra violations, and explicit message, rule_path, or for_key
-// values that disagree with the oracle.
+// missing and extra violations, explicit message, rule_path, or for_key
+// values that disagree with the oracle, and alternate messages that are
+// empty, repeated, or the derived message.
 func diffBad(location string, declared []*conformancepb.ExpectedViolation, got []oracle.Violation) []string {
 	matches, unmatched := annotated.MatchViolations(declared, got)
 	problems := make([]string, 0, len(declared)+len(unmatched))
@@ -148,6 +149,8 @@ func diffBad(location string, declared []*conformancepb.ExpectedViolation, got [
 			problems = append(problems, fmt.Sprintf("%s: declared violation %s has message %q, oracle derived %q",
 				location, formatKey(key), violation.GetMessage(), discovered.Message))
 		}
+		problems = append(problems,
+			checkAlternateMessages(location, key, violation.GetAlternateMessages(), discovered.Message)...)
 		if violation.RulePath != nil && violation.GetRulePath() != discovered.RulePath {
 			problems = append(problems, fmt.Sprintf("%s: declared violation %s has rule_path %q, oracle derived %q",
 				location, formatKey(key), violation.GetRulePath(), discovered.RulePath))
@@ -161,6 +164,29 @@ func diffBad(location string, declared []*conformancepb.ExpectedViolation, got [
 		problems = append(problems, fmt.Sprintf(
 			"%s: oracle fired %s but case did not declare it",
 			location, formatKey(keyFor(extra))))
+	}
+	return problems
+}
+
+// checkAlternateMessages reports alternate messages that add nothing to the
+// messages the harness already accepts.
+func checkAlternateMessages(location string, key violationKey, alternateMessages []string, derivedMessage string) []string {
+	var problems []string
+	seen := make(map[string]bool, len(alternateMessages))
+	for _, alternateMessage := range alternateMessages {
+		switch {
+		case alternateMessage == "":
+			problems = append(problems, fmt.Sprintf("%s: declared violation %s has an empty alternate message",
+				location, formatKey(key)))
+		case alternateMessage == derivedMessage:
+			problems = append(problems, fmt.Sprintf(
+				"%s: declared violation %s has alternate message %q, which is the message the oracle derived",
+				location, formatKey(key), alternateMessage))
+		case seen[alternateMessage]:
+			problems = append(problems, fmt.Sprintf("%s: declared violation %s repeats alternate message %q",
+				location, formatKey(key), alternateMessage))
+		}
+		seen[alternateMessage] = true
 	}
 	return problems
 }

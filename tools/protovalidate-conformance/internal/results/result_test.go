@@ -65,3 +65,61 @@ func TestUnexpectedErrorNeverSucceeds(t *testing.T) {
 		assert.False(t, want.IsSuccessWith(got, &harness.ResultOptions{}), "actual %s", got)
 	}
 }
+
+func TestViolationsAcceptAlternateMessages(t *testing.T) {
+	t.Parallel()
+	const (
+		derivedMessage   = "must equal 1.2300000190734863"
+		alternateMessage = "must equal 1.23"
+		listMessage      = "must be in list [1, 2]"
+	)
+	// Declared out of sorted order, so the alternate has to follow its
+	// violation when the violations are sorted.
+	want := ViolationsWithAlternates(
+		ExpectedViolation{
+			Violation: &validate.Violation{
+				RuleId:  proto.String("float.const"),
+				Field:   FieldPath("val"),
+				Message: proto.String(derivedMessage),
+			},
+			AlternateMessages: []string{alternateMessage},
+		},
+		ExpectedViolation{
+			Violation: &validate.Violation{
+				RuleId:  proto.String("double.in"),
+				Field:   FieldPath("dval"),
+				Message: proto.String(listMessage),
+			},
+		},
+	)
+	got := func(floatMessage, doubleMessage string) Result {
+		return FromProto(&harness.TestResult{Result: &harness.TestResult_ValidationError{
+			ValidationError: &validate.Violations{Violations: []*validate.Violation{
+				{RuleId: proto.String("float.const"), Field: FieldPath("val"), Message: proto.String(floatMessage)},
+				{RuleId: proto.String("double.in"), Field: FieldPath("dval"), Message: proto.String(doubleMessage)},
+			}},
+		}})
+	}
+	strict := &harness.ResultOptions{StrictMessage: true}
+	assert.True(t, want.IsSuccessWith(got(derivedMessage, listMessage), strict), "the derived message")
+	assert.True(t, want.IsSuccessWith(got(alternateMessage, listMessage), strict), "an alternate message")
+	assert.False(t, want.IsSuccessWith(got("must equal 1.2", listMessage), strict), "another message")
+	assert.False(t, want.IsSuccessWith(got(derivedMessage, alternateMessage), strict),
+		"another violation's alternate message")
+	assert.True(t, want.IsSuccessWith(got("must equal 1.2", listMessage), &harness.ResultOptions{}),
+		"any message without strict_message")
+	assert.Contains(t, want.String(), `alternate message: "must equal 1.23"`)
+
+	wantedAlternateMessages := WantedAlternateMessages(want)
+	assert.Len(t, wantedAlternateMessages, 2)
+	assert.Empty(t, wantedAlternateMessages[0].GetMessages())
+	assert.Equal(t, []string{alternateMessage}, wantedAlternateMessages[1].GetMessages())
+	assert.Nil(t, WantedAlternateMessages(Violations(&validate.Violation{RuleId: proto.String("float.const")})))
+
+	// Failure output is built from the case result, not the expected result.
+	printed := wantedResult(&harness.CaseResult{
+		Wanted:                  want.ToProto(),
+		WantedAlternateMessages: wantedAlternateMessages,
+	})
+	assert.Equal(t, want.String(), printed.String())
+}

@@ -8319,34 +8319,34 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\x03val\x18\x01 \x01(\x02R\x03val:9\x82\xa6\x1d5\n" +
 	"\x14standard_rules/float\x12\x1d\n" +
 	"\n" +
-	"none/validB\rval: -1.23456\x18\x01\"\xc3\x01\n" +
+	"none/validB\rval: -1.23456\x18\x01\"\xe5\x01\n" +
 	"\n" +
 	"FloatConst\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x02B\n" +
 	"\xbaH\a\n" +
-	"\x05\r\xa4p\x9d?R\x03val:\x96\x01\x82\xa6\x1d\x91\x01\n" +
+	"\x05\r\xa4p\x9d?R\x03val:\xb8\x01\x82\xa6\x1d\xb3\x01\n" +
 	"\x14standard_rules/float\x12\x1a\n" +
-	"\vconst/validB\tval: 1.23\x18\x01\x120\n" +
-	"\rconst/invalidB\tval: 4.56\"\x14\n" +
-	"\x12\n" +
-	"\vfloat.const\x12\x03val\x12+\n" +
-	"\tconst/nanB\bval: nan\"\x14\n" +
-	"\x12\n" +
-	"\vfloat.const\x12\x03val\"\xb7\x01\n" +
+	"\vconst/validB\tval: 1.23\x18\x01\x12A\n" +
+	"\rconst/invalidB\tval: 4.56\"%\n" +
+	"#\n" +
+	"\vfloat.const\x12\x03val2\x0fmust equal 1.23\x12<\n" +
+	"\tconst/nanB\bval: nan\"%\n" +
+	"#\n" +
+	"\vfloat.const\x12\x03val2\x0fmust equal 1.23\"\xf3\x01\n" +
 	"\aFloatIn\x12!\n" +
 	"\x03val\x18\x01 \x01(\x02B\x0f\xbaH\f\n" +
 	"\n" +
-	"5\x85\xeb\x91@5\xe1z\xfc@R\x03val:\x88\x01\x82\xa6\x1d\x83\x01\n" +
+	"5\x85\xeb\x91@5\xe1z\xfc@R\x03val:\xc4\x01\x82\xa6\x1d\xbf\x01\n" +
 	"\x14standard_rules/float\x12\x17\n" +
-	"\bin/validB\tval: 7.89\x18\x01\x12+\n" +
+	"\bin/validB\tval: 7.89\x18\x01\x12I\n" +
 	"\n" +
 	"in/invalidB\n" +
-	"val: 10.11\"\x11\n" +
-	"\x0f\n" +
-	"\bfloat.in\x12\x03val\x12%\n" +
-	"\x06in/nanB\bval: nan\"\x11\n" +
-	"\x0f\n" +
-	"\bfloat.in\x12\x03val\"\xa5\x01\n" +
+	"val: 10.11\"/\n" +
+	"-\n" +
+	"\bfloat.in\x12\x03val2\x1cmust be in list [4.56, 7.89]\x12C\n" +
+	"\x06in/nanB\bval: nan\"/\n" +
+	"-\n" +
+	"\bfloat.in\x12\x03val2\x1cmust be in list [4.56, 7.89]\"\xa5\x01\n" +
 	"\n" +
 	"FloatNotIn\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x02B\n" +

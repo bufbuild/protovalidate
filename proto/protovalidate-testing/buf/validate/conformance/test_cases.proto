@@ -119,4 +119,10 @@ message ExpectedViolation {
   // Whether the violation is for a map key rather than its value. When
   // unset, the harness uses the value it derives by evaluating the rule.
   optional bool for_key = 5;
+  // Other messages an implementation may report instead of the expected
+  // message, for a known difference in how runtimes render a value, such as
+  // the digits a float is printed with. The expected message is still
+  // preferred. Each must be non-empty, unique, and differ from the derived
+  // message.
+  repeated string alternate_messages = 6;
 }

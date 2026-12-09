@@ -113,6 +113,9 @@ func (s Suite) ProcessResults(
 			Got:             actual.ToProto(),
 			Input:           anyInput,
 			ExpectedFailure: isSkipped(caseName, skippedCases),
+			// Set from the expected result, so failure output can show the
+			// alternate messages that wanted alone doesn't carry.
+			WantedAlternateMessages: results.WantedAlternateMessages(testCase.Expected),
 		}
 		out.AddCase(caseResult, options.GetVerbose())
 		caseResults = append(caseResults, caseResult)

@@ -95,7 +95,7 @@ func (suite *SuiteResults) printCase(w io.Writer, testCase *harness.CaseResult) 
 	_, _ = fmt.Fprintf(w, "%sinput: %v\n",
 		resultPadding, testCase.GetInput())
 	_, _ = fmt.Fprintf(w, "%s want: %v\n",
-		resultPadding, FromProto(testCase.GetWanted()))
+		resultPadding, wantedResult(testCase))
 	_, _ = fmt.Fprintf(w, "%s  got: %v\n",
 		resultPadding, FromProto(testCase.GetGot()))
 }

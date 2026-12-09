@@ -81,4 +81,14 @@ message CaseResult {
   google.protobuf.Any input = 5;
   // Denotes if the test is expected to fail. True, if the test case was expected to fail.
   bool expected_failure = 6;
+  // Other messages accepted for each violation in wanted, in the same order
+  // as wanted.validation_error.violations. Empty when no wanted violation has
+  // an alternate message.
+  repeated AlternateMessages wanted_alternate_messages = 7;
+}
+
+// AlternateMessages lists the messages accepted in place of one wanted
+// violation's message.
+message AlternateMessages {
+  repeated string messages = 1;
 }

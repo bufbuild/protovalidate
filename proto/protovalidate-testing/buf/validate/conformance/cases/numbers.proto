@@ -53,6 +53,8 @@ message FloatConst {
             {
               rule_id: "float.const"
               field_path: "val"
+              // Some runtimes print floats with six significant digits.
+              alternate_messages: ["must equal 1.23"]
             }
           ]
         }
@@ -65,6 +67,8 @@ message FloatConst {
             {
               rule_id: "float.const"
               field_path: "val"
+              // Some runtimes print floats with six significant digits.
+              alternate_messages: ["must equal 1.23"]
             }
           ]
         }
@@ -97,6 +101,8 @@ message FloatIn {
             {
               rule_id: "float.in"
               field_path: "val"
+              // Some runtimes print floats with six significant digits.
+              alternate_messages: ["must be in list [4.56, 7.89]"]
             }
           ]
         }
@@ -109,6 +115,8 @@ message FloatIn {
             {
               rule_id: "float.in"
               field_path: "val"
+              // Some runtimes print floats with six significant digits.
+              alternate_messages: ["must be in list [4.56, 7.89]"]
             }
           ]
         }

@@ -99,10 +99,14 @@ message FloatBounds {
             {
               rule_id: "float.in"
               field_path: "val"
+              // Some runtimes print floats with six significant digits.
+              alternate_messages: ["must be in list [5, NaN, Infinity, -Infinity, 10, 0.1, 0.5, 1.1, 2.14748e+09]"]
             },
             {
               rule_id: "double.in"
               field_path: "dval"
+              // Some runtimes print floats with six significant digits.
+              alternate_messages: ["must be in list [5, NaN, Infinity, -Infinity, 10, 0.1, 0.5, 1.1, 9.0072e+15]"]
             }
           ]
         }
