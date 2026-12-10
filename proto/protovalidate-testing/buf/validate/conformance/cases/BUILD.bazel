@@ -55,6 +55,7 @@ proto_library(
     strip_import_prefix = "/proto/protovalidate-testing",
     visibility = ["//visibility:public"],
     deps = [
+        "//proto/protovalidate-testing/buf/validate/conformance:buf_validate_conformance_proto",
         "//proto/protovalidate-testing/buf/validate/conformance/cases/other_package:buf_validate_conformance_cases_other_package_proto",
         "//proto/protovalidate-testing/buf/validate/conformance/cases/yet_another_package:buf_validate_conformance_cases_yet_another_package_proto",
         "//proto/protovalidate/buf/validate:validate_proto",

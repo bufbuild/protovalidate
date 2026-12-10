@@ -16,43 +16,308 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/map";
 
 message MapNone {
   map<uint32, bool> val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: [{key: 123 value: true}, {key: 456 value: false}]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message MapMin {
   map<int32, float> val = 1 [(buf.validate.field).map.min_pairs = 2];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_pairs/valid"
+        text: 'val: [{key: 1 value: 2}, {key: 3 value: 4}, {key: 5 value: 6}]'
+        valid: true
+      },
+      {
+        name: "min_pairs/equal/valid"
+        text: 'val: [{key: 1 value: 2}, {key: 3 value: 4}]'
+        valid: true
+      },
+      {
+        name: "min_pairs/invalid"
+        text: 'val: [{key: 1 value: 2}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+              message: "map must be at least 2 entries"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MapMax {
   map<int64, double> val = 1 [(buf.validate.field).map.max_pairs = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "max_pairs/valid"
+        text: 'val: [{key: 1 value: 2}, {key: 3 value: 4}]'
+        valid: true
+      },
+      {
+        name: "max_pairs/equal/valid"
+        text: 'val: [{key: 1 value: 2}, {key: 3 value: 4}, {key: 5 value: 6}]'
+        valid: true
+      },
+      {
+        name: "max_pairs/invalid"
+        text: 'val: [{key: 1 value: 2}, {key: 3 value: 4}, {key: 5 value: 6}, {key: 7 value: 8}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.max_pairs"
+              field_path: "val"
+              message: "map must be at most 3 entries"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MapMinMax {
   map<string, bool> val = 1 [(buf.validate.field).map = {
     min_pairs: 2
     max_pairs: 4
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min/max/valid"
+        text: 'val: [{key: "a" value: true}, {key: "b" value: false}, {key: "c" value: true}]'
+        valid: true
+      },
+      {
+        name: "min/max/min/valid"
+        text: 'val: [{key: "a" value: true}, {key: "b" value: false}]'
+        valid: true
+      },
+      {
+        name: "min/max/max/valid"
+        text: 'val: [{key: "a" value: true}, {key: "b" value: false}, {key: "c" value: true}, {key: "d" value: false}]'
+        valid: true
+      },
+      {
+        name: "min/max/below/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+              message: "map must be at least 2 entries"
+            }
+          ]
+        }
+      },
+      {
+        name: "min/max/above/invalid"
+        text: 'val: [{key: "a" value: true}, {key: "b" value: false}, {key: "c" value: true}, {key: "d" value: false}, {key: "e" value: true}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.max_pairs"
+              field_path: "val"
+              message: "map must be at most 4 entries"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MapExact {
   map<uint64, string> val = 1 [(buf.validate.field).map = {
     min_pairs: 3
     max_pairs: 3
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "exact/valid"
+        text: 'val: [{key: 1 value: "a"}, {key: 2 value: "b"}, {key: 3 value: "c"}]'
+        valid: true
+      },
+      {
+        name: "exact/below/invalid"
+        text: 'val: [{key: 1 value: "a"}, {key: 2 value: "b"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+              message: "map must be at least 3 entries"
+            }
+          ]
+        }
+      },
+      {
+        name: "exact/above/invalid"
+        text: 'val: [{key: 1 value: "a"}, {key: 2 value: "b"}, {key: 3 value: "c"}, {key: 4 value: "d"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.max_pairs"
+              field_path: "val"
+              message: "map must be at most 3 entries"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MapKeys {
   map<sint64, string> val = 1 [(buf.validate.field).map.keys.sint64.lt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "keys/valid"
+        text: 'val: [{key: -1 value: "a"}, {key: -2 value: "b"}]'
+        valid: true
+      },
+      {
+        name: "keys/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "keys/invalid"
+        text: 'val: [{key: 1 value: "a"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "sint64.lt"
+              field_path: "val[1]"
+              message: "must be less than 0"
+              for_key: true
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MapValues {
   map<string, string> val = 1 [(buf.validate.field).map.values.string.min_len = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "values/valid"
+        text: 'val: [{key: "a" value: "Alpha"}, {key: "b" value: "Beta"}]'
+        valid: true
+      },
+      {
+        name: "values/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "values/invalid"
+        text: 'val: [{key: "a" value: "A"}, {key: "b" value: "B"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_len"
+              field_path: 'val["a"]'
+              message: "must be at least 3 characters"
+            },
+            {
+              rule_id: "string.min_len"
+              field_path: 'val["b"]'
+              message: "must be at least 3 characters"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MapKeysPattern {
   map<string, string> val = 1 [(buf.validate.field).map.keys.string.pattern = "(?i)^[a-z0-9]+$"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "keys/pattern/valid"
+        text: 'val: [{key: "A" value: "a"}]'
+        valid: true
+      },
+      {
+        name: "keys/pattern/invalid"
+        text: 'val: [{key: "!@#$%^&*()" value: "b"}, {key: "A" value: "a"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: 'val["!@#$%^&*()"]'
+              message: "does not match regex pattern `(?i)^[a-z0-9]+$`"
+              for_key: true
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MapValuesPattern {
   map<string, string> val = 1 [(buf.validate.field).map.values.string.pattern = "(?i)^[a-z0-9]+$"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "values/pattern/valid"
+        text: 'val: [{key: "a" value: "A"}]'
+        valid: true
+      },
+      {
+        name: "values/pattern/invalid"
+        text: 'val: [{key: "a" value: "A"}, {key: "b" value: "!@#$%^&*()"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: 'val["b"]'
+              message: "does not match regex pattern `(?i)^[a-z0-9]+$`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MapRecursive {
@@ -60,6 +325,29 @@ message MapRecursive {
   message Msg {
     string val = 1 [(buf.validate.field).string.min_len = 3];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "recursive/valid"
+        text: 'val: [{key: 1 value: {val: "abc"}}]'
+        valid: true
+      },
+      {
+        name: "recursive/invalid"
+        text: 'val: [{key: 1 value: {}}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.min_len"
+              field_path: "val[1].val"
+              message: "must be at least 3 characters"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MapExactIgnore {
@@ -70,10 +358,30 @@ message MapExactIgnore {
     },
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "exact/ignore_empty/valid"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message MultipleMaps {
   map<uint32, string> first = 1 [(buf.validate.field).map.keys.uint32.gt = 0];
   map<int32, bool> second = 2 [(buf.validate.field).map.keys.int32.lt = 0];
   map<int32, bool> third = 3 [(buf.validate.field).map.keys.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "multiple/valid"
+        text: 'first: [{key: 1 value: "a"}, {key: 2 value: "b"}] second: [{key: -1 value: true}, {key: -2 value: false}]'
+        valid: true
+      }
+    ]
+  };
 }

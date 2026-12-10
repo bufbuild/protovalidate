@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	anypb "google.golang.org/protobuf/types/known/anypb"
@@ -440,25 +441,51 @@ var File_buf_validate_conformance_cases_wkt_any_proto protoreflect.FileDescripto
 
 const file_buf_validate_conformance_cases_wkt_any_proto_rawDesc = "" +
 	"\n" +
-	",buf/validate/conformance/cases/wkt_any.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"1\n" +
+	",buf/validate/conformance/cases/wkt_any.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xdc\x01\n" +
 	"\aAnyNone\x12&\n" +
-	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyR\x03val\"=\n" +
+	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyR\x03val:\xa8\x01\x82\xa6\x1d\xa3\x01\x12Y\n" +
+	"\x10none/valid/knownBCval: {[type.googleapis.com/google.protobuf.Duration]: {seconds: 1}}\x18\x01\x12F\n" +
+	"\x12none/valid/unknownB.val: {type_url: \"type.googleapis.com/foo.Bar\"}\x18\x01\"\x8f\x02\n" +
 	"\vAnyRequired\x12.\n" +
-	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyB\x06\xbaH\x03\xc8\x01\x01R\x03val\"e\n" +
+	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyB\x06\xbaH\x03\xc8\x01\x01R\x03val:\xcf\x01\x82\xa6\x1d\xca\x01\x12T\n" +
+	"\x14required/valid/knownB:val: {[type.googleapis.com/google.protobuf.Timestamp]: {}}\x18\x01\x12J\n" +
+	"\x16required/valid/unknownB.val: {type_url: \"type.googleapis.com/foo.Bar\"}\x18\x01\x12&\n" +
+	"\x0frequire/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"\x96\x03\n" +
 	"\x05AnyIn\x12\\\n" +
-	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyB4\xbaH1\xa2\x01.\x12,type.googleapis.com/google.protobuf.DurationR\x03val\"i\n" +
+	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyB4\xbaH1\xa2\x01.\x12,type.googleapis.com/google.protobuf.DurationR\x03val:\xae\x02\x82\xa6\x1d\xa9\x02\x12Y\n" +
+	"\x10in/valid/allowedBCval: {[type.googleapis.com/google.protobuf.Duration]: {seconds: 1}}\x18\x01\x12\x14\n" +
+	"\x0ein/valid/emptyB\x00\x18\x01\x12_\n" +
+	"\x10in/invalid/knownB:val: {[type.googleapis.com/google.protobuf.Timestamp]: {}}\"\x0f\n" +
+	"\r\n" +
+	"\x06any.in\x12\x03val\x12U\n" +
+	"\x12in/invalid/unknownB.val: {type_url: \"type.googleapis.com/foo.Bar\"}\"\x0f\n" +
+	"\r\n" +
+	"\x06any.in\x12\x03val\"\x9b\x03\n" +
 	"\bAnyNotIn\x12]\n" +
-	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val\"]\n" +
+	"\x03val\x18\x01 \x01(\v2\x14.google.protobuf.AnyB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val:\xaf\x02\x82\xa6\x1d\xaa\x02\x12[\n" +
+	"\x12not_in/valid/knownBCval: {[type.googleapis.com/google.protobuf.Duration]: {seconds: 1}}\x18\x01\x12H\n" +
+	"\x14not_in/valid/unknownB.val: {type_url: \"type.googleapis.com/foo.Bar\"}\x18\x01\x12\x18\n" +
+	"\x12not_in/valid/emptyB\x00\x18\x01\x12g\n" +
+	"\x14not_in/invalid/knownB:val: {[type.googleapis.com/google.protobuf.Timestamp]: {}}\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"any.not_in\x12\x03val\"\xab\x01\n" +
 	"\x12AnyWrongTypeScalar\x12G\n" +
-	"\x03val\x18\x01 \x01(\tB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val\"\xbd\x01\n" +
+	"\x03val\x18\x01 \x01(\tB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val:L\x82\xa6\x1dH\x12F\n" +
+	"\x1dcompilation/wrong_type/scalarB\x00*#mismatched rule type and field type\"\x8c\x02\n" +
 	"\x13AnyWrongTypeMessage\x12\x86\x01\n" +
 	"\x03val\x18\x01 \x01(\v2=.buf.validate.conformance.cases.AnyWrongTypeMessage.WrongTypeB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val\x1a\x1d\n" +
 	"\tWrongType\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\x05R\x03val\"{\n" +
+	"\x03val\x18\x01 \x01(\x05R\x03val:M\x82\xa6\x1dI\x12G\n" +
+	"\x1ecompilation/wrong_type/messageB\x00*#mismatched rule type and field type\"\xca\x01\n" +
 	"\x13AnyWrongTypeWrapper\x12d\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val\"v\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val:M\x82\xa6\x1dI\x12G\n" +
+	"\x1ecompilation/wrong_type/wrapperB\x00*#mismatched rule type and field type\"\xc1\x01\n" +
 	"\x0fAnyWrongTypeWKT\x12c\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03valB\xa2\x02\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB5\xbaH2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val:I\x82\xa6\x1dE\x12C\n" +
+	"\x1acompilation/wrong_type/wktB\x00*#mismatched rule type and field typeB\xc9\x02\x8a\xa6\x1d#standard_rules/well_known_types/any\n" +
 	"\"com.buf.validate.conformance.casesB\vWktAnyProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

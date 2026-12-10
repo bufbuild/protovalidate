@@ -16,10 +16,52 @@ syntax = "proto2";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/ignore";
 
 message Proto2ScalarOptionalIgnoreUnspecified {
   optional int32 val = 1 [(buf.validate.field).int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarOptionalIgnoreUnspecifiedWithDefault {
@@ -27,6 +69,57 @@ message Proto2ScalarOptionalIgnoreUnspecifiedWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional_with_default/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_unspecified/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_unspecified/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarOptionalIgnoreEmpty {
@@ -34,6 +127,45 @@ message Proto2ScalarOptionalIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarOptionalIgnoreEmptyWithDefault {
@@ -42,6 +174,57 @@ message Proto2ScalarOptionalIgnoreEmptyWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional_with_default/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_empty/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_empty/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarOptionalIgnoreAlways {
@@ -49,6 +232,31 @@ message Proto2ScalarOptionalIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2ScalarOptionalIgnoreAlwaysWithDefault {
@@ -57,10 +265,74 @@ message Proto2ScalarOptionalIgnoreAlwaysWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional_with_default/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_always/invalid/default_invalid_value"
+        text: 'val: -42'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/ignore_always/invalid/zero_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2ScalarRequiredIgnoreUnspecified {
   required int32 val = 1 [(buf.validate.field).int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/required/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarRequiredIgnoreUnspecifiedWithDefault {
@@ -68,6 +340,52 @@ message Proto2ScalarRequiredIgnoreUnspecifiedWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required_with_default/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_unspecified/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_unspecified/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarRequiredIgnoreEmpty {
@@ -75,6 +393,40 @@ message Proto2ScalarRequiredIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/required/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarRequiredIgnoreEmptyWithDefault {
@@ -83,6 +435,52 @@ message Proto2ScalarRequiredIgnoreEmptyWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required_with_default/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_empty/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_empty/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2ScalarRequiredIgnoreAlways {
@@ -90,6 +488,26 @@ message Proto2ScalarRequiredIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2ScalarRequiredIgnoreAlwaysWithDefault {
@@ -98,6 +516,31 @@ message Proto2ScalarRequiredIgnoreAlwaysWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = -42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required_with_default/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_always/valid/default_invalid_value"
+        text: 'val: -42'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required_with_default/ignore_always/valid/zero_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MessageOptionalIgnoreUnspecified {
@@ -109,6 +552,45 @@ message Proto2MessageOptionalIgnoreUnspecified {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/optional/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/message/optional/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/optional/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/message/optional/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2MessageOptionalIgnoreEmpty {
@@ -123,6 +605,45 @@ message Proto2MessageOptionalIgnoreEmpty {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/optional/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/message/optional/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/optional/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/message/optional/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2MessageOptionalIgnoreAlways {
@@ -137,6 +658,31 @@ message Proto2MessageOptionalIgnoreAlways {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/optional/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/message/optional/ignore_always/valid/populated_valid_value"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/optional/ignore_always/valid/populated_invalid_value"
+        text: 'val: {val: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/optional/ignore_always/valid/default_invalid_value"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MessageRequiredIgnoreUnspecified {
@@ -148,6 +694,40 @@ message Proto2MessageRequiredIgnoreUnspecified {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/required/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/required/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/message/required/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2MessageRequiredIgnoreEmpty {
@@ -162,6 +742,40 @@ message Proto2MessageRequiredIgnoreEmpty {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/required/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/required/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/message/required/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto2.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2MessageRequiredIgnoreAlways {
@@ -176,12 +790,71 @@ message Proto2MessageRequiredIgnoreAlways {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/required/ignore_always/valid/populated_valid_value"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/required/ignore_always/valid/populated_invalid_value"
+        text: 'val: {val: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/required/ignore_always/valid/default_invalid_value"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2OneofIgnoreUnspecified {
   oneof o {
     int32 val = 1 [(buf.validate.field).int32.gt = 0];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/oneof/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2OneofIgnoreUnspecifiedWithDefault {
@@ -191,6 +864,57 @@ message Proto2OneofIgnoreUnspecifiedWithDefault {
       default = -42
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof_with_default/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_unspecified/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_unspecified/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2OneofIgnoreEmpty {
@@ -200,6 +924,45 @@ message Proto2OneofIgnoreEmpty {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/oneof/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2OneofIgnoreEmptyWithDefault {
@@ -210,6 +973,57 @@ message Proto2OneofIgnoreEmptyWithDefault {
       default = -42
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof_with_default/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_empty/invalid/default"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_empty/invalid/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2OneofIgnoreAlways {
@@ -219,6 +1033,31 @@ message Proto2OneofIgnoreAlways {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/oneof/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2OneofIgnoreAlwaysWithDefault {
@@ -229,10 +1068,74 @@ message Proto2OneofIgnoreAlwaysWithDefault {
       default = -42
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof_with_default/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_always/valid/default_invalid_value"
+        text: 'val: -42'
+        valid: true
+      },
+      {
+        name: "proto2/oneof_with_default/ignore_always/valid/zero_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2RepeatedIgnoreUnspecified {
   repeated int32 val = 1 [(buf.validate.field).repeated.min_items = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/ignore_unspecified/invalid/unpopulated"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/repeated/ignore_unspecified/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/repeated/ignore_unspecified/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2RepeatedIgnoreEmpty {
@@ -240,6 +1143,33 @@ message Proto2RepeatedIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/repeated/ignore_empty/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/repeated/ignore_empty/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2RepeatedIgnoreAlways {
@@ -247,10 +1177,64 @@ message Proto2RepeatedIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/repeated/ignore_always/valid/populated_invalid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto2/repeated/ignore_always/valid/populated_valid_value"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MapIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.min_pairs = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/ignore_unspecified/invalid/unpopulated"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/ignore_unspecified/invalid/populated"
+        text: 'val: {key: 1 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MapIgnoreEmpty {
@@ -258,6 +1242,33 @@ message Proto2MapIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/map/ignore_empty/invalid/populated"
+        text: 'val: {key: 1 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MapIgnoreAlways {
@@ -265,10 +1276,64 @@ message Proto2MapIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto2/map/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto2/map/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2RepeatedItemIgnoreUnspecified {
   repeated int32 val = 1 [(buf.validate.field).repeated.items.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/items/ignore_unspecified/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto2/repeated/items/ignore_unspecified/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/repeated/items/ignore_unspecified/invalid/zero"
+        text: 'val: [0]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2RepeatedItemIgnoreEmpty {
@@ -276,6 +1341,33 @@ message Proto2RepeatedItemIgnoreEmpty {
     (buf.validate.field).repeated.items.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/items/ignore_empty/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto2/repeated/items/ignore_empty/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/repeated/items/ignore_empty/valid/zero"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2RepeatedItemIgnoreAlways {
@@ -283,10 +1375,64 @@ message Proto2RepeatedItemIgnoreAlways {
     (buf.validate.field).repeated.items.ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/items/ignore_always/valid/populated_valid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto2/repeated/items/ignore_always/valid/populated_invalid_value"
+        text: 'val: [-42]'
+        valid: true
+      },
+      {
+        name: "proto2/repeated/items/ignore_always/valid/zero_invalid_value"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MapKeyIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.keys.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/keys/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto2/map/keys/ignore_unspecified/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/keys/ignore_unspecified/invalid/zero"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2MapKeyIgnoreEmpty {
@@ -294,6 +1440,33 @@ message Proto2MapKeyIgnoreEmpty {
     (buf.validate.field).map.keys.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.keys.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/keys/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto2/map/keys/ignore_empty/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/keys/ignore_empty/valid/zero"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MapKeyIgnoreAlways {
@@ -301,10 +1474,64 @@ message Proto2MapKeyIgnoreAlways {
     (buf.validate.field).map.keys.ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.keys.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/keys/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto2/map/keys/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: -42 value: -42}'
+        valid: true
+      },
+      {
+        name: "proto2/map/keys/ignore_always/valid/zero_invalid_value"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MapValueIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.values.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/values/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto2/map/values/ignore_unspecified/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/values/ignore_unspecified/invalid/zero"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto2MapValueIgnoreEmpty {
@@ -312,6 +1539,33 @@ message Proto2MapValueIgnoreEmpty {
     (buf.validate.field).map.values.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.values.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/values/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto2/map/values/ignore_empty/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/values/ignore_empty/valid/zero"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto2MapValueIgnoreAlways {
@@ -319,4 +1573,24 @@ message Proto2MapValueIgnoreAlways {
     (buf.validate.field).map.values.ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.values.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/values/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto2/map/values/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: -42 value: -42}'
+        valid: true
+      },
+      {
+        name: "proto2/map/values/ignore_always/valid/zero_valid_value"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }

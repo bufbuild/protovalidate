@@ -17,9 +17,12 @@ syntax = "proto3";
 package buf.validate.conformance.cases;
 
 import "buf/validate/conformance/cases/other_package/embed.proto";
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/any.proto";
 import "google/protobuf/duration.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/repeated";
 
 message Embed {
   int64 val = 1 [(buf.validate.field).int64.gt = 0];
@@ -32,50 +35,426 @@ enum AnEnum {
 
 message RepeatedNone {
   repeated int64 val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedEmbedNone {
   repeated Embed val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "embed-none/valid"
+        text: 'val: [{val: 1}]'
+        valid: true
+      },
+      {
+        name: "embed-none/nil/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "embed-none/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "embed-none/invalid"
+        text: 'val: [{val: -1}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.gt"
+              field_path: "val[0].val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedEmbedCrossPackageNone {
   repeated other_package.Embed val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "cross-package/embed-none/valid"
+        text: 'val: [{val: 1}]'
+        valid: true
+      },
+      {
+        name: "cross-package/embed-none/nil/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "cross-package/embed-none/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "cross-package/embed-none/invalid"
+        text: 'val: [{val: -1}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.gt"
+              field_path: "val[0].val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedMin {
   repeated Embed val = 1 [(buf.validate.field).repeated.min_items = 2];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min/valid"
+        text: 'val: [{val: 1}, {val: 2}, {val: 3}]'
+        valid: true
+      },
+      {
+        name: "min/equal/valid"
+        text: 'val: [{val: 1}, {val: 2}]'
+        valid: true
+      },
+      {
+        name: "min/invalid"
+        text: 'val: [{val: 1}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+              message: "must contain at least 2 item(s)"
+            }
+          ]
+        }
+      },
+      {
+        name: "min/element/invalid"
+        text: 'val: [{val: 1}, {val: -1}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.gt"
+              field_path: "val[1].val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedMax {
   repeated double val = 1 [(buf.validate.field).repeated.max_items = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "max/valid"
+        text: 'val: [1, 2]'
+        valid: true
+      },
+      {
+        name: "max/equal/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      },
+      {
+        name: "max/invalid"
+        text: 'val: [1, 2, 3, 4]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.max_items"
+              field_path: "val"
+              message: "must contain no more than 3 item(s)"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedMinMax {
   repeated sfixed32 val = 1 [(buf.validate.field).repeated = {
     min_items: 2
     max_items: 4
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min/max/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      },
+      {
+        name: "min/max/min/valid"
+        text: 'val: [1, 2]'
+        valid: true
+      },
+      {
+        name: "min/max/max/valid"
+        text: 'val: [1, 2, 3, 4]'
+        valid: true
+      },
+      {
+        name: "min/max/below/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+              message: "must contain at least 2 item(s)"
+            }
+          ]
+        }
+      },
+      {
+        name: "min/max/above/invalid"
+        text: 'val: [1, 2, 3, 4, 5]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.max_items"
+              field_path: "val"
+              message: "must contain no more than 4 item(s)"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedExact {
   repeated uint32 val = 1 [(buf.validate.field).repeated = {
     min_items: 3
     max_items: 3
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "exact/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      },
+      {
+        name: "exact/below/invalid"
+        text: 'val: [1, 2]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+              message: "must contain at least 3 item(s)"
+            }
+          ]
+        }
+      },
+      {
+        name: "exact/above/invalid"
+        text: 'val: [1, 2, 3, 4]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.max_items"
+              field_path: "val"
+              message: "must contain no more than 3 item(s)"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedUnique {
   repeated string val = 1 [(buf.validate.field).repeated.unique = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "unique/valid"
+        text: 'val: ["foo", "bar", "baz"]'
+        valid: true
+      },
+      {
+        name: "unique/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "unique/case-sensitivity/valid"
+        text: 'val: ["foo", "Foo"]'
+        valid: true
+      },
+      {
+        name: "unique/invalid"
+        text: 'val: ["foo", "bar", "foo", "baz"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.unique"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedNotUnique {
   repeated string val = 1 [(buf.validate.field).repeated.unique = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "unique/invalid/invalid"
+        text: 'val: ["foo", "bar", "foo", "baz"]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedMultipleUnique {
   repeated string a = 1 [(buf.validate.field).repeated.unique = true];
   repeated int32 b = 2 [(buf.validate.field).repeated.unique = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "unique/multiple/valid"
+        text: 'b: [1, 2] a: ["foo", "bar"]'
+        valid: true
+      },
+      {
+        name: "unique/multiple/invalid"
+        text: 'b: [1, 1] a: ["foo", "foo"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.unique"
+              field_path: "a"
+              message: "repeated value must contain unique items"
+            },
+            {
+              rule_id: "repeated.unique"
+              field_path: "b"
+              message: "repeated value must contain unique items"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedItemRule {
   repeated float val = 1 [(buf.validate.field).repeated.items.float.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      },
+      {
+        name: "items/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "items/invalid"
+        text: 'val: [1, -2, 3]'
+        violations: {
+          violations: [
+            {
+              rule_id: "float.gt"
+              field_path: "val[1]"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedItemPattern {
   repeated string val = 1 [(buf.validate.field).repeated.items.string.pattern = "(?i)^[a-z0-9]+$"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/pattern/valid"
+        text: 'val: ["Alpha", "Beta123"]'
+        valid: true
+      },
+      {
+        name: "items/pattern/invalid"
+        text: 'val: ["Alpha", "!@#$%^&*()"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.pattern"
+              field_path: "val[1]"
+              message: "does not match regex pattern `(?i)^[a-z0-9]+$`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedEmbedSkip {
   repeated Embed val = 1 [(buf.validate.field).repeated.items.ignore = IGNORE_ALWAYS];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "embed-skip/valid"
+        text: 'val: [{val: 1}]'
+        valid: true
+      },
+      {
+        name: "embed-skip/invalid/element/valid"
+        text: 'val: [{val: -1}]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedItemIn {
   repeated string val = 1 [(buf.validate.field).repeated.items.string = {
     in: [
@@ -83,7 +462,31 @@ message RepeatedItemIn {
       "bar"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/in/invalid"
+        text: 'val: ["baz"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.in"
+              field_path: "val[0]"
+              message: "must be in list [foo, bar]"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/in/valid"
+        text: 'val: ["foo"]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedItemNotIn {
   repeated string val = 1 [(buf.validate.field).repeated.items.string = {
     not_in: [
@@ -91,17 +494,89 @@ message RepeatedItemNotIn {
       "bar"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/not_in/invalid"
+        text: 'val: ["foo"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.not_in"
+              field_path: "val[0]"
+              message: "must not be in list [foo, bar]"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/not_in/valid"
+        text: 'val: ["baz"]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedEnumIn {
   repeated AnEnum val = 1 [(buf.validate.field).repeated.items.enum = {
     in: [0]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/enum/in/invalid"
+        text: 'val: [AN_ENUM_X]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.in"
+              field_path: "val[0]"
+              message: "must be in list [0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/enum/in/valid"
+        text: 'val: [AN_ENUM_UNSPECIFIED]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedEnumNotIn {
   repeated AnEnum val = 1 [(buf.validate.field).repeated.items.enum = {
     not_in: [0]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/enum/not_in/invalid"
+        text: 'val: [AN_ENUM_UNSPECIFIED]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.not_in"
+              field_path: "val[0]"
+              message: "must not be in list [0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/enum/not_in/valid"
+        text: 'val: [AN_ENUM_X]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedEmbeddedEnumIn {
   repeated AnotherInEnum val = 1 [(buf.validate.field).repeated.items.enum = {
     in: [0]
@@ -111,7 +586,31 @@ message RepeatedEmbeddedEnumIn {
     ANOTHER_IN_ENUM_A = 1;
     ANOTHER_IN_ENUM_B = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/embedded/enum/in/invalid"
+        text: 'val: [ANOTHER_IN_ENUM_A]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.in"
+              field_path: "val[0]"
+              message: "must be in list [0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/embedded/enum/in/valid"
+        text: 'val: [ANOTHER_IN_ENUM_UNSPECIFIED]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedEmbeddedEnumNotIn {
   repeated AnotherNotInEnum val = 1 [(buf.validate.field).repeated.items.enum = {
     not_in: [0]
@@ -121,17 +620,89 @@ message RepeatedEmbeddedEnumNotIn {
     ANOTHER_NOT_IN_ENUM_A = 1;
     ANOTHER_NOT_IN_ENUM_B = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/embedded/enum/not_in/invalid"
+        text: 'val: [ANOTHER_NOT_IN_ENUM_UNSPECIFIED]'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.not_in"
+              field_path: "val[0]"
+              message: "must not be in list [0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/embedded/enum/not_in/valid"
+        text: 'val: [ANOTHER_NOT_IN_ENUM_A]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedAnyIn {
   repeated google.protobuf.Any val = 1 [(buf.validate.field).repeated.items.any = {
     in: ["type.googleapis.com/google.protobuf.Duration"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/any/in/invalid"
+        text: 'val: [{[type.googleapis.com/google.protobuf.Timestamp]: {}}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "any.in"
+              field_path: "val[0]"
+              message: "type URL must be in the allow list"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/any/in/valid"
+        text: 'val: [{[type.googleapis.com/google.protobuf.Duration]: {}}]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedAnyNotIn {
   repeated google.protobuf.Any val = 1 [(buf.validate.field).repeated.items.any = {
     not_in: ["type.googleapis.com/google.protobuf.Timestamp"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "items/any/not_in/invalid"
+        text: 'val: [{[type.googleapis.com/google.protobuf.Timestamp]: {}}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "any.not_in"
+              field_path: "val[0]"
+              message: "type URL must not be in the block list"
+            }
+          ]
+        }
+      },
+      {
+        name: "items/any/not_in/valid"
+        text: 'val: [{[type.googleapis.com/google.protobuf.Duration]: {}}]'
+        valid: true
+      }
+    ]
+  };
 }
+
 message RepeatedMinAndItemLen {
   repeated string val = 1 [(buf.validate.field).repeated = {
     items: {
@@ -139,13 +710,87 @@ message RepeatedMinAndItemLen {
     }
     min_items: 1
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min-and-items/len/valid"
+        text: 'val: ["aaa", "bbb"]'
+        valid: true
+      },
+      {
+        name: "min-and-items/len/min/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+              message: "must contain at least 1 item(s)"
+            }
+          ]
+        }
+      },
+      {
+        name: "min-and-items/len/len/invalid"
+        text: 'val: ["x"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.len"
+              field_path: "val[0]"
+              message: "must be 3 characters"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedMinAndMaxItemLen {
   repeated string val = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min-and-max-items/len/valid"
+        text: 'val: ["aaa", "bbb"]'
+        valid: true
+      },
+      {
+        name: "min-and-max-items/len/min_len/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+              message: "must contain at least 1 item(s)"
+            }
+          ]
+        }
+      },
+      {
+        name: "min-and-max-items/len/max_len/invalid"
+        text: 'val: ["aaa", "bbb", "ccc", "ddd"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.max_items"
+              field_path: "val"
+              message: "must contain no more than 3 item(s)"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedDuration {
   repeated google.protobuf.Duration val = 1 [(buf.validate.field).repeated = {
     items: {
@@ -154,7 +799,41 @@ message RepeatedDuration {
       }
     }
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "duration/gte/valid"
+        text: 'val: [{seconds: 3}]'
+        valid: true
+      },
+      {
+        name: "duration/gte/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "duration/gte/equal/valid"
+        text: 'val: [{nanos: 1000000}]'
+        valid: true
+      },
+      {
+        name: "duration/gte/invalid"
+        text: 'val: [{seconds: -1}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "duration.gte"
+              field_path: "val[0]"
+              message: "must be greater than or equal to 0.001s"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message RepeatedExactIgnore {
   repeated uint32 val = 1 [
     (buf.validate.field).repeated = {
@@ -163,4 +842,14 @@ message RepeatedExactIgnore {
     },
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "exact/ignore_empty/valid"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }

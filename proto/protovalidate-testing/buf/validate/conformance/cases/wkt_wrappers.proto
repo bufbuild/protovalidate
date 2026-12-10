@@ -16,61 +16,479 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/wrappers.proto";
 
+option (buf.validate.conformance.suite) = "standard_rules/well_known_types/wrapper";
+
 message WrapperNone {
   google.protobuf.Int32Value val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: {value: 123}'
+        valid: true
+      },
+      {
+        name: "none/empty/valid"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message WrapperFloat {
   google.protobuf.FloatValue val = 1 [(buf.validate.field).float.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "float/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "float/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "float/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "float.gt"
+              field_path: "val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperDouble {
   google.protobuf.DoubleValue val = 1 [(buf.validate.field).double.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "double/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "double/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "double/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "double.gt"
+              field_path: "val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperInt64 {
   google.protobuf.Int64Value val = 1 [(buf.validate.field).int64.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "int64/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "int64/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "int64/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.gt"
+              field_path: "val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperInt32 {
   google.protobuf.Int32Value val = 1 [(buf.validate.field).int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "int32/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "int32/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "int32/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperUInt64 {
   google.protobuf.UInt64Value val = 1 [(buf.validate.field).uint64.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uint64/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "uint64/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "uint64/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint64.gt"
+              field_path: "val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperUInt32 {
   google.protobuf.UInt32Value val = 1 [(buf.validate.field).uint32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uint32/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "uint32/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "uint32/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint32.gt"
+              field_path: "val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperBool {
   google.protobuf.BoolValue val = 1 [(buf.validate.field).bool.const = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "bool/valid"
+        text: 'val: {value: true}'
+        valid: true
+      },
+      {
+        name: "bool/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "bool/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.const"
+              field_path: "val"
+              message: "must equal true"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperString {
   google.protobuf.StringValue val = 1 [(buf.validate.field).string.suffix = "bar"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "string/valid"
+        text: 'val: {value: "foobar"}'
+        valid: true
+      },
+      {
+        name: "string/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "string/invalid"
+        text: 'val: {value: "fizzbuzz"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.suffix"
+              field_path: "val"
+              message: "does not have suffix `bar`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperBytes {
   google.protobuf.BytesValue val = 1 [(buf.validate.field).bytes.min_len = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "bytes/valid"
+        text: 'val: {value: "foo"}'
+        valid: true
+      },
+      {
+        name: "bytes/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "bytes/invalid"
+        text: 'val: {value: "x"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.min_len"
+              field_path: "val"
+              message: "must be at least 3 bytes"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperRequiredString {
   google.protobuf.StringValue val = 1 [
     (buf.validate.field).string.const = "bar",
     (buf.validate.field).required = true
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/string/valid"
+        text: 'val: {value: "bar"}'
+        valid: true
+      },
+      {
+        name: "required/string/invalid"
+        text: 'val: {value: "foo"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val"
+              message: "must equal `bar`"
+            }
+          ]
+        }
+      },
+      {
+        name: "required/string/empty/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+              message: "value is required"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperRequiredEmptyString {
   google.protobuf.StringValue val = 1 [
     (buf.validate.field).string.const = "",
     (buf.validate.field).required = true
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/empty/string/valid"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "required/empty/string/invalid"
+        text: 'val: {value: "foo"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val"
+              message: "must equal ``"
+            }
+          ]
+        }
+      },
+      {
+        name: "required/empty/string/empty/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+              message: "value is required"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperOptionalUuidString {
   google.protobuf.StringValue val = 1 [
     (buf.validate.field).string.uuid = true,
     (buf.validate.field).required = false
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "optional/string/uuid/valid"
+        text: 'val: {value: "8b72987b-024a-43b3-b4cf-647a1f925c5d"}'
+        valid: true
+      },
+      {
+        name: "optional/string/uuid/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "optional/string/uuid/invalid"
+        text: 'val: {value: "foo"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid"
+              field_path: "val"
+              message: "must be a valid UUID"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message WrapperRequiredFloat {
   google.protobuf.FloatValue val = 1 [
     (buf.validate.field).float.gt = 0,
     (buf.validate.field).required = true
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/float/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "required/float/invalid"
+        text: 'val: {value: -5}'
+        violations: {
+          violations: [
+            {
+              rule_id: "float.gt"
+              field_path: "val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      },
+      {
+        name: "required/float/empty/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+              message: "value is required"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }

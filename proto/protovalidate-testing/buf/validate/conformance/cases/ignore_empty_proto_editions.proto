@@ -16,13 +16,55 @@ edition = "2023";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/ignore_empty";
 
 message IgnoreEmptyEditionsScalarExplicitPresence {
   int32 val = 1 [
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence/nonzero/valid"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsScalarExplicitPresenceWithDefault {
@@ -31,6 +73,50 @@ message IgnoreEmptyEditionsScalarExplicitPresenceWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = 42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/nonzero/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/default"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsScalarImplicitPresence {
@@ -39,6 +125,33 @@ message IgnoreEmptyEditionsScalarImplicitPresence {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/implicit_presence/nonzero/valid"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/zero"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsScalarLegacyRequired {
@@ -47,6 +160,40 @@ message IgnoreEmptyEditionsScalarLegacyRequired {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/legacy_required/nonzero/valid"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsScalarLegacyRequiredWithDefault {
@@ -56,6 +203,40 @@ message IgnoreEmptyEditionsScalarLegacyRequiredWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = 42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/legacy_required_with_default/nonzero/valid"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/legacy_required_with_default/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/scalar/legacy_required_with_default/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsMessageExplicitPresence {
@@ -70,6 +251,33 @@ message IgnoreEmptyEditionsMessageExplicitPresence {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/zero"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "ignore_empty.editions.message"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsMessageExplicitPresenceDelimited {
@@ -85,6 +293,33 @@ message IgnoreEmptyEditionsMessageExplicitPresenceDelimited {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/delimited/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/zero"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "ignore_empty.editions.message"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsMessageLegacyRequired {
@@ -100,6 +335,28 @@ message IgnoreEmptyEditionsMessageLegacyRequired {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/zero"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "ignore_empty.editions.message"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsMessageLegacyRequiredDelimited {
@@ -116,6 +373,28 @@ message IgnoreEmptyEditionsMessageLegacyRequiredDelimited {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/delimited/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/zero"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "ignore_empty.editions.message"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsOneof {
@@ -125,6 +404,33 @@ message IgnoreEmptyEditionsOneof {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof/nonzero"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsRepeated {
@@ -132,6 +438,33 @@ message IgnoreEmptyEditionsRepeated {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/nonempty/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/noempty/invalid"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/compact/empty"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsRepeatedExpanded {
@@ -140,6 +473,33 @@ message IgnoreEmptyEditionsRepeatedExpanded {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/nonempty/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/noempty/invalid"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/repeated/expanded/empty"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyEditionsMap {
@@ -147,4 +507,31 @@ message IgnoreEmptyEditionsMap {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/nonempty/valid"
+        text: 'val: {key: 1 value: 2} val: {key: 3 value: 4} val: {key: 5 value: 6}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/nonempty/invalid"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/map/empty"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }

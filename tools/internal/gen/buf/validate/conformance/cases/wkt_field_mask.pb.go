@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
@@ -305,22 +306,51 @@ var File_buf_validate_conformance_cases_wkt_field_mask_proto protoreflect.FileDe
 
 const file_buf_validate_conformance_cases_wkt_field_mask_proto_rawDesc = "" +
 	"\n" +
-	"3buf/validate/conformance/cases/wkt_field_mask.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a google/protobuf/field_mask.proto\"=\n" +
+	"3buf/validate/conformance/cases/wkt_field_mask.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a google/protobuf/field_mask.proto\"m\n" +
 	"\rFieldMaskNone\x12,\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskR\x03val\"I\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskR\x03val:.\x82\xa6\x1d*\x12(\n" +
+	"\n" +
+	"none/validB\x18val: {paths: [\"a\", \"b\"]}\x18\x01\"\xa6\x01\n" +
 	"\x11FieldMaskRequired\x124\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\x06\xbaH\x03\xc8\x01\x01R\x03val\"K\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\x06\xbaH\x03\xc8\x01\x01R\x03val:[\x82\xa6\x1dW\x12,\n" +
+	"\x0erequired/validB\x18val: {paths: [\"a\", \"b\"]}\x18\x01\x12'\n" +
+	"\x10required/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"\xe9\x01\n" +
 	"\x0eFieldMaskConst\x129\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\v\xbaH\b\xe2\x01\x05\n" +
 	"\x03\n" +
-	"\x01aR\x03val\"I\n" +
+	"\x01aR\x03val:\x9b\x01\x82\xa6\x1d\x96\x01\x12$\n" +
+	"\vconst/validB\x13val: {paths: [\"a\"]}\x18\x01\x12\x17\n" +
+	"\x11const/valid/emptyB\x00\x18\x01\x12U\n" +
+	"\rconst/invalidB\x13val: {paths: [\"b\"]}\"/\n" +
+	"-\n" +
+	"\x10field_mask.const\x12\x03val\x1a\x14must equal paths [a]\"\xc3\x02\n" +
 	"\vFieldMaskIn\x12:\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\f\xbaH\t\xe2\x01\x06\x12\x01a\x12\x01bR\x03val\"L\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\f\xbaH\t\xe2\x01\x06\x12\x01a\x12\x01bR\x03val:\xf7\x01\x82\xa6\x1d\xf2\x01\x12&\n" +
+	"\bin/validB\x18val: {paths: [\"a\", \"b\"]}\x18\x01\x122\n" +
+	"\fin/valid/subB val: {paths: [\"a.foo\", \"b.bar\"]}\x18\x01\x12C\n" +
+	"\n" +
+	"in/invalidB\x1dval: {paths: [\"a\", \"b\", \"c\"]}\"\x16\n" +
+	"\x14\n" +
+	"\rfield_mask.in\x12\x03val\x12O\n" +
+	"\x0ein/invalid/subB%val: {paths: [\"a\", \"b.foo\", \"c.bar\"]}\"\x16\n" +
+	"\x14\n" +
+	"\rfield_mask.in\x12\x03val\"\xde\x02\n" +
 	"\x0eFieldMaskNotIn\x12:\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\f\xbaH\t\xe2\x01\x06\x1a\x01c\x1a\x01dR\x03val\"M\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\f\xbaH\t\xe2\x01\x06\x1a\x01c\x1a\x01dR\x03val:\x8f\x02\x82\xa6\x1d\x8a\x02\x12*\n" +
+	"\fnot_in/validB\x18val: {paths: [\"a\", \"b\"]}\x18\x01\x126\n" +
+	"\x10not_in/valid/subB val: {paths: [\"a.foo\", \"b.bar\"]}\x18\x01\x12K\n" +
+	"\x0enot_in/invalidB\x1dval: {paths: [\"a\", \"b\", \"c\"]}\"\x1a\n" +
+	"\x18\n" +
+	"\x11field_mask.not_in\x12\x03val\x12W\n" +
+	"\x12not_in/invalid/subB%val: {paths: [\"a\", \"b.foo\", \"c.bar\"]}\"\x1a\n" +
+	"\x18\n" +
+	"\x11field_mask.not_in\x12\x03val\"{\n" +
 	"\x10FieldMaskExample\x129\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\v\xbaH\b\xe2\x01\x05\"\x03\n" +
-	"\x01aR\x03valB\xa8\x02\n" +
+	"\x01aR\x03val:,\x82\xa6\x1d(\x12&\n" +
+	"\rexample/validB\x13val: {paths: [\"a\"]}\x18\x01B\xd6\x02\x8a\xa6\x1d*standard_rules/well_known_types/field_mask\n" +
 	"\"com.buf.validate.conformance.casesB\x11WktFieldMaskProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

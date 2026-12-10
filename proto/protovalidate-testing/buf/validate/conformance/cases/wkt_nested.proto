@@ -16,7 +16,10 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/nested";
 
 message WktLevelOne {
   message WktLevelTwo {
@@ -28,4 +31,26 @@ message WktLevelOne {
   }
 
   WktLevelTwo two = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "wkt/uuid/field/valid"
+        text: 'two: {three: {uuid: "f81d16ef-40e2-40c6-bebc-89aaf5292f9a"}}'
+        valid: true
+      },
+      {
+        name: "wkt/uuid/field/invalid"
+        text: 'two: {three: {uuid: "not-a-valid-uuid"}}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.uuid"
+              field_path: "two.three.uuid"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }

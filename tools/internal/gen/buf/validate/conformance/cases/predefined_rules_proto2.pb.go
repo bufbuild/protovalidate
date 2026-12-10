@@ -22,6 +22,7 @@ package cases
 
 import (
 	validate "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -2136,97 +2137,246 @@ var File_buf_validate_conformance_cases_predefined_rules_proto2_proto protorefle
 
 const file_buf_validate_conformance_cases_predefined_rules_proto2_proto_rawDesc = "" +
 	"\n" +
-	"<buf/validate/conformance/cases/predefined_rules_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\":\n" +
+	"<buf/validate/conformance/cases/predefined_rules_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xc0\x01\n" +
 	"\x19PredefinedFloatRuleProto2\x12\x1d\n" +
 	"\x03val\x18\x01 \x01(\x02B\v\xbaH\b\n" +
-	"\x06\xcdH\x00\x00\x80?R\x03val\"?\n" +
+	"\x06\xcdH\x00\x00\x80?R\x03val:\x83\x01\x82\xa6\x1d\x7f\x12\x1e\n" +
+	"\x12proto2/float/validB\x06val: 1\x18\x01\x12]\n" +
+	"\x14proto2/float/invalidB\aval: -2\"<\n" +
+	":\n" +
+	"\x16float.abs_range.proto2\x12\x03val\x1a\x1bfloat value is out of range\"\xca\x01\n" +
 	"\x1aPredefinedDoubleRuleProto2\x12!\n" +
 	"\x03val\x18\x01 \x01(\x01B\x0f\xbaH\f\x12\n" +
-	"\xc9H\x00\x00\x00\x00\x00\x00\xf0?R\x03val\"@\n" +
+	"\xc9H\x00\x00\x00\x00\x00\x00\xf0?R\x03val:\x88\x01\x82\xa6\x1d\x83\x01\x12\x1f\n" +
+	"\x13proto2/double/validB\x06val: 1\x18\x01\x12`\n" +
+	"\x15proto2/double/invalidB\aval: -2\">\n" +
+	"<\n" +
+	"\x17double.abs_range.proto2\x12\x03val\x1a\x1cdouble value is out of range\"\xc9\x01\n" +
 	"\x19PredefinedInt32RuleProto2\x12#\n" +
-	"\x03val\x18\x01 \x01(\x05B\x11\xbaH\x0e\x1a\f\xc8H\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"B\n" +
+	"\x03val\x18\x01 \x01(\x05B\x11\xbaH\x0e\x1a\f\xc8H\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\x86\x01\x82\xa6\x1d\x81\x01\x12\x1e\n" +
+	"\x12proto2/int32/validB\x06val: 2\x18\x01\x12_\n" +
+	"\x14proto2/int32/invalidB\x06val: 3\"?\n" +
+	"=\n" +
+	"\x13int32.abs_in.proto2\x12\x03val\x1a!must be in absolute value of list\"\xcb\x01\n" +
 	"\x19PredefinedInt64RuleProto2\x12%\n" +
-	"\x03val\x18\x01 \x01(\x03B\x13\xbaH\x10\"\x0e\xcaH\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"8\n" +
+	"\x03val\x18\x01 \x01(\x03B\x13\xbaH\x10\"\x0e\xcaH\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\x86\x01\x82\xa6\x1d\x81\x01\x12\x1e\n" +
+	"\x12proto2/int64/validB\x06val: 2\x18\x01\x12_\n" +
+	"\x14proto2/int64/invalidB\x06val: 3\"?\n" +
+	"=\n" +
+	"\x13int64.abs_in.proto2\x12\x03val\x1a!must be in absolute value of list\"\xb7\x01\n" +
 	"\x1aPredefinedUInt32RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\rB\b\xbaH\x05*\x03\xc8H\x01R\x03val\"8\n" +
+	"\x03val\x18\x01 \x01(\rB\b\xbaH\x05*\x03\xc8H\x01R\x03val:}\x82\xa6\x1dy\x12\x1f\n" +
+	"\x13proto2/uint32/validB\x06val: 2\x18\x01\x12V\n" +
+	"\x15proto2/uint32/invalidB\x06val: 3\"5\n" +
+	"3\n" +
+	"\x12uint32.even.proto2\x12\x03val\x1a\x18uint32 value is not even\"\xb7\x01\n" +
 	"\x1aPredefinedUInt64RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x04B\b\xbaH\x052\x03\xc8H\x01R\x03val\"8\n" +
+	"\x03val\x18\x01 \x01(\x04B\b\xbaH\x052\x03\xc8H\x01R\x03val:}\x82\xa6\x1dy\x12\x1f\n" +
+	"\x13proto2/uint64/validB\x06val: 2\x18\x01\x12V\n" +
+	"\x15proto2/uint64/invalidB\x06val: 3\"5\n" +
+	"3\n" +
+	"\x12uint64.even.proto2\x12\x03val\x1a\x18uint64 value is not even\"\xb7\x01\n" +
 	"\x1aPredefinedSInt32RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x11B\b\xbaH\x05:\x03\xc8H\x01R\x03val\"8\n" +
+	"\x03val\x18\x01 \x01(\x11B\b\xbaH\x05:\x03\xc8H\x01R\x03val:}\x82\xa6\x1dy\x12\x1f\n" +
+	"\x13proto2/sint32/validB\x06val: 2\x18\x01\x12V\n" +
+	"\x15proto2/sint32/invalidB\x06val: 3\"5\n" +
+	"3\n" +
+	"\x12sint32.even.proto2\x12\x03val\x1a\x18sint32 value is not even\"\xb7\x01\n" +
 	"\x1aPredefinedSInt64RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x12B\b\xbaH\x05B\x03\xc8H\x01R\x03val\"9\n" +
+	"\x03val\x18\x01 \x01(\x12B\b\xbaH\x05B\x03\xc8H\x01R\x03val:}\x82\xa6\x1dy\x12\x1f\n" +
+	"\x13proto2/sint64/validB\x06val: 2\x18\x01\x12V\n" +
+	"\x15proto2/sint64/invalidB\x06val: 3\"5\n" +
+	"3\n" +
+	"\x12sint64.even.proto2\x12\x03val\x1a\x18sint64 value is not even\"\xbd\x01\n" +
 	"\x1bPredefinedFixed32RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\aB\b\xbaH\x05J\x03\xc8H\x01R\x03val\"9\n" +
+	"\x03val\x18\x01 \x01(\aB\b\xbaH\x05J\x03\xc8H\x01R\x03val:\x81\x01\x82\xa6\x1d}\x12 \n" +
+	"\x14proto2/fixed32/validB\x06val: 2\x18\x01\x12Y\n" +
+	"\x16proto2/fixed32/invalidB\x06val: 3\"7\n" +
+	"5\n" +
+	"\x13fixed32.even.proto2\x12\x03val\x1a\x19fixed32 value is not even\"\xbd\x01\n" +
 	"\x1bPredefinedFixed64RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x06B\b\xbaH\x05R\x03\xc8H\x01R\x03val\":\n" +
+	"\x03val\x18\x01 \x01(\x06B\b\xbaH\x05R\x03\xc8H\x01R\x03val:\x81\x01\x82\xa6\x1d}\x12 \n" +
+	"\x14proto2/fixed64/validB\x06val: 2\x18\x01\x12Y\n" +
+	"\x16proto2/fixed64/invalidB\x06val: 3\"7\n" +
+	"5\n" +
+	"\x13fixed64.even.proto2\x12\x03val\x1a\x19fixed64 value is not even\"\xc3\x01\n" +
 	"\x1cPredefinedSFixed32RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x0fB\b\xbaH\x05Z\x03\xc8H\x01R\x03val\":\n" +
+	"\x03val\x18\x01 \x01(\x0fB\b\xbaH\x05Z\x03\xc8H\x01R\x03val:\x86\x01\x82\xa6\x1d\x81\x01\x12!\n" +
+	"\x15proto2/sfixed32/validB\x06val: 2\x18\x01\x12\\\n" +
+	"\x17proto2/sfixed32/invalidB\x06val: 3\"9\n" +
+	"7\n" +
+	"\x14sfixed32.even.proto2\x12\x03val\x1a\x1asfixed32 value is not even\"\xc3\x01\n" +
 	"\x1cPredefinedSFixed64RuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x10B\b\xbaH\x05b\x03\xc8H\x01R\x03val\"6\n" +
+	"\x03val\x18\x01 \x01(\x10B\b\xbaH\x05b\x03\xc8H\x01R\x03val:\x86\x01\x82\xa6\x1d\x81\x01\x12!\n" +
+	"\x15proto2/sfixed64/validB\x06val: 2\x18\x01\x12\\\n" +
+	"\x17proto2/sfixed64/invalidB\x06val: 3\"9\n" +
+	"7\n" +
+	"\x14sfixed64.even.proto2\x12\x03val\x1a\x1asfixed64 value is not even\"\xb6\x01\n" +
 	"\x18PredefinedBoolRuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\bB\b\xbaH\x05j\x03\xc8H\x01R\x03val\"8\n" +
+	"\x03val\x18\x01 \x01(\bB\b\xbaH\x05j\x03\xc8H\x01R\x03val:~\x82\xa6\x1dz\x12!\n" +
+	"\x11proto2/bool/validB\n" +
+	"val: false\x18\x01\x12U\n" +
+	"\x13proto2/bool/invalidB\tval: true\"3\n" +
+	"1\n" +
+	"\x11bool.false.proto2\x12\x03val\x1a\x17bool value is not false\"\xeb\x01\n" +
 	"\x1aPredefinedStringRuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc8H\x01R\x03val\"7\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xc8H\x01R\x03val:\xb0\x01\x82\xa6\x1d\xab\x01\x120\n" +
+	"\x13proto2/string/validB\x17val: \"valid/file.proto\"\x18\x01\x12w\n" +
+	"\x15proto2/string/invalidB\x16val: \"../invalid/path\"\"F\n" +
+	"D\n" +
+	"\x18string.valid_path.proto2\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xe7\x01\n" +
 	"\x19PredefinedBytesRuleProto2\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\fB\b\xbaH\x05z\x03\xc8H\x01R\x03val\"\xc1\x01\n" +
+	"\x03val\x18\x01 \x01(\fB\b\xbaH\x05z\x03\xc8H\x01R\x03val:\xad\x01\x82\xa6\x1d\xa8\x01\x12/\n" +
+	"\x12proto2/bytes/validB\x17val: \"valid/file.proto\"\x18\x01\x12u\n" +
+	"\x14proto2/bytes/invalidB\x16val: \"../invalid/path\"\"E\n" +
+	"C\n" +
+	"\x17bytes.valid_path.proto2\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xeb\x02\n" +
 	"\x18PredefinedEnumRuleProto2\x12`\n" +
 	"\x03val\x18\x01 \x01(\x0e2C.buf.validate.conformance.cases.PredefinedEnumRuleProto2.EnumProto2B\t\xbaH\x06\x82\x01\x03\xc8H\x01R\x03val\"C\n" +
 	"\n" +
 	"EnumProto2\x12 \n" +
 	"\x1cENUM_PROTO2_ZERO_UNSPECIFIED\x10\x00\x12\x13\n" +
-	"\x0fENUM_PROTO2_ONE\x10\x01\";\n" +
+	"\x0fENUM_PROTO2_ONE\x10\x01:\xa7\x01\x82\xa6\x1d\xa2\x01\x12+\n" +
+	"\x11proto2/enum/validB\x14val: ENUM_PROTO2_ONE\x18\x01\x12s\n" +
+	"\x13proto2/enum/invalidB!val: ENUM_PROTO2_ZERO_UNSPECIFIED\"9\n" +
+	"7\n" +
+	"\x14enum.non_zero.proto2\x12\x03val\x1a\x1aenum value is not non-zero\"\xf7\x01\n" +
 	"\x1cPredefinedRepeatedRuleProto2\x12\x1b\n" +
-	"\x03val\x18\x01 \x03(\x04B\t\xbaH\x06\x92\x01\x03\xc8H\x01R\x03val\"V\n" +
+	"\x03val\x18\x01 \x03(\x04B\t\xbaH\x06\x92\x01\x03\xc8H\x01R\x03val:\xb9\x01\x82\xa6\x1d\xb4\x01\x12/\n" +
+	"\x15proto2/repeated/validB\x14val: [1, 2, 3, 4, 5]\x18\x01\x12\x80\x01\n" +
+	"\x17proto2/repeated/invalidB\x0eval: [1, 2, 3]\"U\n" +
+	"S\n" +
+	"\x1drepeated.at_least_five.proto2\x12\x03val\x1a-repeated field must have at least five values\"\x88\x02\n" +
 	"\x1cPredefinedDurationRuleProto2\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\t\xbaH\x06\xaa\x01\x03\xc8H\x01R\x03val\"X\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\t\xbaH\x06\xaa\x01\x03\xc8H\x01R\x03val:\xaf\x01\x82\xa6\x1d\xaa\x01\x12,\n" +
+	"\x15proto2/duration/validB\x11val: {seconds: 1}\x18\x01\x12z\n" +
+	"\x17proto2/duration/invalidB\x12val: {seconds: 15}\"K\n" +
+	"I\n" +
+	"\x18duration.too_long.proto2\x12\x03val\x1a(duration can't be longer than 10 seconds\"\x8e\x02\n" +
 	"\x1dPredefinedTimestampRuleProto2\x127\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\t\xbaH\x06\xb2\x01\x03\xc8H\x01R\x03val\"^\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\t\xbaH\x06\xb2\x01\x03\xc8H\x01R\x03val:\xb3\x01\x82\xa6\x1d\xae\x01\x126\n" +
+	"\x16proto2/timestamp/validB\x1aval: {seconds: 1049587200}\x18\x01\x12t\n" +
+	"\x18proto2/timestamp/invalidB\x1aval: {seconds: 1725415496}\"<\n" +
+	":\n" +
+	"\x1btimestamp.time_range.proto2\x12\x03val\x1a\x16timestamp out of range\"\x87\x02\n" +
 	" PredefinedWrappedFloatRuleProto2\x12:\n" +
 	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.FloatValueB\v\xbaH\b\n" +
-	"\x06\xcdH\x00\x00\x80?R\x03val\"d\n" +
+	"\x06\xcdH\x00\x00\x80?R\x03val:\xa6\x01\x82\xa6\x1d\xa1\x01\x12/\n" +
+	"\x1aproto2/wrapped/float/validB\x0fval: {value: 1}\x18\x01\x12n\n" +
+	"\x1cproto2/wrapped/float/invalidB\x10val: {value: -2}\"<\n" +
+	":\n" +
+	"\x16float.abs_range.proto2\x12\x03val\x1a\x1bfloat value is out of range\"\x91\x02\n" +
 	"!PredefinedWrappedDoubleRuleProto2\x12?\n" +
 	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.DoubleValueB\x0f\xbaH\f\x12\n" +
-	"\xc9H\x00\x00\x00\x00\x00\x00\xf0?R\x03val\"d\n" +
+	"\xc9H\x00\x00\x00\x00\x00\x00\xf0?R\x03val:\xaa\x01\x82\xa6\x1d\xa5\x01\x120\n" +
+	"\x1bproto2/wrapped/double/validB\x0fval: {value: 1}\x18\x01\x12q\n" +
+	"\x1dproto2/wrapped/double/invalidB\x10val: {value: -2}\">\n" +
+	"<\n" +
+	"\x17double.abs_range.proto2\x12\x03val\x1a\x1cdouble value is out of range\"\x8f\x02\n" +
 	" PredefinedWrappedInt32RuleProto2\x12@\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\x11\xbaH\x0e\x1a\f\xc8H\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"f\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\x11\xbaH\x0e\x1a\f\xc8H\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xa8\x01\x82\xa6\x1d\xa3\x01\x12/\n" +
+	"\x1aproto2/wrapped/int32/validB\x0fval: {value: 2}\x18\x01\x12p\n" +
+	"\x1cproto2/wrapped/int32/invalidB\x0fval: {value: 3}\"?\n" +
+	"=\n" +
+	"\x13int32.abs_in.proto2\x12\x03val\x1a!must be in absolute value of list\"\x91\x02\n" +
 	" PredefinedWrappedInt64RuleProto2\x12B\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int64ValueB\x13\xbaH\x10\"\x0e\xcaH\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"]\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int64ValueB\x13\xbaH\x10\"\x0e\xcaH\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xa8\x01\x82\xa6\x1d\xa3\x01\x12/\n" +
+	"\x1aproto2/wrapped/int64/validB\x0fval: {value: 2}\x18\x01\x12p\n" +
+	"\x1cproto2/wrapped/int64/invalidB\x0fval: {value: 3}\"?\n" +
+	"=\n" +
+	"\x13int64.abs_in.proto2\x12\x03val\x1a!must be in absolute value of list\"\x80\x02\n" +
 	"!PredefinedWrappedUInt32RuleProto2\x128\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt32ValueB\b\xbaH\x05*\x03\xc8H\x01R\x03val\"]\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt32ValueB\b\xbaH\x05*\x03\xc8H\x01R\x03val:\xa0\x01\x82\xa6\x1d\x9b\x01\x120\n" +
+	"\x1bproto2/wrapped/uint32/validB\x0fval: {value: 2}\x18\x01\x12g\n" +
+	"\x1dproto2/wrapped/uint32/invalidB\x0fval: {value: 3}\"5\n" +
+	"3\n" +
+	"\x12uint32.even.proto2\x12\x03val\x1a\x18uint32 value is not even\"\x80\x02\n" +
 	"!PredefinedWrappedUInt64RuleProto2\x128\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt64ValueB\b\xbaH\x052\x03\xc8H\x01R\x03val\"Y\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt64ValueB\b\xbaH\x052\x03\xc8H\x01R\x03val:\xa0\x01\x82\xa6\x1d\x9b\x01\x120\n" +
+	"\x1bproto2/wrapped/uint64/validB\x0fval: {value: 2}\x18\x01\x12g\n" +
+	"\x1dproto2/wrapped/uint64/invalidB\x0fval: {value: 3}\"5\n" +
+	"3\n" +
+	"\x12uint64.even.proto2\x12\x03val\x1a\x18uint64 value is not even\"\xf1\x01\n" +
 	"\x1fPredefinedWrappedBoolRuleProto2\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.BoolValueB\b\xbaH\x05j\x03\xc8H\x01R\x03val\"]\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.BoolValueB\b\xbaH\x05j\x03\xc8H\x01R\x03val:\x95\x01\x82\xa6\x1d\x90\x01\x12&\n" +
+	"\x19proto2/wrapped/bool/validB\aval: {}\x18\x01\x12f\n" +
+	"\x1bproto2/wrapped/bool/invalidB\x12val: {value: true}\"3\n" +
+	"1\n" +
+	"\x11bool.false.proto2\x12\x03val\x1a\x17bool value is not false\"\xb3\x02\n" +
 	"!PredefinedWrappedStringRuleProto2\x128\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\b\xbaH\x05r\x03\xc8H\x01R\x03val\"[\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\b\xbaH\x05r\x03\xc8H\x01R\x03val:\xd3\x01\x82\xa6\x1d\xce\x01\x12A\n" +
+	"\x1bproto2/wrapped/string/validB val: {value: \"valid/file.proto\"}\x18\x01\x12\x88\x01\n" +
+	"\x1dproto2/wrapped/string/invalidB\x1fval: {value: \"../invalid/path\"}\"F\n" +
+	"D\n" +
+	"\x18string.valid_path.proto2\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xae\x02\n" +
 	" PredefinedWrappedBytesRuleProto2\x127\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.BytesValueB\b\xbaH\x05z\x03\xc8H\x01R\x03val\"k\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.BytesValueB\b\xbaH\x05z\x03\xc8H\x01R\x03val:\xd0\x01\x82\xa6\x1d\xcb\x01\x12@\n" +
+	"\x1aproto2/wrapped/bytes/validB val: {value: \"valid/file.proto\"}\x18\x01\x12\x86\x01\n" +
+	"\x1cproto2/wrapped/bytes/invalidB\x1fval: {value: \"../invalid/path\"}\"E\n" +
+	"C\n" +
+	"\x17bytes.valid_path.proto2\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xba\x02\n" +
 	"(PredefinedRepeatedWrappedFloatRuleProto2\x12?\n" +
 	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.FloatValueB\x10\xbaH\r\x92\x01\n" +
 	"\"\b\n" +
-	"\x06\xcdH\x00\x00\x80?R\x03val\"q\n" +
+	"\x06\xcdH\x00\x00\x80?R\x03val:\xcc\x01\x82\xa6\x1d\xc7\x01\x12:\n" +
+	"#proto2/repeated/wrapped/float/validB\x11val: [{value: 1}]\x18\x01\x12\x88\x01\n" +
+	"%proto2/repeated/wrapped/float/invalidB\x1eval: [{value: 1}, {value: -2}]\"?\n" +
+	"=\n" +
+	"\x16float.abs_range.proto2\x12\x06val[1]\x1a\x1bfloat value is out of range\"\xc4\x02\n" +
 	")PredefinedRepeatedWrappedDoubleRuleProto2\x12D\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.DoubleValueB\x14\xbaH\x11\x92\x01\x0e\"\f\x12\n" +
-	"\xc9H\x00\x00\x00\x00\x00\x00\xf0?R\x03val\"q\n" +
+	"\xc9H\x00\x00\x00\x00\x00\x00\xf0?R\x03val:\xd0\x01\x82\xa6\x1d\xcb\x01\x12;\n" +
+	"$proto2/repeated/wrapped/double/validB\x11val: [{value: 1}]\x18\x01\x12\x8b\x01\n" +
+	"&proto2/repeated/wrapped/double/invalidB\x1eval: [{value: 1}, {value: -2}]\"A\n" +
+	"?\n" +
+	"\x17double.abs_range.proto2\x12\x06val[1]\x1a\x1cdouble value is out of range\"\xc2\x02\n" +
 	"(PredefinedRepeatedWrappedInt32RuleProto2\x12E\n" +
-	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.Int32ValueB\x16\xbaH\x13\x92\x01\x10\"\x0e\x1a\f\xc8H\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"s\n" +
+	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.Int32ValueB\x16\xbaH\x13\x92\x01\x10\"\x0e\x1a\f\xc8H\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xce\x01\x82\xa6\x1d\xc9\x01\x12:\n" +
+	"#proto2/repeated/wrapped/int32/validB\x11val: [{value: 2}]\x18\x01\x12\x8a\x01\n" +
+	"%proto2/repeated/wrapped/int32/invalidB\x1dval: [{value: 2}, {value: 3}]\"B\n" +
+	"@\n" +
+	"\x13int32.abs_in.proto2\x12\x06val[1]\x1a!must be in absolute value of list\"\xc4\x02\n" +
 	"(PredefinedRepeatedWrappedInt64RuleProto2\x12G\n" +
-	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.Int64ValueB\x18\xbaH\x15\x92\x01\x12\"\x10\"\x0e\xcaH\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"j\n" +
+	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.Int64ValueB\x18\xbaH\x15\x92\x01\x12\"\x10\"\x0e\xcaH\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xce\x01\x82\xa6\x1d\xc9\x01\x12:\n" +
+	"#proto2/repeated/wrapped/int64/validB\x11val: [{value: 2}]\x18\x01\x12\x8a\x01\n" +
+	"%proto2/repeated/wrapped/int64/invalidB\x1dval: [{value: 2}, {value: 3}]\"B\n" +
+	"@\n" +
+	"\x13int64.abs_in.proto2\x12\x06val[1]\x1a!must be in absolute value of list\"\xb3\x02\n" +
 	")PredefinedRepeatedWrappedUInt32RuleProto2\x12=\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.UInt32ValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05*\x03\xc8H\x01R\x03val\"j\n" +
+	"\x92\x01\a\"\x05*\x03\xc8H\x01R\x03val:\xc6\x01\x82\xa6\x1d\xc1\x01\x12;\n" +
+	"$proto2/repeated/wrapped/uint32/validB\x11val: [{value: 2}]\x18\x01\x12\x81\x01\n" +
+	"&proto2/repeated/wrapped/uint32/invalidB\x1dval: [{value: 2}, {value: 3}]\"8\n" +
+	"6\n" +
+	"\x12uint32.even.proto2\x12\x06val[1]\x1a\x18uint32 value is not even\"\xb3\x02\n" +
 	")PredefinedRepeatedWrappedUInt64RuleProto2\x12=\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.UInt64ValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x052\x03\xc8H\x01R\x03val\"f\n" +
+	"\x92\x01\a\"\x052\x03\xc8H\x01R\x03val:\xc6\x01\x82\xa6\x1d\xc1\x01\x12;\n" +
+	"$proto2/repeated/wrapped/uint64/validB\x11val: [{value: 2}]\x18\x01\x12\x81\x01\n" +
+	"&proto2/repeated/wrapped/uint64/invalidB\x1dval: [{value: 2}, {value: 3}]\"8\n" +
+	"6\n" +
+	"\x12uint64.even.proto2\x12\x06val[1]\x1a\x18uint64 value is not even\"\x9b\x02\n" +
 	"'PredefinedRepeatedWrappedBoolRuleProto2\x12;\n" +
 	"\x03val\x18\x01 \x03(\v2\x1a.google.protobuf.BoolValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05j\x03\xc8H\x01R\x03val\"j\n" +
+	"\x92\x01\a\"\x05j\x03\xc8H\x01R\x03val:\xb2\x01\x82\xa6\x1d\xad\x01\x121\n" +
+	"\"proto2/repeated/wrapped/bool/validB\tval: [{}]\x18\x01\x12x\n" +
+	"$proto2/repeated/wrapped/bool/invalidB\x18val: [{}, {value: true}]\"6\n" +
+	"4\n" +
+	"\x11bool.false.proto2\x12\x06val[1]\x1a\x17bool value is not false\"\xf6\x02\n" +
 	")PredefinedRepeatedWrappedStringRuleProto2\x12=\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.StringValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05r\x03\xc8H\x01R\x03val\"h\n" +
+	"\x92\x01\a\"\x05r\x03\xc8H\x01R\x03val:\x89\x02\x82\xa6\x1d\x84\x02\x12L\n" +
+	"$proto2/repeated/wrapped/string/validB\"val: [{value: \"valid/file.proto\"}]\x18\x01\x12\xb3\x01\n" +
+	"&proto2/repeated/wrapped/string/invalidB>val: [{value: \"valid/file.proto\"}, {value: \"../invalid/path\"}]\"I\n" +
+	"G\n" +
+	"\x18string.valid_path.proto2\x12\x06val[1]\x1a#not a valid path: `../invalid/path`\"\xf1\x02\n" +
 	"(PredefinedRepeatedWrappedBytesRuleProto2\x12<\n" +
 	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.BytesValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05z\x03\xc8H\x01R\x03val\"\xbe\x03\n" +
+	"\x92\x01\a\"\x05z\x03\xc8H\x01R\x03val:\x86\x02\x82\xa6\x1d\x81\x02\x12K\n" +
+	"#proto2/repeated/wrapped/bytes/validB\"val: [{value: \"valid/file.proto\"}]\x18\x01\x12\xb1\x01\n" +
+	"%proto2/repeated/wrapped/bytes/invalidB>val: [{value: \"valid/file.proto\"}, {value: \"../invalid/path\"}]\"H\n" +
+	"F\n" +
+	"\x17bytes.valid_path.proto2\x12\x06val[1]\x1a#not a valid path: `../invalid/path`\"\x83\a\n" +
 	"\x1dPredefinedAndCustomRuleProto2\x12q\n" +
 	"\x01a\x18\x01 \x01(\x11Bc\xbaH`\xba\x01X\n" +
 	"(predefined_and_custom_rule_scalar_proto2\x1a,this > 24 ? '' : 'a must be greater than 24':\x03\xc8H\x01R\x01a\x12\xb4\x01\n" +
@@ -2234,10 +2384,32 @@ const file_buf_validate_conformance_cases_predefined_rules_proto2_proto_rawDesc 
 	"*predefined_and_custom_rule_embedded_proto2\x12\x1bb.c must be a multiple of 3\x1a\x0fthis.c % 3 == 0R\x01b\x1as\n" +
 	"\x06Nested\x12i\n" +
 	"\x01c\x18\x01 \x01(\x11B[\xbaHX\xba\x01P\n" +
-	"(predefined_and_custom_rule_nested_proto2\x1a$this > 0 ? '' : 'c must be positive':\x03\xc8H\x01R\x01c\"\xa5\x01\n" +
+	"(predefined_and_custom_rule_nested_proto2\x1a$this > 0 ? '' : 'c must be positive':\x03\xc8H\x01R\x01c:\xc2\x03\x82\xa6\x1d\xbd\x03\x128\n" +
+	"\"proto2/predefined_and_custom/validB\x10a: 26 b: {c: 12}\x18\x01\x12\x80\x03\n" +
+	"$proto2/predefined_and_custom/invalidB\x10a: -1 b: {c: -1}\"\xc5\x02\n" +
+	"L\n" +
+	"*predefined_and_custom_rule_embedded_proto2\x12\x01b\x1a\x1bb.c must be a multiple of 3\n" +
+	"C\n" +
+	"(predefined_and_custom_rule_nested_proto2\x12\x03b.c\x1a\x12c must be positive\n" +
+	"H\n" +
+	"(predefined_and_custom_rule_scalar_proto2\x12\x01a\x1a\x19a must be greater than 24\n" +
+	"1\n" +
+	"\x12sint32.even.proto2\x12\x01a\x1a\x18sint32 value is not even\n" +
+	"3\n" +
+	"\x12sint32.even.proto2\x12\x03b.c\x1a\x18sint32 value is not even\"\xcb\x04\n" +
 	"%StandardPredefinedAndCustomRuleProto2\x12|\n" +
 	"\x01a\x18\x01 \x01(\x11Bn\xbaHk\xba\x01a\n" +
-	"1standard_predefined_and_custom_rule_scalar_proto2\x1a,this > 24 ? '' : 'a must be greater than 24':\x05\xc8H\x01\x108R\x01a:\xa9\x01\n" +
+	"1standard_predefined_and_custom_rule_scalar_proto2\x1a,this > 24 ? '' : 'a must be greater than 24':\x05\xc8H\x01\x108R\x01a:\xa3\x03\x82\xa6\x1d\x9e\x03\x122\n" +
+	"'proto2/standard_predefined_custom/validB\x05a: 26\x18\x01\x12c\n" +
+	"2proto2/standard_predefined_custom/standard/invalidB\x05a: 28\"&\n" +
+	"$\n" +
+	"\tsint32.lt\x12\x01a\x1a\x14must be less than 28\x12r\n" +
+	"4proto2/standard_predefined_custom/predefined/invalidB\x05a: 27\"3\n" +
+	"1\n" +
+	"\x12sint32.even.proto2\x12\x01a\x1a\x18sint32 value is not even\x12\x8e\x01\n" +
+	"0proto2/standard_predefined_custom/custom/invalidB\x05a: 24\"S\n" +
+	"Q\n" +
+	"1standard_predefined_and_custom_rule_scalar_proto2\x12\x01a\x1a\x19a must be greater than 24:\xa9\x01\n" +
 	"\x16float_abs_range_proto2\x12\x18.buf.validate.FloatRules\x18\x89\t \x01(\x02BY\xc2HV\n" +
 	"T\n" +
 	"\x16float.abs_range.proto2\x12\x1bfloat value is out of range\x1a\x1dthis >= -rule && this <= ruleR\x13floatAbsRangeProto2:\xae\x01\n" +
@@ -2294,7 +2466,7 @@ const file_buf_validate_conformance_cases_predefined_rules_proto2_proto_rawDesc 
 	"\x18duration.too_long.proto2\x12(duration can't be longer than 10 seconds\x1a\x17this <= duration('10s')R\x15durationTooLongProto2:\xc8\x01\n" +
 	"\x19timestamp_in_range_proto2\x12\x1c.buf.validate.TimestampRules\x18\x89\t \x01(\bBn\xc2Hk\n" +
 	"i\n" +
-	"\x1btimestamp.time_range.proto2\x12\x16timestamp out of range\x1a2int(this) >= 1049587200 && int(this) <= 1080432000R\x16timestampInRangeProto2B\xb1\x02\n" +
+	"\x1btimestamp.time_range.proto2\x12\x16timestamp out of range\x1a2int(this) >= 1049587200 && int(this) <= 1080432000R\x16timestampInRangeProto2B\xc5\x02\x8a\xa6\x1d\x10predefined_rules\n" +
 	"\"com.buf.validate.conformance.casesB\x1aPredefinedRulesProto2ProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Cases"
 
 var (

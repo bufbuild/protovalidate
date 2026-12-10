@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	anypb "google.golang.org/protobuf/types/known/anypb"
@@ -339,7 +340,7 @@ var File_buf_validate_conformance_cases_kitchen_sink_proto protoreflect.FileDesc
 
 const file_buf_validate_conformance_cases_kitchen_sink_proto_rawDesc = "" +
 	"\n" +
-	"1buf/validate/conformance/cases/kitchen_sink.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xbc\b\n" +
+	"1buf/validate/conformance/cases/kitchen_sink.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xbc\b\n" +
 	"\x0eComplexTestMsg\x12!\n" +
 	"\x05const\x18\x01 \x01(\tB\v\xbaH\br\x06\n" +
 	"\x04abcdR\x05const\x12F\n" +
@@ -375,13 +376,128 @@ const file_buf_validate_conformance_cases_kitchen_sink_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\x11R\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\n" +
 	"\n" +
-	"\x01o\x12\x05\xbaH\x02\b\x01\"V\n" +
+	"\x01o\x12\x05\xbaH\x02\b\x01\"\xeb\x18\n" +
 	"\x12KitchenSinkMessage\x12@\n" +
-	"\x03val\x18\x01 \x01(\v2..buf.validate.conformance.cases.ComplexTestMsgR\x03val*j\n" +
+	"\x03val\x18\x01 \x01(\v2..buf.validate.conformance.cases.ComplexTestMsgR\x03val:\x92\x18\x82\xa6\x1d\x8d\x18\x12\xd5\x01\n" +
+	"\vfield/valid\x12\xc3\x01\n" +
+	"Etype.googleapis.com/buf.validate.conformance.cases.KitchenSinkMessage\x12z\n" +
+	"x\n" +
+	"\x04abcd\x18\x05*\x05\r\x00\x00\x80?2\x02\b\x03:\x02\b\x11M\x00\x00\xe0@Q\x00\x00\x00\x00\x00\xc0^@X\x02b0\n" +
+	",type.googleapis.com/google.protobuf.Duration\x12\x00j\x02\b\x03r\x05\b\x01\x12\x01ar\x05\b\x03\x12\x01bz\x02\x00\x99\x82\x01\x06foobar\x18\x01\x12\x11\n" +
+	"\vunset/validB\x00\x18\x01\x12\xf0\x02\n" +
+	"\rfield/invalidB\aval: {}\"\xd5\x02\n" +
+	"*\n" +
+	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
+	":\n" +
+	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
+	"*\n" +
+	"\n" +
+	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
+	"*\n" +
+	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
+	"*\n" +
+	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
+	"9\n" +
+	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
+	",\n" +
+	"\fstring.const\x12\tval.const\x1a\x11must equal `abcd`\x12\x91\x06\n" +
+	"\x16field/embedded/invalidB\x12val: {another: {}}\"\xe2\x05\n" +
+	"2\n" +
+	"\vbytes.const\x12\x15val.another.bytes_val\x1a\fmust be 0099\n" +
+	"*\n" +
+	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
+	"B\n" +
+	"\tdouble.in\x12\x15val.another.double_in\x1a\x1emust be in list [456.789, 123]\n" +
+	":\n" +
+	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
+	"2\n" +
+	"\n" +
+	"enum.const\x12\x16val.another.enum_const\x1a\fmust equal 2\n" +
+	"*\n" +
+	"\n" +
+	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
+	"2\n" +
+	"\vint32.const\x12\x15val.another.int_const\x1a\fmust equal 5\n" +
+	"*\n" +
+	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
+	"2\n" +
+	"\brequired\x12\x13val.another.dur_val\x1a\x11value is required\n" +
+	"A\n" +
+	"\brequired\x12\rval.another.o\x1a&exactly one field is required in oneof\n" +
+	"*\n" +
+	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
+	"9\n" +
+	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
+	"4\n" +
+	"\fstring.const\x12\x11val.another.const\x1a\x11must equal `abcd`\n" +
+	",\n" +
+	"\fstring.const\x12\tval.const\x1a\x11must equal `abcd`\x12\xac\x06\n" +
+	"\x18field/transitive/invalidB0val: {const: \"abcd\" nested: {} bool_const: true}\"\xdd\x05\n" +
+	".\n" +
+	"\n" +
+	"bool.const\x12\x0eval.bool_const\x1a\x10must equal false\n" +
+	"*\n" +
+	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
+	"1\n" +
+	"\vbytes.const\x12\x14val.nested.bytes_val\x1a\fmust be 0099\n" +
+	":\n" +
+	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
+	"A\n" +
+	"\tdouble.in\x12\x14val.nested.double_in\x1a\x1emust be in list [456.789, 123]\n" +
+	"*\n" +
+	"\n" +
+	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
+	"1\n" +
+	"\n" +
+	"enum.const\x12\x15val.nested.enum_const\x1a\fmust equal 2\n" +
+	"*\n" +
+	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
+	"1\n" +
+	"\vint32.const\x12\x14val.nested.int_const\x1a\fmust equal 5\n" +
+	"*\n" +
+	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
+	"1\n" +
+	"\brequired\x12\x12val.nested.dur_val\x1a\x11value is required\n" +
+	"@\n" +
+	"\brequired\x12\fval.nested.o\x1a&exactly one field is required in oneof\n" +
+	"9\n" +
+	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
+	"3\n" +
+	"\fstring.const\x12\x10val.nested.const\x1a\x11must equal `abcd`\x12\xe9\x06\n" +
+	"#many/all-non-message-fields/invalidBtval: {bool_const: true float_val: {} ts_val: {} float_const: 8 any_val: {type_url: \"asdf\"} rep_ts_val: [{nanos: 1}]}\"\xcb\x05\n" +
+	"9\n" +
+	"\x06any.in\x12\vval.any_val\x1a\"type URL must be in the allow list\n" +
+	".\n" +
+	"\n" +
+	"bool.const\x12\x0eval.bool_const\x1a\x10must equal false\n" +
+	"*\n" +
+	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
+	":\n" +
+	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
+	"*\n" +
+	"\n" +
+	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
+	"1\n" +
+	"\bfloat.gt\x12\rval.float_val\x1a\x16must be greater than 0\n" +
+	"0\n" +
+	"\bfloat.lt\x12\x0fval.float_const\x1a\x13must be less than 8\n" +
+	"*\n" +
+	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
+	"*\n" +
+	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
+	"9\n" +
+	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
+	",\n" +
+	"\fstring.const\x12\tval.const\x1a\x11must equal `abcd`\n" +
+	"E\n" +
+	"\ftimestamp.gt\x12\n" +
+	"val.ts_val\x1a)must be greater than 1970-01-01T00:00:07Z\n" +
+	"]\n" +
+	"\rtimestamp.gte\x12\x11val.rep_ts_val[0]\x1a9must be greater than or equal to 1970-01-01T00:00:00.001Z*j\n" +
 	"\x0fComplexTestEnum\x12!\n" +
 	"\x1dCOMPLEX_TEST_ENUM_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15COMPLEX_TEST_ENUM_ONE\x10\x01\x12\x19\n" +
-	"\x15COMPLEX_TEST_ENUM_TWO\x10\x02B\xa7\x02\n" +
+	"\x15COMPLEX_TEST_ENUM_TWO\x10\x02B\xb7\x02\x8a\xa6\x1d\fkitchen_sink\n" +
 	"\"com.buf.validate.conformance.casesB\x10KitchenSinkProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (
