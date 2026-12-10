@@ -16,10 +16,11 @@ package oracle
 
 import (
 	"fmt"
-	"time"
 
 	"cel.dev/cel-go/cel"
 	"github.com/bufbuild/protovalidate/tools/internal/celenv"
+	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
@@ -33,6 +34,12 @@ type celEnvKey struct {
 type celProgramKey struct {
 	env        celEnvKey
 	expression string
+}
+
+// celEnv is a CEL env, or the error from building it.
+type celEnv struct {
+	env *cel.Env
+	err error
 }
 
 // celProgram is a compiled expression, or the error from compiling it.
@@ -51,84 +58,44 @@ func (o *Oracle) program(expression string, thisType, rulesType, ruleType *cel.T
 		ruleType:  ruleType.String(),
 	}
 	programKey := celProgramKey{env: envKey, expression: expression}
-	if cached, ok := o.programs.Load(programKey); ok {
-		if compiled, ok := cached.(celProgram); ok {
-			return compiled
+	return cached(&o.mu, o.programs, programKey, func() celProgram {
+		env := cached(&o.mu, o.envs, envKey, func() celEnv {
+			env, err := celenv.New(o.schema.Files, thisType, rulesType, ruleType)
+			return celEnv{env: env, err: err}
+		})
+		if env.err != nil {
+			return celProgram{err: env.err}
 		}
-	}
-	compiled := o.compileProgram(envKey, expression, thisType, rulesType, ruleType)
-	o.programs.Store(programKey, compiled)
-	return compiled
-}
-
-func (o *Oracle) compileProgram(
-	envKey celEnvKey,
-	expression string,
-	thisType, rulesType, ruleType *cel.Type,
-) celProgram {
-	env, err := o.env(envKey, thisType, rulesType, ruleType)
-	if err != nil {
-		return celProgram{err: err}
-	}
-	ast, issues := env.Compile(expression)
-	if issues != nil && issues.Err() != nil {
-		return celProgram{err: fmt.Errorf("compile: %w", issues.Err())}
-	}
-	program, err := env.Program(ast)
-	if err != nil {
-		return celProgram{err: fmt.Errorf("program: %w", err)}
-	}
-	return celProgram{program: program, outputType: ast.OutputType()}
-}
-
-func (o *Oracle) env(envKey celEnvKey, thisType, rulesType, ruleType *cel.Type) (*cel.Env, error) {
-	if cached, ok := o.envs.Load(envKey); ok {
-		if env, ok := cached.(*cel.Env); ok {
-			return env, nil
+		ast, issues := env.env.Compile(expression)
+		if issues != nil && issues.Err() != nil {
+			return celProgram{err: fmt.Errorf("compile: %w", issues.Err())}
 		}
-	}
-	env, err := celenv.New(o.schema.Files, thisType, rulesType, ruleType)
-	if err != nil {
-		return nil, err
-	}
-	o.envs.Store(envKey, env)
-	return env, nil
-}
-
-// evalUserMessageCEL evaluates a message-level CEL expression with `this`
-// bound to host. `rules` and `rule` are bound to nil — they're declared in
-// the env (so the compiler accepts references to them) but user CEL almost
-// never touches them, and nil keeps a stray reference from raising a runtime
-// "no such attribute" error.
-func (o *Oracle) evalUserMessageCEL(
-	expression, staticMsg string,
-	host protoreflect.Message,
-	now time.Time,
-) (bool, string, error) {
-	thisType := cel.ObjectType(string(host.Descriptor().FullName()))
-	return runCEL(o.program(expression, thisType, cel.DynType, cel.DynType), expression, staticMsg, map[string]any{
-		"this":  host.Interface(),
-		"rules": nil,
-		"rule":  nil,
-		"now":   now,
+		program, err := env.env.Program(ast)
+		if err != nil {
+			return celProgram{err: fmt.Errorf("program: %w", err)}
+		}
+		return celProgram{program: program, outputType: ast.OutputType()}
 	})
 }
 
-// evalUserFieldCEL evaluates a field-level user CEL expression with `this` bound
-// to val and the given thisType. `rules`/`rule` are bound to nil — see
-// evalUserMessageCEL for the rationale.
-func (o *Oracle) evalUserFieldCEL(
-	expression, staticMsg string,
+// evalUserCEL evaluates a cel or cel_expression rule on val. `rules` and `rule`
+// are bound to nil, so a stray reference doesn't fail as a missing attribute.
+func (w *walker) evalUserCEL(celRule *validate.Rule, thisType *cel.Type, val protoreflect.Value) (bool, string, error) {
+	compiled := w.oracle.program(celRule.GetExpression(), thisType, cel.DynType, cel.DynType)
+	return w.runCEL(compiled, celRule.GetExpression(), celRule.GetMessage(), toCEL(val), nil, nil)
+}
+
+// evalPredefined evaluates one predefined rule on val, with `rules` and `rule`
+// bound to the *Rules message and the rule field's value as runtimes bind them.
+func (w *walker) evalPredefined(
+	rule *validateschema.Rule,
 	thisType *cel.Type,
 	val protoreflect.Value,
-	now time.Time,
+	rulesMsg protoreflect.Message,
 ) (bool, string, error) {
-	return runCEL(o.program(expression, thisType, cel.DynType, cel.DynType), expression, staticMsg, map[string]any{
-		"this":  toCEL(val),
-		"rules": nil,
-		"rule":  nil,
-		"now":   now,
-	})
+	compiled := w.oracle.program(rule.Expression, thisType, rule.Parent.Parent.RulesCELType, rule.Parent.RuleCELType)
+	ruleVal := toCEL(rulesMsg.Get(rule.Parent.Desc))
+	return w.runCEL(compiled, rule.Expression, rule.Message, toCEL(val), rulesMsg.Interface(), ruleVal)
 }
 
 // runCEL evaluates compiled, the program for expression. Returns:
@@ -137,11 +104,20 @@ func (o *Oracle) evalUserFieldCEL(
 //     (the CEL string return for ternary-style expressions, or staticMsg
 //     for boolean expressions whose `false` carries no string).
 //   - (false, "", err) on compile/runtime/type errors.
-func runCEL(compiled celProgram, expression, staticMsg string, activation map[string]any) (bool, string, error) {
+func (w *walker) runCEL(
+	compiled celProgram,
+	expression, staticMsg string,
+	this, rules, rule any,
+) (bool, string, error) {
 	if compiled.err != nil {
 		return false, "", fmt.Errorf("%w: %w", ErrCompilation, compiled.err)
 	}
-	out, _, err := compiled.program.Eval(activation)
+	out, _, err := compiled.program.Eval(map[string]any{
+		"this":  this,
+		"rules": rules,
+		"rule":  rule,
+		"now":   w.now,
+	})
 	if err != nil {
 		return false, "", fmt.Errorf("%w: eval: %w", ErrRuntime, err)
 	}

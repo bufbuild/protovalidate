@@ -45,26 +45,16 @@ var messageRulesNames = map[protoreflect.FullName]protoreflect.Name{
 	"google.protobuf.UInt64Value": "uint64",
 }
 
-// compileResult wraps a cached checkMessage result, which may be nil.
-type compileResult struct {
-	err error
-}
-
 // checkMessage returns the ErrCompilation error runtimes report when they
 // build desc's validator, or nil. Runtimes check every field, set or not,
 // so the result depends only on desc and is cached.
 func (o *Oracle) checkMessage(desc protoreflect.MessageDescriptor) error {
-	if cached, ok := o.compiled.Load(desc.FullName()); ok {
-		if result, ok := cached.(compileResult); ok {
-			return result.err
+	return cached(&o.mu, o.compiled, desc.FullName(), func() error {
+		if err := o.compileMessage(desc); err != nil {
+			return fmt.Errorf("%w: %s: %w", ErrCompilation, desc.FullName(), err)
 		}
-	}
-	err := o.compileMessage(desc)
-	if err != nil {
-		err = fmt.Errorf("%w: %s: %w", ErrCompilation, desc.FullName(), err)
-	}
-	o.compiled.Store(desc.FullName(), compileResult{err: err})
-	return err
+		return nil
+	})
 }
 
 // compileMessage follows protovalidate-go's builder: message rules, then
@@ -89,7 +79,7 @@ func (o *Oracle) compileMessage(desc protoreflect.MessageDescriptor) error {
 func (o *Oracle) compileMessageRules(desc protoreflect.MessageDescriptor) error {
 	msgRules, _ := proto.GetExtension(desc.Options(), validate.E_Message).(*validate.MessageRules)
 	thisType := cel.ObjectType(string(desc.FullName()))
-	for _, rule := range append(expressionsToRules(msgRules.GetCelExpression()), msgRules.GetCel()...) {
+	for _, rule := range celRules(msgRules.GetCelExpression(), msgRules.GetCel()) {
 		if err := o.compileExpression(rule.GetId(), rule.GetExpression(), thisType, cel.DynType, cel.DynType); err != nil {
 			return err
 		}
@@ -123,7 +113,7 @@ func (o *Oracle) compileValue(
 		return nil
 	}
 	thisType := celenv.ProtoFieldToType(element, false, forItems)
-	for _, rule := range append(expressionsToRules(fieldRules.GetCelExpression()), fieldRules.GetCel()...) {
+	for _, rule := range celRules(fieldRules.GetCelExpression(), fieldRules.GetCel()) {
 		if err := o.compileExpression(rule.GetId(), rule.GetExpression(), thisType, cel.DynType, cel.DynType); err != nil {
 			return err
 		}
@@ -159,37 +149,25 @@ func (o *Oracle) compileStandardRules(
 	fieldRules *validate.FieldRules,
 	forItems bool,
 ) error {
-	if fieldRules == nil {
+	rules, ok := o.setTypeRules(fieldRules)
+	if !ok {
 		return nil
 	}
-	fieldRulesReflect := fieldRules.ProtoReflect()
-	typeField := fieldRulesReflect.WhichOneof(fieldRulesReflect.Descriptor().Oneofs().ByName("type"))
-	if typeField == nil {
-		return nil
+	if expected := expectedRulesName(element, forItems); rules.field.Name() != expected {
+		return fmt.Errorf("%s rules do not apply to its type (want %q)", rules.field.Name(), expected)
 	}
-	if expected := expectedRulesName(element, forItems); typeField.Name() != expected {
-		return fmt.Errorf("%s rules do not apply to its type (want %q)", typeField.Name(), expected)
-	}
-	rulesMsg := fieldRulesReflect.Get(typeField).Message()
-	if len(rulesMsg.GetUnknown()) > 0 {
+	if len(rules.msg.GetUnknown()) > 0 {
 		return fmt.Errorf("%s has unknown fields; register the files that define its predefined rule extensions",
-			rulesMsg.Descriptor().FullName())
+			rules.msg.Descriptor().FullName())
 	}
-	rulesMessage := o.schema.RulesMessageByDesc[typeField.Message().FullName()]
-	if rulesMessage == nil {
+	if rules.schema == nil {
 		return nil
 	}
 	thisType := celenv.ProtoFieldToType(element, true, forItems)
-	ruleFields := extensionRuleFields(rulesMessage, rulesMsg)
-	for _, ruleField := range rulesMessage.Fields {
-		if rulesMsg.Has(ruleField.Desc) {
-			ruleFields = append(ruleFields, ruleField)
-		}
-	}
-	for _, ruleField := range ruleFields {
+	for _, ruleField := range setRuleFields(rules) {
 		for _, rule := range ruleField.Rules {
 			if err := o.compileExpression(
-				rule.ID, rule.Expression, thisType, rulesMessage.RulesCELType, ruleField.RuleCELType,
+				rule.ID, rule.Expression, thisType, rules.schema.RulesCELType, ruleField.RuleCELType,
 			); err != nil {
 				return err
 			}
