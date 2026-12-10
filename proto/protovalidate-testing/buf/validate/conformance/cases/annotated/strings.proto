@@ -1,0 +1,119 @@
+// Copyright 2023-2026 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.validate.conformance.cases.annotated;
+
+import "buf/validate/conformance/test_cases.proto";
+import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "annotated";
+
+// StringNone has no rules. Any value passes.
+message StringNone {
+  string val = 1;
+}
+
+// StringConst pins val to an exact value.
+message StringConst {
+  string val = 1 [(buf.validate.field).string.const = "foo"];
+}
+
+// StringConstDeclared pins val to an exact value and specifies an exact rule
+message StringConstDeclared {
+  string val = 1 [(buf.validate.field).string.const = "foo"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "StringConstDeclared/good/0"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "StringConstDeclared/bad/0"
+        text: 'val: "bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
+}
+
+// StringEmailMaxLen exercises rule interaction: a single bad value can trip
+// both string.email and string.max_len, and the test case asserts both
+// violations fire.
+message StringEmailMaxLen {
+  string val = 1 [
+    (buf.validate.field).string.email = true,
+    (buf.validate.field).string.max_len = 32
+  ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "StringEmailMaxLen/good/0"
+        text: 'val: "alice@example.com"'
+        valid: true
+      },
+      {
+        name: "StringEmailMaxLen/bad/0"
+        text: 'val: "not-an-email"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringEmailMaxLen/bad/1"
+        text: 'val: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.email"
+              field_path: "val"
+            },
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "StringEmailMaxLen/bad/2"
+        text: 'val: "flux@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
+}
