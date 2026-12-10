@@ -63,6 +63,7 @@ func TestUnexpectedErrorNeverSucceeds(t *testing.T) {
 		UnexpectedError("missing results on response"),
 	} {
 		assert.False(t, want.IsSuccessWith(got, &harness.ResultOptions{}), "actual %s", got)
+		assert.False(t, got.IsSuccessWith(want, &harness.ResultOptions{}), "expected %s", want)
 	}
 }
 
