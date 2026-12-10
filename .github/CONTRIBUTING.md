@@ -189,7 +189,7 @@ Rule IDs must be globally unique and prefixed with the name of the corresponding
 
 A small set of fields are exempt because they are validated directly by runtime
 implementations. The canonical list is in
-[`tools/internal/staticcheck/known.go`](../tools/internal/protovalidate-check/known.go).
+[`tools/internal/validateschema/exempt.go`](../tools/internal/validateschema/exempt.go).
 
 ### CEL environment
 
@@ -203,7 +203,7 @@ functions.
 Full signatures and semantics are documented in the
 [CEL extensions reference][cel-extensions-ref].
 The environment itself is declared in
-[`tools/internal/protovalidate-check/cel.go`](../tools/internal/protovalidate-check/cel.go);
+[`tools/internal/celenv/cel.go`](../tools/internal/celenv/cel.go);
 any contribution that introduces a new function or variable must add its
 signature there.
 
