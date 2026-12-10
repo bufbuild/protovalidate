@@ -94,18 +94,54 @@ func (s successResult) IsSuccessWith(other Result, _ *harness.ResultOptions) boo
 	}
 }
 
+// ExpectedViolation is a violation a test case expects, with the other
+// messages an implementation may report in place of the violation's message.
+type ExpectedViolation struct {
+	Violation         *validate.Violation
+	AlternateMessages []string
+}
+
 type violationsResult struct {
 	wrapper
+	// alternateMessages holds the alternate messages of each violation, in
+	// the violations' order. It is nil when no violation has any.
+	alternateMessages [][]string
 }
 
 func Violations(violations ...*validate.Violation) Result {
 	SortViolations(violations)
+	return newViolationsResult(violations, nil)
+}
+
+// ViolationsWithAlternates is Violations for violations that may also be
+// reported with an alternate message.
+func ViolationsWithAlternates(expected ...ExpectedViolation) Result {
+	sorted := slices.Clone(expected)
+	slices.SortStableFunc(sorted, func(a, b ExpectedViolation) int {
+		return compareViolations(a.Violation, b.Violation)
+	})
+	violations := make([]*validate.Violation, len(sorted))
+	var alternateMessages [][]string
+	for index, expectedViolation := range sorted {
+		violations[index] = expectedViolation.Violation
+		if len(expectedViolation.AlternateMessages) == 0 {
+			continue
+		}
+		if alternateMessages == nil {
+			alternateMessages = make([][]string, len(sorted))
+		}
+		alternateMessages[index] = slices.Clone(expectedViolation.AlternateMessages)
+	}
+	return newViolationsResult(violations, alternateMessages)
+}
+
+func newViolationsResult(violations []*validate.Violation, alternateMessages [][]string) violationsResult {
 	wrapper := wrapResult(&harness.TestResult{
 		Result: &harness.TestResult_ValidationError{
 			ValidationError: &validate.Violations{Violations: violations},
 		},
 	})
-	return violationsResult{wrapper: wrapper}
+	return violationsResult{wrapper: wrapper, alternateMessages: alternateMessages}
 }
 
 func (v violationsResult) String() string {
@@ -160,7 +196,8 @@ func (v violationsResult) IsSuccessWith(other Result, options *harness.ResultOpt
 				return false
 			}
 			if options.GetStrictMessage() && len(want[i].GetMessage()) > 0 &&
-				want[i].GetMessage() != got[i].GetMessage() {
+				want[i].GetMessage() != got[i].GetMessage() &&
+				!slices.Contains(v.alternateMessagesAt(i), got[i].GetMessage()) {
 				return false
 			}
 		}
@@ -168,6 +205,13 @@ func (v violationsResult) IsSuccessWith(other Result, options *harness.ResultOpt
 	default:
 		return false
 	}
+}
+
+func (v violationsResult) alternateMessagesAt(index int) []string {
+	if index >= len(v.alternateMessages) {
+		return nil
+	}
+	return v.alternateMessages[index]
 }
 
 type compilationErrorResult struct {
@@ -244,13 +288,30 @@ func (u unexpectedErrorResult) IsSuccessWith(_ Result, _ *harness.ResultOptions)
 	return false
 }
 
+// SortViolations sorts violations into a canonical order, so that lists with
+// the same violations in any order compare equal element by element.
 func SortViolations(violations []*validate.Violation) {
-	slices.SortFunc(violations, func(a, b *validate.Violation) int {
-		if a.GetRuleId() == b.GetRuleId() {
-			return cmp.Compare(fieldpath.Marshal(a.GetField()), fieldpath.Marshal(b.GetField()))
-		}
-		return cmp.Compare(a.GetRuleId(), b.GetRuleId())
-	})
+	slices.SortFunc(violations, compareViolations)
+}
+
+func compareViolations(a, b *validate.Violation) int {
+	return cmp.Or(
+		cmp.Compare(a.GetRuleId(), b.GetRuleId()),
+		cmp.Compare(fieldpath.Marshal(a.GetField()), fieldpath.Marshal(b.GetField())),
+		compareBool(a.GetForKey(), b.GetForKey()),
+		cmp.Compare(fieldpath.Marshal(a.GetRule()), fieldpath.Marshal(b.GetRule())),
+	)
+}
+
+func compareBool(a, b bool) int {
+	switch {
+	case a == b:
+		return 0
+	case a:
+		return 1
+	default:
+		return -1
+	}
 }
 
 // FieldPath returns a placeholder field path. It will be expanded automatically
