@@ -16,14 +16,51 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/bytes";
 
 message BytesNone {
   bytes val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: "quux"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesConst {
   bytes val = 1 [(buf.validate.field).bytes.const = "foo"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "const/valid"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "const/invalid"
+        text: 'val: "bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesIn {
   bytes val = 1 [(buf.validate.field).bytes = {
     in: [
@@ -31,7 +68,30 @@ message BytesIn {
       "baz"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "in/valid"
+        text: 'val: "bar"'
+        valid: true
+      },
+      {
+        name: "in/invalid"
+        text: 'val: "quux"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesNotIn {
   bytes val = 1 [(buf.validate.field).bytes = {
     not_in: [
@@ -39,79 +99,834 @@ message BytesNotIn {
       "buzz"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "not_in/valid"
+        text: 'val: "quux"'
+        valid: true
+      },
+      {
+        name: "not_in/invalid"
+        text: 'val: "fizz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesLen {
   bytes val = 1 [(buf.validate.field).bytes.len = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "len/valid"
+        text: 'val: "baz"'
+        valid: true
+      },
+      {
+        name: "len/invalid/less"
+        text: 'val: "go"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.len"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "len/invalid/greater"
+        text: 'val: "fizz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.len"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesMinLen {
   bytes val = 1 [(buf.validate.field).bytes.min_len = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min_len/valid/equal"
+        text: 'val: "baz"'
+        valid: true
+      },
+      {
+        name: "min_len/valid/greater"
+        text: 'val: "buzz"'
+        valid: true
+      },
+      {
+        name: "min_len/invalid"
+        text: 'val: "go"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.min_len"
+              field_path: "val"
+              message: "must be at least 3 bytes"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesMaxLen {
   bytes val = 1 [(buf.validate.field).bytes.max_len = 5];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "max_len/valid"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "max_len/valid/max"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "max_len/invalid"
+        text: 'val: "1234567890"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.max_len"
+              field_path: "val"
+              message: "must be at most 5 bytes"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesMinMaxLen {
   bytes val = 1 [(buf.validate.field).bytes = {
     min_len: 3
     max_len: 5
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "min/max_len/valid-01"
+        text: 'val: "quux"'
+        valid: true
+      },
+      {
+        name: "min/max_len/valid-02"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "min/max_len/valid-03"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "min/max_len/invalid/below"
+        text: 'val: "go"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.min_len"
+              field_path: "val"
+              message: "must be at least 3 bytes"
+            }
+          ]
+        }
+      },
+      {
+        name: "min/max_len/invalid/above"
+        text: 'val: "validate"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.max_len"
+              field_path: "val"
+              message: "must be at most 5 bytes"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesEqualMinMaxLen {
   bytes val = 1 [(buf.validate.field).bytes = {
     min_len: 5
     max_len: 5
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "equal/min_len/max_len/valid"
+        text: 'val: "proto"'
+        valid: true
+      },
+      {
+        name: "equal/min_len/max_len/invalid"
+        text: 'val: "validate"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.max_len"
+              field_path: "val"
+              message: "must be at most 5 bytes"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesPattern {
   bytes val = 1 [(buf.validate.field).bytes.pattern = "^[\\x00-\\x7F]+$"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "pattern/valid"
+        text: 'val: "Foo123"'
+        valid: true
+      },
+      {
+        name: "pattern/invalid"
+        text: 'val: "你好你好"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.pattern"
+              field_path: "val"
+              message: "must match regex pattern `^[\\x00-\\x7F]+$`"
+            }
+          ]
+        }
+      },
+      {
+        name: "pattern/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.pattern"
+              field_path: "val"
+              message: "must match regex pattern `^[\\x00-\\x7F]+$`"
+            }
+          ]
+        }
+      },
+      {
+        name: "pattern/invalid/not_utf8"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesPattern]: {val: "\x99"}
+        }
+        runtime_error: "value must be valid UTF-8 to apply regexp"
+      }
+    ]
+  };
 }
+
 message BytesPatternUnanchored {
   bytes val = 1 [(buf.validate.field).bytes.pattern = "\\S"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "pattern/unanchored/valid/multiple_characters"
+        text: 'val: "ab"'
+        valid: true
+      },
+      {
+        name: "pattern/unanchored/valid/surrounded"
+        text: 'val: "  a  "'
+        valid: true
+      },
+      {
+        name: "pattern/unanchored/invalid/whitespace"
+        text: 'val: " "'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.pattern"
+              field_path: "val"
+              message: "must match regex pattern `\\S`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesPrefix {
   bytes val = 1 [(buf.validate.field).bytes.prefix = "\x99"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "prefix/valid"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesPrefix]: {val: "\x99\x9f\x08"}
+        }
+        valid: true
+      },
+      {
+        name: "prefix/valid/only"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesPrefix]: {val: "\x99"}
+        }
+        valid: true
+      },
+      {
+        name: "prefix/invalid"
+        text: 'val: "bar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.prefix"
+              field_path: "val"
+              message: "does not have prefix 99"
+            }
+          ]
+        }
+      },
+      {
+        name: "prefix/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.prefix"
+              field_path: "val"
+              message: "does not have prefix 99"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesContains {
   bytes val = 1 [(buf.validate.field).bytes.contains = "bar"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "contains/valid"
+        text: 'val: "candy bars"'
+        valid: true
+      },
+      {
+        name: "contains/valid/only"
+        text: 'val: "bar"'
+        valid: true
+      },
+      {
+        name: "contains/invalid"
+        text: 'val: "candy bazs"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.contains"
+              field_path: "val"
+              message: "does not contain 626172"
+            }
+          ]
+        }
+      },
+      {
+        name: "contains/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.contains"
+              field_path: "val"
+              message: "does not contain 626172"
+            }
+          ]
+        }
+      },
+      {
+        name: "contains/valid/embedded_null"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesContains]: {val: "foo\x00bar"}
+        }
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesSuffix {
   bytes val = 1 [(buf.validate.field).bytes.suffix = "buz\x7a"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "suffix/valid"
+        text: 'val: "buzz"'
+        valid: true
+      },
+      {
+        name: "suffix/valid/only"
+        text: 'val: "buzz"'
+        valid: true
+      },
+      {
+        name: "suffix/invalid"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.suffix"
+              field_path: "val"
+              message: "does not have suffix 62757a7a"
+            }
+          ]
+        }
+      },
+      {
+        name: "suffix/case_sensitive/invalid"
+        text: 'val: "FooBaz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.suffix"
+              field_path: "val"
+              message: "does not have suffix 62757a7a"
+            }
+          ]
+        }
+      },
+      {
+        name: "suffix/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.suffix"
+              field_path: "val"
+              message: "does not have suffix 62757a7a"
+            }
+          ]
+        }
+      },
+      {
+        name: "suffix/valid/embedded_null"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesSuffix]: {val: "foo\x00buzz"}
+        }
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesIP {
   bytes val = 1 [(buf.validate.field).bytes.ip = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "IP/valid/v4"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesIP]: {val: "\xc0\xa8\x00\x01"}
+        }
+        valid: true
+      },
+      {
+        name: "IP/valid/v6"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesIP]: {val: "\x20\x01\x0d\xb8\x85\xa3\x00\x00\x00\x00\x8a\x2e\x03\x70\x73\x34"}
+        }
+        valid: true
+      },
+      {
+        name: "IP/invalid"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.ip"
+              field_path: "val"
+              message: "must be a valid IP address"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesNotIP {
   bytes val = 1 [(buf.validate.field).bytes.ip = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "IP/invalid/not_checked"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesIPv4 {
   bytes val = 1 [(buf.validate.field).bytes.ipv4 = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "IPv4/valid"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesIPv4]: {val: "\xc0\xa8\x00\x01"}
+        }
+        valid: true
+      },
+      {
+        name: "IPv4/invalid"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.ipv4"
+              field_path: "val"
+              message: "must be a valid IPv4 address"
+            }
+          ]
+        }
+      },
+      {
+        name: "IPv4/invalid/v6"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesIPv4]: {val: "\x20\x01\x0d\xb8\x85\xa3\x00\x00\x00\x00\x8a\x2e\x03\x70\x73\x34"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.ipv4"
+              field_path: "val"
+              message: "must be a valid IPv4 address"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesNotIPv4 {
   bytes val = 1 [(buf.validate.field).bytes.ipv4 = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "IPv4/invalid/not_checked"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesIPv6 {
   bytes val = 1 [(buf.validate.field).bytes.ipv6 = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "IPv6/valid"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesIPv6]: {val: "\x20\x01\x0d\xb8\x85\xa3\x00\x00\x00\x00\x8a\x2e\x03\x70\x73\x34"}
+        }
+        valid: true
+      },
+      {
+        name: "IPv6/invalid"
+        text: 'val: "fooar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.ipv6"
+              field_path: "val"
+              message: "must be a valid IPv6 address"
+            }
+          ]
+        }
+      },
+      {
+        name: "IPv6/invalid/v4"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesIPv6]: {val: "\xc0\xa8\x00\x01"}
+        }
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.ipv6"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesNotIPv6 {
   bytes val = 1 [(buf.validate.field).bytes.ipv6 = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "IPv6/invalid/not_checked"
+        text: 'val: "fooar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesIPv6Ignore {
   bytes val = 1 [
     (buf.validate.field).bytes.ipv6 = true,
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "IPv6/valid/ignore_empty"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesUUID {
   bytes val = 1 [(buf.validate.field).bytes.uuid = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uuid/valid/nil"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v1/lowercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xb4\x5c\x0c\x80\x88\x80\x11\xe9\xa5\xb1\x00\x00\x00\x00\x00\x00"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v1/uppercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xb4\x5c\x0c\x80\x88\x80\x11\xe9\xa5\xb1\x00\x00\x00\x00\x00\x00"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v2/lowercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xb4\x5c\x0c\x80\x88\x80\x21\xe9\xa5\xb1\x00\x00\x00\x00\x00\x00"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v2/uppercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xb4\x5c\x0c\x80\x88\x80\x21\xe9\xa5\xb1\x00\x00\x00\x00\x00\x00"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v3/lowercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xa3\xbb\x18\x9e\x8b\xf9\x38\x88\x99\x12\xac\xe4\xe6\x54\x30\x02"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v3/uppercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xa3\xbb\x18\x9e\x8b\xf9\x38\x88\x99\x12\xac\xe4\xe6\x54\x30\x02"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v4/lowercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\x8b\x20\x83\x05\x00\xe8\x44\x60\xa4\x40\x5e\x0d\xcd\x83\xbb\x0a"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v4/uppercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\x8b\x20\x83\x05\x00\xe8\x44\x60\xa4\x40\x5e\x0d\xcd\x83\xbb\x0a"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v5/lowercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xa6\xed\xc9\x06\x2f\x9f\x5f\xb2\xa3\x73\xef\xac\x40\x6f\x0e\xf2"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/valid/v5/uppercase"
+        value: {
+          [type.googleapis.com/buf.validate.conformance.cases.BytesUUID]: {val: "\xa6\xed\xc9\x06\x2f\x9f\x5f\xb2\xa3\x73\xef\xac\x40\x6f\x0e\xf2"}
+        }
+        valid: true
+      },
+      {
+        name: "uuid/invalid/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.uuid_empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/malformed"
+        text: 'val: "foobar"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/erroneous"
+        text: 'val: "ffffffff-ffff-ffff-ffff-fffffffffffff"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/dashless/uppercase"
+        text: 'val: "8B20830500E84460A4405E0DCD83BB0A"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "uuid/invalid/dashless/lowercase"
+        text: 'val: "8b20830500e84460a4405e0dcd83bb0a"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.uuid"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BytesNotUUID {
   bytes val = 1 [(buf.validate.field).bytes.uuid = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uuid/invalid/not_checked/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "uuid/invalid/not_checked/malformed"
+        text: 'val: "foobar"'
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesUUIDIgnore {
   bytes val = 1 [
     (buf.validate.field).bytes.uuid = true,
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "uuid/valid/ignore_empty"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
+
 message BytesExample {
   bytes val = 1 [(buf.validate.field).bytes.example = "\x99"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "example/valid"
+        text: 'val: "foo"'
+        valid: true
+      }
+    ]
+  };
 }

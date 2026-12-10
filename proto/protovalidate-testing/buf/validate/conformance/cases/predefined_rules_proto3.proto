@@ -18,69 +18,417 @@ package buf.validate.conformance.cases;
 
 import "buf/validate/conformance/cases/predefined_rules_proto2.proto";
 import "buf/validate/conformance/cases/predefined_rules_proto_editions.proto";
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/wrappers.proto";
 
+option (buf.validate.conformance.suite) = "predefined_rules";
+
 message PredefinedFloatRuleProto3 {
   float val = 1 [(buf.validate.field).float.(float_abs_range_proto2) = 1.0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/float/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "proto3/float/invalid"
+        text: 'val: -2'
+        violations: {
+          violations: [
+            {
+              rule_id: "float.abs_range.proto2"
+              field_path: "val"
+              message: "float value is out of range"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedDoubleRuleProto3 {
   double val = 1 [(buf.validate.field).double.(double_abs_range_proto2) = 1.0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/double/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "proto3/double/invalid"
+        text: 'val: -2'
+        violations: {
+          violations: [
+            {
+              rule_id: "double.abs_range.proto2"
+              field_path: "val"
+              message: "double value is out of range"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedInt32RuleProto3 {
   int32 val = 1 [(buf.validate.field).int32.(int32_abs_in_proto2) = -2];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/int32/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/int32/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.abs_in.proto2"
+              field_path: "val"
+              message: "must be in absolute value of list"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedInt64RuleProto3 {
   int64 val = 1 [(buf.validate.field).int64.(int64_abs_in_edition_2023) = {value: -2}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/int64/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/int64/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.abs_in.edition_2023"
+              field_path: "val"
+              message: "must be in absolute value of list"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedUInt32RuleProto3 {
   uint32 val = 1 [(buf.validate.field).uint32.(uint32_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/uint32/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/uint32/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint32.even.proto2"
+              field_path: "val"
+              message: "uint32 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedUInt64RuleProto3 {
   uint64 val = 1 [(buf.validate.field).uint64.(uint64_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/uint64/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/uint64/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint64.even.proto2"
+              field_path: "val"
+              message: "uint64 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedSInt32RuleProto3 {
   sint32 val = 1 [(buf.validate.field).sint32.(sint32_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/sint32/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/sint32/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "sint32.even.proto2"
+              field_path: "val"
+              message: "sint32 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedSInt64RuleProto3 {
   sint64 val = 1 [(buf.validate.field).sint64.(sint64_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/sint64/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/sint64/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "sint64.even.proto2"
+              field_path: "val"
+              message: "sint64 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedFixed32RuleProto3 {
   fixed32 val = 1 [(buf.validate.field).fixed32.(fixed32_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/fixed32/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/fixed32/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "fixed32.even.proto2"
+              field_path: "val"
+              message: "fixed32 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedFixed64RuleProto3 {
   fixed64 val = 1 [(buf.validate.field).fixed64.(fixed64_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/fixed64/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/fixed64/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "fixed64.even.proto2"
+              field_path: "val"
+              message: "fixed64 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedSFixed32RuleProto3 {
   sfixed32 val = 1 [(buf.validate.field).sfixed32.(sfixed32_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/sfixed32/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/sfixed32/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "sfixed32.even.proto2"
+              field_path: "val"
+              message: "sfixed32 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedSFixed64RuleProto3 {
   sfixed64 val = 1 [(buf.validate.field).sfixed64.(sfixed64_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/sfixed64/valid"
+        text: 'val: 2'
+        valid: true
+      },
+      {
+        name: "proto3/sfixed64/invalid"
+        text: 'val: 3'
+        violations: {
+          violations: [
+            {
+              rule_id: "sfixed64.even.proto2"
+              field_path: "val"
+              message: "sfixed64 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedBoolRuleProto3 {
   bool val = 1 [(buf.validate.field).bool.(bool_false_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/bool/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/bool/invalid"
+        text: 'val: true'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.false.proto2"
+              field_path: "val"
+              message: "bool value is not false"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedStringRuleProto3 {
   string val = 1 [(buf.validate.field).string.(string_valid_path_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/string/valid"
+        text: 'val: "valid/file.proto"'
+        valid: true
+      },
+      {
+        name: "proto3/string/invalid"
+        text: 'val: "../invalid/path"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.valid_path.proto2"
+              field_path: "val"
+              message: "not a valid path: `../invalid/path`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedBytesRuleProto3 {
   bytes val = 1 [(buf.validate.field).bytes.(bytes_valid_path_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/bytes/valid"
+        text: 'val: "valid/file.proto"'
+        valid: true
+      },
+      {
+        name: "proto3/bytes/invalid"
+        text: 'val: "../invalid/path"'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.valid_path.proto2"
+              field_path: "val"
+              message: "not a valid path: `../invalid/path`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedEnumRuleProto3 {
@@ -89,94 +437,623 @@ message PredefinedEnumRuleProto3 {
     ENUM_PROTO3_ONE = 1;
   }
   EnumProto3 val = 1 [(buf.validate.field).enum.(enum_non_zero_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/enum/valid"
+        text: 'val: ENUM_PROTO3_ONE'
+        valid: true
+      },
+      {
+        name: "proto3/enum/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.non_zero.proto2"
+              field_path: "val"
+              message: "enum value is not non-zero"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedMapRuleProto3 {
   map<uint64, uint64> val = 1 [(buf.validate.field).map.(map_at_least_five_edition_2023) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/valid"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3} val: {key: 4 value: 4} val: {key: 5 value: 5}'
+        valid: true
+      },
+      {
+        name: "proto3/map/invalid"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.at_least_five.edition_2023"
+              field_path: "val"
+              message: "map must have at least five pairs"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedRuleProto3 {
   repeated uint64 val = 1 [(buf.validate.field).repeated.(repeated_at_least_five_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/valid"
+        text: 'val: [1, 2, 3, 4, 5]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/invalid"
+        text: 'val: [1, 2, 3]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.at_least_five.proto2"
+              field_path: "val"
+              message: "repeated field must have at least five values"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedDurationRuleProto3 {
   google.protobuf.Duration val = 1 [(buf.validate.field).duration.(duration_too_long_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/duration/valid"
+        text: 'val: {seconds: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/duration/invalid"
+        text: 'val: {seconds: 15}'
+        violations: {
+          violations: [
+            {
+              rule_id: "duration.too_long.proto2"
+              field_path: "val"
+              message: "duration can't be longer than 10 seconds"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedTimestampRuleProto3 {
   google.protobuf.Timestamp val = 1 [(buf.validate.field).timestamp.(timestamp_in_range_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/timestamp/valid"
+        text: 'val: {seconds: 1049587200}'
+        valid: true
+      },
+      {
+        name: "proto3/timestamp/invalid"
+        text: 'val: {seconds: 1725415496}'
+        violations: {
+          violations: [
+            {
+              rule_id: "timestamp.time_range.proto2"
+              field_path: "val"
+              message: "timestamp out of range"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedFloatRuleProto3 {
   google.protobuf.FloatValue val = 1 [(buf.validate.field).float.(float_abs_range_proto2) = 1.0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/float/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/float/invalid"
+        text: 'val: {value: -2}'
+        violations: {
+          violations: [
+            {
+              rule_id: "float.abs_range.proto2"
+              field_path: "val"
+              message: "float value is out of range"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedDoubleRuleProto3 {
   google.protobuf.DoubleValue val = 1 [(buf.validate.field).double.(double_abs_range_proto2) = 1.0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/double/valid"
+        text: 'val: {value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/double/invalid"
+        text: 'val: {value: -2}'
+        violations: {
+          violations: [
+            {
+              rule_id: "double.abs_range.proto2"
+              field_path: "val"
+              message: "double value is out of range"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedInt32RuleProto3 {
   google.protobuf.Int32Value val = 1 [(buf.validate.field).int32.(int32_abs_in_proto2) = -2];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/int32/valid"
+        text: 'val: {value: 2}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/int32/invalid"
+        text: 'val: {value: 3}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.abs_in.proto2"
+              field_path: "val"
+              message: "must be in absolute value of list"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedInt64RuleProto3 {
   google.protobuf.Int64Value val = 1 [(buf.validate.field).int64.(int64_abs_in_proto2) = {value: -2}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/int64/valid"
+        text: 'val: {value: 2}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/int64/invalid"
+        text: 'val: {value: 3}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.abs_in.proto2"
+              field_path: "val"
+              message: "must be in absolute value of list"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedUInt32RuleProto3 {
   google.protobuf.UInt32Value val = 1 [(buf.validate.field).uint32.(uint32_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/uint32/valid"
+        text: 'val: {value: 2}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/uint32/invalid"
+        text: 'val: {value: 3}'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint32.even.proto2"
+              field_path: "val"
+              message: "uint32 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedUInt64RuleProto3 {
   google.protobuf.UInt64Value val = 1 [(buf.validate.field).uint64.(uint64_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/uint64/valid"
+        text: 'val: {value: 2}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/uint64/invalid"
+        text: 'val: {value: 3}'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint64.even.proto2"
+              field_path: "val"
+              message: "uint64 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedBoolRuleProto3 {
   google.protobuf.BoolValue val = 1 [(buf.validate.field).bool.(bool_false_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/bool/valid"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/bool/invalid"
+        text: 'val: {value: true}'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.false.proto2"
+              field_path: "val"
+              message: "bool value is not false"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedStringRuleProto3 {
   google.protobuf.StringValue val = 1 [(buf.validate.field).string.(string_valid_path_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/string/valid"
+        text: 'val: {value: "valid/file.proto"}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/string/invalid"
+        text: 'val: {value: "../invalid/path"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.valid_path.proto2"
+              field_path: "val"
+              message: "not a valid path: `../invalid/path`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedWrappedBytesRuleProto3 {
   google.protobuf.BytesValue val = 1 [(buf.validate.field).bytes.(bytes_valid_path_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/wrapped/bytes/valid"
+        text: 'val: {value: "valid/file.proto"}'
+        valid: true
+      },
+      {
+        name: "proto3/wrapped/bytes/invalid"
+        text: 'val: {value: "../invalid/path"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.valid_path.proto2"
+              field_path: "val"
+              message: "not a valid path: `../invalid/path`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedFloatRuleProto3 {
   repeated google.protobuf.FloatValue val = 1 [(buf.validate.field).repeated.items.float.(float_abs_range_proto2) = 1.0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/float/valid"
+        text: 'val: [{value: 1}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/float/invalid"
+        text: 'val: [{value: 1}, {value: -2}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "float.abs_range.proto2"
+              field_path: "val[1]"
+              message: "float value is out of range"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedDoubleRuleProto3 {
   repeated google.protobuf.DoubleValue val = 1 [(buf.validate.field).repeated.items.double.(double_abs_range_proto2) = 1.0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/double/valid"
+        text: 'val: [{value: 1}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/double/invalid"
+        text: 'val: [{value: 1}, {value: -2}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "double.abs_range.proto2"
+              field_path: "val[1]"
+              message: "double value is out of range"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedInt32RuleProto3 {
   repeated google.protobuf.Int32Value val = 1 [(buf.validate.field).repeated.items.int32.(int32_abs_in_proto2) = -2];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/int32/valid"
+        text: 'val: [{value: 2}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/int32/invalid"
+        text: 'val: [{value: 2}, {value: 3}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.abs_in.proto2"
+              field_path: "val[1]"
+              message: "must be in absolute value of list"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedInt64RuleProto3 {
   repeated google.protobuf.Int64Value val = 1 [(buf.validate.field).repeated.items.int64.(int64_abs_in_proto2) = {value: -2}];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/int64/valid"
+        text: 'val: [{value: 2}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/int64/invalid"
+        text: 'val: [{value: 2}, {value: 3}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.abs_in.proto2"
+              field_path: "val[1]"
+              message: "must be in absolute value of list"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedUInt32RuleProto3 {
   repeated google.protobuf.UInt32Value val = 1 [(buf.validate.field).repeated.items.uint32.(uint32_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/uint32/valid"
+        text: 'val: [{value: 2}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/uint32/invalid"
+        text: 'val: [{value: 2}, {value: 3}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint32.even.proto2"
+              field_path: "val[1]"
+              message: "uint32 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedUInt64RuleProto3 {
   repeated google.protobuf.UInt64Value val = 1 [(buf.validate.field).repeated.items.uint64.(uint64_even_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/uint64/valid"
+        text: 'val: [{value: 2}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/uint64/invalid"
+        text: 'val: [{value: 2}, {value: 3}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "uint64.even.proto2"
+              field_path: "val[1]"
+              message: "uint64 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedBoolRuleProto3 {
   repeated google.protobuf.BoolValue val = 1 [(buf.validate.field).repeated.items.bool.(bool_false_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/bool/valid"
+        text: 'val: [{}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/bool/invalid"
+        text: 'val: [{}, {value: true}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.false.proto2"
+              field_path: "val[1]"
+              message: "bool value is not false"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedStringRuleProto3 {
   repeated google.protobuf.StringValue val = 1 [(buf.validate.field).repeated.items.string.(string_valid_path_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/string/valid"
+        text: 'val: [{value: "valid/file.proto"}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/string/invalid"
+        text: 'val: [{value: "valid/file.proto"}, {value: "../invalid/path"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.valid_path.proto2"
+              field_path: "val[1]"
+              message: "not a valid path: `../invalid/path`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedRepeatedWrappedBytesRuleProto3 {
   repeated google.protobuf.BytesValue val = 1 [(buf.validate.field).repeated.items.bytes.(bytes_valid_path_proto2) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/wrapped/bytes/valid"
+        text: 'val: [{value: "valid/file.proto"}]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/wrapped/bytes/invalid"
+        text: 'val: [{value: "valid/file.proto"}, {value: "../invalid/path"}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "bytes.valid_path.proto2"
+              field_path: "val[1]"
+              message: "not a valid path: `../invalid/path`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message PredefinedAndCustomRuleProto3 {
@@ -203,6 +1080,49 @@ message PredefinedAndCustomRuleProto3 {
       (field).sint32.(sint32_even_edition_2023) = true
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/predefined_and_custom/valid"
+        text: 'a: 26 b: {c: 12}'
+        valid: true
+      },
+      {
+        name: "proto3/predefined_and_custom/invalid"
+        text: 'a: -1 b: {c: -1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "predefined_and_custom_rule_embedded_proto3"
+              field_path: "b"
+              message: "b.c must be a multiple of 3"
+            },
+            {
+              rule_id: "predefined_and_custom_rule_nested_proto3"
+              field_path: "b.c"
+              message: "c must be positive"
+            },
+            {
+              rule_id: "predefined_and_custom_rule_scalar_proto3"
+              field_path: "a"
+              message: "a must be greater than 24"
+            },
+            {
+              rule_id: "sint32.even.edition_2023"
+              field_path: "a"
+              message: "sint32 value is not even"
+            },
+            {
+              rule_id: "sint32.even.edition_2023"
+              field_path: "b.c"
+              message: "sint32 value is not even"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message StandardPredefinedAndCustomRuleProto3 {
@@ -214,6 +1134,55 @@ message StandardPredefinedAndCustomRuleProto3 {
       expression: "this > 24 ? '' : 'a must be greater than 24'"
     }
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/standard_predefined_custom/valid"
+        text: 'a: 26'
+        valid: true
+      },
+      {
+        name: "proto3/standard_predefined_custom/standard/invalid"
+        text: 'a: 28'
+        violations: {
+          violations: [
+            {
+              rule_id: "sint32.lt"
+              field_path: "a"
+              message: "must be less than 28"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/standard_predefined_custom/predefined/invalid"
+        text: 'a: 27'
+        violations: {
+          violations: [
+            {
+              rule_id: "sint32.even.proto2"
+              field_path: "a"
+              message: "sint32 value is not even"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/standard_predefined_custom/custom/invalid"
+        text: 'a: 24'
+        violations: {
+          violations: [
+            {
+              rule_id: "standard_predefined_and_custom_rule_scalar_proto3"
+              field_path: "a"
+              message: "a must be greater than 24"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 // This is a workaround for https://github.com/bufbuild/buf/issues/3306.

@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -216,15 +217,28 @@ var File_buf_validate_conformance_cases_bool_proto protoreflect.FileDescriptor
 
 const file_buf_validate_conformance_cases_bool_proto_rawDesc = "" +
 	"\n" +
-	")buf/validate/conformance/cases/bool.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x1c\n" +
+	")buf/validate/conformance/cases/bool.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"=\n" +
 	"\bBoolNone\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\bR\x03val\"*\n" +
+	"\x03val\x18\x01 \x01(\bR\x03val:\x1f\x82\xa6\x1d\x1b\x12\x19\n" +
+	"\n" +
+	"none/validB\tval: true\x18\x01\"~\n" +
 	"\rBoolConstTrue\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x03val\"+\n" +
+	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x03val:R\x82\xa6\x1dN\x12\x1f\n" +
+	"\x10const/true/validB\tval: true\x18\x01\x12+\n" +
+	"\x12const/true/invalidB\x00\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"bool.const\x12\x03val\"\x81\x01\n" +
 	"\x0eBoolConstFalse\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x00R\x03val\"(\n" +
+	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x00R\x03val:T\x82\xa6\x1dP\x12\x17\n" +
+	"\x11const/false/validB\x00\x18\x01\x125\n" +
+	"\x13const/false/invalidB\tval: true\"\x13\n" +
+	"\x11\n" +
+	"\n" +
+	"bool.const\x12\x03val\"L\n" +
 	"\vBoolExample\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\x10\x01R\x03valB\xa0\x02\n" +
+	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\x10\x01R\x03val:\"\x82\xa6\x1d\x1e\x12\x1c\n" +
+	"\rexample/validB\tval: true\x18\x01B\xb7\x02\x8a\xa6\x1d\x13standard_rules/bool\n" +
 	"\"com.buf.validate.conformance.casesB\tBoolProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

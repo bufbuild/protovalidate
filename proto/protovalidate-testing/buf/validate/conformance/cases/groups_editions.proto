@@ -16,11 +16,36 @@ edition = "2023";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "groups";
 
 message GroupDelimited {
   Value value = 1 [features.message_encoding = DELIMITED];
   message Value {
     bool x = 1 [(buf.validate.field).bool.const = true];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "delimited/valid"
+        text: 'Value: {x: true}'
+        valid: true
+      },
+      {
+        name: "delimited/invalid"
+        text: 'Value: {x: false}'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.const"
+              field_path: "value.x"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }

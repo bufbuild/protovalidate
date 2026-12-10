@@ -17,7 +17,10 @@ syntax = "proto3";
 package buf.validate.conformance.cases;
 
 import "buf/validate/conformance/cases/other_package/embed.proto";
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/message";
 
 message TestMsg {
   string const = 1 [(buf.validate.field).string.const = "foo"];
@@ -27,22 +30,179 @@ message TestMsg {
 message MessageNone {
   NoneMsg val = 1;
   message NoneMsg {}
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "none/unset/valid"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message Message {
   TestMsg val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field/valid"
+        text: 'val: {const: "foo"}'
+        valid: true
+      },
+      {
+        name: "field/unset/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "field/invalid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val.const"
+              message: "must equal `foo`"
+            }
+          ]
+        }
+      },
+      {
+        name: "field/transitive/invalid"
+        text: 'val: {nested: {} const: "foo"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.const"
+              field_path: "val.nested.const"
+              message: "must equal `foo`"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MessageCrossPackage {
   other_package.Embed val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "cross-package-embed-none/valid"
+        text: 'val: {val: 1}'
+        valid: true
+      },
+      {
+        name: "cross-package-embed-none/nil/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "cross-package-embed-none/empty/valid"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.gt"
+              field_path: "val.val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      },
+      {
+        name: "cross-package-embed-none/invalid"
+        text: 'val: {val: -1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.gt"
+              field_path: "val.val"
+              message: "must be greater than 0"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MessageSkip {
   TestMsg val = 1 [(buf.validate.field).ignore = IGNORE_ALWAYS];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "skip/valid"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
+
 message MessageRequired {
   TestMsg val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/valid"
+        text: 'val: {const: "foo"}'
+        valid: true
+      },
+      {
+        name: "required/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+              message: "value is required"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message MessageRequiredButOptional {
   optional TestMsg val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "optional/required/valid"
+        text: 'val: {const: "foo"}'
+        valid: true
+      },
+      {
+        name: "required/unset/valid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+              message: "value is required"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageRequiredOneof {
@@ -50,6 +210,34 @@ message MessageRequiredOneof {
     option (buf.validate.oneof).required = true;
     TestMsg val = 1 [(buf.validate.field).required = true];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/oneof/valid"
+        text: 'val: {const: "foo"}'
+        valid: true
+      },
+      {
+        name: "required/oneof/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "one"
+              message: "exactly one field is required in oneof"
+            },
+            {
+              rule_id: "required"
+              field_path: "val"
+              message: "value is required"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageWith3dInside {}
@@ -60,6 +248,16 @@ message MessageOneofSingleField {
   };
   string str_field = 1;
   bool bool_field = 2;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/single-field/valid"
+        text: 'bool_field: true str_field: "test"'
+        valid: true
+      }
+    ]
+  };
 }
 
 message MessageOneofSingleFieldRequired {
@@ -69,6 +267,28 @@ message MessageOneofSingleFieldRequired {
   };
   string str_field = 1;
   bool bool_field = 2;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/single-field/required/valid"
+        text: 'bool_field: true str_field: "test"'
+        valid: true
+      },
+      {
+        name: "oneof/single-field/required/invalid"
+        text: 'bool_field: true'
+        violations: {
+          violations: [
+            {
+              rule_id: "message.oneof"
+              message: "one of str_field must be set"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageOneofMultipleFields {
@@ -80,6 +300,28 @@ message MessageOneofMultipleFields {
   };
   string str_field = 1;
   bool bool_field = 2;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/two-fields/valid"
+        text: 'str_field: "test"'
+        valid: true
+      },
+      {
+        name: "oneof/two-fields/invalid"
+        text: 'bool_field: true str_field: "test"'
+        violations: {
+          violations: [
+            {
+              rule_id: "message.oneof"
+              message: "only one of str_field, bool_field can be set"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageOneofMultipleFieldsRequired {
@@ -92,6 +334,40 @@ message MessageOneofMultipleFieldsRequired {
   };
   string str_field = 1;
   bool bool_field = 2;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/multiple-fields/required/valid"
+        text: 'str_field: "test"'
+        valid: true
+      },
+      {
+        name: "oneof/multiple-fields/required/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "message.oneof"
+              message: "one of str_field, bool_field must be set"
+            }
+          ]
+        }
+      },
+      {
+        name: "oneof/multiple-fields/required/two-fields-set/invalid"
+        text: 'bool_field: true str_field: "test"'
+        violations: {
+          violations: [
+            {
+              rule_id: "message.oneof"
+              message: "only one of str_field, bool_field can be set"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageOneofMultipleSharedFields {
@@ -112,6 +388,28 @@ message MessageOneofMultipleSharedFields {
   string str_field = 1;
   bool bool_field = 2;
   int32 int_field = 3;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/multiple-shared-fields/required/valid"
+        text: 'str_field: "test"'
+        valid: true
+      },
+      {
+        name: "oneof/multiple-shared-fields/required/invalid"
+        text: 'bool_field: true'
+        violations: {
+          violations: [
+            {
+              rule_id: "message.oneof"
+              message: "one of str_field, int_field must be set"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageOneofUnknownFieldName {
@@ -119,6 +417,16 @@ message MessageOneofUnknownFieldName {
     fields: ["xxx"]
   };
   string str_field = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/unknown-field/invalid"
+        text: ''
+        compilation_error: "field xxx not found in message buf.validate.conformance.cases.MessageOneofUnknownFieldName"
+      }
+    ]
+  };
 }
 
 message MessageOneofDuplicateField {
@@ -131,6 +439,16 @@ message MessageOneofDuplicateField {
   };
   string str_field = 1;
   bool bool_field = 2;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/duplicate-field/invalid"
+        text: ''
+        compilation_error: "duplicate str_field in oneof rule for the message buf.validate.conformance.cases.MessageOneofDuplicateField"
+      }
+    ]
+  };
 }
 
 message MessageOneofZeroFields {
@@ -139,6 +457,16 @@ message MessageOneofZeroFields {
   };
   string str_field = 1;
   bool bool_field = 2;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/zero-fields/invalid"
+        text: ''
+        compilation_error: "at least one field must be specified in oneof rule for the message buf.validate.conformance.cases.MessageOneofZeroFields"
+      }
+    ]
+  };
 }
 
 message MessageOneofUnsatisfiable {
@@ -166,6 +494,31 @@ message MessageOneofUnsatisfiable {
     ]
     required: true
   };
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/unsatisfiable/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "message.oneof"
+              message: "one of a, b must be set"
+            },
+            {
+              rule_id: "message.oneof"
+              message: "one of b, c must be set"
+            },
+            {
+              rule_id: "message.oneof"
+              message: "one of a, c must be set"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageOneofIgnoreUnpopulated {
@@ -177,6 +530,16 @@ message MessageOneofIgnoreUnpopulated {
   };
   string str_field = 1;
   bool bool_field = 2 [(buf.validate.field).bool.const = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/implicit-ignore/valid"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message MessageOneofIgnoreUnpopulatedRequired {
@@ -189,6 +552,28 @@ message MessageOneofIgnoreUnpopulatedRequired {
   };
   string str_field = 1;
   bool bool_field = 2 [(buf.validate.field).bool.const = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/implicit-ignore/required/valid"
+        text: 'str_field: "test"'
+        valid: true
+      },
+      {
+        name: "oneof/implicit-ignore/required/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "message.oneof"
+              message: "one of str_field, bool_field must be set"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageOneofIgnoreOverride {
@@ -200,4 +585,14 @@ message MessageOneofIgnoreOverride {
   };
   TestMsg msg_field = 1 [(buf.validate.field).ignore = IGNORE_ALWAYS];
   bool bool_field = 2;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "oneof/ignore-override/valid"
+        text: 'msg_field: {const: "wrong value"}'
+        valid: true
+      }
+    ]
+  };
 }

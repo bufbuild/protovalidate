@@ -16,26 +16,98 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/required";
 
 message RequiredProto3Scalar {
   string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/nonzero"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/zero"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto3ScalarIgnoreAlways {
   string val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/zero/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3OptionalScalar {
   optional string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/optional/nonzero"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/zero"
+        text: 'val: ""'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto3OptionalScalarIgnoreAlways {
   optional string val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/optional/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3Message {
@@ -43,6 +115,33 @@ message RequiredProto3Message {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/message/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto3/message/zero"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "proto3/message/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto3MessageIgnoreAlways {
   Msg val = 1 [
@@ -52,6 +151,16 @@ message RequiredProto3MessageIgnoreAlways {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/message/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3OneOf {
@@ -59,6 +168,45 @@ message RequiredProto3OneOf {
     string a = 1 [(buf.validate.field).required = true];
     string b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/oneof/nonzero"
+        text: 'a: "foo"'
+        valid: true
+      },
+      {
+        name: "proto3/oneof/zero"
+        text: 'a: ""'
+        valid: true
+      },
+      {
+        name: "proto3/oneof/other_member"
+        text: 'b: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/oneof/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto3OneOfIgnoreAlways {
   oneof val {
@@ -68,38 +216,147 @@ message RequiredProto3OneOfIgnoreAlways {
     ];
     string b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/oneof/other_member/ignore_always"
+        text: 'b: "foo"'
+        valid: true
+      },
+      {
+        name: "proto3/oneof/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3Repeated {
   repeated string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/nonempty"
+        text: 'val: ["foo"]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto3RepeatedIgnoreAlways {
   repeated string val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/empty/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3Map {
   map<string, string> val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/nonempty"
+        text: 'val: {key: "foo" value: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto3/map/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredProto3MapIgnoreAlways {
   map<string, string> val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/empty/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3MapKey {
   map<string, string> val = 1 [(buf.validate.field).map.keys.required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/keys/required"
+        text: 'val: {key: "" value: "val"}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3MapValue {
   map<string, string> val = 1 [(buf.validate.field).map.values.required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/values/required"
+        text: 'val: {key: "key" value: ""}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredProto3RepeatedItem {
   repeated string val = 1 [(buf.validate.field).repeated.items.required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/items/required"
+        text: 'val: [""]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredImplicitProto3Scalar {
@@ -108,6 +365,40 @@ message RequiredImplicitProto3Scalar {
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 2
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "implicit/proto3/scalar/zero/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "implicit/proto3/scalar/ab/valid"
+        text: 'val: "ab"'
+        valid: true
+      },
+      {
+        name: "implicit/proto3/scalar/abc/invalid"
+        text: 'val: "abc"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.max_len"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredImplicitProto3Repeated {
   repeated string val = 1 [
@@ -115,6 +406,40 @@ message RequiredImplicitProto3Repeated {
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 2
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "implicit/proto3/repeated/zero/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "implicit/proto3/repeated/1_item/valid"
+        text: 'val: ["a"]'
+        valid: true
+      },
+      {
+        name: "implicit/proto3/repeated/3_items/invalid"
+        text: 'val: ["a", "b", "c"]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.max_items"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredImplicitProto3Map {
   map<string, string> val = 1 [
@@ -122,4 +447,38 @@ message RequiredImplicitProto3Map {
     (buf.validate.field).map.min_pairs = 1,
     (buf.validate.field).map.max_pairs = 2
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "implicit/proto3/map/zero/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "implicit/proto3/map/1_pair/valid"
+        text: 'val: {key: "a" value: "a"}'
+        valid: true
+      },
+      {
+        name: "implicit/proto3/map/3_pairs/invalid"
+        text: 'val: {key: "a" value: "a"} val: {key: "b" value: "b"} val: {key: "c" value: "c"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.max_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }

@@ -16,20 +16,83 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/field_mask.proto";
 
+option (buf.validate.conformance.suite) = "standard_rules/well_known_types/field_mask";
+
 message FieldMaskNone {
   google.protobuf.FieldMask val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: {paths: ["a", "b"]}'
+        valid: true
+      }
+    ]
+  };
 }
 message FieldMaskRequired {
   google.protobuf.FieldMask val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/valid"
+        text: 'val: {paths: ["a", "b"]}'
+        valid: true
+      },
+      {
+        name: "required/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message FieldMaskConst {
   google.protobuf.FieldMask val = 1 [(buf.validate.field).field_mask.const = {
     paths: ["a"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "const/valid"
+        text: 'val: {paths: ["a"]}'
+        valid: true
+      },
+      {
+        name: "const/valid/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "const/invalid"
+        text: 'val: {paths: ["b"]}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_mask.const"
+              field_path: "val"
+              message: "must equal paths [a]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message FieldMaskIn {
@@ -39,6 +102,45 @@ message FieldMaskIn {
       "b"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "in/valid"
+        text: 'val: {paths: ["a", "b"]}'
+        valid: true
+      },
+      {
+        name: "in/valid/sub"
+        text: 'val: {paths: ["a.foo", "b.bar"]}'
+        valid: true
+      },
+      {
+        name: "in/invalid"
+        text: 'val: {paths: ["a", "b", "c"]}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_mask.in"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "in/invalid/sub"
+        text: 'val: {paths: ["a", "b.foo", "c.bar"]}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_mask.in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldMaskNotIn {
   google.protobuf.FieldMask val = 1 [(buf.validate.field).field_mask = {
@@ -47,10 +149,59 @@ message FieldMaskNotIn {
       "d"
     ]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "not_in/valid"
+        text: 'val: {paths: ["a", "b"]}'
+        valid: true
+      },
+      {
+        name: "not_in/valid/sub"
+        text: 'val: {paths: ["a.foo", "b.bar"]}'
+        valid: true
+      },
+      {
+        name: "not_in/invalid"
+        text: 'val: {paths: ["a", "b", "c"]}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_mask.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "not_in/invalid/sub"
+        text: 'val: {paths: ["a", "b.foo", "c.bar"]}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_mask.not_in"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message FieldMaskExample {
   google.protobuf.FieldMask val = 1 [(buf.validate.field).field_mask.example = {
     paths: ["a"]
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "example/valid"
+        text: 'val: {paths: ["a"]}'
+        valid: true
+      }
+    ]
+  };
 }

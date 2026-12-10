@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	other_package "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/other_package"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1342,83 +1343,209 @@ var File_buf_validate_conformance_cases_repeated_proto protoreflect.FileDescript
 
 const file_buf_validate_conformance_cases_repeated_proto_rawDesc = "" +
 	"\n" +
-	"-buf/validate/conformance/cases/repeated.proto\x12\x1ebuf.validate.conformance.cases\x1a8buf/validate/conformance/cases/other_package/embed.proto\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/protobuf/duration.proto\"\"\n" +
+	"-buf/validate/conformance/cases/repeated.proto\x12\x1ebuf.validate.conformance.cases\x1a8buf/validate/conformance/cases/other_package/embed.proto\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/protobuf/duration.proto\"\"\n" +
 	"\x05Embed\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x03val\" \n" +
+	"\x03val\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x03val\"F\n" +
 	"\fRepeatedNone\x12\x10\n" +
-	"\x03val\x18\x01 \x03(\x03R\x03val\"L\n" +
+	"\x03val\x18\x01 \x03(\x03R\x03val:$\x82\xa6\x1d \x12\x1e\n" +
+	"\n" +
+	"none/validB\x0eval: [1, 2, 3]\x18\x01\"\x8f\x02\n" +
 	"\x11RepeatedEmbedNone\x127\n" +
-	"\x03val\x18\x01 \x03(\v2%.buf.validate.conformance.cases.EmbedR\x03val\"f\n" +
+	"\x03val\x18\x01 \x03(\v2%.buf.validate.conformance.cases.EmbedR\x03val:\xc0\x01\x82\xa6\x1d\xbb\x01\x12%\n" +
+	"\x10embed-none/validB\x0fval: [{val: 1}]\x18\x01\x12\x1a\n" +
+	"\x14embed-none/nil/validB\x00\x18\x01\x12\x1c\n" +
+	"\x16embed-none/empty/validB\x00\x18\x01\x12X\n" +
+	"\x12embed-none/invalidB\x10val: [{val: -1}]\"0\n" +
+	".\n" +
+	"\bint64.gt\x12\n" +
+	"val[0].val\x1a\x16must be greater than 0\"\xe1\x02\n" +
 	"\x1dRepeatedEmbedCrossPackageNone\x12E\n" +
-	"\x03val\x18\x01 \x03(\v23.buf.validate.conformance.cases.other_package.EmbedR\x03val\"P\n" +
+	"\x03val\x18\x01 \x03(\v23.buf.validate.conformance.cases.other_package.EmbedR\x03val:\xf8\x01\x82\xa6\x1d\xf3\x01\x123\n" +
+	"\x1ecross-package/embed-none/validB\x0fval: [{val: 1}]\x18\x01\x12(\n" +
+	"\"cross-package/embed-none/nil/validB\x00\x18\x01\x12*\n" +
+	"$cross-package/embed-none/empty/validB\x00\x18\x01\x12f\n" +
+	" cross-package/embed-none/invalidB\x10val: [{val: -1}]\"0\n" +
+	".\n" +
+	"\bint64.gt\x12\n" +
+	"val[0].val\x1a\x16must be greater than 0\"\xff\x02\n" +
 	"\vRepeatedMin\x12A\n" +
-	"\x03val\x18\x01 \x03(\v2%.buf.validate.conformance.cases.EmbedB\b\xbaH\x05\x92\x01\x02\b\x02R\x03val\")\n" +
+	"\x03val\x18\x01 \x03(\v2%.buf.validate.conformance.cases.EmbedB\b\xbaH\x05\x92\x01\x02\b\x02R\x03val:\xac\x02\x82\xa6\x1d\xa7\x02\x122\n" +
+	"\tmin/validB#val: [{val: 1}, {val: 2}, {val: 3}]\x18\x01\x12.\n" +
+	"\x0fmin/equal/validB\x19val: [{val: 1}, {val: 2}]\x18\x01\x12\\\n" +
+	"\vmin/invalidB\x0fval: [{val: 1}]\"<\n" +
+	":\n" +
+	"\x12repeated.min_items\x12\x03val\x1a\x1fmust contain at least 2 item(s)\x12c\n" +
+	"\x13min/element/invalidB\x1aval: [{val: 1}, {val: -1}]\"0\n" +
+	".\n" +
+	"\bint64.gt\x12\n" +
+	"val[1].val\x1a\x16must be greater than 0\"\xd6\x01\n" +
 	"\vRepeatedMax\x12\x1a\n" +
-	"\x03val\x18\x01 \x03(\x01B\b\xbaH\x05\x92\x01\x02\x10\x03R\x03val\".\n" +
+	"\x03val\x18\x01 \x03(\x01B\b\xbaH\x05\x92\x01\x02\x10\x03R\x03val:\xaa\x01\x82\xa6\x1d\xa5\x01\x12\x1a\n" +
+	"\tmax/validB\vval: [1, 2]\x18\x01\x12#\n" +
+	"\x0fmax/equal/validB\x0eval: [1, 2, 3]\x18\x01\x12b\n" +
+	"\vmax/invalidB\x11val: [1, 2, 3, 4]\"@\n" +
+	">\n" +
+	"\x12repeated.max_items\x12\x03val\x1a#must contain no more than 3 item(s)\"\xf1\x02\n" +
 	"\x0eRepeatedMinMax\x12\x1c\n" +
 	"\x03val\x18\x01 \x03(\x0fB\n" +
-	"\xbaH\a\x92\x01\x04\b\x02\x10\x04R\x03val\"-\n" +
+	"\xbaH\a\x92\x01\x04\b\x02\x10\x04R\x03val:\xc0\x02\x82\xa6\x1d\xbb\x02\x12!\n" +
+	"\rmin/max/validB\x0eval: [1, 2, 3]\x18\x01\x12\"\n" +
+	"\x11min/max/min/validB\vval: [1, 2]\x18\x01\x12(\n" +
+	"\x11min/max/max/validB\x11val: [1, 2, 3, 4]\x18\x01\x12W\n" +
+	"\x15min/max/below/invalidB\x00\"<\n" +
+	":\n" +
+	"\x12repeated.min_items\x12\x03val\x1a\x1fmust contain at least 2 item(s)\x12o\n" +
+	"\x15min/max/above/invalidB\x14val: [1, 2, 3, 4, 5]\"@\n" +
+	">\n" +
+	"\x12repeated.max_items\x12\x03val\x1a#must contain no more than 4 item(s)\"\xa4\x02\n" +
 	"\rRepeatedExact\x12\x1c\n" +
 	"\x03val\x18\x01 \x03(\rB\n" +
-	"\xbaH\a\x92\x01\x04\b\x03\x10\x03R\x03val\",\n" +
+	"\xbaH\a\x92\x01\x04\b\x03\x10\x03R\x03val:\xf4\x01\x82\xa6\x1d\xef\x01\x12\x1f\n" +
+	"\vexact/validB\x0eval: [1, 2, 3]\x18\x01\x12`\n" +
+	"\x13exact/below/invalidB\vval: [1, 2]\"<\n" +
+	":\n" +
+	"\x12repeated.min_items\x12\x03val\x1a\x1fmust contain at least 3 item(s)\x12j\n" +
+	"\x13exact/above/invalidB\x11val: [1, 2, 3, 4]\"@\n" +
+	">\n" +
+	"\x12repeated.max_items\x12\x03val\x1a#must contain no more than 3 item(s)\"\x83\x02\n" +
 	"\x0eRepeatedUnique\x12\x1a\n" +
-	"\x03val\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\x18\x01R\x03val\"/\n" +
+	"\x03val\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\x18\x01R\x03val:\xd4\x01\x82\xa6\x1d\xcf\x01\x12,\n" +
+	"\funique/validB\x1aval: [\"foo\", \"bar\", \"baz\"]\x18\x01\x12\x18\n" +
+	"\x12unique/empty/validB\x00\x18\x01\x126\n" +
+	"\x1dunique/case-sensitivity/validB\x13val: [\"foo\", \"Foo\"]\x18\x01\x12M\n" +
+	"\x0eunique/invalidB!val: [\"foo\", \"bar\", \"foo\", \"baz\"]\"\x18\n" +
+	"\x16\n" +
+	"\x0frepeated.unique\x12\x03val\"t\n" +
 	"\x11RepeatedNotUnique\x12\x1a\n" +
-	"\x03val\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\x18\x00R\x03val\"H\n" +
+	"\x03val\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\x18\x00R\x03val:C\x82\xa6\x1d?\x12=\n" +
+	"\x16unique/invalid/invalidB!val: [\"foo\", \"bar\", \"foo\", \"baz\"]\x18\x01\"\xc4\x02\n" +
 	"\x16RepeatedMultipleUnique\x12\x16\n" +
 	"\x01a\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\x18\x01R\x01a\x12\x16\n" +
-	"\x01b\x18\x02 \x03(\x05B\b\xbaH\x05\x92\x01\x02\x18\x01R\x01b\"5\n" +
+	"\x01b\x18\x02 \x03(\x05B\b\xbaH\x05\x92\x01\x02\x18\x01R\x01b:\xf9\x01\x82\xa6\x1d\xf4\x01\x126\n" +
+	"\x15unique/multiple/validB\x1bb: [1, 2] a: [\"foo\", \"bar\"]\x18\x01\x12\xb9\x01\n" +
+	"\x17unique/multiple/invalidB\x1bb: [1, 1] a: [\"foo\", \"foo\"]\"\x80\x01\n" +
+	">\n" +
+	"\x0frepeated.unique\x12\x01a\x1a(repeated value must contain unique items\n" +
+	">\n" +
+	"\x0frepeated.unique\x12\x01b\x1a(repeated value must contain unique items\"\xc7\x01\n" +
 	"\x10RepeatedItemRule\x12!\n" +
 	"\x03val\x18\x01 \x03(\x02B\x0f\xbaH\f\x92\x01\t\"\a\n" +
-	"\x05%\x00\x00\x00\x00R\x03val\"D\n" +
+	"\x05%\x00\x00\x00\x00R\x03val:\x8f\x01\x82\xa6\x1d\x8a\x01\x12\x1f\n" +
+	"\vitems/validB\x0eval: [1, 2, 3]\x18\x01\x12\x17\n" +
+	"\x11items/empty/validB\x00\x18\x01\x12N\n" +
+	"\ritems/invalidB\x0fval: [1, -2, 3]\",\n" +
+	"*\n" +
+	"\bfloat.gt\x12\x06val[1]\x1a\x16must be greater than 0\"\x84\x02\n" +
 	"\x13RepeatedItemPattern\x12-\n" +
-	"\x03val\x18\x01 \x03(\tB\x1b\xbaH\x18\x92\x01\x15\"\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val\"Y\n" +
+	"\x03val\x18\x01 \x03(\tB\x1b\xbaH\x18\x92\x01\x15\"\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val:\xbd\x01\x82\xa6\x1d\xb8\x01\x122\n" +
+	"\x13items/pattern/validB\x19val: [\"Alpha\", \"Beta123\"]\x18\x01\x12\x81\x01\n" +
+	"\x15items/pattern/invalidB\x1cval: [\"Alpha\", \"!@#$%^&*()\"]\"J\n" +
+	"H\n" +
+	"\x0estring.pattern\x12\x06val[1]\x1a.does not match regex pattern `(?i)^[a-z0-9]+$`\"\xbe\x01\n" +
 	"\x11RepeatedEmbedSkip\x12D\n" +
-	"\x03val\x18\x01 \x03(\v2%.buf.validate.conformance.cases.EmbedB\v\xbaH\b\x92\x01\x05\"\x03\xd8\x01\x03R\x03val\"8\n" +
+	"\x03val\x18\x01 \x03(\v2%.buf.validate.conformance.cases.EmbedB\v\xbaH\b\x92\x01\x05\"\x03\xd8\x01\x03R\x03val:c\x82\xa6\x1d_\x12%\n" +
+	"\x10embed-skip/validB\x0fval: [{val: 1}]\x18\x01\x126\n" +
+	" embed-skip/invalid/element/validB\x10val: [{val: -1}]\x18\x01\"\xb5\x01\n" +
 	"\x0eRepeatedItemIn\x12&\n" +
 	"\x03val\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\"\fr\n" +
-	"R\x03fooR\x03barR\x03val\";\n" +
+	"R\x03fooR\x03barR\x03val:{\x82\xa6\x1dw\x12S\n" +
+	"\x10items/in/invalidB\fval: [\"baz\"]\"1\n" +
+	"/\n" +
+	"\tstring.in\x12\x06val[0]\x1a\x1amust be in list [foo, bar]\x12 \n" +
+	"\x0eitems/in/validB\fval: [\"foo\"]\x18\x01\"\xca\x01\n" +
 	"\x11RepeatedItemNotIn\x12&\n" +
 	"\x03val\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\"\fr\n" +
-	"Z\x03fooZ\x03barR\x03val\"Y\n" +
+	"Z\x03fooZ\x03barR\x03val:\x8c\x01\x82\xa6\x1d\x87\x01\x12_\n" +
+	"\x14items/not_in/invalidB\fval: [\"foo\"]\"9\n" +
+	"7\n" +
+	"\rstring.not_in\x12\x06val[0]\x1a\x1emust not be in list [foo, bar]\x12$\n" +
+	"\x12items/not_in/validB\fval: [\"baz\"]\x18\x01\"\xeb\x01\n" +
 	"\x0eRepeatedEnumIn\x12G\n" +
 	"\x03val\x18\x01 \x03(\x0e2&.buf.validate.conformance.cases.AnEnumB\r\xbaH\n" +
-	"\x92\x01\a\"\x05\x82\x01\x02\x18\x00R\x03val\"\\\n" +
+	"\x92\x01\a\"\x05\x82\x01\x02\x18\x00R\x03val:\x8f\x01\x82\xa6\x1d\x8a\x01\x12S\n" +
+	"\x15items/enum/in/invalidB\x10val: [AN_ENUM_X]\"(\n" +
+	"&\n" +
+	"\aenum.in\x12\x06val[0]\x1a\x13must be in list [0]\x123\n" +
+	"\x13items/enum/in/validB\x1aval: [AN_ENUM_UNSPECIFIED]\x18\x01\"\xfe\x01\n" +
 	"\x11RepeatedEnumNotIn\x12G\n" +
 	"\x03val\x18\x01 \x03(\x0e2&.buf.validate.conformance.cases.AnEnumB\r\xbaH\n" +
-	"\x92\x01\a\"\x05\x82\x01\x02 \x00R\x03val\"\xdf\x01\n" +
+	"\x92\x01\a\"\x05\x82\x01\x02 \x00R\x03val:\x9f\x01\x82\xa6\x1d\x9a\x01\x12i\n" +
+	"\x19items/enum/not_in/invalidB\x1aval: [AN_ENUM_UNSPECIFIED]\"0\n" +
+	".\n" +
+	"\venum.not_in\x12\x06val[0]\x1a\x17must not be in list [0]\x12-\n" +
+	"\x17items/enum/not_in/validB\x10val: [AN_ENUM_X]\x18\x01\"\x93\x03\n" +
 	"\x16RepeatedEmbeddedEnumIn\x12e\n" +
 	"\x03val\x18\x01 \x03(\x0e2D.buf.validate.conformance.cases.RepeatedEmbeddedEnumIn.AnotherInEnumB\r\xbaH\n" +
 	"\x92\x01\a\"\x05\x82\x01\x02\x18\x00R\x03val\"^\n" +
 	"\rAnotherInEnum\x12\x1f\n" +
 	"\x1bANOTHER_IN_ENUM_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11ANOTHER_IN_ENUM_A\x10\x01\x12\x15\n" +
-	"\x11ANOTHER_IN_ENUM_B\x10\x02\"\xf7\x01\n" +
+	"\x11ANOTHER_IN_ENUM_B\x10\x02:\xb1\x01\x82\xa6\x1d\xac\x01\x12d\n" +
+	"\x1eitems/embedded/enum/in/invalidB\x18val: [ANOTHER_IN_ENUM_A]\"(\n" +
+	"&\n" +
+	"\aenum.in\x12\x06val[0]\x1a\x13must be in list [0]\x12D\n" +
+	"\x1citems/embedded/enum/in/validB\"val: [ANOTHER_IN_ENUM_UNSPECIFIED]\x18\x01\"\xc3\x03\n" +
 	"\x19RepeatedEmbeddedEnumNotIn\x12k\n" +
 	"\x03val\x18\x01 \x03(\x0e2J.buf.validate.conformance.cases.RepeatedEmbeddedEnumNotIn.AnotherNotInEnumB\r\xbaH\n" +
 	"\x92\x01\a\"\x05\x82\x01\x02 \x00R\x03val\"m\n" +
 	"\x10AnotherNotInEnum\x12#\n" +
 	"\x1fANOTHER_NOT_IN_ENUM_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15ANOTHER_NOT_IN_ENUM_A\x10\x01\x12\x19\n" +
-	"\x15ANOTHER_NOT_IN_ENUM_B\x10\x02\"r\n" +
+	"\x15ANOTHER_NOT_IN_ENUM_B\x10\x02:\xc9\x01\x82\xa6\x1d\xc4\x01\x12~\n" +
+	"\"items/embedded/enum/not_in/invalidB&val: [ANOTHER_NOT_IN_ENUM_UNSPECIFIED]\"0\n" +
+	".\n" +
+	"\venum.not_in\x12\x06val[0]\x1a\x17must not be in list [0]\x12B\n" +
+	" items/embedded/enum/not_in/validB\x1cval: [ANOTHER_NOT_IN_ENUM_A]\x18\x01\"\xde\x02\n" +
 	"\rRepeatedAnyIn\x12a\n" +
-	"\x03val\x18\x01 \x03(\v2\x14.google.protobuf.AnyB9\xbaH6\x92\x013\"1\xa2\x01.\x12,type.googleapis.com/google.protobuf.DurationR\x03val\"v\n" +
+	"\x03val\x18\x01 \x03(\v2\x14.google.protobuf.AnyB9\xbaH6\x92\x013\"1\xa2\x01.\x12,type.googleapis.com/google.protobuf.DurationR\x03val:\xe9\x01\x82\xa6\x1d\xe4\x01\x12\x8c\x01\n" +
+	"\x14items/any/in/invalidB<val: [{[type.googleapis.com/google.protobuf.Timestamp]: {}}]\"6\n" +
+	"4\n" +
+	"\x06any.in\x12\x06val[0]\x1a\"type URL must be in the allow list\x12S\n" +
+	"\x12items/any/in/validB;val: [{[type.googleapis.com/google.protobuf.Duration]: {}}]\x18\x01\"\xf2\x02\n" +
 	"\x10RepeatedAnyNotIn\x12b\n" +
-	"\x03val\x18\x01 \x03(\v2\x14.google.protobuf.AnyB:\xbaH7\x92\x014\"2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val\":\n" +
+	"\x03val\x18\x01 \x03(\v2\x14.google.protobuf.AnyB:\xbaH7\x92\x014\"2\xa2\x01/\x1a-type.googleapis.com/google.protobuf.TimestampR\x03val:\xf9\x01\x82\xa6\x1d\xf4\x01\x12\x98\x01\n" +
+	"\x18items/any/not_in/invalidB<val: [{[type.googleapis.com/google.protobuf.Timestamp]: {}}]\">\n" +
+	"<\n" +
+	"\n" +
+	"any.not_in\x12\x06val[0]\x1a&type URL must not be in the block list\x12W\n" +
+	"\x16items/any/not_in/validB;val: [{[type.googleapis.com/google.protobuf.Duration]: {}}]\x18\x01\"\xb0\x02\n" +
 	"\x15RepeatedMinAndItemLen\x12!\n" +
-	"\x03val\x18\x01 \x03(\tB\x0f\xbaH\f\x92\x01\t\b\x01\"\x05r\x03\x98\x01\x03R\x03val\"8\n" +
+	"\x03val\x18\x01 \x03(\tB\x0f\xbaH\f\x92\x01\t\b\x01\"\x05r\x03\x98\x01\x03R\x03val:\xf3\x01\x82\xa6\x1d\xee\x01\x120\n" +
+	"\x17min-and-items/len/validB\x13val: [\"aaa\", \"bbb\"]\x18\x01\x12_\n" +
+	"\x1dmin-and-items/len/min/invalidB\x00\"<\n" +
+	":\n" +
+	"\x12repeated.min_items\x12\x03val\x1a\x1fmust contain at least 1 item(s)\x12Y\n" +
+	"\x1dmin-and-items/len/len/invalidB\n" +
+	"val: [\"x\"]\",\n" +
+	"*\n" +
+	"\n" +
+	"string.len\x12\x06val[0]\x1a\x14must be 3 characters\"\xee\x02\n" +
 	"\x18RepeatedMinAndMaxItemLen\x12\x1c\n" +
 	"\x03val\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10\x03R\x03val\"R\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10\x03R\x03val:\xb3\x02\x82\xa6\x1d\xae\x02\x124\n" +
+	"\x1bmin-and-max-items/len/validB\x13val: [\"aaa\", \"bbb\"]\x18\x01\x12g\n" +
+	"%min-and-max-items/len/min_len/invalidB\x00\"<\n" +
+	":\n" +
+	"\x12repeated.min_items\x12\x03val\x1a\x1fmust contain at least 1 item(s)\x12\x8c\x01\n" +
+	"%min-and-max-items/len/max_len/invalidB!val: [\"aaa\", \"bbb\", \"ccc\", \"ddd\"]\"@\n" +
+	">\n" +
+	"\x12repeated.max_items\x12\x03val\x1a#must contain no more than 3 item(s)\"\xcf\x02\n" +
 	"\x10RepeatedDuration\x12>\n" +
-	"\x03val\x18\x01 \x03(\v2\x19.google.protobuf.DurationB\x11\xbaH\x0e\x92\x01\v\"\t\xaa\x01\x062\x04\x10\xc0\x84=R\x03val\"6\n" +
+	"\x03val\x18\x01 \x03(\v2\x19.google.protobuf.DurationB\x11\xbaH\x0e\x92\x01\v\"\t\xaa\x01\x062\x04\x10\xc0\x84=R\x03val:\xfa\x01\x82\xa6\x1d\xf5\x01\x12+\n" +
+	"\x12duration/gte/validB\x13val: [{seconds: 3}]\x18\x01\x12\x1e\n" +
+	"\x18duration/gte/empty/validB\x00\x18\x01\x125\n" +
+	"\x18duration/gte/equal/validB\x17val: [{nanos: 1000000}]\x18\x01\x12o\n" +
+	"\x14duration/gte/invalidB\x14val: [{seconds: -1}]\"A\n" +
+	"?\n" +
+	"\fduration.gte\x12\x06val[0]\x1a'must be greater than or equal to 0.001s\"\\\n" +
 	"\x13RepeatedExactIgnore\x12\x1f\n" +
 	"\x03val\x18\x01 \x03(\rB\r\xbaH\n" +
-	"\xd8\x01\x01\x92\x01\x04\b\x03\x10\x03R\x03val*?\n" +
+	"\xd8\x01\x01\x92\x01\x04\b\x03\x10\x03R\x03val:$\x82\xa6\x1d \x12\x1e\n" +
+	"\x18exact/ignore_empty/validB\x00\x18\x01*?\n" +
 	"\x06AnEnum\x12\x17\n" +
 	"\x13AN_ENUM_UNSPECIFIED\x10\x00\x12\r\n" +
 	"\tAN_ENUM_X\x10\x01\x12\r\n" +
-	"\tAN_ENUM_Y\x10\x02B\xa4\x02\n" +
+	"\tAN_ENUM_Y\x10\x02B\xbf\x02\x8a\xa6\x1d\x17standard_rules/repeated\n" +
 	"\"com.buf.validate.conformance.casesB\rRepeatedProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

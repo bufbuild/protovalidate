@@ -22,6 +22,7 @@ package cases
 
 import (
 	validate "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -2184,104 +2185,257 @@ var File_buf_validate_conformance_cases_predefined_rules_proto_editions_proto pr
 
 const file_buf_validate_conformance_cases_predefined_rules_proto_editions_proto_rawDesc = "" +
 	"\n" +
-	"Dbuf/validate/conformance/cases/predefined_rules_proto_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"?\n" +
+	"Dbuf/validate/conformance/cases/predefined_rules_proto_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xd4\x01\n" +
 	"\x1ePredefinedFloatRuleEdition2023\x12\x1d\n" +
 	"\x03val\x18\x01 \x01(\x02B\v\xbaH\b\n" +
-	"\x06\xd5H\x00\x00\x80?R\x03val\"D\n" +
+	"\x06\xd5H\x00\x00\x80?R\x03val:\x92\x01\x82\xa6\x1d\x8d\x01\x12\"\n" +
+	"\x16proto/2023/float/validB\x06val: 1\x18\x01\x12g\n" +
+	"\x18proto/2023/float/invalidB\aval: -2\"B\n" +
+	"@\n" +
+	"\x1cfloat.abs_range.edition_2023\x12\x03val\x1a\x1bfloat value is out of range\"\xdd\x01\n" +
 	"\x1fPredefinedDoubleRuleEdition2023\x12!\n" +
 	"\x03val\x18\x01 \x01(\x01B\x0f\xbaH\f\x12\n" +
-	"\xd1H\x00\x00\x00\x00\x00\x00\xf0?R\x03val\"F\n" +
+	"\xd1H\x00\x00\x00\x00\x00\x00\xf0?R\x03val:\x96\x01\x82\xa6\x1d\x91\x01\x12#\n" +
+	"\x17proto/2023/double/validB\x06val: 1\x18\x01\x12j\n" +
+	"\x19proto/2023/double/invalidB\aval: -2\"D\n" +
+	"B\n" +
+	"\x1ddouble.abs_range.edition_2023\x12\x03val\x1a\x1cdouble value is out of range\"\xdd\x01\n" +
 	"\x1ePredefinedInt32RuleEdition2023\x12$\n" +
 	"\x03val\x18\x01 \x01(\x05B\x12\xbaH\x0f\x1a\r\xd2H\n" +
-	"\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"G\n" +
+	"\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\x94\x01\x82\xa6\x1d\x8f\x01\x12\"\n" +
+	"\x16proto/2023/int32/validB\x06val: 2\x18\x01\x12i\n" +
+	"\x18proto/2023/int32/invalidB\x06val: 3\"E\n" +
+	"C\n" +
+	"\x19int32.abs_in.edition_2023\x12\x03val\x1a!must be in absolute value of list\"\xde\x01\n" +
 	"\x1ePredefinedInt64RuleEdition2023\x12%\n" +
-	"\x03val\x18\x01 \x01(\x03B\x13\xbaH\x10\"\x0e\xd2H\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"=\n" +
+	"\x03val\x18\x01 \x01(\x03B\x13\xbaH\x10\"\x0e\xd2H\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\x94\x01\x82\xa6\x1d\x8f\x01\x12\"\n" +
+	"\x16proto/2023/int64/validB\x06val: 2\x18\x01\x12i\n" +
+	"\x18proto/2023/int64/invalidB\x06val: 3\"E\n" +
+	"C\n" +
+	"\x19int64.abs_in.edition_2023\x12\x03val\x1a!must be in absolute value of list\"\xcc\x01\n" +
 	"\x1fPredefinedUInt32RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\rB\b\xbaH\x05*\x03\xd0H\x01R\x03val\"=\n" +
+	"\x03val\x18\x01 \x01(\rB\b\xbaH\x05*\x03\xd0H\x01R\x03val:\x8c\x01\x82\xa6\x1d\x87\x01\x12#\n" +
+	"\x17proto/2023/uint32/validB\x06val: 2\x18\x01\x12`\n" +
+	"\x19proto/2023/uint32/invalidB\x06val: 3\";\n" +
+	"9\n" +
+	"\x18uint32.even.edition_2023\x12\x03val\x1a\x18uint32 value is not even\"\xcc\x01\n" +
 	"\x1fPredefinedUInt64RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x04B\b\xbaH\x052\x03\xd0H\x01R\x03val\"=\n" +
+	"\x03val\x18\x01 \x01(\x04B\b\xbaH\x052\x03\xd0H\x01R\x03val:\x8c\x01\x82\xa6\x1d\x87\x01\x12#\n" +
+	"\x17proto/2023/uint64/validB\x06val: 2\x18\x01\x12`\n" +
+	"\x19proto/2023/uint64/invalidB\x06val: 3\";\n" +
+	"9\n" +
+	"\x18uint64.even.edition_2023\x12\x03val\x1a\x18uint64 value is not even\"\xcc\x01\n" +
 	"\x1fPredefinedSInt32RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x11B\b\xbaH\x05:\x03\xd0H\x01R\x03val\"=\n" +
+	"\x03val\x18\x01 \x01(\x11B\b\xbaH\x05:\x03\xd0H\x01R\x03val:\x8c\x01\x82\xa6\x1d\x87\x01\x12#\n" +
+	"\x17proto/2023/sint32/validB\x06val: 2\x18\x01\x12`\n" +
+	"\x19proto/2023/sint32/invalidB\x06val: 3\";\n" +
+	"9\n" +
+	"\x18sint32.even.edition_2023\x12\x03val\x1a\x18sint32 value is not even\"\xcc\x01\n" +
 	"\x1fPredefinedSInt64RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x12B\b\xbaH\x05B\x03\xd0H\x01R\x03val\">\n" +
+	"\x03val\x18\x01 \x01(\x12B\b\xbaH\x05B\x03\xd0H\x01R\x03val:\x8c\x01\x82\xa6\x1d\x87\x01\x12#\n" +
+	"\x17proto/2023/sint64/validB\x06val: 2\x18\x01\x12`\n" +
+	"\x19proto/2023/sint64/invalidB\x06val: 3\";\n" +
+	"9\n" +
+	"\x18sint64.even.edition_2023\x12\x03val\x1a\x18sint64 value is not even\"\xd1\x01\n" +
 	" PredefinedFixed32RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\aB\b\xbaH\x05J\x03\xd0H\x01R\x03val\">\n" +
+	"\x03val\x18\x01 \x01(\aB\b\xbaH\x05J\x03\xd0H\x01R\x03val:\x90\x01\x82\xa6\x1d\x8b\x01\x12$\n" +
+	"\x18proto/2023/fixed32/validB\x06val: 2\x18\x01\x12c\n" +
+	"\x1aproto/2023/fixed32/invalidB\x06val: 3\"=\n" +
+	";\n" +
+	"\x19fixed32.even.edition_2023\x12\x03val\x1a\x19fixed32 value is not even\"\xd1\x01\n" +
 	" PredefinedFixed64RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x06B\b\xbaH\x05R\x03\xd0H\x01R\x03val\"?\n" +
+	"\x03val\x18\x01 \x01(\x06B\b\xbaH\x05R\x03\xd0H\x01R\x03val:\x90\x01\x82\xa6\x1d\x8b\x01\x12$\n" +
+	"\x18proto/2023/fixed64/validB\x06val: 2\x18\x01\x12c\n" +
+	"\x1aproto/2023/fixed64/invalidB\x06val: 3\"=\n" +
+	";\n" +
+	"\x19fixed64.even.edition_2023\x12\x03val\x1a\x19fixed64 value is not even\"\xd6\x01\n" +
 	"!PredefinedSFixed32RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x0fB\b\xbaH\x05Z\x03\xd0H\x01R\x03val\"?\n" +
+	"\x03val\x18\x01 \x01(\x0fB\b\xbaH\x05Z\x03\xd0H\x01R\x03val:\x94\x01\x82\xa6\x1d\x8f\x01\x12%\n" +
+	"\x19proto/2023/sfixed32/validB\x06val: 2\x18\x01\x12f\n" +
+	"\x1bproto/2023/sfixed32/invalidB\x06val: 3\"?\n" +
+	"=\n" +
+	"\x1asfixed32.even.edition_2023\x12\x03val\x1a\x1asfixed32 value is not even\"\xd6\x01\n" +
 	"!PredefinedSFixed64RuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x10B\b\xbaH\x05b\x03\xd0H\x01R\x03val\";\n" +
+	"\x03val\x18\x01 \x01(\x10B\b\xbaH\x05b\x03\xd0H\x01R\x03val:\x94\x01\x82\xa6\x1d\x8f\x01\x12%\n" +
+	"\x19proto/2023/sfixed64/validB\x06val: 2\x18\x01\x12f\n" +
+	"\x1bproto/2023/sfixed64/invalidB\x06val: 3\"?\n" +
+	"=\n" +
+	"\x1asfixed64.even.edition_2023\x12\x03val\x1a\x1asfixed64 value is not even\"\xcb\x01\n" +
 	"\x1dPredefinedBoolRuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\bB\b\xbaH\x05j\x03\xd0H\x01R\x03val\"=\n" +
+	"\x03val\x18\x01 \x01(\bB\b\xbaH\x05j\x03\xd0H\x01R\x03val:\x8d\x01\x82\xa6\x1d\x88\x01\x12%\n" +
+	"\x15proto/2023/bool/validB\n" +
+	"val: false\x18\x01\x12_\n" +
+	"\x17proto/2023/bool/invalidB\tval: true\"9\n" +
+	"7\n" +
+	"\x17bool.false.edition_2023\x12\x03val\x1a\x17bool value is not false\"\xff\x01\n" +
 	"\x1fPredefinedStringRuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0H\x01R\x03val\"<\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xd0H\x01R\x03val:\xbf\x01\x82\xa6\x1d\xba\x01\x124\n" +
+	"\x17proto/2023/string/validB\x17val: \"valid/file.proto\"\x18\x01\x12\x81\x01\n" +
+	"\x19proto/2023/string/invalidB\x16val: \"../invalid/path\"\"L\n" +
+	"J\n" +
+	"\x1estring.valid_path.edition_2023\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xfa\x01\n" +
 	"\x1ePredefinedBytesRuleEdition2023\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\fB\b\xbaH\x05z\x03\xd0H\x01R\x03val\"\xdf\x01\n" +
+	"\x03val\x18\x01 \x01(\fB\b\xbaH\x05z\x03\xd0H\x01R\x03val:\xbb\x01\x82\xa6\x1d\xb6\x01\x123\n" +
+	"\x16proto/2023/bytes/validB\x17val: \"valid/file.proto\"\x18\x01\x12\x7f\n" +
+	"\x18proto/2023/bytes/invalidB\x16val: \"../invalid/path\"\"K\n" +
+	"I\n" +
+	"\x1dbytes.valid_path.edition_2023\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xa2\x03\n" +
 	"\x1dPredefinedEnumRuleEdition2023\x12j\n" +
 	"\x03val\x18\x01 \x01(\x0e2M.buf.validate.conformance.cases.PredefinedEnumRuleEdition2023.EnumEdition2023B\t\xbaH\x06\x82\x01\x03\xd0H\x01R\x03val\"R\n" +
 	"\x0fEnumEdition2023\x12%\n" +
 	"!ENUM_EDITION2023_ZERO_UNSPECIFIED\x10\x00\x12\x18\n" +
-	"\x14ENUM_EDITION2023_ONE\x10\x01\"@\n" +
+	"\x14ENUM_EDITION2023_ONE\x10\x01:\xc0\x01\x82\xa6\x1d\xbb\x01\x124\n" +
+	"\x15proto/2023/enum/validB\x19val: ENUM_EDITION2023_ONE\x18\x01\x12\x82\x01\n" +
+	"\x17proto/2023/enum/invalidB&val: ENUM_EDITION2023_ZERO_UNSPECIFIED\"?\n" +
+	"=\n" +
+	"\x1aenum.non_zero.edition_2023\x12\x03val\x1a\x1aenum value is not non-zero\"\x8a\x02\n" +
 	"!PredefinedRepeatedRuleEdition2023\x12\x1b\n" +
-	"\x03val\x18\x01 \x03(\x04B\t\xbaH\x06\x92\x01\x03\xd0H\x01R\x03val\"\xba\x01\n" +
+	"\x03val\x18\x01 \x03(\x04B\t\xbaH\x06\x92\x01\x03\xd0H\x01R\x03val:\xc7\x01\x82\xa6\x1d\xc2\x01\x123\n" +
+	"\x19proto/2023/repeated/validB\x14val: [1, 2, 3, 4, 5]\x18\x01\x12\x8a\x01\n" +
+	"\x1bproto/2023/repeated/invalidB\x0eval: [1, 2, 3]\"[\n" +
+	"Y\n" +
+	"#repeated.at_least_five.edition_2023\x12\x03val\x1a-repeated field must have at least five values\"\xfe\x03\n" +
 	"\x1cPredefinedMapRuleEdition2023\x12b\n" +
 	"\x03val\x18\x01 \x03(\v2E.buf.validate.conformance.cases.PredefinedMapRuleEdition2023.ValEntryB\t\xbaH\x06\x9a\x01\x03\xd0H\x01R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x04R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\"[\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01:\xc1\x02\x82\xa6\x1d\xbc\x02\x12\x8c\x01\n" +
+	"\x14proto/2023/map/validBrval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3} val: {key: 4 value: 4} val: {key: 5 value: 5}\x18\x01\x12\xaa\x01\n" +
+	"\x16proto/2023/map/invalidBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}\"J\n" +
+	"H\n" +
+	"\x1emap.at_least_five.edition_2023\x12\x03val\x1a!map must have at least five pairs\"\x9c\x02\n" +
 	"!PredefinedDurationRuleEdition2023\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\t\xbaH\x06\xaa\x01\x03\xd0H\x01R\x03val\"]\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\t\xbaH\x06\xaa\x01\x03\xd0H\x01R\x03val:\xbe\x01\x82\xa6\x1d\xb9\x01\x120\n" +
+	"\x19proto/2023/duration/validB\x11val: {seconds: 1}\x18\x01\x12\x84\x01\n" +
+	"\x1bproto/2023/duration/invalidB\x12val: {seconds: 15}\"Q\n" +
+	"O\n" +
+	"\x1eduration.too_long.edition_2023\x12\x03val\x1a(duration can't be longer than 10 seconds\"\xa1\x02\n" +
 	"\"PredefinedTimestampRuleEdition2023\x127\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\t\xbaH\x06\xb2\x01\x03\xd0H\x01R\x03val\"c\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\t\xbaH\x06\xb2\x01\x03\xd0H\x01R\x03val:\xc1\x01\x82\xa6\x1d\xbc\x01\x12:\n" +
+	"\x1aproto/2023/timestamp/validB\x1aval: {seconds: 1049587200}\x18\x01\x12~\n" +
+	"\x1cproto/2023/timestamp/invalidB\x1aval: {seconds: 1725415496}\"B\n" +
+	"@\n" +
+	"!timestamp.time_range.edition_2023\x12\x03val\x1a\x16timestamp out of range\"\x9a\x02\n" +
 	"%PredefinedWrappedFloatRuleEdition2023\x12:\n" +
 	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.FloatValueB\v\xbaH\b\n" +
-	"\x06\xd5H\x00\x00\x80?R\x03val\"i\n" +
+	"\x06\xd5H\x00\x00\x80?R\x03val:\xb4\x01\x82\xa6\x1d\xaf\x01\x123\n" +
+	"\x1eproto/2023/wrapped/float/validB\x0fval: {value: 1}\x18\x01\x12x\n" +
+	" proto/2023/wrapped/float/invalidB\x10val: {value: -2}\"B\n" +
+	"@\n" +
+	"\x1cfloat.abs_range.edition_2023\x12\x03val\x1a\x1bfloat value is out of range\"\xa4\x02\n" +
 	"&PredefinedWrappedDoubleRuleEdition2023\x12?\n" +
 	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.DoubleValueB\x0f\xbaH\f\x12\n" +
-	"\xd1H\x00\x00\x00\x00\x00\x00\xf0?R\x03val\"j\n" +
+	"\xd1H\x00\x00\x00\x00\x00\x00\xf0?R\x03val:\xb8\x01\x82\xa6\x1d\xb3\x01\x124\n" +
+	"\x1fproto/2023/wrapped/double/validB\x0fval: {value: 1}\x18\x01\x12{\n" +
+	"!proto/2023/wrapped/double/invalidB\x10val: {value: -2}\"D\n" +
+	"B\n" +
+	"\x1ddouble.abs_range.edition_2023\x12\x03val\x1a\x1cdouble value is out of range\"\xa3\x02\n" +
 	"%PredefinedWrappedInt32RuleEdition2023\x12A\n" +
 	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\x12\xbaH\x0f\x1a\r\xd2H\n" +
-	"\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"k\n" +
+	"\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xb6\x01\x82\xa6\x1d\xb1\x01\x123\n" +
+	"\x1eproto/2023/wrapped/int32/validB\x0fval: {value: 2}\x18\x01\x12z\n" +
+	" proto/2023/wrapped/int32/invalidB\x0fval: {value: 3}\"E\n" +
+	"C\n" +
+	"\x19int32.abs_in.edition_2023\x12\x03val\x1a!must be in absolute value of list\"\xa4\x02\n" +
 	"%PredefinedWrappedInt64RuleEdition2023\x12B\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int64ValueB\x13\xbaH\x10\"\x0e\xd2H\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"b\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int64ValueB\x13\xbaH\x10\"\x0e\xd2H\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xb6\x01\x82\xa6\x1d\xb1\x01\x123\n" +
+	"\x1eproto/2023/wrapped/int64/validB\x0fval: {value: 2}\x18\x01\x12z\n" +
+	" proto/2023/wrapped/int64/invalidB\x0fval: {value: 3}\"E\n" +
+	"C\n" +
+	"\x19int64.abs_in.edition_2023\x12\x03val\x1a!must be in absolute value of list\"\x93\x02\n" +
 	"&PredefinedWrappedUInt32RuleEdition2023\x128\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt32ValueB\b\xbaH\x05*\x03\xd0H\x01R\x03val\"b\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt32ValueB\b\xbaH\x05*\x03\xd0H\x01R\x03val:\xae\x01\x82\xa6\x1d\xa9\x01\x124\n" +
+	"\x1fproto/2023/wrapped/uint32/validB\x0fval: {value: 2}\x18\x01\x12q\n" +
+	"!proto/2023/wrapped/uint32/invalidB\x0fval: {value: 3}\";\n" +
+	"9\n" +
+	"\x18uint32.even.edition_2023\x12\x03val\x1a\x18uint32 value is not even\"\x93\x02\n" +
 	"&PredefinedWrappedUInt64RuleEdition2023\x128\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt64ValueB\b\xbaH\x052\x03\xd0H\x01R\x03val\"^\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt64ValueB\b\xbaH\x052\x03\xd0H\x01R\x03val:\xae\x01\x82\xa6\x1d\xa9\x01\x124\n" +
+	"\x1fproto/2023/wrapped/uint64/validB\x0fval: {value: 2}\x18\x01\x12q\n" +
+	"!proto/2023/wrapped/uint64/invalidB\x0fval: {value: 3}\";\n" +
+	"9\n" +
+	"\x18uint64.even.edition_2023\x12\x03val\x1a\x18uint64 value is not even\"\x84\x02\n" +
 	"$PredefinedWrappedBoolRuleEdition2023\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.BoolValueB\b\xbaH\x05j\x03\xd0H\x01R\x03val\"b\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.BoolValueB\b\xbaH\x05j\x03\xd0H\x01R\x03val:\xa3\x01\x82\xa6\x1d\x9e\x01\x12*\n" +
+	"\x1dproto/2023/wrapped/bool/validB\aval: {}\x18\x01\x12p\n" +
+	"\x1fproto/2023/wrapped/bool/invalidB\x12val: {value: true}\"9\n" +
+	"7\n" +
+	"\x17bool.false.edition_2023\x12\x03val\x1a\x17bool value is not false\"\xc6\x02\n" +
 	"&PredefinedWrappedStringRuleEdition2023\x128\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\b\xbaH\x05r\x03\xd0H\x01R\x03val\"`\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\b\xbaH\x05r\x03\xd0H\x01R\x03val:\xe1\x01\x82\xa6\x1d\xdc\x01\x12E\n" +
+	"\x1fproto/2023/wrapped/string/validB val: {value: \"valid/file.proto\"}\x18\x01\x12\x92\x01\n" +
+	"!proto/2023/wrapped/string/invalidB\x1fval: {value: \"../invalid/path\"}\"L\n" +
+	"J\n" +
+	"\x1estring.valid_path.edition_2023\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xc1\x02\n" +
 	"%PredefinedWrappedBytesRuleEdition2023\x127\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.BytesValueB\b\xbaH\x05z\x03\xd0H\x01R\x03val\"p\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.BytesValueB\b\xbaH\x05z\x03\xd0H\x01R\x03val:\xde\x01\x82\xa6\x1d\xd9\x01\x12D\n" +
+	"\x1eproto/2023/wrapped/bytes/validB val: {value: \"valid/file.proto\"}\x18\x01\x12\x90\x01\n" +
+	" proto/2023/wrapped/bytes/invalidB\x1fval: {value: \"../invalid/path\"}\"K\n" +
+	"I\n" +
+	"\x1dbytes.valid_path.edition_2023\x12\x03val\x1a#not a valid path: `../invalid/path`\"\xcd\x02\n" +
 	"-PredefinedRepeatedWrappedFloatRuleEdition2023\x12?\n" +
 	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.FloatValueB\x10\xbaH\r\x92\x01\n" +
 	"\"\b\n" +
-	"\x06\xd5H\x00\x00\x80?R\x03val\"v\n" +
+	"\x06\xd5H\x00\x00\x80?R\x03val:\xda\x01\x82\xa6\x1d\xd5\x01\x12>\n" +
+	"'proto/2023/repeated/wrapped/float/validB\x11val: [{value: 1}]\x18\x01\x12\x92\x01\n" +
+	")proto/2023/repeated/wrapped/float/invalidB\x1eval: [{value: 1}, {value: -2}]\"E\n" +
+	"C\n" +
+	"\x1cfloat.abs_range.edition_2023\x12\x06val[1]\x1a\x1bfloat value is out of range\"\xd7\x02\n" +
 	".PredefinedRepeatedWrappedDoubleRuleEdition2023\x12D\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.DoubleValueB\x14\xbaH\x11\x92\x01\x0e\"\f\x12\n" +
-	"\xd1H\x00\x00\x00\x00\x00\x00\xf0?R\x03val\"w\n" +
+	"\xd1H\x00\x00\x00\x00\x00\x00\xf0?R\x03val:\xde\x01\x82\xa6\x1d\xd9\x01\x12?\n" +
+	"(proto/2023/repeated/wrapped/double/validB\x11val: [{value: 1}]\x18\x01\x12\x95\x01\n" +
+	"*proto/2023/repeated/wrapped/double/invalidB\x1eval: [{value: 1}, {value: -2}]\"G\n" +
+	"E\n" +
+	"\x1ddouble.abs_range.edition_2023\x12\x06val[1]\x1a\x1cdouble value is out of range\"\xd6\x02\n" +
 	"-PredefinedRepeatedWrappedInt32RuleEdition2023\x12F\n" +
 	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.Int32ValueB\x17\xbaH\x14\x92\x01\x11\"\x0f\x1a\r\xd2H\n" +
-	"\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"x\n" +
+	"\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xdc\x01\x82\xa6\x1d\xd7\x01\x12>\n" +
+	"'proto/2023/repeated/wrapped/int32/validB\x11val: [{value: 2}]\x18\x01\x12\x94\x01\n" +
+	")proto/2023/repeated/wrapped/int32/invalidB\x1dval: [{value: 2}, {value: 3}]\"H\n" +
+	"F\n" +
+	"\x19int32.abs_in.edition_2023\x12\x06val[1]\x1a!must be in absolute value of list\"\xd7\x02\n" +
 	"-PredefinedRepeatedWrappedInt64RuleEdition2023\x12G\n" +
-	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.Int64ValueB\x18\xbaH\x15\x92\x01\x12\"\x10\"\x0e\xd2H\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val\"o\n" +
+	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.Int64ValueB\x18\xbaH\x15\x92\x01\x12\"\x10\"\x0e\xd2H\v\b\xfe\xff\xff\xff\xff\xff\xff\xff\xff\x01R\x03val:\xdc\x01\x82\xa6\x1d\xd7\x01\x12>\n" +
+	"'proto/2023/repeated/wrapped/int64/validB\x11val: [{value: 2}]\x18\x01\x12\x94\x01\n" +
+	")proto/2023/repeated/wrapped/int64/invalidB\x1dval: [{value: 2}, {value: 3}]\"H\n" +
+	"F\n" +
+	"\x19int64.abs_in.edition_2023\x12\x06val[1]\x1a!must be in absolute value of list\"\xc6\x02\n" +
 	".PredefinedRepeatedWrappedUInt32RuleEdition2023\x12=\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.UInt32ValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05*\x03\xd0H\x01R\x03val\"o\n" +
+	"\x92\x01\a\"\x05*\x03\xd0H\x01R\x03val:\xd4\x01\x82\xa6\x1d\xcf\x01\x12?\n" +
+	"(proto/2023/repeated/wrapped/uint32/validB\x11val: [{value: 2}]\x18\x01\x12\x8b\x01\n" +
+	"*proto/2023/repeated/wrapped/uint32/invalidB\x1dval: [{value: 2}, {value: 3}]\">\n" +
+	"<\n" +
+	"\x18uint32.even.edition_2023\x12\x06val[1]\x1a\x18uint32 value is not even\"\xc6\x02\n" +
 	".PredefinedRepeatedWrappedUInt64RuleEdition2023\x12=\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.UInt64ValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x052\x03\xd0H\x01R\x03val\"k\n" +
+	"\x92\x01\a\"\x052\x03\xd0H\x01R\x03val:\xd4\x01\x82\xa6\x1d\xcf\x01\x12?\n" +
+	"(proto/2023/repeated/wrapped/uint64/validB\x11val: [{value: 2}]\x18\x01\x12\x8b\x01\n" +
+	"*proto/2023/repeated/wrapped/uint64/invalidB\x1dval: [{value: 2}, {value: 3}]\">\n" +
+	"<\n" +
+	"\x18uint64.even.edition_2023\x12\x06val[1]\x1a\x18uint64 value is not even\"\xaf\x02\n" +
 	",PredefinedRepeatedWrappedBoolRuleEdition2023\x12;\n" +
 	"\x03val\x18\x01 \x03(\v2\x1a.google.protobuf.BoolValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05j\x03\xd0H\x01R\x03val\"o\n" +
+	"\x92\x01\a\"\x05j\x03\xd0H\x01R\x03val:\xc1\x01\x82\xa6\x1d\xbc\x01\x125\n" +
+	"&proto/2023/repeated/wrapped/bool/validB\tval: [{}]\x18\x01\x12\x82\x01\n" +
+	"(proto/2023/repeated/wrapped/bool/invalidB\x18val: [{}, {value: true}]\"<\n" +
+	":\n" +
+	"\x17bool.false.edition_2023\x12\x06val[1]\x1a\x17bool value is not false\"\x89\x03\n" +
 	".PredefinedRepeatedWrappedStringRuleEdition2023\x12=\n" +
 	"\x03val\x18\x01 \x03(\v2\x1c.google.protobuf.StringValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05r\x03\xd0H\x01R\x03val\"m\n" +
+	"\x92\x01\a\"\x05r\x03\xd0H\x01R\x03val:\x97\x02\x82\xa6\x1d\x92\x02\x12P\n" +
+	"(proto/2023/repeated/wrapped/string/validB\"val: [{value: \"valid/file.proto\"}]\x18\x01\x12\xbd\x01\n" +
+	"*proto/2023/repeated/wrapped/string/invalidB>val: [{value: \"valid/file.proto\"}, {value: \"../invalid/path\"}]\"O\n" +
+	"M\n" +
+	"\x1estring.valid_path.edition_2023\x12\x06val[1]\x1a#not a valid path: `../invalid/path`\"\x84\x03\n" +
 	"-PredefinedRepeatedWrappedBytesRuleEdition2023\x12<\n" +
 	"\x03val\x18\x01 \x03(\v2\x1b.google.protobuf.BytesValueB\r\xbaH\n" +
-	"\x92\x01\a\"\x05z\x03\xd0H\x01R\x03val\"\xda\x03\n" +
+	"\x92\x01\a\"\x05z\x03\xd0H\x01R\x03val:\x94\x02\x82\xa6\x1d\x8f\x02\x12O\n" +
+	"'proto/2023/repeated/wrapped/bytes/validB\"val: [{value: \"valid/file.proto\"}]\x18\x01\x12\xbb\x01\n" +
+	")proto/2023/repeated/wrapped/bytes/invalidB>val: [{value: \"valid/file.proto\"}, {value: \"../invalid/path\"}]\"N\n" +
+	"L\n" +
+	"\x1dbytes.valid_path.edition_2023\x12\x06val[1]\x1a#not a valid path: `../invalid/path`\"\xc5\a\n" +
 	"\"PredefinedAndCustomRuleEdition2023\x12w\n" +
 	"\x01a\x18\x01 \x01(\x11Bi\xbaHf\xba\x01^\n" +
 	".predefined_and_custom_rule_scalar_edition_2023\x1a,this > 24 ? '' : 'a must be greater than 24':\x03\xd0H\x01R\x01a\x12\xbf\x01\n" +
@@ -2289,10 +2443,32 @@ const file_buf_validate_conformance_cases_predefined_rules_proto_editions_proto_
 	"0predefined_and_custom_rule_embedded_edition_2023\x12\x1bb.c must be a multiple of 3\x1a\x0fthis.c % 3 == 0R\x01b\x1ay\n" +
 	"\x06Nested\x12o\n" +
 	"\x01c\x18\x01 \x01(\x11Ba\xbaH^\xba\x01V\n" +
-	".predefined_and_custom_rule_nested_edition_2023\x1a$this > 0 ? '' : 'c must be positive':\x03\xd0H\x01R\x01c\"\xb1\x01\n" +
+	".predefined_and_custom_rule_nested_edition_2023\x1a$this > 0 ? '' : 'c must be positive':\x03\xd0H\x01R\x01c:\xe8\x03\x82\xa6\x1d\xe3\x03\x12<\n" +
+	"&proto/2023/predefined_and_custom/validB\x10a: 26 b: {c: 12}\x18\x01\x12\xa2\x03\n" +
+	"(proto/2023/predefined_and_custom/invalidB\x10a: -1 b: {c: -1}\"\xe3\x02\n" +
+	"R\n" +
+	"0predefined_and_custom_rule_embedded_edition_2023\x12\x01b\x1a\x1bb.c must be a multiple of 3\n" +
+	"I\n" +
+	".predefined_and_custom_rule_nested_edition_2023\x12\x03b.c\x1a\x12c must be positive\n" +
+	"N\n" +
+	".predefined_and_custom_rule_scalar_edition_2023\x12\x01a\x1a\x19a must be greater than 24\n" +
+	"7\n" +
+	"\x18sint32.even.edition_2023\x12\x01a\x1a\x18sint32 value is not even\n" +
+	"9\n" +
+	"\x18sint32.even.edition_2023\x12\x03b.c\x1a\x18sint32 value is not even\"\xf3\x04\n" +
 	"*StandardPredefinedAndCustomRuleEdition2023\x12\x82\x01\n" +
 	"\x01a\x18\x01 \x01(\x11Bt\xbaHq\xba\x01g\n" +
-	"7standard_predefined_and_custom_rule_scalar_edition_2023\x1a,this > 24 ? '' : 'a must be greater than 24':\x05\xd0H\x01\x108R\x01a:\xba\x01\n" +
+	"7standard_predefined_and_custom_rule_scalar_edition_2023\x1a,this > 24 ? '' : 'a must be greater than 24':\x05\xd0H\x01\x108R\x01a:\xbf\x03\x82\xa6\x1d\xba\x03\x126\n" +
+	"+proto/2023/standard_predefined_custom/validB\x05a: 26\x18\x01\x12g\n" +
+	"6proto/2023/standard_predefined_custom/standard/invalidB\x05a: 28\"&\n" +
+	"$\n" +
+	"\tsint32.lt\x12\x01a\x1a\x14must be less than 28\x12|\n" +
+	"8proto/2023/standard_predefined_custom/predefined/invalidB\x05a: 27\"9\n" +
+	"7\n" +
+	"\x18sint32.even.edition_2023\x12\x01a\x1a\x18sint32 value is not even\x12\x98\x01\n" +
+	"4proto/2023/standard_predefined_custom/custom/invalidB\x05a: 24\"Y\n" +
+	"W\n" +
+	"7standard_predefined_and_custom_rule_scalar_edition_2023\x12\x01a\x1a\x19a must be greater than 24:\xba\x01\n" +
 	"\x1cfloat_abs_range_edition_2023\x12\x18.buf.validate.FloatRules\x18\x8a\t \x01(\x02B_\xc2H\\\n" +
 	"Z\n" +
 	"\x1cfloat.abs_range.edition_2023\x12\x1bfloat value is out of range\x1a\x1dthis >= -rule && this <= ruleR\x18floatAbsRangeEdition2023:\xbf\x01\n" +
@@ -2352,7 +2528,7 @@ const file_buf_validate_conformance_cases_predefined_rules_proto_editions_proto_
 	"\x1eduration.too_long.edition_2023\x12(duration can't be longer than 10 seconds\x1a\x17this <= duration('10s')R\x1adurationTooLongEdition2023:\xd9\x01\n" +
 	"\x1ftimestamp_in_range_edition_2023\x12\x1c.buf.validate.TimestampRules\x18\x8a\t \x01(\bBt\xc2Hq\n" +
 	"o\n" +
-	"!timestamp.time_range.edition_2023\x12\x16timestamp out of range\x1a2int(this) >= 1049587200 && int(this) <= 1080432000R\x1btimestampInRangeEdition2023B\xb8\x02\n" +
+	"!timestamp.time_range.edition_2023\x12\x16timestamp out of range\x1a2int(this) >= 1049587200 && int(this) <= 1080432000R\x1btimestampInRangeEdition2023B\xcc\x02\x8a\xa6\x1d\x10predefined_rules\n" +
 	"\"com.buf.validate.conformance.casesB!PredefinedRulesProtoEditionsProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\beditionsp\xe8\a"
 
 var (

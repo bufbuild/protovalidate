@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -128,11 +129,16 @@ var File_buf_validate_conformance_cases_groups_editions_proto protoreflect.FileD
 
 const file_buf_validate_conformance_cases_groups_editions_proto_rawDesc = "" +
 	"\n" +
-	"4buf/validate/conformance/cases/groups_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x83\x01\n" +
+	"4buf/validate/conformance/cases/groups_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xf1\x01\n" +
 	"\x0eGroupDelimited\x12Q\n" +
 	"\x05value\x18\x01 \x01(\v24.buf.validate.conformance.cases.GroupDelimited.ValueB\x05\xaa\x01\x02(\x02R\x05value\x1a\x1e\n" +
 	"\x05Value\x12\x15\n" +
-	"\x01x\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x01xB\xaa\x02\n" +
+	"\x01x\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x01x:l\x82\xa6\x1dh\x12%\n" +
+	"\x0fdelimited/validB\x10Value: {x: true}\x18\x01\x12?\n" +
+	"\x11delimited/invalidB\x11Value: {x: false}\"\x17\n" +
+	"\x15\n" +
+	"\n" +
+	"bool.const\x12\avalue.xB\xb4\x02\x8a\xa6\x1d\x06groups\n" +
 	"\"com.buf.validate.conformance.casesB\x13GroupsEditionsProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\beditionsp\xe8\a"
 
 var (

@@ -16,7 +16,10 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases.custom_rules;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "custom_rules";
 
 enum Enum {
   ENUM_UNSPECIFIED = 0;
@@ -30,6 +33,21 @@ message NoExpressions {
   Nested c = 3;
 
   message Nested {}
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "no_expressions/empty"
+        text: ''
+        valid: true
+      },
+      {
+        name: "no_expression/populated"
+        text: 'a: 1 b: ENUM_ONE c: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 // A message with message-level custom expressions
@@ -68,12 +86,73 @@ message MessageExpressions {
     int32 a = 1;
     int32 b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "message_expressions/empty"
+        text: ''
+        violations: {
+          violations: [
+            {rule_id: "message_expression_enum"},
+            {rule_id: "message_expression_scalar"}
+          ]
+        }
+      },
+      {
+        name: "message_expression/valid"
+        text: 'a: 3 b: 4 c: ENUM_ONE e: {a: 4 b: 3} f: {a: 4 b: 2}'
+        valid: true
+      },
+      {
+        name: "message_expression/invalid"
+        text: 'a: 5 b: 4 c: ENUM_ONE d: ENUM_ONE e: {a: 3 b: 3} f: {a: 4 b: 5}'
+        violations: {
+          violations: [
+            {rule_id: "message_expression_embed"},
+            {rule_id: "message_expression_enum"},
+            {
+              rule_id: "message_expression_nested"
+              field_path: "e"
+            },
+            {
+              rule_id: "message_expression_nested"
+              field_path: "f"
+            },
+            {rule_id: "message_expression_scalar"}
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MessageExpressionOnly {
   option (message).cel_expression = "this.a > 0";
 
   int32 a = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "message_expression_only/valid"
+        text: 'a: 1'
+        valid: true
+      },
+      {
+        name: "message_expression_only/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "this.a > 0"
+              message: "\"this.a > 0\" returned false"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message MissingField {
@@ -84,6 +163,16 @@ message MissingField {
   };
 
   int32 a = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/missing_field"
+        text: 'a: 123'
+        compilation_error: "expression references a non-existent field b"
+      }
+    ]
+  };
 }
 
 message IncorrectType {
@@ -94,6 +183,16 @@ message IncorrectType {
   };
 
   int32 a = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "compilation/incorrect_type"
+        text: 'a: 123'
+        compilation_error: "expression incorrectly treats an int32 field as a string"
+      }
+    ]
+  };
 }
 
 message DynRuntimeError {
@@ -104,6 +203,16 @@ message DynRuntimeError {
   };
 
   int32 a = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "runtime/dyn_incorrect_type"
+        text: 'a: 123'
+        runtime_error: "dynamic type field access results in runtime type error"
+      }
+    ]
+  };
 }
 
 message NowEqualsNow {
@@ -112,10 +221,43 @@ message NowEqualsNow {
     message: "now should equal now within an expression"
     expression: "now == now"
   };
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "now/equality"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message FieldExpressionOnly {
   int32 val = 1 [(field).cel_expression = "this > 42"];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression_only/valid"
+        text: 'val: 43'
+        valid: true
+      },
+      {
+        name: "field_expression_only/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "this > 42"
+              field_path: "val"
+              message: "\"this > 42\" returned false"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message FieldExpressionMultipleScalar {
@@ -136,9 +278,60 @@ message FieldExpressionMultipleScalar {
       expression: "this > 2"
     }
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/multiple/scalar/valid"
+        text: 'val: 3'
+        valid: true
+      },
+      {
+        name: "field_expression/multiple/scalar/invalid"
+        text: 'val: 1'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.multiple.scalar.2"
+              field_path: "val"
+              message: "test message field_expression.multiple.scalar.2"
+            },
+            {
+              rule_id: "field_expression.multiple.scalar.3"
+              field_path: "val"
+              message: "test message field_expression.multiple.scalar.3"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionNestedScalar {
   FieldExpressionScalar nested = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/nested/scalar/valid"
+        text: 'nested: {val: 1}'
+        valid: true
+      },
+      {
+        name: "field_expression/nested/scalar/invalid"
+        text: 'nested: {val: 2}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.scalar"
+              field_path: "nested.val"
+              message: "test message field_expression.scalar"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionOptionalScalar {
   optional int32 val = 1 [(field).cel = {
@@ -146,6 +339,16 @@ message FieldExpressionOptionalScalar {
     message: "test message field_expression.optional.scalar"
     expression: "this == 1"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/optional/scalar/unpopulated/valid"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message FieldExpressionScalar {
@@ -154,6 +357,42 @@ message FieldExpressionScalar {
     message: "test message field_expression.scalar"
     expression: "this == 1"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/scalar/unpopulated/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.scalar"
+              field_path: "val"
+              message: "test message field_expression.scalar"
+            }
+          ]
+        }
+      },
+      {
+        name: "field_expression/scalar/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "field_expression/scalar/invalid"
+        text: 'val: 2'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.scalar"
+              field_path: "val"
+              message: "test message field_expression.scalar"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionEnum {
   Enum val = 1 [(field).cel = {
@@ -161,6 +400,29 @@ message FieldExpressionEnum {
     message: "test message field_expression.enum"
     expression: "this == 1"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/enum/valid"
+        text: 'val: ENUM_ONE'
+        valid: true
+      },
+      {
+        name: "field_expression/enum/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.enum"
+              field_path: "val"
+              message: "test message field_expression.enum"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMessage {
   Msg val = 1 [(field).cel = {
@@ -171,6 +433,29 @@ message FieldExpressionMessage {
   message Msg {
     int32 a = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/message/valid"
+        text: 'val: {a: 1}'
+        valid: true
+      },
+      {
+        name: "field_expression/message/invalid"
+        text: 'val: {a: 2}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.message"
+              field_path: "val"
+              message: "test message field_expression.message"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapInt32 {
   map<int32, int32> val = 1 [(buf.validate.field).cel = {
@@ -178,6 +463,29 @@ message FieldExpressionMapInt32 {
     message: "all map values must equal 1"
     expression: "this.all(k, this[k] == 1)"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/int32/valid"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/int32/invalid"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.int32"
+              field_path: "val"
+              message: "all map values must equal 1"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapInt64 {
   map<int64, int64> val = 1 [(buf.validate.field).cel = {
@@ -185,6 +493,29 @@ message FieldExpressionMapInt64 {
     message: "all map values must equal 1"
     expression: "this.all(k, this[k] == 1)"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/int64/valid"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/int64/invalid"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.int64"
+              field_path: "val"
+              message: "all map values must equal 1"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapUint32 {
   map<uint32, uint32> val = 1 [(buf.validate.field).cel = {
@@ -192,6 +523,29 @@ message FieldExpressionMapUint32 {
     message: "all map values must equal 1"
     expression: "this.all(k, this[k] == uint(1))"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/uint32/valid"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/uint32/invalid"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.uint32"
+              field_path: "val"
+              message: "all map values must equal 1"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapUint64 {
   map<uint64, uint64> val = 1 [(buf.validate.field).cel = {
@@ -199,6 +553,29 @@ message FieldExpressionMapUint64 {
     message: "all map values must equal 1"
     expression: "this.all(k, this[k] == uint(1))"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/uint64/valid"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/uint64/invalid"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.uint64"
+              field_path: "val"
+              message: "all map values must equal 1"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapBool {
   map<bool, bool> val = 1 [(buf.validate.field).cel = {
@@ -206,6 +583,29 @@ message FieldExpressionMapBool {
     message: "all map values must equal false"
     expression: "this.all(k, this[k] == false)"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/bool/valid"
+        text: 'val: {key: true value: false}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/bool/invalid"
+        text: 'val: {key: false value: true} val: {key: true value: false}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.bool"
+              field_path: "val"
+              message: "all map values must equal false"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapString {
   map<string, string> val = 1 [(buf.validate.field).cel = {
@@ -213,6 +613,29 @@ message FieldExpressionMapString {
     message: "all map values must equal 'foo'"
     expression: "this.all(k, this[k] == 'foo')"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/string/valid"
+        text: 'val: {key: "test" value: "foo"}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/string/invalid"
+        text: 'val: {key: "bar" value: "baz"} val: {key: "test" value: "foo"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.string"
+              field_path: "val"
+              message: "all map values must equal 'foo'"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapEnum {
   map<int32, Enum> val = 1 [(buf.validate.field).cel = {
@@ -220,6 +643,29 @@ message FieldExpressionMapEnum {
     message: "test message field_expression.map.enum"
     expression: "this.all(k, this[k] == 1)"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/enum/valid"
+        text: 'val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_ONE}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/enum/invalid"
+        text: 'val: {key: 12 value: ENUM_ONE} val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_UNSPECIFIED}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.enum"
+              field_path: "val"
+              message: "test message field_expression.map.enum"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapMessage {
   map<int32, Msg> val = 1 [(buf.validate.field).cel = {
@@ -230,6 +676,29 @@ message FieldExpressionMapMessage {
   message Msg {
     int32 a = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/message/valid"
+        text: 'val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 1}}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/message/invalid"
+        text: 'val: {key: 12 value: {a: 1}} val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 2}}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.message"
+              field_path: "val"
+              message: "test message field_expression.map.message"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapKeys {
   map<int32, int32> val = 1 [(buf.validate.field).map.keys.cel = {
@@ -237,6 +706,29 @@ message FieldExpressionMapKeys {
     message: "test message field_expression.map.keys"
     expression: "this == 4 || this == 8"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/keys/valid"
+        text: 'val: {key: 4 value: 0} val: {key: 8 value: 0}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/keys/invalid"
+        text: 'val: {key: 4 value: 0} val: {key: 9 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.keys"
+              field_path: "val[9]"
+              message: "test message field_expression.map.keys"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapScalarValues {
   map<int32, int32> val = 1 [(buf.validate.field).map.values.cel = {
@@ -244,6 +736,29 @@ message FieldExpressionMapScalarValues {
     message: "test message field_expression.map.scalar.values"
     expression: "this == 1"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/scalar/values/valid"
+        text: 'val: {key: 4 value: 1} val: {key: 8 value: 1}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/scalar/values/invalid"
+        text: 'val: {key: 12 value: 1} val: {key: 4 value: 1} val: {key: 8 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.scalar.values"
+              field_path: "val[8]"
+              message: "test message field_expression.map.scalar.values"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapEnumValues {
   map<int32, Enum> val = 1 [(buf.validate.field).map.values.cel = {
@@ -251,6 +766,29 @@ message FieldExpressionMapEnumValues {
     message: "test message field_expression.map.enum.values"
     expression: "this == 1"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/enum/values/valid"
+        text: 'val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_ONE}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/enum/values/invalid"
+        text: 'val: {key: 12 value: ENUM_ONE} val: {key: 4 value: ENUM_ONE} val: {key: 8 value: ENUM_UNSPECIFIED}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.enum.values"
+              field_path: "val[8]"
+              message: "test message field_expression.map.enum.values"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionMapMessageValues {
   map<int32, Msg> val = 1 [(buf.validate.field).map.values.cel = {
@@ -261,6 +799,29 @@ message FieldExpressionMapMessageValues {
   message Msg {
     int32 a = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/map/message/values/valid"
+        text: 'val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 1}}'
+        valid: true
+      },
+      {
+        name: "field_expression/map/message/values//invalid"
+        text: 'val: {key: 12 value: {a: 1}} val: {key: 4 value: {a: 1}} val: {key: 8 value: {a: 2}}'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.map.message.values"
+              field_path: "val[8]"
+              message: "test message field_expression.map.message.values"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionRepeatedScalar {
   repeated int32 val = 1 [(buf.validate.field).cel = {
@@ -268,6 +829,29 @@ message FieldExpressionRepeatedScalar {
     message: "test message field_expression.repeated.scalar"
     expression: "this.all(e, e == 1)"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/repeated/scalar/valid"
+        text: 'val: [1, 1]'
+        valid: true
+      },
+      {
+        name: "field_expression/repeated/scalar/invalid"
+        text: 'val: [1, 2, 1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.repeated.scalar"
+              field_path: "val"
+              message: "test message field_expression.repeated.scalar"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionRepeatedEnum {
   repeated Enum val = 1 [(buf.validate.field).cel = {
@@ -275,6 +859,29 @@ message FieldExpressionRepeatedEnum {
     message: "test message field_expression.repeated.enum"
     expression: "this.all(e, e == 1)"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/repeated/enum/valid"
+        text: 'val: [ENUM_ONE, ENUM_ONE]'
+        valid: true
+      },
+      {
+        name: "field_expression/repeated/enum/invalid"
+        text: 'val: [ENUM_ONE, ENUM_UNSPECIFIED, ENUM_ONE]'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.repeated.enum"
+              field_path: "val"
+              message: "test message field_expression.repeated.enum"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionRepeatedMessage {
   repeated Msg val = 1 [(buf.validate.field).cel = {
@@ -285,6 +892,29 @@ message FieldExpressionRepeatedMessage {
   message Msg {
     int32 a = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/repeated/message/valid"
+        text: 'val: [{a: 1}, {a: 1}]'
+        valid: true
+      },
+      {
+        name: "field_expression/repeated/message/invalid"
+        text: 'val: [{a: 1}, {a: 2}, {a: 1}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.repeated.message"
+              field_path: "val"
+              message: "test message field_expression.repeated.message"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionRepeatedScalarItems {
   repeated int32 val = 1 [(buf.validate.field).repeated.items.cel = {
@@ -292,6 +922,29 @@ message FieldExpressionRepeatedScalarItems {
     message: "test message field_expression.repeated.scalar.items"
     expression: "this == 1"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/repeated/scalar/items/valid"
+        text: 'val: [1, 1]'
+        valid: true
+      },
+      {
+        name: "field_expression/repeated/scalar/items/invalid"
+        text: 'val: [1, 2, 1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.repeated.scalar.items"
+              field_path: "val[1]"
+              message: "test message field_expression.repeated.scalar.items"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionRepeatedEnumItems {
   repeated Enum val = 1 [(buf.validate.field).repeated.items.cel = {
@@ -299,6 +952,29 @@ message FieldExpressionRepeatedEnumItems {
     message: "test message field_expression.repeated.enum.items"
     expression: "this == 1"
   }];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/repeated/enum/items/valid"
+        text: 'val: [ENUM_ONE, ENUM_ONE]'
+        valid: true
+      },
+      {
+        name: "field_expression/repeated/enum/items/invalid"
+        text: 'val: [ENUM_ONE, ENUM_UNSPECIFIED]'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.repeated.enum.items"
+              field_path: "val[1]"
+              message: "test message field_expression.repeated.enum.items"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message FieldExpressionRepeatedMessageItems {
   repeated Msg val = 1 [(buf.validate.field).repeated.items.cel = {
@@ -309,4 +985,27 @@ message FieldExpressionRepeatedMessageItems {
   message Msg {
     int32 a = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field_expression/repeated/message/items/valid"
+        text: 'val: [{a: 1}, {a: 1}]'
+        valid: true
+      },
+      {
+        name: "field_expression/repeated/message/items/invalid"
+        text: 'val: [{a: 1}, {a: 2}, {a: 1}]'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.repeated.message.items"
+              field_path: "val[1]"
+              message: "test message field_expression.repeated.message.items"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }

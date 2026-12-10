@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	wrapperspb "google.golang.org/protobuf/types/known/wrapperspb"
@@ -657,44 +658,120 @@ var File_buf_validate_conformance_cases_wkt_wrappers_proto protoreflect.FileDesc
 
 const file_buf_validate_conformance_cases_wkt_wrappers_proto_rawDesc = "" +
 	"\n" +
-	"1buf/validate/conformance/cases/wkt_wrappers.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/wrappers.proto\"<\n" +
+	"1buf/validate/conformance/cases/wkt_wrappers.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/wrappers.proto\"}\n" +
 	"\vWrapperNone\x12-\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueR\x03val\"I\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueR\x03val:?\x82\xa6\x1d;\x12!\n" +
+	"\n" +
+	"none/validB\x11val: {value: 123}\x18\x01\x12\x16\n" +
+	"\x10none/empty/validB\x00\x18\x01\"\xd1\x01\n" +
 	"\fWrapperFloat\x129\n" +
 	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.FloatValueB\n" +
 	"\xbaH\a\n" +
-	"\x05%\x00\x00\x00\x00R\x03val\"O\n" +
+	"\x05%\x00\x00\x00\x00R\x03val:\x85\x01\x82\xa6\x1d\x80\x01\x12 \n" +
+	"\vfloat/validB\x0fval: {value: 1}\x18\x01\x12\x17\n" +
+	"\x11float/empty/validB\x00\x18\x01\x12C\n" +
+	"\rfloat/invalidB\aval: {}\")\n" +
+	"'\n" +
+	"\bfloat.gt\x12\x03val\x1a\x16must be greater than 0\"\xdb\x01\n" +
 	"\rWrapperDouble\x12>\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.DoubleValueB\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00R\x03val\"F\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.DoubleValueB\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:\x89\x01\x82\xa6\x1d\x84\x01\x12!\n" +
+	"\fdouble/validB\x0fval: {value: 1}\x18\x01\x12\x18\n" +
+	"\x12double/empty/validB\x00\x18\x01\x12E\n" +
+	"\x0edouble/invalidB\aval: {}\"*\n" +
+	"(\n" +
+	"\tdouble.gt\x12\x03val\x1a\x16must be greater than 0\"\xce\x01\n" +
 	"\fWrapperInt64\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int64ValueB\a\xbaH\x04\"\x02 \x00R\x03val\"F\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int64ValueB\a\xbaH\x04\"\x02 \x00R\x03val:\x85\x01\x82\xa6\x1d\x80\x01\x12 \n" +
+	"\vint64/validB\x0fval: {value: 1}\x18\x01\x12\x17\n" +
+	"\x11int64/empty/validB\x00\x18\x01\x12C\n" +
+	"\rint64/invalidB\aval: {}\")\n" +
+	"'\n" +
+	"\bint64.gt\x12\x03val\x1a\x16must be greater than 0\"\xce\x01\n" +
 	"\fWrapperInt32\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\a\xbaH\x04\x1a\x02 \x00R\x03val\"H\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\a\xbaH\x04\x1a\x02 \x00R\x03val:\x85\x01\x82\xa6\x1d\x80\x01\x12 \n" +
+	"\vint32/validB\x0fval: {value: 1}\x18\x01\x12\x17\n" +
+	"\x11int32/empty/validB\x00\x18\x01\x12C\n" +
+	"\rint32/invalidB\aval: {}\")\n" +
+	"'\n" +
+	"\bint32.gt\x12\x03val\x1a\x16must be greater than 0\"\xd4\x01\n" +
 	"\rWrapperUInt64\x127\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt64ValueB\a\xbaH\x042\x02 \x00R\x03val\"H\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt64ValueB\a\xbaH\x042\x02 \x00R\x03val:\x89\x01\x82\xa6\x1d\x84\x01\x12!\n" +
+	"\fuint64/validB\x0fval: {value: 1}\x18\x01\x12\x18\n" +
+	"\x12uint64/empty/validB\x00\x18\x01\x12E\n" +
+	"\x0euint64/invalidB\aval: {}\"*\n" +
+	"(\n" +
+	"\tuint64.gt\x12\x03val\x1a\x16must be greater than 0\"\xd4\x01\n" +
 	"\rWrapperUInt32\x127\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt32ValueB\a\xbaH\x04*\x02 \x00R\x03val\"D\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.UInt32ValueB\a\xbaH\x04*\x02 \x00R\x03val:\x89\x01\x82\xa6\x1d\x84\x01\x12!\n" +
+	"\fuint32/validB\x0fval: {value: 1}\x18\x01\x12\x18\n" +
+	"\x12uint32/empty/validB\x00\x18\x01\x12E\n" +
+	"\x0euint32/invalidB\aval: {}\"*\n" +
+	"(\n" +
+	"\tuint32.gt\x12\x03val\x1a\x16must be greater than 0\"\xc5\x01\n" +
 	"\vWrapperBool\x125\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.BoolValueB\a\xbaH\x04j\x02\b\x01R\x03val\"K\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.BoolValueB\a\xbaH\x04j\x02\b\x01R\x03val:\x7f\x82\xa6\x1d{\x12\"\n" +
+	"\n" +
+	"bool/validB\x12val: {value: true}\x18\x01\x12\x16\n" +
+	"\x10bool/empty/validB\x00\x18\x01\x12=\n" +
+	"\fbool/invalidB\aval: {}\"$\n" +
+	"\"\n" +
+	"\n" +
+	"bool.const\x12\x03val\x1a\x0fmust equal true\"\xf7\x01\n" +
 	"\rWrapperString\x12:\n" +
 	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\n" +
-	"\xbaH\ar\x05B\x03barR\x03val\"F\n" +
+	"\xbaH\ar\x05B\x03barR\x03val:\xa9\x01\x82\xa6\x1d\xa4\x01\x12(\n" +
+	"\fstring/validB\x16val: {value: \"foobar\"}\x18\x01\x12\x18\n" +
+	"\x12string/empty/validB\x00\x18\x01\x12^\n" +
+	"\x0estring/invalidB\x18val: {value: \"fizzbuzz\"}\"2\n" +
+	"0\n" +
+	"\rstring.suffix\x12\x03val\x1a\x1adoes not have suffix `bar`\"\xe3\x01\n" +
 	"\fWrapperBytes\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.BytesValueB\a\xbaH\x04z\x02\x10\x03R\x03val\"V\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.BytesValueB\a\xbaH\x04z\x02\x10\x03R\x03val:\x9a\x01\x82\xa6\x1d\x95\x01\x12$\n" +
+	"\vbytes/validB\x13val: {value: \"foo\"}\x18\x01\x12\x17\n" +
+	"\x11bytes/empty/validB\x00\x18\x01\x12T\n" +
+	"\rbytes/invalidB\x11val: {value: \"x\"}\"0\n" +
+	".\n" +
+	"\rbytes.min_len\x12\x03val\x1a\x18must be at least 3 bytes\"\xb0\x02\n" +
 	"\x15WrapperRequiredString\x12=\n" +
 	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\n" +
-	"\x03barR\x03val\"X\n" +
+	"\x03barR\x03val:\xd7\x01\x82\xa6\x1d\xd2\x01\x12.\n" +
+	"\x15required/string/validB\x13val: {value: \"bar\"}\x18\x01\x12W\n" +
+	"\x17required/string/invalidB\x13val: {value: \"foo\"}\"'\n" +
+	"%\n" +
+	"\fstring.const\x12\x03val\x1a\x10must equal `bar`\x12G\n" +
+	"\x1drequired/string/empty/invalidB\x00\"$\n" +
+	"\"\n" +
+	"\brequired\x12\x03val\x1a\x11value is required\"\xb5\x02\n" +
 	"\x1aWrapperRequiredEmptyString\x12:\n" +
 	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\n" +
-	"\x00R\x03val\"X\n" +
+	"\x00R\x03val:\xda\x01\x82\xa6\x1d\xd5\x01\x12(\n" +
+	"\x1brequired/empty/string/validB\aval: {}\x18\x01\x12Z\n" +
+	"\x1drequired/empty/string/invalidB\x13val: {value: \"foo\"}\"$\n" +
+	"\"\n" +
+	"\fstring.const\x12\x03val\x1a\rmust equal ``\x12M\n" +
+	"#required/empty/string/empty/invalidB\x00\"$\n" +
+	"\"\n" +
+	"\brequired\x12\x03val\x1a\x11value is required\"\xbf\x02\n" +
 	"\x19WrapperOptionalUuidString\x12;\n" +
-	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\v\xbaH\b\xc8\x01\x00r\x03\xb0\x01\x01R\x03val\"T\n" +
+	"\x03val\x18\x01 \x01(\v2\x1c.google.protobuf.StringValueB\v\xbaH\b\xc8\x01\x00r\x03\xb0\x01\x01R\x03val:\xe4\x01\x82\xa6\x1d\xdf\x01\x12T\n" +
+	"\x1aoptional/string/uuid/validB4val: {value: \"8b72987b-024a-43b3-b4cf-647a1f925c5d\"}\x18\x01\x12&\n" +
+	" optional/string/uuid/empty/validB\x00\x18\x01\x12_\n" +
+	"\x1coptional/string/uuid/invalidB\x13val: {value: \"foo\"}\"*\n" +
+	"(\n" +
+	"\vstring.uuid\x12\x03val\x1a\x14must be a valid UUID\"\xa6\x02\n" +
 	"\x14WrapperRequiredFloat\x12<\n" +
 	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.FloatValueB\r\xbaH\n" +
 	"\xc8\x01\x01\n" +
-	"\x05%\x00\x00\x00\x00R\x03valB\xa7\x02\n" +
+	"\x05%\x00\x00\x00\x00R\x03val:\xcf\x01\x82\xa6\x1d\xca\x01\x12)\n" +
+	"\x14required/float/validB\x0fval: {value: 1}\x18\x01\x12U\n" +
+	"\x16required/float/invalidB\x10val: {value: -5}\")\n" +
+	"'\n" +
+	"\bfloat.gt\x12\x03val\x1a\x16must be greater than 0\x12F\n" +
+	"\x1crequired/float/empty/invalidB\x00\"$\n" +
+	"\"\n" +
+	"\brequired\x12\x03val\x1a\x11value is requiredB\xd2\x02\x8a\xa6\x1d'standard_rules/well_known_types/wrapper\n" +
 	"\"com.buf.validate.conformance.casesB\x10WktWrappersProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

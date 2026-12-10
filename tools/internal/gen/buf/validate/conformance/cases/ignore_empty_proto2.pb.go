@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -419,32 +420,76 @@ var File_buf_validate_conformance_cases_ignore_empty_proto2_proto protoreflect.F
 
 const file_buf_validate_conformance_cases_ignore_empty_proto2_proto_rawDesc = "" +
 	"\n" +
-	"8buf/validate/conformance/cases/ignore_empty_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"?\n" +
+	"8buf/validate/conformance/cases/ignore_empty_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x9f\x02\n" +
 	"\x1fIgnoreEmptyProto2ScalarOptional\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val\"N\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val:\xdd\x01\x82\xa6\x1d\xd8\x01\x121\n" +
+	"$proto2/scalar/optional/nonzero/validB\aval: 42\x18\x01\x12E\n" +
+	"&proto2/scalar/optional/nonzero/invalidB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x128\n" +
+	"\x1bproto2/scalar/optional/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12\"\n" +
+	"\x1cproto2/scalar/optional/unsetB\x00\x18\x01\"\x9b\x03\n" +
 	"*IgnoreEmptyProto2ScalarOptionalWithDefault\x12 \n" +
 	"\x03val\x18\x01 \x01(\x05:\x0242B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val\"?\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val:\xca\x02\x82\xa6\x1d\xc5\x02\x12=\n" +
+	"1proto2/scalar/optional_with_default/nonzero/validB\x06val: 1\x18\x01\x12R\n" +
+	"3proto2/scalar/optional_with_default/nonzero/invalidB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12E\n" +
+	"(proto2/scalar/optional_with_default/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x128\n" +
+	"+proto2/scalar/optional_with_default/defaultB\aval: 42\x18\x01\x12/\n" +
+	")proto2/scalar/optional_with_default/unsetB\x00\x18\x01\"\xfb\x01\n" +
 	"\x1fIgnoreEmptyProto2ScalarRequired\x12\x1c\n" +
 	"\x03val\x18\x01 \x02(\x05B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val\"\xc7\x01\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val:\xb9\x01\x82\xa6\x1d\xb4\x01\x121\n" +
+	"$proto2/scalar/required/nonzero/validB\aval: 42\x18\x01\x12E\n" +
+	"&proto2/scalar/required/nonzero/invalidB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x128\n" +
+	"\x1bproto2/scalar/required/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xe0\x02\n" +
 	"\x18IgnoreEmptyProto2Message\x12\x91\x01\n" +
 	"\x03val\x18\x01 \x01(\v2<.buf.validate.conformance.cases.IgnoreEmptyProto2Message.MsgBA\xbaH>\xba\x018\n" +
 	"\x1bignore_empty.proto2.message\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"=\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\x96\x01\x82\xa6\x1d\x91\x01\x12-\n" +
+	"\x16proto2/message/nonzeroB\x11val: {val: \"foo\"}\x18\x01\x12D\n" +
+	"\x13proto2/message/zeroB\aval: {}\"$\n" +
+	"\"\n" +
+	"\x1bignore_empty.proto2.message\x12\x03val\x12\x1a\n" +
+	"\x14proto2/message/unsetB\x00\x18\x01\"\xb0\x01\n" +
 	"\x16IgnoreEmptyProto2Oneof\x12\x1e\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00H\x00R\x03valB\x03\n" +
-	"\x01o\":\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00H\x00R\x03val:q\x82\xa6\x1dm\x12!\n" +
+	"\x14proto2/oneof/nonzeroB\aval: 42\x18\x01\x12.\n" +
+	"\x11proto2/oneof/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12\x18\n" +
+	"\x12proto2/oneof/unsetB\x00\x18\x01B\x03\n" +
+	"\x01o\"\xdd\x01\n" +
 	"\x19IgnoreEmptyProto2Repeated\x12\x1d\n" +
-	"\x03val\x18\x01 \x03(\x05B\v\xbaH\b\xd8\x01\x01\x92\x01\x02\b\x03R\x03val\"\xac\x01\n" +
+	"\x03val\x18\x01 \x03(\x05B\v\xbaH\b\xd8\x01\x01\x92\x01\x02\b\x03R\x03val:\xa0\x01\x82\xa6\x1d\x9b\x01\x122\n" +
+	"\x1eproto2/repeated/nonempty/validB\x0eval: [1, 2, 3]\x18\x01\x12H\n" +
+	"\x1fproto2/repeated/noempty/invalidB\bval: [1]\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.min_items\x12\x03val\x12\x1b\n" +
+	"\x15proto2/repeated/emptyB\x00\x18\x01\"\x80\x03\n" +
 	"\x14IgnoreEmptyProto2Map\x12\\\n" +
 	"\x03val\x18\x01 \x03(\v2=.buf.validate.conformance.cases.IgnoreEmptyProto2Map.ValEntryB\v\xbaH\b\xd8\x01\x01\x9a\x01\x02\b\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01B\xad\x02\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xd1\x01\x82\xa6\x1d\xcc\x01\x12c\n" +
+	"\x19proto2/map/nonempty/validBDval: {key: 1 value: 2} val: {key: 3 value: 4} val: {key: 5 value: 6}\x18\x01\x12M\n" +
+	"\x1bproto2/map/nonempty/invalidB\x16val: {key: 0 value: 0}\"\x16\n" +
+	"\x14\n" +
+	"\rmap.min_pairs\x12\x03val\x12\x16\n" +
+	"\x10proto2/map/emptyB\x00\x18\x01B\xcc\x02\x8a\xa6\x1d\x1bstandard_rules/ignore_empty\n" +
 	"\"com.buf.validate.conformance.casesB\x16IgnoreEmptyProto2ProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Cases"
 
 var (
