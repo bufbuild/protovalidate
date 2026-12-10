@@ -161,21 +161,25 @@ func TestGlobalSuitesRunsRelativeToNowCasesBesideGoCases(t *testing.T) {
 
 func TestGlobalSuitesCarriesAlternateMessages(t *testing.T) {
 	t.Parallel()
-	floatCases := GlobalSuites()["standard_rules/float"]
-	require.NotNil(t, floatCases)
-	constInvalid, ok := floatCases[annotatedCaseNamePrefix+"const/invalid"]
+	annotatedCases := GlobalSuites()["annotated"]
+	require.NotNil(t, annotatedCases)
+	floatBounds, ok := annotatedCases[annotatedCaseNamePrefix+"FloatBounds/bad/0"]
 	require.True(t, ok)
-	violations := constInvalid.Expected.ToProto().GetValidationError().GetViolations()
-	require.Len(t, violations, 1)
-	require.Equal(t, "must equal 1.2300000190734863", violations[0].GetMessage(), "the derived message stays preferred")
-	got := func(message string) results.Result {
-		gotViolation := proto.CloneOf(violations[0])
-		gotViolation.Message = proto.String(message)
+	violations := floatBounds.Expected.ToProto().GetValidationError().GetViolations()
+	require.Len(t, violations, 2)
+	require.Equal(t, "float.in", violations[1].GetRuleId())
+	derivedMessage := violations[1].GetMessage()
+	require.Contains(t, derivedMessage, "2147483648", "the derived message stays preferred")
+	got := func(floatMessage string) results.Result {
+		gotViolations := []*validate.Violation{proto.CloneOf(violations[0]), proto.CloneOf(violations[1])}
+		gotViolations[1].Message = proto.String(floatMessage)
 		return results.FromProto(&harness.TestResult{Result: &harness.TestResult_ValidationError{
-			ValidationError: &validate.Violations{Violations: []*validate.Violation{gotViolation}},
+			ValidationError: &validate.Violations{Violations: gotViolations},
 		}})
 	}
 	strict := &harness.ResultOptions{StrictMessage: true}
-	require.True(t, constInvalid.Expected.IsSuccessWith(got("must equal 1.23"), strict), "the declared alternate")
-	require.False(t, constInvalid.Expected.IsSuccessWith(got("must equal 1.2"), strict), "an undeclared message")
+	alternateMessage := "must be in list [5, NaN, Infinity, -Infinity, 10, 0.1, 0.5, 1.1, 2.14748e+09]"
+	require.True(t, floatBounds.Expected.IsSuccessWith(got(derivedMessage), strict), "the derived message")
+	require.True(t, floatBounds.Expected.IsSuccessWith(got(alternateMessage), strict), "the declared alternate")
+	require.False(t, floatBounds.Expected.IsSuccessWith(got("must be in list [5]"), strict), "an undeclared message")
 }

@@ -66,11 +66,11 @@ func (o *Oracle) ViolationsAt(msg proto.Message, now time.Time) ([]Violation, er
 	if msg == nil {
 		return nil, ErrMessageRequired
 	}
-	var out []Violation
-	if err := o.walkMessage(&out, msg.ProtoReflect(), "", now); err != nil {
+	w := &walker{oracle: o, now: now}
+	if err := w.walkMessage(msg.ProtoReflect(), ""); err != nil {
 		return nil, err
 	}
-	slices.SortStableFunc(out, func(left, right Violation) int {
+	slices.SortStableFunc(w.out, func(left, right Violation) int {
 		compare := strings.Compare(left.FieldPath, right.FieldPath)
 		if compare != 0 {
 			return compare
@@ -81,7 +81,14 @@ func (o *Oracle) ViolationsAt(msg proto.Message, now time.Time) ([]Violation, er
 		}
 		return strings.Compare(left.RuleID, right.RuleID)
 	})
-	return out, nil
+	return w.out, nil
+}
+
+// walker collects the violations of one ViolationsAt call.
+type walker struct {
+	oracle *Oracle
+	now    time.Time // CEL `now`, fixed for the call
+	out    []Violation
 }
 
 // walkCtx threads the per-recursion-level context through the field walk.
@@ -91,22 +98,21 @@ type walkCtx struct {
 	thisType       *cel.Type // `this` for user CEL
 	rulesThisType  *cel.Type // `this` for standard and predefined rules, generic like runtimes bind it
 	forKey         bool      // ForKey on emitted violations (true under map.keys)
-	now            time.Time // CEL `now`, fixed for one Violations call
 }
 
 // walkMessage appends the violations of msg, which sits at fieldPath ("" for
 // the host message).
-func (o *Oracle) walkMessage(out *[]Violation, msg protoreflect.Message, fieldPath string, now time.Time) error {
+func (w *walker) walkMessage(msg protoreflect.Message, fieldPath string) error {
 	desc := msg.Descriptor()
-	if err := o.checkMessage(desc); err != nil {
+	if err := w.oracle.checkMessage(desc); err != nil {
 		return err
 	}
 	msgRules, _ := proto.GetExtension(desc.Options(), validate.E_Message).(*validate.MessageRules)
-	if err := o.evalMessageCEL(out, msgRules, msg, fieldPath, now); err != nil {
+	if err := w.evalMessageCEL(msgRules, msg, fieldPath); err != nil {
 		return err
 	}
-	*out = append(*out, messageOneofViolations(msgRules, msg, fieldPath)...)
-	*out = append(*out, requiredOneofViolations(msg, fieldPath)...)
+	w.out = append(w.out, messageOneofViolations(msgRules, msg, fieldPath)...)
+	w.out = append(w.out, requiredOneofViolations(msg, fieldPath)...)
 
 	oneofFields := map[string]bool{}
 	for _, oneofRule := range msgRules.GetOneof() {
@@ -129,7 +135,7 @@ func (o *Oracle) walkMessage(out *[]Violation, msg protoreflect.Message, fieldPa
 		}
 		path := joinFieldPath(fieldPath, string(fieldDescriptor.Name()))
 		if fieldRules.GetRequired() && !msg.Has(fieldDescriptor) {
-			*out = append(*out, Violation{
+			w.out = append(w.out, Violation{
 				RuleID:    "required",
 				FieldPath: path,
 				RulePath:  "required",
@@ -144,9 +150,8 @@ func (o *Oracle) walkMessage(out *[]Violation, msg protoreflect.Message, fieldPa
 			fieldPath:     path,
 			thisType:      celenv.ProtoFieldToType(fieldDescriptor, false, false),
 			rulesThisType: celenv.ProtoFieldToType(fieldDescriptor, true, false),
-			now:           now,
 		}
-		if err := o.evalField(out, fieldRules, fieldDescriptor, msg.Get(fieldDescriptor), ctx); err != nil {
+		if err := w.evalField(fieldRules, fieldDescriptor, msg.Get(fieldDescriptor), ctx); err != nil {
 			return err
 		}
 	}
@@ -154,23 +159,16 @@ func (o *Oracle) walkMessage(out *[]Violation, msg protoreflect.Message, fieldPa
 }
 
 // evalMessageCEL evaluates the host's cel_expression and cel rules.
-func (o *Oracle) evalMessageCEL(
-	out *[]Violation,
-	msgRules *validate.MessageRules,
-	msg protoreflect.Message,
-	fieldPath string,
-	now time.Time,
-) error {
-	celRules := expressionsToRules(msgRules.GetCelExpression())
-	celRules = append(celRules, msgRules.GetCel()...)
-	for _, celRule := range celRules {
-		fired, message, err := o.evalUserMessageCEL(celRule.GetExpression(), celRule.GetMessage(), msg, now)
+func (w *walker) evalMessageCEL(msgRules *validate.MessageRules, msg protoreflect.Message, fieldPath string) error {
+	thisType := cel.ObjectType(string(msg.Descriptor().FullName()))
+	for _, celRule := range celRules(msgRules.GetCelExpression(), msgRules.GetCel()) {
+		fired, message, err := w.evalUserCEL(celRule, thisType, protoreflect.ValueOfMessage(msg))
 		if err != nil {
 			return fmt.Errorf("eval message-level CEL %q on %s: %w",
 				celRule.GetId(), msg.Descriptor().FullName(), err)
 		}
 		if fired {
-			*out = append(*out, Violation{RuleID: celRule.GetId(), FieldPath: fieldPath, Message: message})
+			w.out = append(w.out, Violation{RuleID: celRule.GetId(), FieldPath: fieldPath, Message: message})
 		}
 	}
 	return nil
@@ -227,25 +225,24 @@ func requiredOneofViolations(msg protoreflect.Message, fieldPath string) []Viola
 
 // evalField evaluates fieldRules (nil when the field has none) on a set
 // field's value, then its list items, map entries, or submessage.
-func (o *Oracle) evalField(
-	out *[]Violation,
+func (w *walker) evalField(
 	fieldRules *validate.FieldRules,
 	fieldDescriptor protoreflect.FieldDescriptor,
 	val protoreflect.Value,
 	ctx walkCtx,
 ) error {
 	if fieldRules != nil {
-		if err := o.evalLeafRules(out, fieldRules, fieldDescriptor, val, ctx); err != nil {
+		if err := w.evalLeafRules(fieldRules, fieldDescriptor, val, ctx); err != nil {
 			return err
 		}
 	}
 	switch {
 	case fieldDescriptor.IsList():
-		return o.walkListItems(out, fieldRules.GetRepeated().GetItems(), fieldDescriptor, val.List(), ctx)
+		return w.walkListItems(fieldRules.GetRepeated().GetItems(), fieldDescriptor, val.List(), ctx)
 	case fieldDescriptor.IsMap():
-		return o.walkMapEntries(out, fieldRules.GetMap(), fieldDescriptor, val.Map(), ctx)
+		return w.walkMapEntries(fieldRules.GetMap(), fieldDescriptor, val.Map(), ctx)
 	case isMessage(fieldDescriptor):
-		return o.walkMessage(out, val.Message(), ctx.fieldPath, ctx.now)
+		return w.walkMessage(val.Message(), ctx.fieldPath)
 	}
 	return nil
 }
@@ -253,8 +250,7 @@ func (o *Oracle) evalField(
 // evalElement evaluates the rules for one list item, map key, or map value
 // (nil when there are none), then the element itself if it is a message.
 // element describes the element's type.
-func (o *Oracle) evalElement(
-	out *[]Violation,
+func (w *walker) evalElement(
 	rules *validate.FieldRules,
 	element protoreflect.FieldDescriptor,
 	val protoreflect.Value,
@@ -264,19 +260,18 @@ func (o *Oracle) evalElement(
 		return nil
 	}
 	if rules != nil {
-		if err := o.evalLeafRules(out, rules, element, val, ctx); err != nil {
+		if err := w.evalLeafRules(rules, element, val, ctx); err != nil {
 			return err
 		}
 	}
 	if isMessage(element) {
-		return o.walkMessage(out, val.Message(), ctx.fieldPath, ctx.now)
+		return w.walkMessage(val.Message(), ctx.fieldPath)
 	}
 	return nil
 }
 
 // walkListItems evaluates the items rules and each message item.
-func (o *Oracle) walkListItems(
-	out *[]Violation,
+func (w *walker) walkListItems(
 	itemsRules *validate.FieldRules,
 	fieldDescriptor protoreflect.FieldDescriptor,
 	list protoreflect.List,
@@ -292,9 +287,8 @@ func (o *Oracle) walkListItems(
 			rulePathPrefix: ctx.rulePathPrefix + "repeated.items.",
 			thisType:       itemThisType,
 			rulesThisType:  itemThisType,
-			now:            ctx.now,
 		}
-		if err := o.evalElement(out, itemsRules, fieldDescriptor, list.Get(i), itemCtx); err != nil {
+		if err := w.evalElement(itemsRules, fieldDescriptor, list.Get(i), itemCtx); err != nil {
 			return err
 		}
 	}
@@ -303,8 +297,7 @@ func (o *Oracle) walkListItems(
 
 // walkMapEntries evaluates the keys and values rules and each message value,
 // in key order.
-func (o *Oracle) walkMapEntries(
-	out *[]Violation,
+func (w *walker) walkMapEntries(
 	mapRules *validate.MapRules,
 	fieldDescriptor protoreflect.FieldDescriptor,
 	mapValue protoreflect.Map,
@@ -342,10 +335,9 @@ func (o *Oracle) walkMapEntries(
 				thisType:       keyThisType,
 				rulesThisType:  keyThisType,
 				forKey:         true,
-				now:            ctx.now,
 			}
 			keyVal := protoreflect.ValueOf(singleEntry.key.Interface())
-			if err := o.evalElement(out, keysRules, keyDesc, keyVal, keyCtx); err != nil {
+			if err := w.evalElement(keysRules, keyDesc, keyVal, keyCtx); err != nil {
 				return err
 			}
 		}
@@ -354,9 +346,8 @@ func (o *Oracle) walkMapEntries(
 			rulePathPrefix: ctx.rulePathPrefix + "map.values.",
 			thisType:       valueThisType,
 			rulesThisType:  valueThisType,
-			now:            ctx.now,
 		}
-		if err := o.evalElement(out, valuesRules, valueDesc, singleEntry.value, valueCtx); err != nil {
+		if err := w.evalElement(valuesRules, valueDesc, singleEntry.value, valueCtx); err != nil {
 			return err
 		}
 	}
