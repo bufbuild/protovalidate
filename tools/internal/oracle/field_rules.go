@@ -38,63 +38,87 @@ const (
 // evalLeafRules evaluates fieldRules on val itself: field-level CEL and the
 // rules of the set *Rules type. element describes val's type: the field for
 // a field or list item, the map key or value field for a map entry.
-func (o *Oracle) evalLeafRules(
-	out *[]Violation,
+func (w *walker) evalLeafRules(
 	fieldRules *validate.FieldRules,
 	element protoreflect.FieldDescriptor,
 	val protoreflect.Value,
 	ctx walkCtx,
 ) error {
-	if err := o.evalFieldCEL(
-		out, "cel_expression", expressionsToRules(fieldRules.GetCelExpression()), val, ctx,
-	); err != nil {
+	if err := w.evalFieldCEL("cel_expression", expressionsToRules(fieldRules.GetCelExpression()), val, ctx); err != nil {
 		return err
 	}
-	if err := o.evalFieldCEL(out, "cel", fieldRules.GetCel(), val, ctx); err != nil {
+	if err := w.evalFieldCEL("cel", fieldRules.GetCel(), val, ctx); err != nil {
 		return err
 	}
-
-	fieldRulesReflect := fieldRules.ProtoReflect()
-	typeField := fieldRulesReflect.WhichOneof(fieldRulesReflect.Descriptor().Oneofs().ByName("type"))
-	if typeField == nil {
+	rules, ok := w.oracle.setTypeRules(fieldRules)
+	if !ok || rules.schema == nil {
 		return nil
 	}
-	rulesMsg := fieldRulesReflect.Get(typeField).Message()
-	rulesMessage := o.schema.RulesMessageByDesc[typeField.Message().FullName()]
-	if rulesMessage == nil {
-		return nil
-	}
-	rulePathPrefix := ctx.rulePathPrefix + string(typeField.Name()) + "."
-	for _, ruleField := range rulesMessage.Fields {
-		if !rulesMsg.Has(ruleField.Desc) {
-			continue
-		}
-		if err := o.evalRuleField(
-			out, ruleField, rulesMsg, val, ctx, rulePathPrefix+string(ruleField.Desc.Name()),
-		); err != nil {
+	rulePathPrefix := ctx.rulePathPrefix + string(rules.field.Name()) + "."
+	for _, ruleField := range setRuleFields(rules) {
+		rulePath := rulePathPrefix + rulePathName(ruleField.Desc)
+		if err := w.evalRuleField(ruleField, rules.msg, val, ctx, rulePath); err != nil {
 			return err
 		}
 	}
-	*out = append(*out, noCELViolations(rulesMsg, string(typeField.Name()), element, val, ctx)...)
-	return o.evalExtensionRules(out, rulesMessage, rulesMsg, val, ctx, rulePathPrefix)
+	w.out = append(w.out, noCELViolations(rules.msg, string(rules.field.Name()), element, val, ctx)...)
+	return nil
+}
+
+type typeRules struct {
+	field protoreflect.FieldDescriptor // the oneof member, such as `string`
+	msg   protoreflect.Message
+	// schema is nil when validate.proto doesn't define the message.
+	schema *validateschema.RulesMessage
+}
+
+func (o *Oracle) setTypeRules(fieldRules *validate.FieldRules) (typeRules, bool) {
+	if fieldRules == nil {
+		return typeRules{}, false
+	}
+	fieldRulesReflect := fieldRules.ProtoReflect()
+	field := fieldRulesReflect.WhichOneof(fieldRulesReflect.Descriptor().Oneofs().ByName("type"))
+	if field == nil {
+		return typeRules{}, false
+	}
+	return typeRules{
+		field:  field,
+		msg:    fieldRulesReflect.Get(field).Message(),
+		schema: o.schema.RulesMessageByDesc[field.Message().FullName()],
+	}, true
+}
+
+// setRuleFields returns the rule fields set on rules.msg: standard fields in
+// schema order, then predefined rule extensions in field number order.
+func setRuleFields(rules typeRules) []*validateschema.RuleField {
+	var ruleFields []*validateschema.RuleField
+	for _, ruleField := range rules.schema.Fields {
+		if rules.msg.Has(ruleField.Desc) {
+			ruleFields = append(ruleFields, ruleField)
+		}
+	}
+	return append(ruleFields, extensionRuleFields(rules.schema, rules.msg)...)
+}
+
+// rulePathName names a rule field in a rule path. Extensions are bracketed,
+// as in "float.[pkg.abs_range]".
+func rulePathName(field protoreflect.FieldDescriptor) string {
+	if field.IsExtension() {
+		return "[" + string(field.FullName()) + "]"
+	}
+	return string(field.Name())
 }
 
 // evalFieldCEL evaluates a field's cel or cel_expression rules. listName is
 // the FieldRules field they come from, which starts their rule paths.
-func (o *Oracle) evalFieldCEL(
-	out *[]Violation,
-	listName string,
-	celRules []*validate.Rule,
-	val protoreflect.Value,
-	ctx walkCtx,
-) error {
-	for i, celRule := range celRules {
-		fired, message, err := o.evalUserFieldCEL(celRule.GetExpression(), celRule.GetMessage(), ctx.thisType, val, ctx.now)
+func (w *walker) evalFieldCEL(listName string, rules []*validate.Rule, val protoreflect.Value, ctx walkCtx) error {
+	for i, celRule := range rules {
+		fired, message, err := w.evalUserCEL(celRule, ctx.thisType, val)
 		if err != nil {
 			return fmt.Errorf("eval field CEL %q on %s: %w", celRule.GetId(), ctx.fieldPath, err)
 		}
 		if fired {
-			*out = append(*out, Violation{
+			w.out = append(w.out, Violation{
 				RuleID:    celRule.GetId(),
 				FieldPath: ctx.fieldPath,
 				RulePath:  ctx.rulePathPrefix + listName + "[" + strconv.Itoa(i) + "]",
@@ -108,8 +132,7 @@ func (o *Oracle) evalFieldCEL(
 
 // evalRuleField evaluates each (predefined).cel rule of one rule field that
 // is set on rulesMsg, reporting violations at rulePath.
-func (o *Oracle) evalRuleField(
-	out *[]Violation,
+func (w *walker) evalRuleField(
 	ruleField *validateschema.RuleField,
 	rulesMsg protoreflect.Message,
 	val protoreflect.Value,
@@ -118,38 +141,18 @@ func (o *Oracle) evalRuleField(
 ) error {
 	for ruleIndex := range ruleField.Rules {
 		rule := &ruleField.Rules[ruleIndex]
-		fired, message, err := o.evalPredefined(rule, ctx.rulesThisType, val, rulesMsg, ctx.now)
+		fired, message, err := w.evalPredefined(rule, ctx.rulesThisType, val, rulesMsg)
 		if err != nil {
 			return fmt.Errorf("eval predefined %q on %s: %w", rule.ID, ctx.fieldPath, err)
 		}
 		if fired {
-			*out = append(*out, Violation{
+			w.out = append(w.out, Violation{
 				RuleID:    rule.ID,
 				FieldPath: ctx.fieldPath,
 				RulePath:  rulePath,
 				Message:   message,
 				ForKey:    ctx.forKey,
 			})
-		}
-	}
-	return nil
-}
-
-// evalExtensionRules evaluates the predefined rules that are defined as
-// extensions of the *Rules message and set on rulesMsg. Their rule paths
-// name the extension in brackets, e.g. "float.[pkg.abs_range]".
-func (o *Oracle) evalExtensionRules(
-	out *[]Violation,
-	rulesMessage *validateschema.RulesMessage,
-	rulesMsg protoreflect.Message,
-	val protoreflect.Value,
-	ctx walkCtx,
-	rulePathPrefix string,
-) error {
-	for _, ruleField := range extensionRuleFields(rulesMessage, rulesMsg) {
-		rulePath := rulePathPrefix + "[" + string(ruleField.Desc.FullName()) + "]"
-		if err := o.evalRuleField(out, ruleField, rulesMsg, val, ctx, rulePath); err != nil {
-			return err
 		}
 	}
 	return nil
@@ -238,4 +241,8 @@ func expressionsToRules(expressions []string) []*validate.Rule {
 		rules = append(rules, &validate.Rule{Id: proto.String(expression), Expression: proto.String(expression)})
 	}
 	return rules
+}
+
+func celRules(expressions []string, rules []*validate.Rule) []*validate.Rule {
+	return append(expressionsToRules(expressions), rules...)
 }

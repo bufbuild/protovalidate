@@ -23,7 +23,6 @@ import (
 	"sync"
 	"time"
 
-	"cel.dev/cel-go/cel"
 	"github.com/bufbuild/protovalidate/tools/internal/validateschema"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
@@ -45,12 +44,12 @@ type Oracle struct {
 	schema *validateschema.Schema
 	// now supplies the CEL `now` variable; tests replace it with a fixed clock.
 	now func() time.Time
-	// compiled caches checkMessage results by message full name.
-	compiled sync.Map
-	// envs caches CEL envs by celEnvKey.
-	envs sync.Map
-	// programs caches compiled CEL expressions by celProgramKey.
-	programs sync.Map
+	// mu guards the caches, since tests share an oracle across parallel subtests.
+	mu sync.Mutex
+	// compiled holds checkMessage results by message full name.
+	compiled map[protoreflect.FullName]error
+	envs     map[celEnvKey]celEnv
+	programs map[celProgramKey]celProgram
 }
 
 // New constructs an oracle from a resolved validate.proto schema.
@@ -58,7 +57,29 @@ func New(schema *validateschema.Schema) (*Oracle, error) {
 	if schema == nil {
 		return nil, errors.New("oracle: schema is required")
 	}
-	return &Oracle{schema: schema, now: time.Now}, nil
+	return &Oracle{
+		schema:   schema,
+		now:      time.Now,
+		compiled: map[protoreflect.FullName]error{},
+		envs:     map[celEnvKey]celEnv{},
+		programs: map[celProgramKey]celProgram{},
+	}, nil
+}
+
+// cached returns cache[key], computing and storing it on a miss. mu isn't held
+// while computing, because computing one entry can fill another cache.
+func cached[K comparable, V any](mu *sync.Mutex, cache map[K]V, key K, compute func() V) V {
+	mu.Lock()
+	value, ok := cache[key]
+	mu.Unlock()
+	if ok {
+		return value
+	}
+	value = compute()
+	mu.Lock()
+	cache[key] = value
+	mu.Unlock()
+	return value
 }
 
 // toCEL converts a protoreflect.Value to something cel-go's default adapter
@@ -99,29 +120,4 @@ func mapKeyToCEL(key protoreflect.MapKey) any {
 	default:
 		return native
 	}
-}
-
-// evalPredefined compiles and evaluates one predefined rule's CEL expression
-// with `this`, `rules`, `rule`, and `now` bound the way runtimes bind them.
-// Returns:
-//   - (false, "", nil) when the rule passes.
-//   - (true, message, nil) when it fires; message is what the runtime emits
-//     (the CEL string return for ternary-style expressions, or the rule's
-//     static .message for boolean expressions).
-//   - (false, "", err) on compile/runtime/type errors.
-func (o *Oracle) evalPredefined(
-	rule *validateschema.Rule,
-	thisType *cel.Type,
-	val protoreflect.Value,
-	rulesMsg protoreflect.Message,
-	now time.Time,
-) (bool, string, error) {
-	compiled := o.program(rule.Expression, thisType, rule.Parent.Parent.RulesCELType, rule.Parent.RuleCELType)
-	ruleVal := rulesMsg.Get(rule.Parent.Desc)
-	return runCEL(compiled, rule.Expression, rule.Message, map[string]any{
-		"this":  toCEL(val),
-		"rules": rulesMsg.Interface(),
-		"rule":  toCEL(ruleVal),
-		"now":   now,
-	})
 }
