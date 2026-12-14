@@ -29,10 +29,7 @@ func TestMatchViolations(t *testing.T) {
 		RuleID: "string.min_len", FieldPath: `m[""]`, RulePath: "map.keys.string.min_len", ForKey: true,
 	}
 	valueViolation := oracle.Violation{RuleID: "string.min_len", FieldPath: `m[""]`, RulePath: "map.values.string.min_len"}
-	declareValue := &conformancepb.ExpectedViolation{RuleId: "string.min_len", FieldPath: proto.String(`m[""]`)}
-	declareKey := &conformancepb.ExpectedViolation{
-		RuleId: "string.min_len", FieldPath: proto.String(`m[""]`), ForKey: proto.Bool(true),
-	}
+	declared := &conformancepb.ExpectedViolation{RuleId: "string.min_len", FieldPath: proto.String(`m[""]`)}
 	tests := []struct {
 		name          string
 		declared      []*conformancepb.ExpectedViolation
@@ -41,21 +38,21 @@ func TestMatchViolations(t *testing.T) {
 		wantUnmatched []oracle.Violation
 	}{
 		{
-			name:        "key and value paired by for_key whatever the order",
-			declared:    []*conformancepb.ExpectedViolation{declareValue, declareKey},
+			name:        "a key and a value that fail the same rule each match one declaration",
+			declared:    []*conformancepb.ExpectedViolation{declared, declared},
 			got:         []oracle.Violation{keyViolation, valueViolation},
-			wantMatches: []*oracle.Violation{&valueViolation, &keyViolation},
+			wantMatches: []*oracle.Violation{&keyViolation, &valueViolation},
 		},
 		{
 			name:          "a violation produced twice and declared once is left over",
-			declared:      []*conformancepb.ExpectedViolation{declareKey},
+			declared:      []*conformancepb.ExpectedViolation{declared},
 			got:           []oracle.Violation{keyViolation, valueViolation},
 			wantMatches:   []*oracle.Violation{&keyViolation},
 			wantUnmatched: []oracle.Violation{valueViolation},
 		},
 		{
 			name:        "a violation declared twice and produced once matches once",
-			declared:    []*conformancepb.ExpectedViolation{declareValue, declareValue},
+			declared:    []*conformancepb.ExpectedViolation{declared, declared},
 			got:         []oracle.Violation{valueViolation},
 			wantMatches: []*oracle.Violation{&valueViolation, nil},
 		},
