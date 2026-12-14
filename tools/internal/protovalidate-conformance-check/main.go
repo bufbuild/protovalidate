@@ -129,9 +129,8 @@ func keyFor(violation oracle.Violation) violationKey {
 
 // diffBad compares the declared violations for one case with the oracle's,
 // as lists whose order does not matter. Reports unknown rule_ids (typos),
-// missing and extra violations, explicit message, rule_path, or for_key
-// values that disagree with the oracle, and alternate messages that are
-// empty, repeated, or the derived message.
+// missing and extra violations, and alternate messages that are empty,
+// repeated, or the derived message.
 func diffBad(location string, declared []*conformancepb.ExpectedViolation, got []oracle.Violation) []string {
 	matches, unmatched := annotated.MatchViolations(declared, got)
 	problems := make([]string, 0, len(declared)+len(unmatched))
@@ -145,20 +144,8 @@ func diffBad(location string, declared []*conformancepb.ExpectedViolation, got [
 				location, formatKey(key)))
 			continue
 		}
-		if violation.Message != nil && violation.GetMessage() != discovered.Message {
-			problems = append(problems, fmt.Sprintf("%s: declared violation %s has message %q, oracle derived %q",
-				location, formatKey(key), violation.GetMessage(), discovered.Message))
-		}
 		problems = append(problems,
 			checkAlternateMessages(location, key, violation.GetAlternateMessages(), discovered.Message)...)
-		if violation.RulePath != nil && violation.GetRulePath() != discovered.RulePath {
-			problems = append(problems, fmt.Sprintf("%s: declared violation %s has rule_path %q, oracle derived %q",
-				location, formatKey(key), violation.GetRulePath(), discovered.RulePath))
-		}
-		if violation.ForKey != nil && violation.GetForKey() != discovered.ForKey {
-			problems = append(problems, fmt.Sprintf("%s: declared violation %s has for_key %t, oracle derived %t",
-				location, formatKey(key), violation.GetForKey(), discovered.ForKey))
-		}
 	}
 	for _, extra := range unmatched {
 		problems = append(problems, fmt.Sprintf(

@@ -97,7 +97,9 @@ message ExpectedViolations {
 }
 
 // ExpectedViolation is the declarative counterpart to buf.validate.Violation.
-// It carries only the fields a test author needs to write by hand.
+// It carries only the fields that identify a violation. The harness derives
+// the message, rule path, and for_key by evaluating the rule against the
+// value, so the violation must be one the evaluation produces.
 message ExpectedViolation {
   // The rule that is violated. Matches Violation.rule_id and must not be
   // empty.
@@ -106,23 +108,10 @@ message ExpectedViolation {
   // example "val" or "stock[\"apples\"]". When empty or unset, the violation
   // is at the message level.
   optional string field_path = 2;
-  // The expected violation message. Leave it unset: the harness derives the
-  // message by evaluating the rule against the value. When set, it must
-  // match the derived message.
-  optional string message = 3;
-  // The path of the violated rule, in the same syntax as field_path, for
-  // example "repeated.items.enum.defined_only". When unset, the harness uses
-  // the path it derives by evaluating the rule.
-  // An empty string means the violation has no rule path, as for a oneof's
-  // `required` rule.
-  optional string rule_path = 4;
-  // Whether the violation is for a map key rather than its value. When
-  // unset, the harness uses the value it derives by evaluating the rule.
-  optional bool for_key = 5;
-  // Other messages an implementation may report instead of the expected
+  // Other messages an implementation may report instead of the derived
   // message, for a known difference in how runtimes render a value, such as
-  // the digits a float is printed with. The expected message is still
+  // the digits a float is printed with. The derived message is still
   // preferred. Each must be non-empty, unique, and differ from the derived
   // message.
-  repeated string alternate_messages = 6;
+  repeated string alternate_messages = 3;
 }

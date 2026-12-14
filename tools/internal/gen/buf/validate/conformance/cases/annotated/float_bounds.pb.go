@@ -204,9 +204,9 @@ const file_buf_validate_conformance_cases_annotated_float_bounds_proto_rawDesc =
 	"\x12FloatBounds/good/7B&val: 2147483648 dval: 9007199254740993\x18\x01\x12\xeb\x01\n" +
 	"\x11FloatBounds/bad/0B\x12val: nan dval: nan\"\xc1\x01\n" +
 	"^\n" +
-	"\bfloat.in\x12\x03val2Mmust be in list [5, NaN, Infinity, -Infinity, 10, 0.1, 0.5, 1.1, 2.14748e+09]\n" +
+	"\bfloat.in\x12\x03val\x1aMmust be in list [5, NaN, Infinity, -Infinity, 10, 0.1, 0.5, 1.1, 2.14748e+09]\n" +
 	"_\n" +
-	"\tdouble.in\x12\x04dval2Lmust be in list [5, NaN, Infinity, -Infinity, 10, 0.1, 0.5, 1.1, 9.0072e+15]\"\x8d\x01\n" +
+	"\tdouble.in\x12\x04dval\x1aLmust be in list [5, NaN, Infinity, -Infinity, 10, 0.1, 0.5, 1.1, 9.0072e+15]\"\x8d\x01\n" +
 	"\x0eFloatNaNUnique\x12\x1a\n" +
 	"\x03val\x18\x01 \x03(\x02B\b\xbaH\x05\x92\x01\x02\x18\x01R\x03val\x12\x1c\n" +
 	"\x04dval\x18\x02 \x03(\x01B\b\xbaH\x05\x92\x01\x02\x18\x01R\x04dval:A\x82\xa6\x1d=\x12;\n" +
