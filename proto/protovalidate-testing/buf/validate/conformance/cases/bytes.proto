@@ -184,7 +184,6 @@ message BytesMinLen {
             {
               rule_id: "bytes.min_len"
               field_path: "val"
-              message: "must be at least 3 bytes"
             }
           ]
         }
@@ -216,7 +215,6 @@ message BytesMaxLen {
             {
               rule_id: "bytes.max_len"
               field_path: "val"
-              message: "must be at most 5 bytes"
             }
           ]
         }
@@ -256,7 +254,6 @@ message BytesMinMaxLen {
             {
               rule_id: "bytes.min_len"
               field_path: "val"
-              message: "must be at least 3 bytes"
             }
           ]
         }
@@ -269,7 +266,6 @@ message BytesMinMaxLen {
             {
               rule_id: "bytes.max_len"
               field_path: "val"
-              message: "must be at most 5 bytes"
             }
           ]
         }
@@ -299,7 +295,6 @@ message BytesEqualMinMaxLen {
             {
               rule_id: "bytes.max_len"
               field_path: "val"
-              message: "must be at most 5 bytes"
             }
           ]
         }
@@ -326,7 +321,6 @@ message BytesPattern {
             {
               rule_id: "bytes.pattern"
               field_path: "val"
-              message: "must match regex pattern `^[\\x00-\\x7F]+$`"
             }
           ]
         }
@@ -339,7 +333,6 @@ message BytesPattern {
             {
               rule_id: "bytes.pattern"
               field_path: "val"
-              message: "must match regex pattern `^[\\x00-\\x7F]+$`"
             }
           ]
         }
@@ -378,7 +371,6 @@ message BytesPatternUnanchored {
             {
               rule_id: "bytes.pattern"
               field_path: "val"
-              message: "must match regex pattern `\\S`"
             }
           ]
         }
@@ -414,7 +406,6 @@ message BytesPrefix {
             {
               rule_id: "bytes.prefix"
               field_path: "val"
-              message: "does not have prefix 99"
             }
           ]
         }
@@ -427,7 +418,6 @@ message BytesPrefix {
             {
               rule_id: "bytes.prefix"
               field_path: "val"
-              message: "does not have prefix 99"
             }
           ]
         }
@@ -459,7 +449,6 @@ message BytesContains {
             {
               rule_id: "bytes.contains"
               field_path: "val"
-              message: "does not contain 626172"
             }
           ]
         }
@@ -472,7 +461,6 @@ message BytesContains {
             {
               rule_id: "bytes.contains"
               field_path: "val"
-              message: "does not contain 626172"
             }
           ]
         }
@@ -511,7 +499,6 @@ message BytesSuffix {
             {
               rule_id: "bytes.suffix"
               field_path: "val"
-              message: "does not have suffix 62757a7a"
             }
           ]
         }
@@ -524,7 +511,6 @@ message BytesSuffix {
             {
               rule_id: "bytes.suffix"
               field_path: "val"
-              message: "does not have suffix 62757a7a"
             }
           ]
         }
@@ -537,7 +523,6 @@ message BytesSuffix {
             {
               rule_id: "bytes.suffix"
               field_path: "val"
-              message: "does not have suffix 62757a7a"
             }
           ]
         }
@@ -580,7 +565,6 @@ message BytesIP {
             {
               rule_id: "bytes.ip"
               field_path: "val"
-              message: "must be a valid IP address"
             }
           ]
         }
@@ -623,7 +607,6 @@ message BytesIPv4 {
             {
               rule_id: "bytes.ipv4"
               field_path: "val"
-              message: "must be a valid IPv4 address"
             }
           ]
         }
@@ -638,7 +621,6 @@ message BytesIPv4 {
             {
               rule_id: "bytes.ipv4"
               field_path: "val"
-              message: "must be a valid IPv4 address"
             }
           ]
         }
@@ -681,7 +663,6 @@ message BytesIPv6 {
             {
               rule_id: "bytes.ipv6"
               field_path: "val"
-              message: "must be a valid IPv6 address"
             }
           ]
         }

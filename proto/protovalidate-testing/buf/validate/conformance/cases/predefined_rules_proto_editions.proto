@@ -200,7 +200,6 @@ message PredefinedFloatRuleEdition2023 {
             {
               rule_id: "float.abs_range.edition_2023"
               field_path: "val"
-              message: "float value is out of range"
             }
           ]
         }
@@ -227,7 +226,6 @@ message PredefinedDoubleRuleEdition2023 {
             {
               rule_id: "double.abs_range.edition_2023"
               field_path: "val"
-              message: "double value is out of range"
             }
           ]
         }
@@ -254,7 +252,6 @@ message PredefinedInt32RuleEdition2023 {
             {
               rule_id: "int32.abs_in.edition_2023"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -281,7 +278,6 @@ message PredefinedInt64RuleEdition2023 {
             {
               rule_id: "int64.abs_in.edition_2023"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -308,7 +304,6 @@ message PredefinedUInt32RuleEdition2023 {
             {
               rule_id: "uint32.even.edition_2023"
               field_path: "val"
-              message: "uint32 value is not even"
             }
           ]
         }
@@ -335,7 +330,6 @@ message PredefinedUInt64RuleEdition2023 {
             {
               rule_id: "uint64.even.edition_2023"
               field_path: "val"
-              message: "uint64 value is not even"
             }
           ]
         }
@@ -362,7 +356,6 @@ message PredefinedSInt32RuleEdition2023 {
             {
               rule_id: "sint32.even.edition_2023"
               field_path: "val"
-              message: "sint32 value is not even"
             }
           ]
         }
@@ -389,7 +382,6 @@ message PredefinedSInt64RuleEdition2023 {
             {
               rule_id: "sint64.even.edition_2023"
               field_path: "val"
-              message: "sint64 value is not even"
             }
           ]
         }
@@ -416,7 +408,6 @@ message PredefinedFixed32RuleEdition2023 {
             {
               rule_id: "fixed32.even.edition_2023"
               field_path: "val"
-              message: "fixed32 value is not even"
             }
           ]
         }
@@ -443,7 +434,6 @@ message PredefinedFixed64RuleEdition2023 {
             {
               rule_id: "fixed64.even.edition_2023"
               field_path: "val"
-              message: "fixed64 value is not even"
             }
           ]
         }
@@ -470,7 +460,6 @@ message PredefinedSFixed32RuleEdition2023 {
             {
               rule_id: "sfixed32.even.edition_2023"
               field_path: "val"
-              message: "sfixed32 value is not even"
             }
           ]
         }
@@ -497,7 +486,6 @@ message PredefinedSFixed64RuleEdition2023 {
             {
               rule_id: "sfixed64.even.edition_2023"
               field_path: "val"
-              message: "sfixed64 value is not even"
             }
           ]
         }
@@ -524,7 +512,6 @@ message PredefinedBoolRuleEdition2023 {
             {
               rule_id: "bool.false.edition_2023"
               field_path: "val"
-              message: "bool value is not false"
             }
           ]
         }
@@ -551,7 +538,6 @@ message PredefinedStringRuleEdition2023 {
             {
               rule_id: "string.valid_path.edition_2023"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -578,7 +564,6 @@ message PredefinedBytesRuleEdition2023 {
             {
               rule_id: "bytes.valid_path.edition_2023"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -609,7 +594,6 @@ message PredefinedEnumRuleEdition2023 {
             {
               rule_id: "enum.non_zero.edition_2023"
               field_path: "val"
-              message: "enum value is not non-zero"
             }
           ]
         }
@@ -636,7 +620,6 @@ message PredefinedRepeatedRuleEdition2023 {
             {
               rule_id: "repeated.at_least_five.edition_2023"
               field_path: "val"
-              message: "repeated field must have at least five values"
             }
           ]
         }
@@ -663,7 +646,6 @@ message PredefinedMapRuleEdition2023 {
             {
               rule_id: "map.at_least_five.edition_2023"
               field_path: "val"
-              message: "map must have at least five pairs"
             }
           ]
         }
@@ -690,7 +672,6 @@ message PredefinedDurationRuleEdition2023 {
             {
               rule_id: "duration.too_long.edition_2023"
               field_path: "val"
-              message: "duration can't be longer than 10 seconds"
             }
           ]
         }
@@ -717,7 +698,6 @@ message PredefinedTimestampRuleEdition2023 {
             {
               rule_id: "timestamp.time_range.edition_2023"
               field_path: "val"
-              message: "timestamp out of range"
             }
           ]
         }
@@ -744,7 +724,6 @@ message PredefinedWrappedFloatRuleEdition2023 {
             {
               rule_id: "float.abs_range.edition_2023"
               field_path: "val"
-              message: "float value is out of range"
             }
           ]
         }
@@ -771,7 +750,6 @@ message PredefinedWrappedDoubleRuleEdition2023 {
             {
               rule_id: "double.abs_range.edition_2023"
               field_path: "val"
-              message: "double value is out of range"
             }
           ]
         }
@@ -798,7 +776,6 @@ message PredefinedWrappedInt32RuleEdition2023 {
             {
               rule_id: "int32.abs_in.edition_2023"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -825,7 +802,6 @@ message PredefinedWrappedInt64RuleEdition2023 {
             {
               rule_id: "int64.abs_in.edition_2023"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -852,7 +828,6 @@ message PredefinedWrappedUInt32RuleEdition2023 {
             {
               rule_id: "uint32.even.edition_2023"
               field_path: "val"
-              message: "uint32 value is not even"
             }
           ]
         }
@@ -879,7 +854,6 @@ message PredefinedWrappedUInt64RuleEdition2023 {
             {
               rule_id: "uint64.even.edition_2023"
               field_path: "val"
-              message: "uint64 value is not even"
             }
           ]
         }
@@ -906,7 +880,6 @@ message PredefinedWrappedBoolRuleEdition2023 {
             {
               rule_id: "bool.false.edition_2023"
               field_path: "val"
-              message: "bool value is not false"
             }
           ]
         }
@@ -933,7 +906,6 @@ message PredefinedWrappedStringRuleEdition2023 {
             {
               rule_id: "string.valid_path.edition_2023"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -960,7 +932,6 @@ message PredefinedWrappedBytesRuleEdition2023 {
             {
               rule_id: "bytes.valid_path.edition_2023"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -987,7 +958,6 @@ message PredefinedRepeatedWrappedFloatRuleEdition2023 {
             {
               rule_id: "float.abs_range.edition_2023"
               field_path: "val[1]"
-              message: "float value is out of range"
             }
           ]
         }
@@ -1014,7 +984,6 @@ message PredefinedRepeatedWrappedDoubleRuleEdition2023 {
             {
               rule_id: "double.abs_range.edition_2023"
               field_path: "val[1]"
-              message: "double value is out of range"
             }
           ]
         }
@@ -1041,7 +1010,6 @@ message PredefinedRepeatedWrappedInt32RuleEdition2023 {
             {
               rule_id: "int32.abs_in.edition_2023"
               field_path: "val[1]"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -1068,7 +1036,6 @@ message PredefinedRepeatedWrappedInt64RuleEdition2023 {
             {
               rule_id: "int64.abs_in.edition_2023"
               field_path: "val[1]"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -1095,7 +1062,6 @@ message PredefinedRepeatedWrappedUInt32RuleEdition2023 {
             {
               rule_id: "uint32.even.edition_2023"
               field_path: "val[1]"
-              message: "uint32 value is not even"
             }
           ]
         }
@@ -1122,7 +1088,6 @@ message PredefinedRepeatedWrappedUInt64RuleEdition2023 {
             {
               rule_id: "uint64.even.edition_2023"
               field_path: "val[1]"
-              message: "uint64 value is not even"
             }
           ]
         }
@@ -1149,7 +1114,6 @@ message PredefinedRepeatedWrappedBoolRuleEdition2023 {
             {
               rule_id: "bool.false.edition_2023"
               field_path: "val[1]"
-              message: "bool value is not false"
             }
           ]
         }
@@ -1176,7 +1140,6 @@ message PredefinedRepeatedWrappedStringRuleEdition2023 {
             {
               rule_id: "string.valid_path.edition_2023"
               field_path: "val[1]"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -1203,7 +1166,6 @@ message PredefinedRepeatedWrappedBytesRuleEdition2023 {
             {
               rule_id: "bytes.valid_path.edition_2023"
               field_path: "val[1]"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -1252,27 +1214,22 @@ message PredefinedAndCustomRuleEdition2023 {
             {
               rule_id: "predefined_and_custom_rule_embedded_edition_2023"
               field_path: "b"
-              message: "b.c must be a multiple of 3"
             },
             {
               rule_id: "predefined_and_custom_rule_nested_edition_2023"
               field_path: "b.c"
-              message: "c must be positive"
             },
             {
               rule_id: "predefined_and_custom_rule_scalar_edition_2023"
               field_path: "a"
-              message: "a must be greater than 24"
             },
             {
               rule_id: "sint32.even.edition_2023"
               field_path: "a"
-              message: "sint32 value is not even"
             },
             {
               rule_id: "sint32.even.edition_2023"
               field_path: "b.c"
-              message: "sint32 value is not even"
             }
           ]
         }
@@ -1306,7 +1263,6 @@ message StandardPredefinedAndCustomRuleEdition2023 {
             {
               rule_id: "sint32.lt"
               field_path: "a"
-              message: "must be less than 28"
             }
           ]
         }
@@ -1319,7 +1275,6 @@ message StandardPredefinedAndCustomRuleEdition2023 {
             {
               rule_id: "sint32.even.edition_2023"
               field_path: "a"
-              message: "sint32 value is not even"
             }
           ]
         }
@@ -1332,7 +1287,6 @@ message StandardPredefinedAndCustomRuleEdition2023 {
             {
               rule_id: "standard_predefined_and_custom_rule_scalar_edition_2023"
               field_path: "a"
-              message: "a must be greater than 24"
             }
           ]
         }

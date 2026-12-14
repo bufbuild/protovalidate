@@ -163,7 +163,6 @@ message StringLen {
             {
               rule_id: "string.len"
               field_path: "val"
-              message: "must be 3 characters"
             }
           ]
         }

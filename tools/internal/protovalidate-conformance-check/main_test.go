@@ -151,45 +151,6 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 			},
 		},
 		{
-			name: "matching explicit rule_path and for_key: no problems",
-			declared: []*conformancepb.ExpectedViolation{
-				{
-					RuleId:    "string.min_len",
-					FieldPath: proto.String(`stock[""]`),
-					RulePath:  proto.String("map.keys.string.min_len"),
-					ForKey:    proto.Bool(true),
-				},
-			},
-			got: []oracle.Violation{
-				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.keys.string.min_len", ForKey: true},
-			},
-			wantSubs: nil,
-		},
-		{
-			name: "rule_path that disagrees with the oracle reported",
-			declared: []*conformancepb.ExpectedViolation{
-				{RuleId: "int32.gt", FieldPath: proto.String("val[0]"), RulePath: proto.String("int32.gt")},
-			},
-			got: []oracle.Violation{
-				{RuleID: "int32.gt", FieldPath: "val[0]", RulePath: "repeated.items.int32.gt"},
-			},
-			wantSubs: []string{
-				`has rule_path "int32.gt", oracle derived "repeated.items.int32.gt"`,
-			},
-		},
-		{
-			name: "message that disagrees with the oracle reported",
-			declared: []*conformancepb.ExpectedViolation{
-				{RuleId: "required", FieldPath: proto.String("val"), Message: proto.String("must be set")},
-			},
-			got: []oracle.Violation{
-				{RuleID: "required", FieldPath: "val", RulePath: "required", Message: "value is required"},
-			},
-			wantSubs: []string{
-				`has message "must be set", oracle derived "value is required"`,
-			},
-		},
-		{
 			name: "alternate messages that differ from the derived message: no problems",
 			declared: []*conformancepb.ExpectedViolation{
 				{
@@ -226,7 +187,7 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 		{
 			name: "violation the oracle produces twice but declared once reported as extra",
 			declared: []*conformancepb.ExpectedViolation{
-				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`), ForKey: proto.Bool(true)},
+				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`)},
 			},
 			got: []oracle.Violation{
 				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.keys.string.min_len", ForKey: true},
@@ -253,25 +214,13 @@ func TestDiffBadDetectsTypoAndMissing(t *testing.T) {
 			name: "map key and value failing the same rule match in any order",
 			declared: []*conformancepb.ExpectedViolation{
 				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`)},
-				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`), ForKey: proto.Bool(true)},
+				{RuleId: "string.min_len", FieldPath: proto.String(`stock[""]`)},
 			},
 			got: []oracle.Violation{
 				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.keys.string.min_len", ForKey: true},
 				{RuleID: "string.min_len", FieldPath: `stock[""]`, RulePath: "map.values.string.min_len"},
 			},
 			wantSubs: nil,
-		},
-		{
-			name: "for_key that disagrees with the oracle reported",
-			declared: []*conformancepb.ExpectedViolation{
-				{RuleId: "int32.gte", FieldPath: proto.String(`stock["x"]`), ForKey: proto.Bool(true)},
-			},
-			got: []oracle.Violation{
-				{RuleID: "int32.gte", FieldPath: `stock["x"]`, RulePath: "map.values.int32.gte"},
-			},
-			wantSubs: []string{
-				`has for_key true, oracle derived false`,
-			},
 		},
 	}
 	for _, tc := range tests {

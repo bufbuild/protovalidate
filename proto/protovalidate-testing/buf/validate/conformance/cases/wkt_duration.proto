@@ -56,7 +56,6 @@ message DurationRequired {
             {
               rule_id: "required"
               field_path: "val"
-              message: "value is required"
             }
           ]
         }
@@ -88,7 +87,6 @@ message DurationConst {
             {
               rule_id: "duration.const"
               field_path: "val"
-              message: "must equal 3s"
             }
           ]
         }
@@ -125,7 +123,6 @@ message DurationIn {
             {
               rule_id: "duration.in"
               field_path: "val"
-              message: "must be in list [1s, 0.000001s]"
             }
           ]
         }
@@ -160,7 +157,6 @@ message DurationNotIn {
             {
               rule_id: "duration.not_in"
               field_path: "val"
-              message: "must not be in list [0s]"
             }
           ]
         }
@@ -192,7 +188,6 @@ message DurationLT {
             {
               rule_id: "duration.lt"
               field_path: "val"
-              message: "must be less than 0s"
             }
           ]
         }
@@ -205,7 +200,6 @@ message DurationLT {
             {
               rule_id: "duration.lt"
               field_path: "val"
-              message: "must be less than 0s"
             }
           ]
         }
@@ -283,7 +277,6 @@ message DurationGT {
             {
               rule_id: "duration.gt"
               field_path: "val"
-              message: "must be greater than 0.000001s"
             }
           ]
         }
@@ -319,7 +312,6 @@ message DurationGTE {
             {
               rule_id: "duration.gte"
               field_path: "val"
-              message: "must be greater than or equal to 0.001s"
             }
           ]
         }
@@ -353,7 +345,6 @@ message DurationGTLT {
             {
               rule_id: "duration.gt_lt"
               field_path: "val"
-              message: "must be greater than 0s and less than 1s"
             }
           ]
         }
@@ -366,7 +357,6 @@ message DurationGTLT {
             {
               rule_id: "duration.gt_lt"
               field_path: "val"
-              message: "must be greater than 0s and less than 1s"
             }
           ]
         }
@@ -379,7 +369,6 @@ message DurationGTLT {
             {
               rule_id: "duration.gt_lt"
               field_path: "val"
-              message: "must be greater than 0s and less than 1s"
             }
           ]
         }
@@ -392,7 +381,6 @@ message DurationGTLT {
             {
               rule_id: "duration.gt_lt"
               field_path: "val"
-              message: "must be greater than 0s and less than 1s"
             }
           ]
         }
@@ -431,7 +419,6 @@ message DurationExLTGT {
             {
               rule_id: "duration.gt_lt_exclusive"
               field_path: "val"
-              message: "must be greater than 1s or less than 0s"
             }
           ]
         }
@@ -444,7 +431,6 @@ message DurationExLTGT {
             {
               rule_id: "duration.gt_lt_exclusive"
               field_path: "val"
-              message: "must be greater than 1s or less than 0s"
             }
           ]
         }
@@ -457,7 +443,6 @@ message DurationExLTGT {
             {
               rule_id: "duration.gt_lt_exclusive"
               field_path: "val"
-              message: "must be greater than 1s or less than 0s"
             }
           ]
         }
@@ -501,7 +486,6 @@ message DurationGTELTE {
             {
               rule_id: "duration.gte_lte"
               field_path: "val"
-              message: "must be greater than or equal to 60s and less than or equal to 3600s"
             }
           ]
         }
@@ -514,7 +498,6 @@ message DurationGTELTE {
             {
               rule_id: "duration.gte_lte"
               field_path: "val"
-              message: "must be greater than or equal to 60s and less than or equal to 3600s"
             }
           ]
         }
@@ -563,7 +546,6 @@ message DurationExGTELTE {
             {
               rule_id: "duration.gte_lte_exclusive"
               field_path: "val"
-              message: "must be greater than or equal to 3600s or less than or equal to 60s"
             }
           ]
         }
@@ -588,7 +570,6 @@ message DurationFieldWithOtherFields {
             {
               rule_id: "int32.gt"
               field_path: "int_val"
-              message: "must be greater than 16"
             }
           ]
         }

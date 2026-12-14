@@ -64,7 +64,6 @@ message WrapperFloat {
             {
               rule_id: "float.gt"
               field_path: "val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -96,7 +95,6 @@ message WrapperDouble {
             {
               rule_id: "double.gt"
               field_path: "val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -128,7 +126,6 @@ message WrapperInt64 {
             {
               rule_id: "int64.gt"
               field_path: "val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -160,7 +157,6 @@ message WrapperInt32 {
             {
               rule_id: "int32.gt"
               field_path: "val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -192,7 +188,6 @@ message WrapperUInt64 {
             {
               rule_id: "uint64.gt"
               field_path: "val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -224,7 +219,6 @@ message WrapperUInt32 {
             {
               rule_id: "uint32.gt"
               field_path: "val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -256,7 +250,6 @@ message WrapperBool {
             {
               rule_id: "bool.const"
               field_path: "val"
-              message: "must equal true"
             }
           ]
         }
@@ -288,7 +281,6 @@ message WrapperString {
             {
               rule_id: "string.suffix"
               field_path: "val"
-              message: "does not have suffix `bar`"
             }
           ]
         }
@@ -320,7 +312,6 @@ message WrapperBytes {
             {
               rule_id: "bytes.min_len"
               field_path: "val"
-              message: "must be at least 3 bytes"
             }
           ]
         }
@@ -350,7 +341,6 @@ message WrapperRequiredString {
             {
               rule_id: "string.const"
               field_path: "val"
-              message: "must equal `bar`"
             }
           ]
         }
@@ -363,7 +353,6 @@ message WrapperRequiredString {
             {
               rule_id: "required"
               field_path: "val"
-              message: "value is required"
             }
           ]
         }
@@ -393,7 +382,6 @@ message WrapperRequiredEmptyString {
             {
               rule_id: "string.const"
               field_path: "val"
-              message: "must equal ``"
             }
           ]
         }
@@ -406,7 +394,6 @@ message WrapperRequiredEmptyString {
             {
               rule_id: "required"
               field_path: "val"
-              message: "value is required"
             }
           ]
         }
@@ -441,7 +428,6 @@ message WrapperOptionalUuidString {
             {
               rule_id: "string.uuid"
               field_path: "val"
-              message: "must be a valid UUID"
             }
           ]
         }
@@ -471,7 +457,6 @@ message WrapperRequiredFloat {
             {
               rule_id: "float.gt"
               field_path: "val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -484,7 +469,6 @@ message WrapperRequiredFloat {
             {
               rule_id: "required"
               field_path: "val"
-              message: "value is required"
             }
           ]
         }

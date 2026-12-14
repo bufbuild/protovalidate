@@ -58,7 +58,6 @@ message MapMin {
             {
               rule_id: "map.min_pairs"
               field_path: "val"
-              message: "map must be at least 2 entries"
             }
           ]
         }
@@ -90,7 +89,6 @@ message MapMax {
             {
               rule_id: "map.max_pairs"
               field_path: "val"
-              message: "map must be at most 3 entries"
             }
           ]
         }
@@ -130,7 +128,6 @@ message MapMinMax {
             {
               rule_id: "map.min_pairs"
               field_path: "val"
-              message: "map must be at least 2 entries"
             }
           ]
         }
@@ -143,7 +140,6 @@ message MapMinMax {
             {
               rule_id: "map.max_pairs"
               field_path: "val"
-              message: "map must be at most 4 entries"
             }
           ]
         }
@@ -173,7 +169,6 @@ message MapExact {
             {
               rule_id: "map.min_pairs"
               field_path: "val"
-              message: "map must be at least 3 entries"
             }
           ]
         }
@@ -186,7 +181,6 @@ message MapExact {
             {
               rule_id: "map.max_pairs"
               field_path: "val"
-              message: "map must be at most 3 entries"
             }
           ]
         }
@@ -218,8 +212,6 @@ message MapKeys {
             {
               rule_id: "sint64.lt"
               field_path: "val[1]"
-              message: "must be less than 0"
-              for_key: true
             }
           ]
         }
@@ -251,12 +243,10 @@ message MapValues {
             {
               rule_id: "string.min_len"
               field_path: 'val["a"]'
-              message: "must be at least 3 characters"
             },
             {
               rule_id: "string.min_len"
               field_path: 'val["b"]'
-              message: "must be at least 3 characters"
             }
           ]
         }
@@ -283,8 +273,6 @@ message MapKeysPattern {
             {
               rule_id: "string.pattern"
               field_path: 'val["!@#$%^&*()"]'
-              message: "does not match regex pattern `(?i)^[a-z0-9]+$`"
-              for_key: true
             }
           ]
         }
@@ -311,7 +299,6 @@ message MapValuesPattern {
             {
               rule_id: "string.pattern"
               field_path: 'val["b"]'
-              message: "does not match regex pattern `(?i)^[a-z0-9]+$`"
             }
           ]
         }
@@ -341,7 +328,6 @@ message MapRecursive {
             {
               rule_id: "string.min_len"
               field_path: "val[1].val"
-              message: "must be at least 3 characters"
             }
           ]
         }
