@@ -16,7 +16,10 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/oneof";
 
 message TestOneofMsg {
   bool val = 1 [(buf.validate.field).bool.const = true];
@@ -27,6 +30,21 @@ message OneofNone {
     string x = 1;
     int32 y = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'x: "foo"'
+        valid: true
+      },
+      {
+        name: "none/empty/valid"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message Oneof {
@@ -35,6 +53,67 @@ message Oneof {
     int32 y = 2 [(buf.validate.field).int32.gt = 0];
     TestOneofMsg z = 3;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "field/X/valid"
+        text: 'x: "foobar"'
+        valid: true
+      },
+      {
+        name: "field/Y/valid"
+        text: 'y: 123'
+        valid: true
+      },
+      {
+        name: "field/Z/valid"
+        text: 'z: {val: true}'
+        valid: true
+      },
+      {
+        name: "field/empty/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "field/X/invalid"
+        text: 'x: "fizzbuzz"'
+        violations: {
+          violations: [
+            {
+              rule_id: "string.prefix"
+              field_path: "x"
+            }
+          ]
+        }
+      },
+      {
+        name: "field/Y/invalid"
+        text: 'y: -1'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "y"
+            }
+          ]
+        }
+      },
+      {
+        name: "filed/Z/invalid"
+        text: 'z: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.const"
+              field_path: "z.val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message OneofRequired {
@@ -46,6 +125,33 @@ message OneofRequired {
     int32 name_with_underscores = 3;
     int32 under_and_1_number = 4;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/valid/empty"
+        text: 'x: ""'
+        valid: true
+      },
+      {
+        name: "required/valid/non-empty"
+        text: 'x: "foo"'
+        valid: true
+      },
+      {
+        name: "required/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "o"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message OneofRequiredWithRequiredField {
@@ -55,4 +161,47 @@ message OneofRequiredWithRequiredField {
     string a = 1 [(buf.validate.field).required = true];
     string b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "required/required_field/valid/empty"
+        text: 'a: ""'
+        valid: true
+      },
+      {
+        name: "required/required_field/valid/non-empty"
+        text: 'a: "foo"'
+        valid: true
+      },
+      {
+        name: "required/required_field/wrong_field"
+        text: 'b: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            }
+          ]
+        }
+      },
+      {
+        name: "required/required_field/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            },
+            {
+              rule_id: "required"
+              field_path: "o"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }

@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -934,59 +935,163 @@ var File_buf_validate_conformance_cases_wkt_duration_proto protoreflect.FileDesc
 
 const file_buf_validate_conformance_cases_wkt_duration_proto_rawDesc = "" +
 	"\n" +
-	"1buf/validate/conformance/cases/wkt_duration.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\";\n" +
+	"1buf/validate/conformance/cases/wkt_duration.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"f\n" +
 	"\fDurationNone\x12+\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x03val\"G\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x03val:)\x82\xa6\x1d%\x12#\n" +
+	"\n" +
+	"none/validB\x13val: {seconds: 123}\x18\x01\"\x93\x01\n" +
 	"\x10DurationRequired\x123\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x06\xbaH\x03\xc8\x01\x01R\x03val\"H\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x06\xbaH\x03\xc8\x01\x01R\x03val:J\x82\xa6\x1dF\x12\x1b\n" +
+	"\x0erequired/validB\aval: {}\x18\x01\x12'\n" +
+	"\x10required/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"\xc6\x01\n" +
 	"\rDurationConst\x127\n" +
 	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\n" +
-	"\xbaH\a\xaa\x01\x04\x12\x02\b\x03R\x03val\"J\n" +
+	"\xbaH\a\xaa\x01\x04\x12\x02\b\x03R\x03val:|\x82\xa6\x1dx\x12\"\n" +
+	"\vconst/validB\x11val: {seconds: 3}\x18\x01\x12\x17\n" +
+	"\x11const/valid/emptyB\x00\x18\x01\x129\n" +
+	"\rconst/invalidB\x0fval: {nanos: 3}\"\x17\n" +
+	"\x15\n" +
+	"\x0eduration.const\x12\x03val\"\xb4\x01\n" +
 	"\n" +
 	"DurationIn\x12<\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x0f\xbaH\f\xaa\x01\t:\x02\b\x01:\x03\x10\xe8\aR\x03val\"F\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x0f\xbaH\f\xaa\x01\t:\x02\b\x01:\x03\x10\xe8\aR\x03val:h\x82\xa6\x1dd\x12\x1f\n" +
+	"\bin/validB\x11val: {seconds: 1}\x18\x01\x12\x14\n" +
+	"\x0ein/valid/emptyB\x00\x18\x01\x12+\n" +
+	"\n" +
+	"in/invalidB\aval: {}\"\x14\n" +
+	"\x12\n" +
+	"\vduration.in\x12\x03val\"\xbe\x01\n" +
 	"\rDurationNotIn\x125\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02B\x00R\x03val\"C\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02B\x00R\x03val:v\x82\xa6\x1dr\x12!\n" +
+	"\fnot in/validB\x0fval: {nanos: 1}\x18\x01\x12\x18\n" +
+	"\x12not in/valid/emptyB\x00\x18\x01\x123\n" +
+	"\x0enot in/invalidB\aval: {}\"\x18\n" +
+	"\x16\n" +
+	"\x0fduration.not_in\x12\x03val\"\xeb\x01\n" +
 	"\n" +
 	"DurationLT\x125\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02\x1a\x00R\x03val\"F\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02\x1a\x00R\x03val:\xa5\x01\x82\xa6\x1d\xa0\x01\x12\x1e\n" +
+	"\blt/validB\x10val: {nanos: -1}\x18\x01\x12\x14\n" +
+	"\x0elt/valid/emptyB\x00\x18\x01\x121\n" +
+	"\x10lt/invalid/equalB\aval: {}\"\x14\n" +
+	"\x12\n" +
+	"\vduration.lt\x12\x03val\x125\n" +
+	"\n" +
+	"lt/invalidB\x11val: {seconds: 1}\"\x14\n" +
+	"\x12\n" +
+	"\vduration.lt\x12\x03val\"\xe7\x01\n" +
 	"\vDurationLTE\x127\n" +
 	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\n" +
-	"\xbaH\a\xaa\x01\x04\"\x02\b\x01R\x03val\"F\n" +
+	"\xbaH\a\xaa\x01\x04\"\x02\b\x01R\x03val:\x9e\x01\x82\xa6\x1d\x99\x01\x12\x16\n" +
+	"\tlte/validB\aval: {}\x18\x01\x12\x15\n" +
+	"\x0flte/valid/emptyB\x00\x18\x01\x12&\n" +
+	"\x0flte/valid/equalB\x11val: {seconds: 1}\x18\x01\x12@\n" +
+	"\vlte/invalidB\x1aval: {seconds: 1 nanos: 1}\"\x15\n" +
+	"\x13\n" +
+	"\fduration.lte\x12\x03val\"\xf0\x01\n" +
 	"\n" +
 	"DurationGT\x128\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\v\xbaH\b\xaa\x01\x05*\x03\x10\xe8\aR\x03val\"H\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\v\xbaH\b\xaa\x01\x05*\x03\x10\xe8\aR\x03val:\xa7\x01\x82\xa6\x1d\xa2\x01\x12\x1f\n" +
+	"\bgt/validB\x11val: {seconds: 1}\x18\x01\x12\x14\n" +
+	"\x0egt/valid/emptyB\x00\x18\x01\x12<\n" +
+	"\x10gt/invalid/equalB\x12val: {nanos: 1000}\"\x14\n" +
+	"\x12\n" +
+	"\vduration.gt\x12\x03val\x12+\n" +
+	"\n" +
+	"gt/invalidB\aval: {}\"\x14\n" +
+	"\x12\n" +
+	"\vduration.gt\x12\x03val\"\xef\x01\n" +
 	"\vDurationGTE\x129\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\f\xbaH\t\xaa\x01\x062\x04\x10\xc0\x84=R\x03val\"I\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\f\xbaH\t\xaa\x01\x062\x04\x10\xc0\x84=R\x03val:\xa4\x01\x82\xa6\x1d\x9f\x01\x12 \n" +
+	"\tgte/validB\x11val: {seconds: 3}\x18\x01\x12\x15\n" +
+	"\x0fgte/valid/emptyB\x00\x18\x01\x12*\n" +
+	"\x0fgte/valid/equalB\x15val: {nanos: 1000000}\x18\x01\x128\n" +
+	"\vgte/invalidB\x12val: {seconds: -1}\"\x15\n" +
+	"\x13\n" +
+	"\fduration.gte\x12\x03val\"\x92\x03\n" +
 	"\fDurationGTLT\x129\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\f\xbaH\t\xaa\x01\x06\x1a\x02\b\x01*\x00R\x03val\"K\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\f\xbaH\t\xaa\x01\x06\x1a\x02\b\x01*\x00R\x03val:\xc6\x02\x82\xa6\x1d\xc1\x02\x12#\n" +
+	"\vgt_lt/validB\x12val: {nanos: 1000}\x18\x01\x12\x17\n" +
+	"\x11gt_lt/valid/emptyB\x00\x18\x01\x12D\n" +
+	"\x13gt_lt/invalid/aboveB\x14val: {seconds: 1000}\"\x17\n" +
+	"\x15\n" +
+	"\x0eduration.gt_lt\x12\x03val\x12C\n" +
+	"\x13gt_lt/invalid/belowB\x13val: {nanos: -1000}\"\x17\n" +
+	"\x15\n" +
+	"\x0eduration.gt_lt\x12\x03val\x12?\n" +
+	"\x11gt_lt/invalid/maxB\x11val: {seconds: 1}\"\x17\n" +
+	"\x15\n" +
+	"\x0eduration.gt_lt\x12\x03val\x125\n" +
+	"\x11gt_lt/invalid/minB\aval: {}\"\x17\n" +
+	"\x15\n" +
+	"\x0eduration.gt_lt\x12\x03val\"\xcf\x03\n" +
 	"\x0eDurationExLTGT\x129\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\f\xbaH\t\xaa\x01\x06\x1a\x00*\x02\b\x01R\x03val\"N\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\f\xbaH\t\xaa\x01\x06\x1a\x00*\x02\b\x01R\x03val:\x81\x03\x82\xa6\x1d\xfc\x02\x12!\n" +
+	"\x1bgt_lt/exclusive/valid/emptyB\x00\x18\x01\x122\n" +
+	"\x1bgt_lt/exclusive/valid/aboveB\x11val: {seconds: 2}\x18\x01\x121\n" +
+	"\x1bgt_lt/exclusive/valid/belowB\x10val: {nanos: -1}\x18\x01\x12P\n" +
+	"\x17gt_lt/exclusive/invalidB\x12val: {nanos: 1000}\"!\n" +
+	"\x1f\n" +
+	"\x18duration.gt_lt_exclusive\x12\x03val\x12S\n" +
+	"\x1bgt_lt/exclusive/invalid/maxB\x11val: {seconds: 1}\"!\n" +
+	"\x1f\n" +
+	"\x18duration.gt_lt_exclusive\x12\x03val\x12I\n" +
+	"\x1bgt_lt/exclusive/invalid/minB\aval: {}\"!\n" +
+	"\x1f\n" +
+	"\x18duration.gt_lt_exclusive\x12\x03val\"\x94\x03\n" +
 	"\x0eDurationGTELTE\x12<\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x0f\xbaH\f\xaa\x01\t\"\x03\b\x90\x1c2\x02\b<R\x03val\"P\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x0f\xbaH\f\xaa\x01\t\"\x03\b\x90\x1c2\x02\b<R\x03val:\xc3\x02\x82\xa6\x1d\xbe\x02\x12.\n" +
+	"\rgte_lte/validB\x1bval: {seconds: 60 nanos: 1}\x18\x01\x12\x19\n" +
+	"\x13gte_lte/valid/emptyB\x00\x18\x01\x12+\n" +
+	"\x11gte_lte/valid/maxB\x14val: {seconds: 3600}\x18\x01\x12)\n" +
+	"\x11gte_lte/valid/minB\x12val: {seconds: 60}\x18\x01\x12Q\n" +
+	"\x15gte_lte/invalid/aboveB\x1dval: {seconds: 3600 nanos: 1}\"\x19\n" +
+	"\x17\n" +
+	"\x10duration.gte_lte\x12\x03val\x12F\n" +
+	"\x15gte_lte/invalid/belowB\x12val: {seconds: 59}\"\x19\n" +
+	"\x17\n" +
+	"\x10duration.gte_lte\x12\x03val\"\x9d\x03\n" +
 	"\x10DurationExGTELTE\x12<\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x0f\xbaH\f\xaa\x01\t\"\x02\b<2\x03\b\x90\x1cR\x03val\"\x8a\x01\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\x0f\xbaH\f\xaa\x01\t\"\x02\b<2\x03\b\x90\x1cR\x03val:\xca\x02\x82\xa6\x1d\xc5\x02\x12\x1c\n" +
+	"\x16Ex gte_lte/valid/emptyB\x00\x18\x01\x127\n" +
+	"\x1dgte_lte/exclusive/valid/aboveB\x14val: {seconds: 3601}\x18\x01\x12*\n" +
+	"\x1dgte_lte/exclusive/valid/belowB\aval: {}\x18\x01\x125\n" +
+	"\x1bgte_lte/exclusive/valid/maxB\x14val: {seconds: 3600}\x18\x01\x123\n" +
+	"\x1bgte_lte/exclusive/valid/minB\x12val: {seconds: 60}\x18\x01\x12T\n" +
+	"\x19gte_lte/exclusive/invalidB\x12val: {seconds: 61}\"#\n" +
+	"!\n" +
+	"\x1aduration.gte_lte_exclusive\x12\x03val\"\xe4\x01\n" +
 	"\x1cDurationFieldWithOtherFields\x12H\n" +
 	"\fduration_val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\n" +
 	"\xbaH\a\xaa\x01\x04\"\x02\b\x01R\vdurationVal\x12 \n" +
-	"\aint_val\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x10R\x06intVal\"J\n" +
+	"\aint_val\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x10R\x06intVal:X\x82\xa6\x1dT\x12R\n" +
+	",fields_with_other_fields/invalid_other_fieldB\vint_val: 12\"\x15\n" +
+	"\x13\n" +
+	"\bint32.gt\x12\aint_val\"v\n" +
 	"\x0fDurationExample\x127\n" +
 	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\n" +
-	"\xbaH\a\xaa\x01\x04J\x02\b\x03R\x03val\"?\n" +
+	"\xbaH\a\xaa\x01\x04J\x02\b\x03R\x03val:*\x82\xa6\x1d&\x12$\n" +
+	"\rexample/validB\x11val: {seconds: 3}\x18\x01\"\x8d\x01\n" +
 	"\x17DurationWrongTypeScalar\x12$\n" +
 	"\aseconds\x18\x01 \x01(\x05B\n" +
-	"\xbaH\a\xaa\x01\x04\"\x02\b\x01R\aseconds\"\xa3\x01\n" +
+	"\xbaH\a\xaa\x01\x04\"\x02\b\x01R\aseconds:L\x82\xa6\x1dH\x12F\n" +
+	"\x1dcompilation/wrong_type/scalarB\x00*#mismatched rule type and field type\"\xf2\x01\n" +
 	"\x18DurationWrongTypeMessage\x12`\n" +
 	"\x03val\x18\x01 \x01(\v2B.buf.validate.conformance.cases.DurationWrongTypeMessage.WrongTypeB\n" +
 	"\xbaH\a\xaa\x01\x04\"\x02\b\x01R\x03val\x1a%\n" +
 	"\tWrongType\x12\x18\n" +
-	"\aseconds\x18\x01 \x01(\x05R\aseconds\"U\n" +
+	"\aseconds\x18\x01 \x01(\x05R\aseconds:M\x82\xa6\x1dI\x12G\n" +
+	"\x1ecompilation/wrong_type/messageB\x00*#mismatched rule type and field type\"\xa4\x01\n" +
 	"\x18DurationWrongTypeWrapper\x129\n" +
 	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\n" +
-	"\xbaH\a\xaa\x01\x04J\x02\b\x03R\x03val\"P\n" +
+	"\xbaH\a\xaa\x01\x04J\x02\b\x03R\x03val:M\x82\xa6\x1dI\x12G\n" +
+	"\x1ecompilation/wrong_type/wrapperB\x00*#mismatched rule type and field type\"\x9b\x01\n" +
 	"\x14DurationWrongTypeWKT\x128\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\n" +
-	"\xbaH\a\xaa\x01\x04J\x02\b\x03R\x03valB\xa7\x02\n" +
+	"\xbaH\a\xaa\x01\x04J\x02\b\x03R\x03val:I\x82\xa6\x1dE\x12C\n" +
+	"\x1acompilation/wrong_type/wktB\x00*#mismatched rule type and field typeB\xd3\x02\x8a\xa6\x1d(standard_rules/well_known_types/duration\n" +
 	"\"com.buf.validate.conformance.casesB\x10WktDurationProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

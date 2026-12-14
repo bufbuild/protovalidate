@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -460,31 +461,63 @@ var File_buf_validate_conformance_cases_oneofs_proto protoreflect.FileDescriptor
 
 const file_buf_validate_conformance_cases_oneofs_proto_rawDesc = "" +
 	"\n" +
-	"+buf/validate/conformance/cases/oneofs.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\")\n" +
+	"+buf/validate/conformance/cases/oneofs.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\")\n" +
 	"\fTestOneofMsg\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x03val\"0\n" +
+	"\x03val\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x03val\"h\n" +
 	"\tOneofNone\x12\x0e\n" +
 	"\x01x\x18\x01 \x01(\tH\x00R\x01x\x12\x0e\n" +
-	"\x01y\x18\x02 \x01(\x05H\x00R\x01yB\x03\n" +
-	"\x01o\"\x7f\n" +
+	"\x01y\x18\x02 \x01(\x05H\x00R\x01y:6\x82\xa6\x1d2\x12\x18\n" +
+	"\n" +
+	"none/validB\bx: \"foo\"\x18\x01\x12\x16\n" +
+	"\x10none/empty/validB\x00\x18\x01B\x03\n" +
+	"\x01o\"\x92\x03\n" +
 	"\x05Oneof\x12\x1a\n" +
 	"\x01x\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05:\x03fooH\x00R\x01x\x12\x17\n" +
 	"\x01y\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00H\x00R\x01y\x12<\n" +
-	"\x01z\x18\x03 \x01(\v2,.buf.validate.conformance.cases.TestOneofMsgH\x00R\x01zB\x03\n" +
-	"\x01o\"\xa0\x01\n" +
+	"\x01z\x18\x03 \x01(\v2,.buf.validate.conformance.cases.TestOneofMsgH\x00R\x01z:\x90\x02\x82\xa6\x1d\x8b\x02\x12\x1e\n" +
+	"\rfield/X/validB\vx: \"foobar\"\x18\x01\x12\x19\n" +
+	"\rfield/Y/validB\x06y: 123\x18\x01\x12!\n" +
+	"\rfield/Z/validB\x0ez: {val: true}\x18\x01\x12\x17\n" +
+	"\x11field/empty/validB\x00\x18\x01\x126\n" +
+	"\x0ffield/X/invalidB\rx: \"fizzbuzz\"\"\x14\n" +
+	"\x12\n" +
+	"\rstring.prefix\x12\x01x\x12)\n" +
+	"\x0ffield/Y/invalidB\x05y: -1\"\x0f\n" +
+	"\r\n" +
+	"\bint32.gt\x12\x01y\x12/\n" +
+	"\x0ffiled/Z/invalidB\x05z: {}\"\x15\n" +
+	"\x13\n" +
+	"\n" +
+	"bool.const\x12\x05z.valB\x03\n" +
+	"\x01o\"\x96\x02\n" +
 	"\rOneofRequired\x12\x0e\n" +
 	"\x01x\x18\x01 \x01(\tH\x00R\x01x\x12\x0e\n" +
 	"\x01y\x18\x02 \x01(\x05H\x00R\x01y\x124\n" +
 	"\x15name_with_underscores\x18\x03 \x01(\x05H\x00R\x13nameWithUnderscores\x12-\n" +
-	"\x12under_and_1_number\x18\x04 \x01(\x05H\x00R\x0funderAnd1NumberB\n" +
+	"\x12under_and_1_number\x18\x04 \x01(\x05H\x00R\x0funderAnd1Number:t\x82\xa6\x1dp\x12\x1f\n" +
+	"\x14required/valid/emptyB\x05x: \"\"\x18\x01\x12&\n" +
+	"\x18required/valid/non-emptyB\bx: \"foo\"\x18\x01\x12%\n" +
+	"\x10required/invalidB\x00\"\x0f\n" +
+	"\r\n" +
+	"\brequired\x12\x01oB\n" +
 	"\n" +
-	"\x01o\x12\x05\xbaH\x02\b\x01\"T\n" +
+	"\x01o\x12\x05\xbaH\x02\b\x01\"\xca\x02\n" +
 	"\x1eOneofRequiredWithRequiredField\x12\x16\n" +
 	"\x01a\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01H\x00R\x01a\x12\x0e\n" +
-	"\x01b\x18\x02 \x01(\tH\x00R\x01bB\n" +
+	"\x01b\x18\x02 \x01(\tH\x00R\x01b:\xf3\x01\x82\xa6\x1d\xee\x01\x12.\n" +
+	"#required/required_field/valid/emptyB\x05a: \"\"\x18\x01\x125\n" +
+	"'required/required_field/valid/non-emptyB\ba: \"foo\"\x18\x01\x12@\n" +
+	"#required/required_field/wrong_fieldB\bb: \"foo\"\"\x0f\n" +
+	"\r\n" +
+	"\brequired\x12\x01a\x12C\n" +
+	"\x1frequired/required_field/invalidB\x00\"\x1e\n" +
+	"\r\n" +
+	"\brequired\x12\x01a\n" +
+	"\r\n" +
+	"\brequired\x12\x01oB\n" +
 	"\n" +
-	"\x01o\x12\x05\xbaH\x02\b\x01B\xa2\x02\n" +
+	"\x01o\x12\x05\xbaH\x02\b\x01B\xba\x02\x8a\xa6\x1d\x14standard_rules/oneof\n" +
 	"\"com.buf.validate.conformance.casesB\vOneofsProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

@@ -22,6 +22,7 @@ package yet_another_package
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -131,13 +132,18 @@ var File_buf_validate_conformance_cases_yet_another_package_embed2_proto protore
 
 const file_buf_validate_conformance_cases_yet_another_package_embed2_proto_rawDesc = "" +
 	"\n" +
-	"?buf/validate/conformance/cases/yet_another_package/embed2.proto\x122buf.validate.conformance.cases.yet_another_package\x1a\x1bbuf/validate/validate.proto\"b\n" +
+	"?buf/validate/conformance/cases/yet_another_package/embed2.proto\x122buf.validate.conformance.cases.yet_another_package\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x8c\x02\n" +
 	"\x05Embed\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x03val\">\n" +
 	"\n" +
 	"Enumerated\x12\x1a\n" +
 	"\x16ENUMERATED_UNSPECIFIED\x10\x00\x12\x14\n" +
-	"\x10ENUMERATED_VALUE\x10\x01B\x94\x03\n" +
+	"\x10ENUMERATED_VALUE\x10\x01:\xa7\x01\x82\xa6\x1d\xa2\x01\n" +
+	"\x16standard_rules/message\x129\n" +
+	"-cross-package-embed/yet_another_package/validB\x06val: 1\x18\x01\x12M\n" +
+	"/cross-package-embed/yet_another_package/invalidB\aval: -1\"\x11\n" +
+	"\x0f\n" +
+	"\bint64.gt\x12\x03valB\x94\x03\n" +
 	"6com.buf.validate.conformance.cases.yet_another_packageB\vEmbed2ProtoP\x01Zggithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/yet_another_package\xa2\x02\x05BVCCY\xaa\x020Buf.Validate.Conformance.Cases.YetAnotherPackage\xca\x020Buf\\Validate\\Conformance\\Cases\\YetAnotherPackage\xe2\x02<Buf\\Validate\\Conformance\\Cases\\YetAnotherPackage\\GPBMetadata\xea\x024Buf::Validate::Conformance::Cases::YetAnotherPackageb\x06proto3"
 
 var (
