@@ -19,7 +19,12 @@ name: Implementation Conformance
 # harness with "go install" or "go run" of the version it pins, so each job puts
 # a go command first on PATH that hands it the harness under test instead, and
 # runs the conformance tests the way the implementation's own CI does, on Linux
-# only. Expected failures lists are passed to the harness, which reports which
+# only. Implementations that can turn native rules off are tested with native
+# rules on and with CEL rules only, as separate targets: when their own
+# command tests both, "impl-conformance.sh run --only" picks each target's
+# harness calls by the variable that sets the mode. protovalidate-py has no
+# switch and protovalidate-cc has no native rules, so each runs once.
+# Expected failures lists are passed to the harness, which reports which
 # tests they have, so the results show which entries each implementation has
 # to add or remove. Implementations use the rules of the protovalidate release
 # they pin, so their results are only an estimate when validate.proto changes.
@@ -154,17 +159,31 @@ jobs:
           .github/impl-conformance/impl-conformance.sh install "${RUNNER_TEMP}/bin/protovalidate-conformance"
           .github/impl-conformance/impl-conformance.sh install-go "${RUNNER_TEMP}/go-shim/go" "${RUNNER_TEMP}/bin/protovalidate-conformance"
           echo "${RUNNER_TEMP}/go-shim" >> "${GITHUB_PATH}"
-      - name: Run conformance tests (dynamicpb)
+      # Each make target tests with native rules, then with
+      # DISABLE_NATIVE_RULES=true.
+      - name: Run conformance tests (dynamicpb, native rules)
         working-directory: protovalidate-go
         run: |
-          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-go dynamicpb \
-            make conformance
-      - name: Run conformance tests (hyperpb)
+          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-go dynamicpb-native-rules \
+            --only DISABLE_NATIVE_RULES= make conformance
+      - name: Run conformance tests (dynamicpb, CEL rules)
         if: always()
         working-directory: protovalidate-go
         run: |
-          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-go hyperpb \
-            make conformance-hyperpb
+          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-go dynamicpb-cel-rules \
+            --only DISABLE_NATIVE_RULES=true make conformance
+      - name: Run conformance tests (hyperpb, native rules)
+        if: always()
+        working-directory: protovalidate-go
+        run: |
+          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-go hyperpb-native-rules \
+            --only DISABLE_NATIVE_RULES= make conformance-hyperpb
+      - name: Run conformance tests (hyperpb, CEL rules)
+        if: always()
+        working-directory: protovalidate-go
+        run: |
+          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-go hyperpb-cel-rules \
+            --only DISABLE_NATIVE_RULES=true make conformance-hyperpb
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -208,12 +227,19 @@ jobs:
           .github/impl-conformance/impl-conformance.sh install "${RUNNER_TEMP}/bin/protovalidate-conformance"
           .github/impl-conformance/impl-conformance.sh install-go "${RUNNER_TEMP}/go-shim/go" "${RUNNER_TEMP}/bin/protovalidate-conformance"
           echo "${RUNNER_TEMP}/go-shim" >> "${GITHUB_PATH}"
-      # Runs with native rules enabled, then disabled.
-      - name: Run conformance tests
+      # make conformance tests Message and ValidateMessage, each with
+      # ENABLE_NATIVE_RULES=true and then false.
+      - name: Run conformance tests (native rules)
         working-directory: protovalidate-java
         run: |
-          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-java conformance \
-            make conformance
+          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-java native-rules \
+            --only ENABLE_NATIVE_RULES=true make conformance
+      - name: Run conformance tests (CEL rules)
+        if: always()
+        working-directory: protovalidate-java
+        run: |
+          "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-java cel-rules \
+            --only ENABLE_NATIVE_RULES=false make conformance
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -371,7 +397,7 @@ jobs:
         run: |
           "${GITHUB_WORKSPACE}/.github/impl-conformance/impl-conformance.sh" run protovalidate-es native-rules \
             npx turbo run test --filter=@bufbuild/protovalidate-testing --env-mode=loose
-      - name: Run conformance tests (native rules disabled)
+      - name: Run conformance tests (CEL rules)
         if: always()
         working-directory: protovalidate-es
         env:

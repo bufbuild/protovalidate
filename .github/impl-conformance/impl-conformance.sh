@@ -18,13 +18,16 @@
 #     PATH for anything else. Every implementation gets the harness one of
 #     these ways, so with this go command first on PATH, their own build
 #     commands call the wrapper.
-#   impl-conformance.sh run <implementation> <target> <command...>
+#   impl-conformance.sh run <implementation> <target> [--only <name>=<value>] <command...>
 #     Runs <command> with the pull request's harness, then with the base
 #     commit's. Writes the test cases that newly fail or newly pass, whether
 #     the implementation's expected failures list has them, and the test cases
 #     that couldn't run to RESULTS_DIR/<implementation>-<target>.json and the
 #     job summary. Fails only if <command> never called the wrapper, since
-#     then nothing ran.
+#     then nothing ran. With --only, the wrapper runs the harness only when
+#     environment variable <name> is <value> (an empty <value> also matches
+#     an unset variable) and otherwise exits 0, so a command that tests
+#     several modes, such as native rules on and off, gives a target per mode.
 #   impl-conformance.sh skipped <labels> <implementation...>
 #     Prints the given implementations that the pull request's labels skip, as
 #     a JSON array. <labels> is a JSON array of the label names.
@@ -50,6 +53,8 @@ SIDE_FILE="${CONFORMANCE_DIR}/side"
 # Each wrapper call appends the path of its report, to prove the
 # implementation used the wrapper.
 CALLS_FILE="${CONFORMANCE_DIR}/wrapper-calls"
+# Holds the "<name>=<value>" of --only, if the current target has one.
+ONLY_FILE="${CONFORMANCE_DIR}/only"
 REPORTS_DIR="${CONFORMANCE_DIR}/reports"
 # A pull request label that skips every implementation. Followed by a space and
 # an implementation's name, it skips that one.
@@ -120,7 +125,19 @@ exec_runner() {
   local side
   local harness_binary
   local report_file
+  local only
+  local only_name
+  local only_value
   local args=()
+  if [ -s "${ONLY_FILE}" ]; then
+    only="$(cat "${ONLY_FILE}")"
+    only_name="${only%%=*}"
+    only_value="${only#*=}"
+    if [ "${!only_name:-}" != "${only_value}" ]; then
+      echo "impl-conformance: skipped a harness call for another target, because ${only_name} isn't '${only_value}'" >&2
+      exit 0
+    fi
+  fi
   side="$(cat "${SIDE_FILE}")"
   harness_binary="${CONFORMANCE_DIR}/${side}/${HARNESS_NAME}"
   report_file="$(mktemp "${REPORTS_DIR}/${side}-XXXXXX")"
@@ -232,6 +249,16 @@ run_target() {
   local implementation="${1}"
   local target="${2}"
   shift 2
+  local only=""
+  if [ "${1:-}" = "--only" ]; then
+    only="${2:-}"
+    shift 2
+    # The name is expanded indirectly by the wrapper, so it must be a name.
+    if ! [[ "${only}" =~ ^[A-Za-z_][A-Za-z0-9_]*= ]]; then
+      echo "error: --only takes <name>=<value>, not '${only}'" >&2
+      return 2
+    fi
+  fi
   local label="${implementation} ${target}"
   local result_file="${RESULTS_DIR}/${implementation}-${target}.json"
   local work_dir
@@ -242,6 +269,7 @@ run_target() {
   work_dir="$(mktemp -d)"
   commit="$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")"
   mkdir -p "${RESULTS_DIR}"
+  printf '%s' "${only}" >"${ONLY_FILE}"
   echo "[]" >"${work_dir}/head-tests.json"
   echo "[]" >"${work_dir}/base-tests.json"
 
@@ -313,7 +341,7 @@ case "${1:-}" in
     exec_runner "${@}"
     ;;
   *)
-    echo "usage: ${0} changes <base commit> <output file> | install <path> | install-go <path> <wrapper> | run <implementation> <target> <command...> | skipped <labels> <implementation...> | exec <args...>" >&2
+    echo "usage: ${0} changes <base commit> <output file> | install <path> | install-go <path> <wrapper> | run <implementation> <target> [--only <name>=<value>] <command...> | skipped <labels> <implementation...> | exec <args...>" >&2
     exit 2
     ;;
 esac
