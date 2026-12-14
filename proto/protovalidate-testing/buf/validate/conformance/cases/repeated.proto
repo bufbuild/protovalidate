@@ -75,7 +75,6 @@ message RepeatedEmbedNone {
             {
               rule_id: "int64.gt"
               field_path: "val[0].val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -112,7 +111,6 @@ message RepeatedEmbedCrossPackageNone {
             {
               rule_id: "int64.gt"
               field_path: "val[0].val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -144,7 +142,6 @@ message RepeatedMin {
             {
               rule_id: "repeated.min_items"
               field_path: "val"
-              message: "must contain at least 2 item(s)"
             }
           ]
         }
@@ -157,7 +154,6 @@ message RepeatedMin {
             {
               rule_id: "int64.gt"
               field_path: "val[1].val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -189,7 +185,6 @@ message RepeatedMax {
             {
               rule_id: "repeated.max_items"
               field_path: "val"
-              message: "must contain no more than 3 item(s)"
             }
           ]
         }
@@ -229,7 +224,6 @@ message RepeatedMinMax {
             {
               rule_id: "repeated.min_items"
               field_path: "val"
-              message: "must contain at least 2 item(s)"
             }
           ]
         }
@@ -242,7 +236,6 @@ message RepeatedMinMax {
             {
               rule_id: "repeated.max_items"
               field_path: "val"
-              message: "must contain no more than 4 item(s)"
             }
           ]
         }
@@ -272,7 +265,6 @@ message RepeatedExact {
             {
               rule_id: "repeated.min_items"
               field_path: "val"
-              message: "must contain at least 3 item(s)"
             }
           ]
         }
@@ -285,7 +277,6 @@ message RepeatedExact {
             {
               rule_id: "repeated.max_items"
               field_path: "val"
-              message: "must contain no more than 3 item(s)"
             }
           ]
         }
@@ -363,12 +354,10 @@ message RepeatedMultipleUnique {
             {
               rule_id: "repeated.unique"
               field_path: "a"
-              message: "repeated value must contain unique items"
             },
             {
               rule_id: "repeated.unique"
               field_path: "b"
-              message: "repeated value must contain unique items"
             }
           ]
         }
@@ -400,7 +389,6 @@ message RepeatedItemRule {
             {
               rule_id: "float.gt"
               field_path: "val[1]"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -427,7 +415,6 @@ message RepeatedItemPattern {
             {
               rule_id: "string.pattern"
               field_path: "val[1]"
-              message: "does not match regex pattern `(?i)^[a-z0-9]+$`"
             }
           ]
         }
@@ -473,7 +460,6 @@ message RepeatedItemIn {
             {
               rule_id: "string.in"
               field_path: "val[0]"
-              message: "must be in list [foo, bar]"
             }
           ]
         }
@@ -505,7 +491,6 @@ message RepeatedItemNotIn {
             {
               rule_id: "string.not_in"
               field_path: "val[0]"
-              message: "must not be in list [foo, bar]"
             }
           ]
         }
@@ -534,7 +519,6 @@ message RepeatedEnumIn {
             {
               rule_id: "enum.in"
               field_path: "val[0]"
-              message: "must be in list [0]"
             }
           ]
         }
@@ -563,7 +547,6 @@ message RepeatedEnumNotIn {
             {
               rule_id: "enum.not_in"
               field_path: "val[0]"
-              message: "must not be in list [0]"
             }
           ]
         }
@@ -597,7 +580,6 @@ message RepeatedEmbeddedEnumIn {
             {
               rule_id: "enum.in"
               field_path: "val[0]"
-              message: "must be in list [0]"
             }
           ]
         }
@@ -631,7 +613,6 @@ message RepeatedEmbeddedEnumNotIn {
             {
               rule_id: "enum.not_in"
               field_path: "val[0]"
-              message: "must not be in list [0]"
             }
           ]
         }
@@ -660,7 +641,6 @@ message RepeatedAnyIn {
             {
               rule_id: "any.in"
               field_path: "val[0]"
-              message: "type URL must be in the allow list"
             }
           ]
         }
@@ -689,7 +669,6 @@ message RepeatedAnyNotIn {
             {
               rule_id: "any.not_in"
               field_path: "val[0]"
-              message: "type URL must not be in the block list"
             }
           ]
         }
@@ -726,7 +705,6 @@ message RepeatedMinAndItemLen {
             {
               rule_id: "repeated.min_items"
               field_path: "val"
-              message: "must contain at least 1 item(s)"
             }
           ]
         }
@@ -739,7 +717,6 @@ message RepeatedMinAndItemLen {
             {
               rule_id: "string.len"
               field_path: "val[0]"
-              message: "must be 3 characters"
             }
           ]
         }
@@ -769,7 +746,6 @@ message RepeatedMinAndMaxItemLen {
             {
               rule_id: "repeated.min_items"
               field_path: "val"
-              message: "must contain at least 1 item(s)"
             }
           ]
         }
@@ -782,7 +758,6 @@ message RepeatedMinAndMaxItemLen {
             {
               rule_id: "repeated.max_items"
               field_path: "val"
-              message: "must contain no more than 3 item(s)"
             }
           ]
         }
@@ -825,7 +800,6 @@ message RepeatedDuration {
             {
               rule_id: "duration.gte"
               field_path: "val[0]"
-              message: "must be greater than or equal to 0.001s"
             }
           ]
         }

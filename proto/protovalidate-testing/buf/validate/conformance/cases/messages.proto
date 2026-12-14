@@ -70,7 +70,6 @@ message Message {
             {
               rule_id: "string.const"
               field_path: "val.const"
-              message: "must equal `foo`"
             }
           ]
         }
@@ -83,7 +82,6 @@ message Message {
             {
               rule_id: "string.const"
               field_path: "val.nested.const"
-              message: "must equal `foo`"
             }
           ]
         }
@@ -115,7 +113,6 @@ message MessageCrossPackage {
             {
               rule_id: "int64.gt"
               field_path: "val.val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -128,7 +125,6 @@ message MessageCrossPackage {
             {
               rule_id: "int64.gt"
               field_path: "val.val"
-              message: "must be greater than 0"
             }
           ]
         }
@@ -169,7 +165,6 @@ message MessageRequired {
             {
               rule_id: "required"
               field_path: "val"
-              message: "value is required"
             }
           ]
         }
@@ -196,7 +191,6 @@ message MessageRequiredButOptional {
             {
               rule_id: "required"
               field_path: "val"
-              message: "value is required"
             }
           ]
         }
@@ -226,12 +220,10 @@ message MessageRequiredOneof {
             {
               rule_id: "required"
               field_path: "one"
-              message: "exactly one field is required in oneof"
             },
             {
               rule_id: "required"
               field_path: "val"
-              message: "value is required"
             }
           ]
         }
@@ -280,10 +272,7 @@ message MessageOneofSingleFieldRequired {
         text: 'bool_field: true'
         violations: {
           violations: [
-            {
-              rule_id: "message.oneof"
-              message: "one of str_field must be set"
-            }
+            {rule_id: "message.oneof"}
           ]
         }
       }
@@ -313,10 +302,7 @@ message MessageOneofMultipleFields {
         text: 'bool_field: true str_field: "test"'
         violations: {
           violations: [
-            {
-              rule_id: "message.oneof"
-              message: "only one of str_field, bool_field can be set"
-            }
+            {rule_id: "message.oneof"}
           ]
         }
       }
@@ -347,10 +333,7 @@ message MessageOneofMultipleFieldsRequired {
         text: ''
         violations: {
           violations: [
-            {
-              rule_id: "message.oneof"
-              message: "one of str_field, bool_field must be set"
-            }
+            {rule_id: "message.oneof"}
           ]
         }
       },
@@ -359,10 +342,7 @@ message MessageOneofMultipleFieldsRequired {
         text: 'bool_field: true str_field: "test"'
         violations: {
           violations: [
-            {
-              rule_id: "message.oneof"
-              message: "only one of str_field, bool_field can be set"
-            }
+            {rule_id: "message.oneof"}
           ]
         }
       }
@@ -401,10 +381,7 @@ message MessageOneofMultipleSharedFields {
         text: 'bool_field: true'
         violations: {
           violations: [
-            {
-              rule_id: "message.oneof"
-              message: "one of str_field, int_field must be set"
-            }
+            {rule_id: "message.oneof"}
           ]
         }
       }
@@ -502,18 +479,9 @@ message MessageOneofUnsatisfiable {
         text: ''
         violations: {
           violations: [
-            {
-              rule_id: "message.oneof"
-              message: "one of a, b must be set"
-            },
-            {
-              rule_id: "message.oneof"
-              message: "one of b, c must be set"
-            },
-            {
-              rule_id: "message.oneof"
-              message: "one of a, c must be set"
-            }
+            {rule_id: "message.oneof"},
+            {rule_id: "message.oneof"},
+            {rule_id: "message.oneof"}
           ]
         }
       }
@@ -565,10 +533,7 @@ message MessageOneofIgnoreUnpopulatedRequired {
         text: ''
         violations: {
           violations: [
-            {
-              rule_id: "message.oneof"
-              message: "one of str_field, bool_field must be set"
-            }
+            {rule_id: "message.oneof"}
           ]
         }
       }

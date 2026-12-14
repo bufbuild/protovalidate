@@ -86,7 +86,6 @@ message FieldMaskConst {
             {
               rule_id: "field_mask.const"
               field_path: "val"
-              message: "must equal paths [a]"
             }
           ]
         }

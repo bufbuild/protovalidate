@@ -192,7 +192,6 @@ message PredefinedFloatRuleProto2 {
             {
               rule_id: "float.abs_range.proto2"
               field_path: "val"
-              message: "float value is out of range"
             }
           ]
         }
@@ -219,7 +218,6 @@ message PredefinedDoubleRuleProto2 {
             {
               rule_id: "double.abs_range.proto2"
               field_path: "val"
-              message: "double value is out of range"
             }
           ]
         }
@@ -246,7 +244,6 @@ message PredefinedInt32RuleProto2 {
             {
               rule_id: "int32.abs_in.proto2"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -273,7 +270,6 @@ message PredefinedInt64RuleProto2 {
             {
               rule_id: "int64.abs_in.proto2"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -300,7 +296,6 @@ message PredefinedUInt32RuleProto2 {
             {
               rule_id: "uint32.even.proto2"
               field_path: "val"
-              message: "uint32 value is not even"
             }
           ]
         }
@@ -327,7 +322,6 @@ message PredefinedUInt64RuleProto2 {
             {
               rule_id: "uint64.even.proto2"
               field_path: "val"
-              message: "uint64 value is not even"
             }
           ]
         }
@@ -354,7 +348,6 @@ message PredefinedSInt32RuleProto2 {
             {
               rule_id: "sint32.even.proto2"
               field_path: "val"
-              message: "sint32 value is not even"
             }
           ]
         }
@@ -381,7 +374,6 @@ message PredefinedSInt64RuleProto2 {
             {
               rule_id: "sint64.even.proto2"
               field_path: "val"
-              message: "sint64 value is not even"
             }
           ]
         }
@@ -408,7 +400,6 @@ message PredefinedFixed32RuleProto2 {
             {
               rule_id: "fixed32.even.proto2"
               field_path: "val"
-              message: "fixed32 value is not even"
             }
           ]
         }
@@ -435,7 +426,6 @@ message PredefinedFixed64RuleProto2 {
             {
               rule_id: "fixed64.even.proto2"
               field_path: "val"
-              message: "fixed64 value is not even"
             }
           ]
         }
@@ -462,7 +452,6 @@ message PredefinedSFixed32RuleProto2 {
             {
               rule_id: "sfixed32.even.proto2"
               field_path: "val"
-              message: "sfixed32 value is not even"
             }
           ]
         }
@@ -489,7 +478,6 @@ message PredefinedSFixed64RuleProto2 {
             {
               rule_id: "sfixed64.even.proto2"
               field_path: "val"
-              message: "sfixed64 value is not even"
             }
           ]
         }
@@ -516,7 +504,6 @@ message PredefinedBoolRuleProto2 {
             {
               rule_id: "bool.false.proto2"
               field_path: "val"
-              message: "bool value is not false"
             }
           ]
         }
@@ -543,7 +530,6 @@ message PredefinedStringRuleProto2 {
             {
               rule_id: "string.valid_path.proto2"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -570,7 +556,6 @@ message PredefinedBytesRuleProto2 {
             {
               rule_id: "bytes.valid_path.proto2"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -601,7 +586,6 @@ message PredefinedEnumRuleProto2 {
             {
               rule_id: "enum.non_zero.proto2"
               field_path: "val"
-              message: "enum value is not non-zero"
             }
           ]
         }
@@ -628,7 +612,6 @@ message PredefinedRepeatedRuleProto2 {
             {
               rule_id: "repeated.at_least_five.proto2"
               field_path: "val"
-              message: "repeated field must have at least five values"
             }
           ]
         }
@@ -655,7 +638,6 @@ message PredefinedDurationRuleProto2 {
             {
               rule_id: "duration.too_long.proto2"
               field_path: "val"
-              message: "duration can't be longer than 10 seconds"
             }
           ]
         }
@@ -682,7 +664,6 @@ message PredefinedTimestampRuleProto2 {
             {
               rule_id: "timestamp.time_range.proto2"
               field_path: "val"
-              message: "timestamp out of range"
             }
           ]
         }
@@ -709,7 +690,6 @@ message PredefinedWrappedFloatRuleProto2 {
             {
               rule_id: "float.abs_range.proto2"
               field_path: "val"
-              message: "float value is out of range"
             }
           ]
         }
@@ -736,7 +716,6 @@ message PredefinedWrappedDoubleRuleProto2 {
             {
               rule_id: "double.abs_range.proto2"
               field_path: "val"
-              message: "double value is out of range"
             }
           ]
         }
@@ -763,7 +742,6 @@ message PredefinedWrappedInt32RuleProto2 {
             {
               rule_id: "int32.abs_in.proto2"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -790,7 +768,6 @@ message PredefinedWrappedInt64RuleProto2 {
             {
               rule_id: "int64.abs_in.proto2"
               field_path: "val"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -817,7 +794,6 @@ message PredefinedWrappedUInt32RuleProto2 {
             {
               rule_id: "uint32.even.proto2"
               field_path: "val"
-              message: "uint32 value is not even"
             }
           ]
         }
@@ -844,7 +820,6 @@ message PredefinedWrappedUInt64RuleProto2 {
             {
               rule_id: "uint64.even.proto2"
               field_path: "val"
-              message: "uint64 value is not even"
             }
           ]
         }
@@ -871,7 +846,6 @@ message PredefinedWrappedBoolRuleProto2 {
             {
               rule_id: "bool.false.proto2"
               field_path: "val"
-              message: "bool value is not false"
             }
           ]
         }
@@ -898,7 +872,6 @@ message PredefinedWrappedStringRuleProto2 {
             {
               rule_id: "string.valid_path.proto2"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -925,7 +898,6 @@ message PredefinedWrappedBytesRuleProto2 {
             {
               rule_id: "bytes.valid_path.proto2"
               field_path: "val"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -952,7 +924,6 @@ message PredefinedRepeatedWrappedFloatRuleProto2 {
             {
               rule_id: "float.abs_range.proto2"
               field_path: "val[1]"
-              message: "float value is out of range"
             }
           ]
         }
@@ -979,7 +950,6 @@ message PredefinedRepeatedWrappedDoubleRuleProto2 {
             {
               rule_id: "double.abs_range.proto2"
               field_path: "val[1]"
-              message: "double value is out of range"
             }
           ]
         }
@@ -1006,7 +976,6 @@ message PredefinedRepeatedWrappedInt32RuleProto2 {
             {
               rule_id: "int32.abs_in.proto2"
               field_path: "val[1]"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -1033,7 +1002,6 @@ message PredefinedRepeatedWrappedInt64RuleProto2 {
             {
               rule_id: "int64.abs_in.proto2"
               field_path: "val[1]"
-              message: "must be in absolute value of list"
             }
           ]
         }
@@ -1060,7 +1028,6 @@ message PredefinedRepeatedWrappedUInt32RuleProto2 {
             {
               rule_id: "uint32.even.proto2"
               field_path: "val[1]"
-              message: "uint32 value is not even"
             }
           ]
         }
@@ -1087,7 +1054,6 @@ message PredefinedRepeatedWrappedUInt64RuleProto2 {
             {
               rule_id: "uint64.even.proto2"
               field_path: "val[1]"
-              message: "uint64 value is not even"
             }
           ]
         }
@@ -1114,7 +1080,6 @@ message PredefinedRepeatedWrappedBoolRuleProto2 {
             {
               rule_id: "bool.false.proto2"
               field_path: "val[1]"
-              message: "bool value is not false"
             }
           ]
         }
@@ -1141,7 +1106,6 @@ message PredefinedRepeatedWrappedStringRuleProto2 {
             {
               rule_id: "string.valid_path.proto2"
               field_path: "val[1]"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -1168,7 +1132,6 @@ message PredefinedRepeatedWrappedBytesRuleProto2 {
             {
               rule_id: "bytes.valid_path.proto2"
               field_path: "val[1]"
-              message: "not a valid path: `../invalid/path`"
             }
           ]
         }
@@ -1217,27 +1180,22 @@ message PredefinedAndCustomRuleProto2 {
             {
               rule_id: "predefined_and_custom_rule_embedded_proto2"
               field_path: "b"
-              message: "b.c must be a multiple of 3"
             },
             {
               rule_id: "predefined_and_custom_rule_nested_proto2"
               field_path: "b.c"
-              message: "c must be positive"
             },
             {
               rule_id: "predefined_and_custom_rule_scalar_proto2"
               field_path: "a"
-              message: "a must be greater than 24"
             },
             {
               rule_id: "sint32.even.proto2"
               field_path: "a"
-              message: "sint32 value is not even"
             },
             {
               rule_id: "sint32.even.proto2"
               field_path: "b.c"
-              message: "sint32 value is not even"
             }
           ]
         }
@@ -1271,7 +1229,6 @@ message StandardPredefinedAndCustomRuleProto2 {
             {
               rule_id: "sint32.lt"
               field_path: "a"
-              message: "must be less than 28"
             }
           ]
         }
@@ -1284,7 +1241,6 @@ message StandardPredefinedAndCustomRuleProto2 {
             {
               rule_id: "sint32.even.proto2"
               field_path: "a"
-              message: "sint32 value is not even"
             }
           ]
         }
@@ -1297,7 +1253,6 @@ message StandardPredefinedAndCustomRuleProto2 {
             {
               rule_id: "standard_predefined_and_custom_rule_scalar_proto2"
               field_path: "a"
-              message: "a must be greater than 24"
             }
           ]
         }

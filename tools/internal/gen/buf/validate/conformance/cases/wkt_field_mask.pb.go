@@ -316,16 +316,16 @@ const file_buf_validate_conformance_cases_wkt_field_mask_proto_rawDesc = "" +
 	"\x0erequired/validB\x18val: {paths: [\"a\", \"b\"]}\x18\x01\x12'\n" +
 	"\x10required/invalidB\x00\"\x11\n" +
 	"\x0f\n" +
-	"\brequired\x12\x03val\"\xe9\x01\n" +
+	"\brequired\x12\x03val\"\xd3\x01\n" +
 	"\x0eFieldMaskConst\x129\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\v\xbaH\b\xe2\x01\x05\n" +
 	"\x03\n" +
-	"\x01aR\x03val:\x9b\x01\x82\xa6\x1d\x96\x01\x12$\n" +
+	"\x01aR\x03val:\x85\x01\x82\xa6\x1d\x80\x01\x12$\n" +
 	"\vconst/validB\x13val: {paths: [\"a\"]}\x18\x01\x12\x17\n" +
-	"\x11const/valid/emptyB\x00\x18\x01\x12U\n" +
-	"\rconst/invalidB\x13val: {paths: [\"b\"]}\"/\n" +
-	"-\n" +
-	"\x10field_mask.const\x12\x03val\x1a\x14must equal paths [a]\"\xc3\x02\n" +
+	"\x11const/valid/emptyB\x00\x18\x01\x12?\n" +
+	"\rconst/invalidB\x13val: {paths: [\"b\"]}\"\x19\n" +
+	"\x17\n" +
+	"\x10field_mask.const\x12\x03val\"\xc3\x02\n" +
 	"\vFieldMaskIn\x12:\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.FieldMaskB\f\xbaH\t\xe2\x01\x06\x12\x01a\x12\x01bR\x03val:\xf7\x01\x82\xa6\x1d\xf2\x01\x12&\n" +
 	"\bin/validB\x18val: {paths: [\"a\", \"b\"]}\x18\x01\x122\n" +

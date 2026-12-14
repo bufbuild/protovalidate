@@ -1182,152 +1182,152 @@ const file_buf_validate_conformance_cases_bytes_proto_rawDesc = "" +
 	"\tbytes.len\x12\x03val\x126\n" +
 	"\x13len/invalid/greaterB\vval: \"fizz\"\"\x12\n" +
 	"\x10\n" +
-	"\tbytes.len\x12\x03val\"\xcd\x01\n" +
+	"\tbytes.len\x12\x03val\"\xb3\x01\n" +
 	"\vBytesMinLen\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02\x10\x03R\x03val:\xa2\x01\x82\xa6\x1d\x9d\x01\x12#\n" +
+	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02\x10\x03R\x03val:\x88\x01\x82\xa6\x1d\x83\x01\x12#\n" +
 	"\x13min_len/valid/equalB\n" +
 	"val: \"baz\"\x18\x01\x12&\n" +
-	"\x15min_len/valid/greaterB\vval: \"buzz\"\x18\x01\x12N\n" +
-	"\x0fmin_len/invalidB\tval: \"go\"\"0\n" +
-	".\n" +
-	"\rbytes.min_len\x12\x03val\x1a\x18must be at least 3 bytes\"\xcb\x01\n" +
+	"\x15min_len/valid/greaterB\vval: \"buzz\"\x18\x01\x124\n" +
+	"\x0fmin_len/invalidB\tval: \"go\"\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.min_len\x12\x03val\"\xb2\x01\n" +
 	"\vBytesMaxLen\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02\x18\x05R\x03val:\xa0\x01\x82\xa6\x1d\x9b\x01\x12\x1d\n" +
+	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02\x18\x05R\x03val:\x87\x01\x82\xa6\x1d\x82\x01\x12\x1d\n" +
 	"\rmax_len/validB\n" +
 	"val: \"foo\"\x18\x01\x12#\n" +
-	"\x11max_len/valid/maxB\fval: \"proto\"\x18\x01\x12U\n" +
-	"\x0fmax_len/invalidB\x11val: \"1234567890\"\"/\n" +
-	"-\n" +
-	"\rbytes.max_len\x12\x03val\x1a\x17must be at most 5 bytes\"\xe3\x02\n" +
+	"\x11max_len/valid/maxB\fval: \"proto\"\x18\x01\x12<\n" +
+	"\x0fmax_len/invalidB\x11val: \"1234567890\"\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.max_len\x12\x03val\"\xb0\x02\n" +
 	"\x0eBytesMinMaxLen\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\x10\x03\x18\x05R\x03val:\xb3\x02\x82\xa6\x1d\xae\x02\x12%\n" +
+	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\x10\x03\x18\x05R\x03val:\x80\x02\x82\xa6\x1d\xfb\x01\x12%\n" +
 	"\x14min/max_len/valid-01B\vval: \"quux\"\x18\x01\x12$\n" +
 	"\x14min/max_len/valid-02B\n" +
 	"val: \"foo\"\x18\x01\x12&\n" +
-	"\x14min/max_len/valid-03B\fval: \"proto\"\x18\x01\x12X\n" +
-	"\x19min/max_len/invalid/belowB\tval: \"go\"\"0\n" +
-	".\n" +
-	"\rbytes.min_len\x12\x03val\x1a\x18must be at least 3 bytes\x12]\n" +
-	"\x19min/max_len/invalid/aboveB\x0fval: \"validate\"\"/\n" +
-	"-\n" +
-	"\rbytes.max_len\x12\x03val\x1a\x17must be at most 5 bytes\"\xcc\x01\n" +
+	"\x14min/max_len/valid-03B\fval: \"proto\"\x18\x01\x12>\n" +
+	"\x19min/max_len/invalid/belowB\tval: \"go\"\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.min_len\x12\x03val\x12D\n" +
+	"\x19min/max_len/invalid/aboveB\x0fval: \"validate\"\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.max_len\x12\x03val\"\xb1\x01\n" +
 	"\x13BytesEqualMinMaxLen\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\x10\x05\x18\x05R\x03val:\x97\x01\x82\xa6\x1d\x92\x01\x12-\n" +
-	"\x1bequal/min_len/max_len/validB\fval: \"proto\"\x18\x01\x12a\n" +
-	"\x1dequal/min_len/max_len/invalidB\x0fval: \"validate\"\"/\n" +
-	"-\n" +
-	"\rbytes.max_len\x12\x03val\x1a\x17must be at most 5 bytes\"\xba\x03\n" +
+	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\x10\x05\x18\x05R\x03val:}\x82\xa6\x1dy\x12-\n" +
+	"\x1bequal/min_len/max_len/validB\fval: \"proto\"\x18\x01\x12H\n" +
+	"\x1dequal/min_len/max_len/invalidB\x0fval: \"validate\"\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.max_len\x12\x03val\"\xe4\x02\n" +
 	"\fBytesPattern\x12'\n" +
-	"\x03val\x18\x01 \x01(\fB\x15\xbaH\x12z\x10\"\x0e^[\\x00-\\x7F]+$R\x03val:\x80\x03\x82\xa6\x1d\xfb\x02\x12 \n" +
-	"\rpattern/validB\rval: \"Foo123\"\x18\x01\x12i\n" +
-	"\x0fpattern/invalidB\x13val: \"你好你好\"\"A\n" +
-	"?\n" +
-	"\rbytes.pattern\x12\x03val\x1a)must match regex pattern `^[\\x00-\\x7F]+$`\x12\\\n" +
-	"\x15pattern/invalid/emptyB\x00\"A\n" +
-	"?\n" +
-	"\rbytes.pattern\x12\x03val\x1a)must match regex pattern `^[\\x00-\\x7F]+$`\x12\x8d\x01\n" +
+	"\x03val\x18\x01 \x01(\fB\x15\xbaH\x12z\x10\"\x0e^[\\x00-\\x7F]+$R\x03val:\xaa\x02\x82\xa6\x1d\xa5\x02\x12 \n" +
+	"\rpattern/validB\rval: \"Foo123\"\x18\x01\x12>\n" +
+	"\x0fpattern/invalidB\x13val: \"你好你好\"\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.pattern\x12\x03val\x121\n" +
+	"\x15pattern/invalid/emptyB\x00\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.pattern\x12\x03val\x12\x8d\x01\n" +
 	"\x18pattern/invalid/not_utf8\x12F\n" +
 	"?type.googleapis.com/buf.validate.conformance.cases.BytesPattern\x12\x03\n" +
-	"\x01\x992)value must be valid UTF-8 to apply regexp\"\x9b\x02\n" +
+	"\x01\x992)value must be valid UTF-8 to apply regexp\"\xfc\x01\n" +
 	"\x16BytesPatternUnanchored\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\"\x02\\SR\x03val:\xe3\x01\x82\xa6\x1d\xde\x01\x12;\n" +
+	"\x03val\x18\x01 \x01(\fB\t\xbaH\x06z\x04\"\x02\\SR\x03val:\xc4\x01\x82\xa6\x1d\xbf\x01\x12;\n" +
 	",pattern/unanchored/valid/multiple_charactersB\tval: \"ab\"\x18\x01\x125\n" +
-	"#pattern/unanchored/valid/surroundedB\fval: \"  a  \"\x18\x01\x12h\n" +
-	"%pattern/unanchored/invalid/whitespaceB\bval: \" \"\"5\n" +
-	"3\n" +
-	"\rbytes.pattern\x12\x03val\x1a\x1dmust match regex pattern `\\S`\"\x82\x03\n" +
+	"#pattern/unanchored/valid/surroundedB\fval: \"  a  \"\x18\x01\x12I\n" +
+	"%pattern/unanchored/invalid/whitespaceB\bval: \" \"\"\x16\n" +
+	"\x14\n" +
+	"\rbytes.pattern\x12\x03val\"\xd0\x02\n" +
 	"\vBytesPrefix\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\fB\b\xbaH\x05z\x03*\x01\x99R\x03val:\xd6\x02\x82\xa6\x1d\xd1\x02\x12Y\n" +
+	"\x03val\x18\x01 \x01(\fB\b\xbaH\x05z\x03*\x01\x99R\x03val:\xa4\x02\x82\xa6\x1d\x9f\x02\x12Y\n" +
 	"\fprefix/valid\x12G\n" +
 	">type.googleapis.com/buf.validate.conformance.cases.BytesPrefix\x12\x05\n" +
 	"\x03\x99\x9f\b\x18\x01\x12\\\n" +
 	"\x11prefix/valid/only\x12E\n" +
 	">type.googleapis.com/buf.validate.conformance.cases.BytesPrefix\x12\x03\n" +
-	"\x01\x99\x18\x01\x12L\n" +
+	"\x01\x99\x18\x01\x123\n" +
 	"\x0eprefix/invalidB\n" +
-	"val: \"bar\"\".\n" +
-	",\n" +
-	"\fbytes.prefix\x12\x03val\x1a\x17does not have prefix 99\x12H\n" +
-	"\x14prefix/invalid/emptyB\x00\".\n" +
-	",\n" +
-	"\fbytes.prefix\x12\x03val\x1a\x17does not have prefix 99\"\x99\x03\n" +
+	"val: \"bar\"\"\x15\n" +
+	"\x13\n" +
+	"\fbytes.prefix\x12\x03val\x12/\n" +
+	"\x14prefix/invalid/emptyB\x00\"\x15\n" +
+	"\x13\n" +
+	"\fbytes.prefix\x12\x03val\"\xe7\x02\n" +
 	"\rBytesContains\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\fB\n" +
-	"\xbaH\az\x05:\x03barR\x03val:\xe9\x02\x82\xa6\x1d\xe4\x02\x12%\n" +
+	"\xbaH\az\x05:\x03barR\x03val:\xb7\x02\x82\xa6\x1d\xb2\x02\x12%\n" +
 	"\x0econtains/validB\x11val: \"candy bars\"\x18\x01\x12#\n" +
 	"\x13contains/valid/onlyB\n" +
-	"val: \"bar\"\x18\x01\x12W\n" +
-	"\x10contains/invalidB\x11val: \"candy bazs\"\"0\n" +
-	".\n" +
-	"\x0ebytes.contains\x12\x03val\x1a\x17does not contain 626172\x12L\n" +
-	"\x16contains/invalid/emptyB\x00\"0\n" +
-	".\n" +
-	"\x0ebytes.contains\x12\x03val\x1a\x17does not contain 626172\x12o\n" +
+	"val: \"bar\"\x18\x01\x12>\n" +
+	"\x10contains/invalidB\x11val: \"candy bazs\"\"\x17\n" +
+	"\x15\n" +
+	"\x0ebytes.contains\x12\x03val\x123\n" +
+	"\x16contains/invalid/emptyB\x00\"\x17\n" +
+	"\x15\n" +
+	"\x0ebytes.contains\x12\x03val\x12o\n" +
 	"\x1ccontains/valid/embedded_null\x12M\n" +
 	"@type.googleapis.com/buf.validate.conformance.cases.BytesContains\x12\t\n" +
-	"\afoo\x00bar\x18\x01\"\xf2\x03\n" +
+	"\afoo\x00bar\x18\x01\"\x95\x03\n" +
 	"\vBytesSuffix\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\fB\v\xbaH\bz\x062\x04buzzR\x03val:\xc3\x03\x82\xa6\x1d\xbe\x03\x12\x1d\n" +
+	"\x03val\x18\x01 \x01(\fB\v\xbaH\bz\x062\x04buzzR\x03val:\xe6\x02\x82\xa6\x1d\xe1\x02\x12\x1d\n" +
 	"\fsuffix/validB\vval: \"buzz\"\x18\x01\x12\"\n" +
-	"\x11suffix/valid/onlyB\vval: \"buzz\"\x18\x01\x12U\n" +
-	"\x0esuffix/invalidB\rval: \"foobar\"\"4\n" +
-	"2\n" +
-	"\fbytes.suffix\x12\x03val\x1a\x1ddoes not have suffix 62757a7a\x12d\n" +
-	"\x1dsuffix/case_sensitive/invalidB\rval: \"FooBaz\"\"4\n" +
-	"2\n" +
-	"\fbytes.suffix\x12\x03val\x1a\x1ddoes not have suffix 62757a7a\x12N\n" +
-	"\x14suffix/invalid/emptyB\x00\"4\n" +
-	"2\n" +
-	"\fbytes.suffix\x12\x03val\x1a\x1ddoes not have suffix 62757a7a\x12l\n" +
+	"\x11suffix/valid/onlyB\vval: \"buzz\"\x18\x01\x126\n" +
+	"\x0esuffix/invalidB\rval: \"foobar\"\"\x15\n" +
+	"\x13\n" +
+	"\fbytes.suffix\x12\x03val\x12E\n" +
+	"\x1dsuffix/case_sensitive/invalidB\rval: \"FooBaz\"\"\x15\n" +
+	"\x13\n" +
+	"\fbytes.suffix\x12\x03val\x12/\n" +
+	"\x14suffix/invalid/emptyB\x00\"\x15\n" +
+	"\x13\n" +
+	"\fbytes.suffix\x12\x03val\x12l\n" +
 	"\x1asuffix/valid/embedded_null\x12L\n" +
 	">type.googleapis.com/buf.validate.conformance.cases.BytesSuffix\x12\n" +
 	"\n" +
-	"\bfoo\x00buzz\x18\x01\"\xb2\x02\n" +
+	"\bfoo\x00buzz\x18\x01\"\x96\x02\n" +
 	"\aBytesIP\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02P\x01R\x03val:\x8b\x02\x82\xa6\x1d\x86\x02\x12U\n" +
+	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02P\x01R\x03val:\xef\x01\x82\xa6\x1d\xea\x01\x12U\n" +
 	"\vIP/valid/v4\x12D\n" +
 	":type.googleapis.com/buf.validate.conformance.cases.BytesIP\x12\x06\n" +
 	"\x04\xc0\xa8\x00\x01\x18\x01\x12a\n" +
 	"\vIP/valid/v6\x12P\n" +
 	":type.googleapis.com/buf.validate.conformance.cases.BytesIP\x12\x12\n" +
-	"\x10 \x01\r\xb8\x85\xa3\x00\x00\x00\x00\x8a.\x03ps4\x18\x01\x12J\n" +
+	"\x10 \x01\r\xb8\x85\xa3\x00\x00\x00\x00\x8a.\x03ps4\x18\x01\x12.\n" +
 	"\n" +
-	"IP/invalidB\rval: \"foobar\"\"-\n" +
-	"+\n" +
-	"\bbytes.ip\x12\x03val\x1a\x1amust be a valid IP address\"X\n" +
+	"IP/invalidB\rval: \"foobar\"\"\x11\n" +
+	"\x0f\n" +
+	"\bbytes.ip\x12\x03val\"X\n" +
 	"\n" +
 	"BytesNotIP\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02P\x00R\x03val:/\x82\xa6\x1d+\x12)\n" +
-	"\x16IP/invalid/not_checkedB\rval: \"foobar\"\x18\x01\"\xf3\x02\n" +
+	"\x16IP/invalid/not_checkedB\rval: \"foobar\"\x18\x01\"\xb6\x02\n" +
 	"\tBytesIPv4\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02X\x01R\x03val:\xca\x02\x82\xa6\x1d\xc5\x02\x12V\n" +
+	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02X\x01R\x03val:\x8d\x02\x82\xa6\x1d\x88\x02\x12V\n" +
 	"\n" +
 	"IPv4/valid\x12F\n" +
 	"<type.googleapis.com/buf.validate.conformance.cases.BytesIPv4\x12\x06\n" +
-	"\x04\xc0\xa8\x00\x01\x18\x01\x12P\n" +
-	"\fIPv4/invalidB\rval: \"foobar\"\"1\n" +
-	"/\n" +
+	"\x04\xc0\xa8\x00\x01\x18\x01\x122\n" +
+	"\fIPv4/invalidB\rval: \"foobar\"\"\x13\n" +
+	"\x11\n" +
 	"\n" +
-	"bytes.ipv4\x12\x03val\x1a\x1cmust be a valid IPv4 address\x12\x98\x01\n" +
+	"bytes.ipv4\x12\x03val\x12z\n" +
 	"\x0fIPv4/invalid/v6\x12R\n" +
 	"<type.googleapis.com/buf.validate.conformance.cases.BytesIPv4\x12\x12\n" +
-	"\x10 \x01\r\xb8\x85\xa3\x00\x00\x00\x00\x8a.\x03ps4\"1\n" +
-	"/\n" +
+	"\x10 \x01\r\xb8\x85\xa3\x00\x00\x00\x00\x8a.\x03ps4\"\x13\n" +
+	"\x11\n" +
 	"\n" +
-	"bytes.ipv4\x12\x03val\x1a\x1cmust be a valid IPv4 address\"\\\n" +
+	"bytes.ipv4\x12\x03val\"\\\n" +
 	"\fBytesNotIPv4\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02X\x00R\x03val:1\x82\xa6\x1d-\x12+\n" +
-	"\x18IPv4/invalid/not_checkedB\rval: \"foobar\"\x18\x01\"\xd3\x02\n" +
+	"\x18IPv4/invalid/not_checkedB\rval: \"foobar\"\x18\x01\"\xb5\x02\n" +
 	"\tBytesIPv6\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02`\x01R\x03val:\xaa\x02\x82\xa6\x1d\xa5\x02\x12b\n" +
+	"\x03val\x18\x01 \x01(\fB\a\xbaH\x04z\x02`\x01R\x03val:\x8c\x02\x82\xa6\x1d\x87\x02\x12b\n" +
 	"\n" +
 	"IPv6/valid\x12R\n" +
 	"<type.googleapis.com/buf.validate.conformance.cases.BytesIPv6\x12\x12\n" +
-	"\x10 \x01\r\xb8\x85\xa3\x00\x00\x00\x00\x8a.\x03ps4\x18\x01\x12O\n" +
-	"\fIPv6/invalidB\fval: \"fooar\"\"1\n" +
-	"/\n" +
+	"\x10 \x01\r\xb8\x85\xa3\x00\x00\x00\x00\x8a.\x03ps4\x18\x01\x121\n" +
+	"\fIPv6/invalidB\fval: \"fooar\"\"\x13\n" +
+	"\x11\n" +
 	"\n" +
-	"bytes.ipv6\x12\x03val\x1a\x1cmust be a valid IPv6 address\x12n\n" +
+	"bytes.ipv6\x12\x03val\x12n\n" +
 	"\x0fIPv6/invalid/v4\x12F\n" +
 	"<type.googleapis.com/buf.validate.conformance.cases.BytesIPv6\x12\x06\n" +
 	"\x04\xc0\xa8\x00\x01\"\x13\n" +

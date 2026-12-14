@@ -1018,15 +1018,15 @@ const file_buf_validate_conformance_cases_enums_proto_rawDesc = "" +
 	"\x13alias/const/invalidB\x1aval: TEST_ENUM_ALIAS_GAMMA\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"enum.const\x12\x03val\"\xc7\x02\n" +
+	"enum.const\x12\x03val\"\x99\x02\n" +
 	"\vEnumDefined\x12D\n" +
-	"\x03val\x18\x01 \x01(\x0e2(.buf.validate.conformance.cases.TestEnumB\b\xbaH\x05\x82\x01\x02\x10\x01R\x03val:\xf1\x01\x82\xa6\x1d\xec\x01\n" +
+	"\x03val\x18\x01 \x01(\x0e2(.buf.validate.conformance.cases.TestEnumB\b\xbaH\x05\x82\x01\x02\x10\x01R\x03val:\xc3\x01\x82\xa6\x1d\xbe\x01\n" +
 	"\x13standard_rules/enum\x12$\n" +
 	"\x1edefined_only/valid/unspecifiedB\x00\x18\x01\x124\n" +
-	"\x1cdefined_only/valid/specifiedB\x12val: TEST_ENUM_ONE\x18\x01\x12y\n" +
-	"\x1cdefined_only/invalid/unknownB\x0fval: 2147483647\"H\n" +
-	"F\n" +
-	"\x11enum.defined_only\x12\x03val\x1a,value must be one of the defined enum values\"\xb9\x02\n" +
+	"\x1cdefined_only/valid/specifiedB\x12val: TEST_ENUM_ONE\x18\x01\x12K\n" +
+	"\x1cdefined_only/invalid/unknownB\x0fval: 2147483647\"\x1a\n" +
+	"\x18\n" +
+	"\x11enum.defined_only\x12\x03val\"\xb9\x02\n" +
 	"\x10EnumAliasDefined\x12I\n" +
 	"\x03val\x18\x01 \x01(\x0e2-.buf.validate.conformance.cases.TestEnumAliasB\b\xbaH\x05\x82\x01\x02\x10\x01R\x03val:\xd9\x01\x82\xa6\x1d\xd4\x01\n" +
 	"\x13standard_rules/enum\x12*\n" +

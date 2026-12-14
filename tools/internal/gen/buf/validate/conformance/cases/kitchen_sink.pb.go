@@ -376,124 +376,124 @@ const file_buf_validate_conformance_cases_kitchen_sink_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\x11R\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\n" +
 	"\n" +
-	"\x01o\x12\x05\xbaH\x02\b\x01\"\xeb\x18\n" +
+	"\x01o\x12\x05\xbaH\x02\b\x01\"\x93\x10\n" +
 	"\x12KitchenSinkMessage\x12@\n" +
-	"\x03val\x18\x01 \x01(\v2..buf.validate.conformance.cases.ComplexTestMsgR\x03val:\x92\x18\x82\xa6\x1d\x8d\x18\x12\xd5\x01\n" +
+	"\x03val\x18\x01 \x01(\v2..buf.validate.conformance.cases.ComplexTestMsgR\x03val:\xba\x0f\x82\xa6\x1d\xb5\x0f\x12\xd5\x01\n" +
 	"\vfield/valid\x12\xc3\x01\n" +
 	"Etype.googleapis.com/buf.validate.conformance.cases.KitchenSinkMessage\x12z\n" +
 	"x\n" +
 	"\x04abcd\x18\x05*\x05\r\x00\x00\x80?2\x02\b\x03:\x02\b\x11M\x00\x00\xe0@Q\x00\x00\x00\x00\x00\xc0^@X\x02b0\n" +
 	",type.googleapis.com/google.protobuf.Duration\x12\x00j\x02\b\x03r\x05\b\x01\x12\x01ar\x05\b\x03\x12\x01bz\x02\x00\x99\x82\x01\x06foobar\x18\x01\x12\x11\n" +
-	"\vunset/validB\x00\x18\x01\x12\xf0\x02\n" +
-	"\rfield/invalidB\aval: {}\"\xd5\x02\n" +
-	"*\n" +
-	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
-	":\n" +
-	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
-	"*\n" +
+	"\vunset/validB\x00\x18\x01\x12\xd8\x01\n" +
+	"\rfield/invalidB\aval: {}\"\xbd\x01\n" +
+	"\x1c\n" +
+	"\vbytes.const\x12\rval.bytes_val\n" +
+	"\x1a\n" +
+	"\tdouble.in\x12\rval.double_in\n" +
+	"\x1c\n" +
 	"\n" +
-	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
-	"*\n" +
-	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
-	"*\n" +
-	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
-	"9\n" +
-	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
-	",\n" +
-	"\fstring.const\x12\tval.const\x1a\x11must equal `abcd`\x12\x91\x06\n" +
-	"\x16field/embedded/invalidB\x12val: {another: {}}\"\xe2\x05\n" +
-	"2\n" +
-	"\vbytes.const\x12\x15val.another.bytes_val\x1a\fmust be 0099\n" +
-	"*\n" +
-	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
-	"B\n" +
-	"\tdouble.in\x12\x15val.another.double_in\x1a\x1emust be in list [456.789, 123]\n" +
-	":\n" +
-	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
-	"2\n" +
+	"enum.const\x12\x0eval.enum_const\n" +
+	"\x1c\n" +
+	"\vint32.const\x12\rval.int_const\n" +
+	"\x17\n" +
+	"\brequired\x12\vval.dur_val\n" +
+	"\x11\n" +
+	"\brequired\x12\x05val.o\n" +
+	"\x19\n" +
+	"\fstring.const\x12\tval.const\x12\xe1\x03\n" +
+	"\x16field/embedded/invalidB\x12val: {another: {}}\"\xb2\x03\n" +
+	"$\n" +
+	"\vbytes.const\x12\x15val.another.bytes_val\n" +
+	"\x1c\n" +
+	"\vbytes.const\x12\rval.bytes_val\n" +
+	"\"\n" +
+	"\tdouble.in\x12\x15val.another.double_in\n" +
+	"\x1a\n" +
+	"\tdouble.in\x12\rval.double_in\n" +
+	"$\n" +
 	"\n" +
-	"enum.const\x12\x16val.another.enum_const\x1a\fmust equal 2\n" +
-	"*\n" +
+	"enum.const\x12\x16val.another.enum_const\n" +
+	"\x1c\n" +
 	"\n" +
-	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
-	"2\n" +
-	"\vint32.const\x12\x15val.another.int_const\x1a\fmust equal 5\n" +
-	"*\n" +
-	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
-	"2\n" +
-	"\brequired\x12\x13val.another.dur_val\x1a\x11value is required\n" +
-	"A\n" +
-	"\brequired\x12\rval.another.o\x1a&exactly one field is required in oneof\n" +
-	"*\n" +
-	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
-	"9\n" +
-	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
-	"4\n" +
-	"\fstring.const\x12\x11val.another.const\x1a\x11must equal `abcd`\n" +
-	",\n" +
-	"\fstring.const\x12\tval.const\x1a\x11must equal `abcd`\x12\xac\x06\n" +
-	"\x18field/transitive/invalidB0val: {const: \"abcd\" nested: {} bool_const: true}\"\xdd\x05\n" +
-	".\n" +
+	"enum.const\x12\x0eval.enum_const\n" +
+	"$\n" +
+	"\vint32.const\x12\x15val.another.int_const\n" +
+	"\x1c\n" +
+	"\vint32.const\x12\rval.int_const\n" +
+	"\x1f\n" +
+	"\brequired\x12\x13val.another.dur_val\n" +
+	"\x19\n" +
+	"\brequired\x12\rval.another.o\n" +
+	"\x17\n" +
+	"\brequired\x12\vval.dur_val\n" +
+	"\x11\n" +
+	"\brequired\x12\x05val.o\n" +
+	"!\n" +
+	"\fstring.const\x12\x11val.another.const\n" +
+	"\x19\n" +
+	"\fstring.const\x12\tval.const\x12\xfd\x03\n" +
+	"\x18field/transitive/invalidB0val: {const: \"abcd\" nested: {} bool_const: true}\"\xae\x03\n" +
+	"\x1c\n" +
 	"\n" +
-	"bool.const\x12\x0eval.bool_const\x1a\x10must equal false\n" +
-	"*\n" +
-	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
-	"1\n" +
-	"\vbytes.const\x12\x14val.nested.bytes_val\x1a\fmust be 0099\n" +
-	":\n" +
-	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
-	"A\n" +
-	"\tdouble.in\x12\x14val.nested.double_in\x1a\x1emust be in list [456.789, 123]\n" +
-	"*\n" +
+	"bool.const\x12\x0eval.bool_const\n" +
+	"\x1c\n" +
+	"\vbytes.const\x12\rval.bytes_val\n" +
+	"#\n" +
+	"\vbytes.const\x12\x14val.nested.bytes_val\n" +
+	"\x1a\n" +
+	"\tdouble.in\x12\rval.double_in\n" +
+	"!\n" +
+	"\tdouble.in\x12\x14val.nested.double_in\n" +
+	"\x1c\n" +
 	"\n" +
-	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
-	"1\n" +
+	"enum.const\x12\x0eval.enum_const\n" +
+	"#\n" +
 	"\n" +
-	"enum.const\x12\x15val.nested.enum_const\x1a\fmust equal 2\n" +
-	"*\n" +
-	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
-	"1\n" +
-	"\vint32.const\x12\x14val.nested.int_const\x1a\fmust equal 5\n" +
-	"*\n" +
-	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
-	"1\n" +
-	"\brequired\x12\x12val.nested.dur_val\x1a\x11value is required\n" +
-	"@\n" +
-	"\brequired\x12\fval.nested.o\x1a&exactly one field is required in oneof\n" +
-	"9\n" +
-	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
-	"3\n" +
-	"\fstring.const\x12\x10val.nested.const\x1a\x11must equal `abcd`\x12\xe9\x06\n" +
-	"#many/all-non-message-fields/invalidBtval: {bool_const: true float_val: {} ts_val: {} float_const: 8 any_val: {type_url: \"asdf\"} rep_ts_val: [{nanos: 1}]}\"\xcb\x05\n" +
-	"9\n" +
-	"\x06any.in\x12\vval.any_val\x1a\"type URL must be in the allow list\n" +
-	".\n" +
+	"enum.const\x12\x15val.nested.enum_const\n" +
+	"\x1c\n" +
+	"\vint32.const\x12\rval.int_const\n" +
+	"#\n" +
+	"\vint32.const\x12\x14val.nested.int_const\n" +
+	"\x17\n" +
+	"\brequired\x12\vval.dur_val\n" +
+	"\x1e\n" +
+	"\brequired\x12\x12val.nested.dur_val\n" +
+	"\x18\n" +
+	"\brequired\x12\fval.nested.o\n" +
+	"\x11\n" +
+	"\brequired\x12\x05val.o\n" +
+	" \n" +
+	"\fstring.const\x12\x10val.nested.const\x12\x88\x04\n" +
+	"#many/all-non-message-fields/invalidBtval: {bool_const: true float_val: {} ts_val: {} float_const: 8 any_val: {type_url: \"asdf\"} rep_ts_val: [{nanos: 1}]}\"\xea\x02\n" +
+	"\x15\n" +
+	"\x06any.in\x12\vval.any_val\n" +
+	"\x1c\n" +
 	"\n" +
-	"bool.const\x12\x0eval.bool_const\x1a\x10must equal false\n" +
-	"*\n" +
-	"\vbytes.const\x12\rval.bytes_val\x1a\fmust be 0099\n" +
-	":\n" +
-	"\tdouble.in\x12\rval.double_in\x1a\x1emust be in list [456.789, 123]\n" +
-	"*\n" +
+	"bool.const\x12\x0eval.bool_const\n" +
+	"\x1c\n" +
+	"\vbytes.const\x12\rval.bytes_val\n" +
+	"\x1a\n" +
+	"\tdouble.in\x12\rval.double_in\n" +
+	"\x1c\n" +
 	"\n" +
-	"enum.const\x12\x0eval.enum_const\x1a\fmust equal 2\n" +
-	"1\n" +
-	"\bfloat.gt\x12\rval.float_val\x1a\x16must be greater than 0\n" +
-	"0\n" +
-	"\bfloat.lt\x12\x0fval.float_const\x1a\x13must be less than 8\n" +
-	"*\n" +
-	"\vint32.const\x12\rval.int_const\x1a\fmust equal 5\n" +
-	"*\n" +
-	"\brequired\x12\vval.dur_val\x1a\x11value is required\n" +
-	"9\n" +
-	"\brequired\x12\x05val.o\x1a&exactly one field is required in oneof\n" +
-	",\n" +
-	"\fstring.const\x12\tval.const\x1a\x11must equal `abcd`\n" +
-	"E\n" +
+	"enum.const\x12\x0eval.enum_const\n" +
+	"\x19\n" +
+	"\bfloat.gt\x12\rval.float_val\n" +
+	"\x1b\n" +
+	"\bfloat.lt\x12\x0fval.float_const\n" +
+	"\x1c\n" +
+	"\vint32.const\x12\rval.int_const\n" +
+	"\x17\n" +
+	"\brequired\x12\vval.dur_val\n" +
+	"\x11\n" +
+	"\brequired\x12\x05val.o\n" +
+	"\x19\n" +
+	"\fstring.const\x12\tval.const\n" +
+	"\x1a\n" +
 	"\ftimestamp.gt\x12\n" +
-	"val.ts_val\x1a)must be greater than 1970-01-01T00:00:07Z\n" +
-	"]\n" +
-	"\rtimestamp.gte\x12\x11val.rep_ts_val[0]\x1a9must be greater than or equal to 1970-01-01T00:00:00.001Z*j\n" +
+	"val.ts_val\n" +
+	"\"\n" +
+	"\rtimestamp.gte\x12\x11val.rep_ts_val[0]*j\n" +
 	"\x0fComplexTestEnum\x12!\n" +
 	"\x1dCOMPLEX_TEST_ENUM_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15COMPLEX_TEST_ENUM_ONE\x10\x01\x12\x19\n" +

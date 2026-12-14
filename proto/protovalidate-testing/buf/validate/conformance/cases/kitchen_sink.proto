@@ -123,37 +123,30 @@ message KitchenSinkMessage {
             {
               rule_id: "bytes.const"
               field_path: "val.bytes_val"
-              message: "must be 0099"
             },
             {
               rule_id: "double.in"
               field_path: "val.double_in"
-              message: "must be in list [456.789, 123]"
             },
             {
               rule_id: "enum.const"
               field_path: "val.enum_const"
-              message: "must equal 2"
             },
             {
               rule_id: "int32.const"
               field_path: "val.int_const"
-              message: "must equal 5"
             },
             {
               rule_id: "required"
               field_path: "val.dur_val"
-              message: "value is required"
             },
             {
               rule_id: "required"
               field_path: "val.o"
-              message: "exactly one field is required in oneof"
             },
             {
               rule_id: "string.const"
               field_path: "val.const"
-              message: "must equal `abcd`"
             }
           ]
         }
@@ -166,72 +159,58 @@ message KitchenSinkMessage {
             {
               rule_id: "bytes.const"
               field_path: "val.another.bytes_val"
-              message: "must be 0099"
             },
             {
               rule_id: "bytes.const"
               field_path: "val.bytes_val"
-              message: "must be 0099"
             },
             {
               rule_id: "double.in"
               field_path: "val.another.double_in"
-              message: "must be in list [456.789, 123]"
             },
             {
               rule_id: "double.in"
               field_path: "val.double_in"
-              message: "must be in list [456.789, 123]"
             },
             {
               rule_id: "enum.const"
               field_path: "val.another.enum_const"
-              message: "must equal 2"
             },
             {
               rule_id: "enum.const"
               field_path: "val.enum_const"
-              message: "must equal 2"
             },
             {
               rule_id: "int32.const"
               field_path: "val.another.int_const"
-              message: "must equal 5"
             },
             {
               rule_id: "int32.const"
               field_path: "val.int_const"
-              message: "must equal 5"
             },
             {
               rule_id: "required"
               field_path: "val.another.dur_val"
-              message: "value is required"
             },
             {
               rule_id: "required"
               field_path: "val.another.o"
-              message: "exactly one field is required in oneof"
             },
             {
               rule_id: "required"
               field_path: "val.dur_val"
-              message: "value is required"
             },
             {
               rule_id: "required"
               field_path: "val.o"
-              message: "exactly one field is required in oneof"
             },
             {
               rule_id: "string.const"
               field_path: "val.another.const"
-              message: "must equal `abcd`"
             },
             {
               rule_id: "string.const"
               field_path: "val.const"
-              message: "must equal `abcd`"
             }
           ]
         }
@@ -244,72 +223,58 @@ message KitchenSinkMessage {
             {
               rule_id: "bool.const"
               field_path: "val.bool_const"
-              message: "must equal false"
             },
             {
               rule_id: "bytes.const"
               field_path: "val.bytes_val"
-              message: "must be 0099"
             },
             {
               rule_id: "bytes.const"
               field_path: "val.nested.bytes_val"
-              message: "must be 0099"
             },
             {
               rule_id: "double.in"
               field_path: "val.double_in"
-              message: "must be in list [456.789, 123]"
             },
             {
               rule_id: "double.in"
               field_path: "val.nested.double_in"
-              message: "must be in list [456.789, 123]"
             },
             {
               rule_id: "enum.const"
               field_path: "val.enum_const"
-              message: "must equal 2"
             },
             {
               rule_id: "enum.const"
               field_path: "val.nested.enum_const"
-              message: "must equal 2"
             },
             {
               rule_id: "int32.const"
               field_path: "val.int_const"
-              message: "must equal 5"
             },
             {
               rule_id: "int32.const"
               field_path: "val.nested.int_const"
-              message: "must equal 5"
             },
             {
               rule_id: "required"
               field_path: "val.dur_val"
-              message: "value is required"
             },
             {
               rule_id: "required"
               field_path: "val.nested.dur_val"
-              message: "value is required"
             },
             {
               rule_id: "required"
               field_path: "val.nested.o"
-              message: "exactly one field is required in oneof"
             },
             {
               rule_id: "required"
               field_path: "val.o"
-              message: "exactly one field is required in oneof"
             },
             {
               rule_id: "string.const"
               field_path: "val.nested.const"
-              message: "must equal `abcd`"
             }
           ]
         }
@@ -322,67 +287,54 @@ message KitchenSinkMessage {
             {
               rule_id: "any.in"
               field_path: "val.any_val"
-              message: "type URL must be in the allow list"
             },
             {
               rule_id: "bool.const"
               field_path: "val.bool_const"
-              message: "must equal false"
             },
             {
               rule_id: "bytes.const"
               field_path: "val.bytes_val"
-              message: "must be 0099"
             },
             {
               rule_id: "double.in"
               field_path: "val.double_in"
-              message: "must be in list [456.789, 123]"
             },
             {
               rule_id: "enum.const"
               field_path: "val.enum_const"
-              message: "must equal 2"
             },
             {
               rule_id: "float.gt"
               field_path: "val.float_val"
-              message: "must be greater than 0"
             },
             {
               rule_id: "float.lt"
               field_path: "val.float_const"
-              message: "must be less than 8"
             },
             {
               rule_id: "int32.const"
               field_path: "val.int_const"
-              message: "must equal 5"
             },
             {
               rule_id: "required"
               field_path: "val.dur_val"
-              message: "value is required"
             },
             {
               rule_id: "required"
               field_path: "val.o"
-              message: "exactly one field is required in oneof"
             },
             {
               rule_id: "string.const"
               field_path: "val.const"
-              message: "must equal `abcd`"
             },
             {
               rule_id: "timestamp.gt"
               field_path: "val.ts_val"
-              message: "must be greater than 1970-01-01T00:00:07Z"
             },
             {
               rule_id: "timestamp.gte"
               field_path: "val.rep_ts_val[0]"
-              message: "must be greater than or equal to 1970-01-01T00:00:00.001Z"
             }
           ]
         }

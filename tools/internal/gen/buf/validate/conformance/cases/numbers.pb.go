@@ -8329,10 +8329,10 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\vconst/validB\tval: 1.23\x18\x01\x12A\n" +
 	"\rconst/invalidB\tval: 4.56\"%\n" +
 	"#\n" +
-	"\vfloat.const\x12\x03val2\x0fmust equal 1.23\x12<\n" +
+	"\vfloat.const\x12\x03val\x1a\x0fmust equal 1.23\x12<\n" +
 	"\tconst/nanB\bval: nan\"%\n" +
 	"#\n" +
-	"\vfloat.const\x12\x03val2\x0fmust equal 1.23\"\xf3\x01\n" +
+	"\vfloat.const\x12\x03val\x1a\x0fmust equal 1.23\"\xf3\x01\n" +
 	"\aFloatIn\x12!\n" +
 	"\x03val\x18\x01 \x01(\x02B\x0f\xbaH\f\n" +
 	"\n" +
@@ -8343,10 +8343,10 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"in/invalidB\n" +
 	"val: 10.11\"/\n" +
 	"-\n" +
-	"\bfloat.in\x12\x03val2\x1cmust be in list [4.56, 7.89]\x12C\n" +
+	"\bfloat.in\x12\x03val\x1a\x1cmust be in list [4.56, 7.89]\x12C\n" +
 	"\x06in/nanB\bval: nan\"/\n" +
 	"-\n" +
-	"\bfloat.in\x12\x03val2\x1cmust be in list [4.56, 7.89]\"\xa5\x01\n" +
+	"\bfloat.in\x12\x03val\x1a\x1cmust be in list [4.56, 7.89]\"\xa5\x01\n" +
 	"\n" +
 	"FloatNotIn\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x02B\n" +
@@ -8486,23 +8486,23 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\x17float.gte_lte_exclusive\x12\x03val\x12K\n" +
 	"\x1dgte_lte/exclusive/invalid/nanB\bval: nan\" \n" +
 	"\x1e\n" +
-	"\x17float.gte_lte_exclusive\x12\x03val\"\xa1\x02\n" +
+	"\x17float.gte_lte_exclusive\x12\x03val\"\xf1\x01\n" +
 	"\vFloatFinite\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\x02B\a\xbaH\x04\n" +
-	"\x02@\x01R\x03val:\xf6\x01\x82\xa6\x1d\xf1\x01\n" +
+	"\x02@\x01R\x03val:\xc6\x01\x82\xa6\x1d\xc1\x01\n" +
 	"\x14standard_rules/float\x12\x18\n" +
-	"\ffinite/validB\x06val: 1\x18\x01\x12=\n" +
+	"\ffinite/validB\x06val: 1\x18\x01\x12-\n" +
 	"\n" +
-	"finite/nanB\bval: nan\"%\n" +
-	"#\n" +
-	"\ffloat.finite\x12\x03val\x1a\x0emust be finite\x12=\n" +
+	"finite/nanB\bval: nan\"\x15\n" +
+	"\x13\n" +
+	"\ffloat.finite\x12\x03val\x12-\n" +
 	"\n" +
-	"finite/infB\bval: inf\"%\n" +
-	"#\n" +
-	"\ffloat.finite\x12\x03val\x1a\x0emust be finite\x12A\n" +
-	"\rfinite/neginfB\tval: -inf\"%\n" +
-	"#\n" +
-	"\ffloat.finite\x12\x03val\x1a\x0emust be finite\"m\n" +
+	"finite/infB\bval: inf\"\x15\n" +
+	"\x13\n" +
+	"\ffloat.finite\x12\x03val\x121\n" +
+	"\rfinite/neginfB\tval: -inf\"\x15\n" +
+	"\x13\n" +
+	"\ffloat.finite\x12\x03val\"m\n" +
 	"\x0eFloatNotFinite\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\x02B\a\xbaH\x04\n" +
 	"\x02@\x00R\x03val:@\x82\xa6\x1d<\n" +
@@ -8678,22 +8678,22 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\x18double.gte_lte_exclusive\x12\x03val\x12L\n" +
 	"\x1dgte_lte/exclusive/invalid/nanB\bval: nan\"!\n" +
 	"\x1f\n" +
-	"\x18double.gte_lte_exclusive\x12\x03val\"\xa6\x02\n" +
+	"\x18double.gte_lte_exclusive\x12\x03val\"\xf6\x01\n" +
 	"\fDoubleFinite\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x01B\a\xbaH\x04\x12\x02@\x01R\x03val:\xfa\x01\x82\xa6\x1d\xf5\x01\n" +
+	"\x03val\x18\x01 \x01(\x01B\a\xbaH\x04\x12\x02@\x01R\x03val:\xca\x01\x82\xa6\x1d\xc5\x01\n" +
 	"\x15standard_rules/double\x12\x18\n" +
-	"\ffinite/validB\x06val: 1\x18\x01\x12>\n" +
+	"\ffinite/validB\x06val: 1\x18\x01\x12.\n" +
 	"\n" +
-	"finite/nanB\bval: nan\"&\n" +
-	"$\n" +
-	"\rdouble.finite\x12\x03val\x1a\x0emust be finite\x12>\n" +
+	"finite/nanB\bval: nan\"\x16\n" +
+	"\x14\n" +
+	"\rdouble.finite\x12\x03val\x12.\n" +
 	"\n" +
-	"finite/infB\bval: inf\"&\n" +
-	"$\n" +
-	"\rdouble.finite\x12\x03val\x1a\x0emust be finite\x12B\n" +
-	"\rfinite/neginfB\tval: -inf\"&\n" +
-	"$\n" +
-	"\rdouble.finite\x12\x03val\x1a\x0emust be finite\"o\n" +
+	"finite/infB\bval: inf\"\x16\n" +
+	"\x14\n" +
+	"\rdouble.finite\x12\x03val\x122\n" +
+	"\rfinite/neginfB\tval: -inf\"\x16\n" +
+	"\x14\n" +
+	"\rdouble.finite\x12\x03val\"o\n" +
 	"\x0fDoubleNotFinite\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\x01B\a\xbaH\x04\x12\x02@\x00R\x03val:A\x82\xa6\x1d=\n" +
 	"\x15standard_rules/double\x12$\n" +
@@ -9861,135 +9861,135 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\x03val\x18\x01 \x01(\x0fR\x03val:7\x82\xa6\x1d3\n" +
 	"\x17standard_rules/sfixed32\x12\x18\n" +
 	"\n" +
-	"none/validB\bval: 123\x18\x01\"\xa5\x01\n" +
+	"none/validB\bval: 123\x18\x01\"\x97\x01\n" +
 	"\rSFixed32Const\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
-	"\xbaH\aZ\x05\r\x01\x00\x00\x00R\x03val:v\x82\xa6\x1dr\n" +
+	"\xbaH\aZ\x05\r\x01\x00\x00\x00R\x03val:h\x82\xa6\x1dd\n" +
 	"\x17standard_rules/sfixed32\x12\x17\n" +
-	"\vconst/validB\x06val: 1\x18\x01\x12>\n" +
-	"\rconst/invalidB\x06val: 2\"%\n" +
-	"#\n" +
-	"\x0esfixed32.const\x12\x03val\x1a\fmust equal 1\"\xa8\x01\n" +
+	"\vconst/validB\x06val: 1\x18\x01\x120\n" +
+	"\rconst/invalidB\x06val: 2\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed32.const\x12\x03val\"\x90\x01\n" +
 	"\n" +
 	"SFixed32In\x12!\n" +
 	"\x03val\x18\x01 \x01(\x0fB\x0f\xbaH\fZ\n" +
-	"5\x02\x00\x00\x005\x03\x00\x00\x00R\x03val:w\x82\xa6\x1ds\n" +
+	"5\x02\x00\x00\x005\x03\x00\x00\x00R\x03val:_\x82\xa6\x1d[\n" +
 	"\x17standard_rules/sfixed32\x12\x14\n" +
-	"\bin/validB\x06val: 3\x18\x01\x12B\n" +
+	"\bin/validB\x06val: 3\x18\x01\x12*\n" +
 	"\n" +
-	"in/invalidB\x06val: 5\",\n" +
-	"*\n" +
-	"\vsfixed32.in\x12\x03val\x1a\x16must be in list [2, 3]\"\xad\x01\n" +
+	"in/invalidB\x06val: 5\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed32.in\x12\x03val\"\x94\x01\n" +
 	"\rSFixed32NotIn\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
-	"\xbaH\aZ\x05=\x00\x00\x00\x00R\x03val:~\x82\xa6\x1dz\n" +
+	"\xbaH\aZ\x05=\x00\x00\x00\x00R\x03val:e\x82\xa6\x1da\n" +
 	"\x17standard_rules/sfixed32\x12\x18\n" +
-	"\fnot in/validB\x06val: 1\x18\x01\x12E\n" +
-	"\x0enot in/invalidB\x00\"1\n" +
-	"/\n" +
-	"\x0fsfixed32.not_in\x12\x03val\x1a\x17must not be in list [0]\"\xe4\x01\n" +
+	"\fnot in/validB\x06val: 1\x18\x01\x12,\n" +
+	"\x0enot in/invalidB\x00\"\x18\n" +
+	"\x16\n" +
+	"\x0fsfixed32.not_in\x12\x03val\"\xba\x01\n" +
 	"\n" +
 	"SFixed32LT\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
-	"\xbaH\aZ\x05\x15\x00\x00\x00\x00R\x03val:\xb7\x01\x82\xa6\x1d\xb2\x01\n" +
+	"\xbaH\aZ\x05\x15\x00\x00\x00\x00R\x03val:\x8d\x01\x82\xa6\x1d\x88\x01\n" +
 	"\x17standard_rules/sfixed32\x12\x15\n" +
-	"\blt/validB\aval: -1\x18\x01\x12?\n" +
-	"\x10lt/equal/invalidB\x00\")\n" +
-	"'\n" +
-	"\vsfixed32.lt\x12\x03val\x1a\x13must be less than 0\x12?\n" +
+	"\blt/validB\aval: -1\x18\x01\x12*\n" +
+	"\x10lt/equal/invalidB\x00\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed32.lt\x12\x03val\x12*\n" +
 	"\n" +
-	"lt/invalidB\x06val: 1\")\n" +
-	"'\n" +
-	"\vsfixed32.lt\x12\x03val\x1a\x13must be less than 0\"\xd3\x01\n" +
+	"lt/invalidB\x06val: 1\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed32.lt\x12\x03val\"\xb0\x01\n" +
 	"\vSFixed32LTE\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
-	"\xbaH\aZ\x05\x1d@\x00\x00\x00R\x03val:\xa5\x01\x82\xa6\x1d\xa0\x01\n" +
+	"\xbaH\aZ\x05\x1d@\x00\x00\x00R\x03val:\x82\x01\x82\xa6\x1d~\n" +
 	"\x17standard_rules/sfixed32\x12\x16\n" +
 	"\tlte/validB\aval: 63\x18\x01\x12\x1c\n" +
-	"\x0flte/equal/validB\aval: 64\x18\x01\x12O\n" +
-	"\vlte/invalidB\aval: 65\"7\n" +
-	"5\n" +
-	"\fsfixed32.lte\x12\x03val\x1a must be less than or equal to 64\"\xf4\x01\n" +
+	"\x0flte/equal/validB\aval: 64\x18\x01\x12-\n" +
+	"\vlte/invalidB\aval: 65\"\x15\n" +
+	"\x13\n" +
+	"\fsfixed32.lte\x12\x03val\"\xc2\x01\n" +
 	"\n" +
 	"SFixed32GT\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
-	"\xbaH\aZ\x05%\x10\x00\x00\x00R\x03val:\xc7\x01\x82\xa6\x1d\xc2\x01\n" +
+	"\xbaH\aZ\x05%\x10\x00\x00\x00R\x03val:\x95\x01\x82\xa6\x1d\x90\x01\n" +
 	"\x17standard_rules/sfixed32\x12\x15\n" +
-	"\bgt/validB\aval: 17\x18\x01\x12J\n" +
-	"\x10gt/equal/invalidB\aval: 16\"-\n" +
-	"+\n" +
-	"\vsfixed32.gt\x12\x03val\x1a\x17must be greater than 16\x12D\n" +
+	"\bgt/validB\aval: 17\x18\x01\x121\n" +
+	"\x10gt/equal/invalidB\aval: 16\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed32.gt\x12\x03val\x12+\n" +
 	"\n" +
-	"gt/invalidB\aval: 15\"-\n" +
-	"+\n" +
-	"\vsfixed32.gt\x12\x03val\x1a\x17must be greater than 16\"\xd2\x01\n" +
+	"gt/invalidB\aval: 15\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed32.gt\x12\x03val\"\xac\x01\n" +
 	"\vSFixed32GTE\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x0fB\n" +
-	"\xbaH\aZ\x05-\b\x00\x00\x00R\x03val:\xa4\x01\x82\xa6\x1d\x9f\x01\n" +
+	"\xbaH\aZ\x05-\b\x00\x00\x00R\x03val:\x7f\x82\xa6\x1d{\n" +
 	"\x17standard_rules/sfixed32\x12\x15\n" +
 	"\tgte/validB\x06val: 9\x18\x01\x12\x1b\n" +
-	"\x0fgte/equal/validB\x06val: 8\x18\x01\x12P\n" +
-	"\vgte/invalidB\x06val: 7\"9\n" +
-	"7\n" +
-	"\fsfixed32.gte\x12\x03val\x1a\"must be greater than or equal to 8\"\xe8\x03\n" +
+	"\x0fgte/equal/validB\x06val: 8\x18\x01\x12,\n" +
+	"\vgte/invalidB\x06val: 7\"\x15\n" +
+	"\x13\n" +
+	"\fsfixed32.gte\x12\x03val\"\xc4\x02\n" +
 	"\fSFixed32GTLT\x12!\n" +
 	"\x03val\x18\x01 \x01(\x0fB\x0f\xbaH\fZ\n" +
 	"\x15\n" +
-	"\x00\x00\x00%\x00\x00\x00\x00R\x03val:\xb4\x03\x82\xa6\x1d\xaf\x03\n" +
+	"\x00\x00\x00%\x00\x00\x00\x00R\x03val:\x90\x02\x82\xa6\x1d\x8b\x02\n" +
 	"\x17standard_rules/sfixed32\x12\x17\n" +
-	"\vgt_lt/validB\x06val: 5\x18\x01\x12`\n" +
-	"\x13gt_lt/above/invalidB\aval: 11\"@\n" +
-	">\n" +
-	"\x0esfixed32.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\x12`\n" +
-	"\x13gt_lt/below/invalidB\aval: -1\"@\n" +
-	">\n" +
-	"\x0esfixed32.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\x12^\n" +
-	"\x11gt_lt/max/invalidB\aval: 10\"@\n" +
-	">\n" +
-	"\x0esfixed32.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\x12W\n" +
-	"\x11gt_lt/min/invalidB\x00\"@\n" +
-	">\n" +
-	"\x0esfixed32.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\"\xf5\x03\n" +
+	"\vgt_lt/validB\x06val: 5\x18\x01\x127\n" +
+	"\x13gt_lt/above/invalidB\aval: 11\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed32.gt_lt\x12\x03val\x127\n" +
+	"\x13gt_lt/below/invalidB\aval: -1\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed32.gt_lt\x12\x03val\x125\n" +
+	"\x11gt_lt/max/invalidB\aval: 10\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed32.gt_lt\x12\x03val\x12.\n" +
+	"\x11gt_lt/min/invalidB\x00\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed32.gt_lt\x12\x03val\"\xfd\x02\n" +
 	"\x0eSFixed32ExLTGT\x12!\n" +
 	"\x03val\x18\x01 \x01(\x0fB\x0f\xbaH\fZ\n" +
 	"\x15\x00\x00\x00\x00%\n" +
-	"\x00\x00\x00R\x03val:\xbf\x03\x82\xa6\x1d\xba\x03\n" +
+	"\x00\x00\x00R\x03val:\xc7\x02\x82\xa6\x1d\xc2\x02\n" +
 	"\x17standard_rules/sfixed32\x12(\n" +
 	"\x1bexclusive/gt_lt/above/validB\aval: 11\x18\x01\x12(\n" +
-	"\x1bexclusive/gt_lt/below/validB\aval: -1\x18\x01\x12l\n" +
-	"\x17exclusive/gt_lt/invalidB\x06val: 5\"I\n" +
-	"G\n" +
-	"\x18sfixed32.gt_lt_exclusive\x12\x03val\x1a&must be greater than 10 or less than 0\x12q\n" +
-	"\x1bexclusive/gt_lt/max/invalidB\aval: 10\"I\n" +
-	"G\n" +
-	"\x18sfixed32.gt_lt_exclusive\x12\x03val\x1a&must be greater than 10 or less than 0\x12j\n" +
-	"\x1bexclusive/gt_lt/min/invalidB\x00\"I\n" +
-	"G\n" +
-	"\x18sfixed32.gt_lt_exclusive\x12\x03val\x1a&must be greater than 10 or less than 0\"\xb9\x03\n" +
+	"\x1bexclusive/gt_lt/below/validB\aval: -1\x18\x01\x12D\n" +
+	"\x17exclusive/gt_lt/invalidB\x06val: 5\"!\n" +
+	"\x1f\n" +
+	"\x18sfixed32.gt_lt_exclusive\x12\x03val\x12I\n" +
+	"\x1bexclusive/gt_lt/max/invalidB\aval: 10\"!\n" +
+	"\x1f\n" +
+	"\x18sfixed32.gt_lt_exclusive\x12\x03val\x12B\n" +
+	"\x1bexclusive/gt_lt/min/invalidB\x00\"!\n" +
+	"\x1f\n" +
+	"\x18sfixed32.gt_lt_exclusive\x12\x03val\"\xaf\x02\n" +
 	"\x0eSFixed32GTELTE\x12!\n" +
 	"\x03val\x18\x01 \x01(\x0fB\x0f\xbaH\fZ\n" +
-	"\x1d\x00\x01\x00\x00-\x80\x00\x00\x00R\x03val:\x83\x03\x82\xa6\x1d\xfe\x02\n" +
+	"\x1d\x00\x01\x00\x00-\x80\x00\x00\x00R\x03val:\xf9\x01\x82\xa6\x1d\xf4\x01\n" +
 	"\x17standard_rules/sfixed32\x12\x1b\n" +
 	"\rgte_lte/validB\bval: 200\x18\x01\x12\x1f\n" +
 	"\x11gte_lte/max/validB\bval: 256\x18\x01\x12\x1f\n" +
-	"\x11gte_lte/min/validB\bval: 128\x18\x01\x12\x80\x01\n" +
-	"\x15gte_lte/above/invalidB\bval: 300\"]\n" +
-	"[\n" +
-	"\x10sfixed32.gte_lte\x12\x03val\x1aBmust be greater than or equal to 128 and less than or equal to 256\x12\x80\x01\n" +
-	"\x15gte_lte/below/invalidB\bval: 100\"]\n" +
-	"[\n" +
-	"\x10sfixed32.gte_lte\x12\x03val\x1aBmust be greater than or equal to 128 and less than or equal to 256\"\x96\x03\n" +
+	"\x11gte_lte/min/validB\bval: 128\x18\x01\x12<\n" +
+	"\x15gte_lte/above/invalidB\bval: 300\"\x19\n" +
+	"\x17\n" +
+	"\x10sfixed32.gte_lte\x12\x03val\x12<\n" +
+	"\x15gte_lte/below/invalidB\bval: 100\"\x19\n" +
+	"\x17\n" +
+	"\x10sfixed32.gte_lte\x12\x03val\"\xd2\x02\n" +
 	"\x10SFixed32ExGTELTE\x12!\n" +
 	"\x03val\x18\x01 \x01(\x0fB\x0f\xbaH\fZ\n" +
-	"\x1d\x80\x00\x00\x00-\x00\x01\x00\x00R\x03val:\xde\x02\x82\xa6\x1d\xd9\x02\n" +
+	"\x1d\x80\x00\x00\x00-\x00\x01\x00\x00R\x03val:\x9a\x02\x82\xa6\x1d\x95\x02\n" +
 	"\x17standard_rules/sfixed32\x12+\n" +
 	"\x1dexclusive/gte_lte/above/validB\bval: 300\x18\x01\x12+\n" +
 	"\x1dexclusive/gte_lte/below/validB\bval: 100\x18\x01\x12)\n" +
 	"\x1bexclusive/gte_lte/max/validB\bval: 256\x18\x01\x12)\n" +
-	"\x1bexclusive/gte_lte/min/validB\bval: 128\x18\x01\x12\x8d\x01\n" +
-	"\x19exclusive/gte_lte/invalidB\bval: 200\"f\n" +
-	"d\n" +
-	"\x1asfixed32.gte_lte_exclusive\x12\x03val\x1aAmust be greater than or equal to 256 or less than or equal to 128\"w\n" +
+	"\x1bexclusive/gte_lte/min/validB\bval: 128\x18\x01\x12J\n" +
+	"\x19exclusive/gte_lte/invalidB\bval: 200\"#\n" +
+	"!\n" +
+	"\x1asfixed32.gte_lte_exclusive\x12\x03val\"w\n" +
 	"\x0eSFixed32Ignore\x12$\n" +
 	"\x03val\x18\x01 \x01(\x0fB\x12\xbaH\x0f\xd8\x01\x01Z\n" +
 	"\x1d\x00\x01\x00\x00-\x80\x00\x00\x00R\x03val:?\x82\xa6\x1d;\n" +
@@ -10010,124 +10010,124 @@ const file_buf_validate_conformance_cases_numbers_proto_rawDesc = "" +
 	"\x03val\x18\x01 \x01(\x10R\x03val:7\x82\xa6\x1d3\n" +
 	"\x17standard_rules/sfixed64\x12\x18\n" +
 	"\n" +
-	"none/validB\bval: 123\x18\x01\"\xa9\x01\n" +
+	"none/validB\bval: 123\x18\x01\"\x9b\x01\n" +
 	"\rSFixed64Const\x12 \n" +
-	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t\t\x01\x00\x00\x00\x00\x00\x00\x00R\x03val:v\x82\xa6\x1dr\n" +
+	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t\t\x01\x00\x00\x00\x00\x00\x00\x00R\x03val:h\x82\xa6\x1dd\n" +
 	"\x17standard_rules/sfixed64\x12\x17\n" +
-	"\vconst/validB\x06val: 1\x18\x01\x12>\n" +
-	"\rconst/invalidB\x06val: 2\"%\n" +
-	"#\n" +
-	"\x0esfixed64.const\x12\x03val\x1a\fmust equal 1\"\xb0\x01\n" +
+	"\vconst/validB\x06val: 1\x18\x01\x120\n" +
+	"\rconst/invalidB\x06val: 2\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed64.const\x12\x03val\"\x98\x01\n" +
 	"\n" +
 	"SFixed64In\x12)\n" +
-	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x121\x02\x00\x00\x00\x00\x00\x00\x001\x03\x00\x00\x00\x00\x00\x00\x00R\x03val:w\x82\xa6\x1ds\n" +
+	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x121\x02\x00\x00\x00\x00\x00\x00\x001\x03\x00\x00\x00\x00\x00\x00\x00R\x03val:_\x82\xa6\x1d[\n" +
 	"\x17standard_rules/sfixed64\x12\x14\n" +
-	"\bin/validB\x06val: 3\x18\x01\x12B\n" +
+	"\bin/validB\x06val: 3\x18\x01\x12*\n" +
 	"\n" +
-	"in/invalidB\x06val: 5\",\n" +
-	"*\n" +
-	"\vsfixed64.in\x12\x03val\x1a\x16must be in list [2, 3]\"\xb1\x01\n" +
+	"in/invalidB\x06val: 5\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed64.in\x12\x03val\"\x98\x01\n" +
 	"\rSFixed64NotIn\x12 \n" +
-	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t9\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:~\x82\xa6\x1dz\n" +
+	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t9\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:e\x82\xa6\x1da\n" +
 	"\x17standard_rules/sfixed64\x12\x18\n" +
-	"\fnot in/validB\x06val: 1\x18\x01\x12E\n" +
-	"\x0enot in/invalidB\x00\"1\n" +
-	"/\n" +
-	"\x0fsfixed64.not_in\x12\x03val\x1a\x17must not be in list [0]\"\xe8\x01\n" +
+	"\fnot in/validB\x06val: 1\x18\x01\x12,\n" +
+	"\x0enot in/invalidB\x00\"\x18\n" +
+	"\x16\n" +
+	"\x0fsfixed64.not_in\x12\x03val\"\xbe\x01\n" +
 	"\n" +
 	"SFixed64LT\x12 \n" +
-	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t\x11\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:\xb7\x01\x82\xa6\x1d\xb2\x01\n" +
+	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t\x11\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:\x8d\x01\x82\xa6\x1d\x88\x01\n" +
 	"\x17standard_rules/sfixed64\x12\x15\n" +
-	"\blt/validB\aval: -1\x18\x01\x12?\n" +
-	"\x10lt/equal/invalidB\x00\")\n" +
-	"'\n" +
-	"\vsfixed64.lt\x12\x03val\x1a\x13must be less than 0\x12?\n" +
+	"\blt/validB\aval: -1\x18\x01\x12*\n" +
+	"\x10lt/equal/invalidB\x00\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed64.lt\x12\x03val\x12*\n" +
 	"\n" +
-	"lt/invalidB\x06val: 1\")\n" +
-	"'\n" +
-	"\vsfixed64.lt\x12\x03val\x1a\x13must be less than 0\"\xd7\x01\n" +
+	"lt/invalidB\x06val: 1\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed64.lt\x12\x03val\"\xb4\x01\n" +
 	"\vSFixed64LTE\x12 \n" +
-	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t\x19@\x00\x00\x00\x00\x00\x00\x00R\x03val:\xa5\x01\x82\xa6\x1d\xa0\x01\n" +
+	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t\x19@\x00\x00\x00\x00\x00\x00\x00R\x03val:\x82\x01\x82\xa6\x1d~\n" +
 	"\x17standard_rules/sfixed64\x12\x16\n" +
 	"\tlte/validB\aval: 63\x18\x01\x12\x1c\n" +
-	"\x0flte/equal/validB\aval: 64\x18\x01\x12O\n" +
-	"\vlte/invalidB\aval: 65\"7\n" +
-	"5\n" +
-	"\fsfixed64.lte\x12\x03val\x1a must be less than or equal to 64\"\xf8\x01\n" +
+	"\x0flte/equal/validB\aval: 64\x18\x01\x12-\n" +
+	"\vlte/invalidB\aval: 65\"\x15\n" +
+	"\x13\n" +
+	"\fsfixed64.lte\x12\x03val\"\xc6\x01\n" +
 	"\n" +
 	"SFixed64GT\x12 \n" +
-	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t!\x10\x00\x00\x00\x00\x00\x00\x00R\x03val:\xc7\x01\x82\xa6\x1d\xc2\x01\n" +
+	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t!\x10\x00\x00\x00\x00\x00\x00\x00R\x03val:\x95\x01\x82\xa6\x1d\x90\x01\n" +
 	"\x17standard_rules/sfixed64\x12\x15\n" +
-	"\bgt/validB\aval: 17\x18\x01\x12J\n" +
-	"\x10gt/equal/invalidB\aval: 16\"-\n" +
-	"+\n" +
-	"\vsfixed64.gt\x12\x03val\x1a\x17must be greater than 16\x12D\n" +
+	"\bgt/validB\aval: 17\x18\x01\x121\n" +
+	"\x10gt/equal/invalidB\aval: 16\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed64.gt\x12\x03val\x12+\n" +
 	"\n" +
-	"gt/invalidB\aval: 15\"-\n" +
-	"+\n" +
-	"\vsfixed64.gt\x12\x03val\x1a\x17must be greater than 16\"\xd6\x01\n" +
+	"gt/invalidB\aval: 15\"\x14\n" +
+	"\x12\n" +
+	"\vsfixed64.gt\x12\x03val\"\xb0\x01\n" +
 	"\vSFixed64GTE\x12 \n" +
-	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t)\b\x00\x00\x00\x00\x00\x00\x00R\x03val:\xa4\x01\x82\xa6\x1d\x9f\x01\n" +
+	"\x03val\x18\x01 \x01(\x10B\x0e\xbaH\vb\t)\b\x00\x00\x00\x00\x00\x00\x00R\x03val:\x7f\x82\xa6\x1d{\n" +
 	"\x17standard_rules/sfixed64\x12\x15\n" +
 	"\tgte/validB\x06val: 9\x18\x01\x12\x1b\n" +
-	"\x0fgte/equal/validB\x06val: 8\x18\x01\x12P\n" +
-	"\vgte/invalidB\x06val: 7\"9\n" +
-	"7\n" +
-	"\fsfixed64.gte\x12\x03val\x1a\"must be greater than or equal to 8\"\xf0\x03\n" +
+	"\x0fgte/equal/validB\x06val: 8\x18\x01\x12,\n" +
+	"\vgte/invalidB\x06val: 7\"\x15\n" +
+	"\x13\n" +
+	"\fsfixed64.gte\x12\x03val\"\xcc\x02\n" +
 	"\fSFixed64GTLT\x12)\n" +
 	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x12\x11\n" +
-	"\x00\x00\x00\x00\x00\x00\x00!\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:\xb4\x03\x82\xa6\x1d\xaf\x03\n" +
+	"\x00\x00\x00\x00\x00\x00\x00!\x00\x00\x00\x00\x00\x00\x00\x00R\x03val:\x90\x02\x82\xa6\x1d\x8b\x02\n" +
 	"\x17standard_rules/sfixed64\x12\x17\n" +
-	"\vgt_lt/validB\x06val: 5\x18\x01\x12`\n" +
-	"\x13gt_lt/above/invalidB\aval: 11\"@\n" +
-	">\n" +
-	"\x0esfixed64.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\x12`\n" +
-	"\x13gt_lt/below/invalidB\aval: -1\"@\n" +
-	">\n" +
-	"\x0esfixed64.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\x12^\n" +
-	"\x11gt_lt/max/invalidB\aval: 10\"@\n" +
-	">\n" +
-	"\x0esfixed64.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\x12W\n" +
-	"\x11gt_lt/min/invalidB\x00\"@\n" +
-	">\n" +
-	"\x0esfixed64.gt_lt\x12\x03val\x1a'must be greater than 0 and less than 10\"\xfd\x03\n" +
+	"\vgt_lt/validB\x06val: 5\x18\x01\x127\n" +
+	"\x13gt_lt/above/invalidB\aval: 11\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed64.gt_lt\x12\x03val\x127\n" +
+	"\x13gt_lt/below/invalidB\aval: -1\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed64.gt_lt\x12\x03val\x125\n" +
+	"\x11gt_lt/max/invalidB\aval: 10\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed64.gt_lt\x12\x03val\x12.\n" +
+	"\x11gt_lt/min/invalidB\x00\"\x17\n" +
+	"\x15\n" +
+	"\x0esfixed64.gt_lt\x12\x03val\"\x85\x03\n" +
 	"\x0eSFixed64ExLTGT\x12)\n" +
 	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x12\x11\x00\x00\x00\x00\x00\x00\x00\x00!\n" +
-	"\x00\x00\x00\x00\x00\x00\x00R\x03val:\xbf\x03\x82\xa6\x1d\xba\x03\n" +
+	"\x00\x00\x00\x00\x00\x00\x00R\x03val:\xc7\x02\x82\xa6\x1d\xc2\x02\n" +
 	"\x17standard_rules/sfixed64\x12(\n" +
 	"\x1bexclusive/gt_lt/above/validB\aval: 11\x18\x01\x12(\n" +
-	"\x1bexclusive/gt_lt/below/validB\aval: -1\x18\x01\x12l\n" +
-	"\x17exclusive/gt_lt/invalidB\x06val: 5\"I\n" +
-	"G\n" +
-	"\x18sfixed64.gt_lt_exclusive\x12\x03val\x1a&must be greater than 10 or less than 0\x12q\n" +
-	"\x1bexclusive/gt_lt/max/invalidB\aval: 10\"I\n" +
-	"G\n" +
-	"\x18sfixed64.gt_lt_exclusive\x12\x03val\x1a&must be greater than 10 or less than 0\x12j\n" +
-	"\x1bexclusive/gt_lt/min/invalidB\x00\"I\n" +
-	"G\n" +
-	"\x18sfixed64.gt_lt_exclusive\x12\x03val\x1a&must be greater than 10 or less than 0\"\xc1\x03\n" +
+	"\x1bexclusive/gt_lt/below/validB\aval: -1\x18\x01\x12D\n" +
+	"\x17exclusive/gt_lt/invalidB\x06val: 5\"!\n" +
+	"\x1f\n" +
+	"\x18sfixed64.gt_lt_exclusive\x12\x03val\x12I\n" +
+	"\x1bexclusive/gt_lt/max/invalidB\aval: 10\"!\n" +
+	"\x1f\n" +
+	"\x18sfixed64.gt_lt_exclusive\x12\x03val\x12B\n" +
+	"\x1bexclusive/gt_lt/min/invalidB\x00\"!\n" +
+	"\x1f\n" +
+	"\x18sfixed64.gt_lt_exclusive\x12\x03val\"\xb7\x02\n" +
 	"\x0eSFixed64GTELTE\x12)\n" +
-	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x12\x19\x00\x01\x00\x00\x00\x00\x00\x00)\x80\x00\x00\x00\x00\x00\x00\x00R\x03val:\x83\x03\x82\xa6\x1d\xfe\x02\n" +
+	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x12\x19\x00\x01\x00\x00\x00\x00\x00\x00)\x80\x00\x00\x00\x00\x00\x00\x00R\x03val:\xf9\x01\x82\xa6\x1d\xf4\x01\n" +
 	"\x17standard_rules/sfixed64\x12\x1b\n" +
 	"\rgte_lte/validB\bval: 200\x18\x01\x12\x1f\n" +
 	"\x11gte_lte/max/validB\bval: 256\x18\x01\x12\x1f\n" +
-	"\x11gte_lte/min/validB\bval: 128\x18\x01\x12\x80\x01\n" +
-	"\x15gte_lte/above/invalidB\bval: 300\"]\n" +
-	"[\n" +
-	"\x10sfixed64.gte_lte\x12\x03val\x1aBmust be greater than or equal to 128 and less than or equal to 256\x12\x80\x01\n" +
-	"\x15gte_lte/below/invalidB\bval: 100\"]\n" +
-	"[\n" +
-	"\x10sfixed64.gte_lte\x12\x03val\x1aBmust be greater than or equal to 128 and less than or equal to 256\"\x9e\x03\n" +
+	"\x11gte_lte/min/validB\bval: 128\x18\x01\x12<\n" +
+	"\x15gte_lte/above/invalidB\bval: 300\"\x19\n" +
+	"\x17\n" +
+	"\x10sfixed64.gte_lte\x12\x03val\x12<\n" +
+	"\x15gte_lte/below/invalidB\bval: 100\"\x19\n" +
+	"\x17\n" +
+	"\x10sfixed64.gte_lte\x12\x03val\"\xda\x02\n" +
 	"\x10SFixed64ExGTELTE\x12)\n" +
-	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x12\x19\x80\x00\x00\x00\x00\x00\x00\x00)\x00\x01\x00\x00\x00\x00\x00\x00R\x03val:\xde\x02\x82\xa6\x1d\xd9\x02\n" +
+	"\x03val\x18\x01 \x01(\x10B\x17\xbaH\x14b\x12\x19\x80\x00\x00\x00\x00\x00\x00\x00)\x00\x01\x00\x00\x00\x00\x00\x00R\x03val:\x9a\x02\x82\xa6\x1d\x95\x02\n" +
 	"\x17standard_rules/sfixed64\x12+\n" +
 	"\x1dexclusive/gte_lte/above/validB\bval: 300\x18\x01\x12+\n" +
 	"\x1dexclusive/gte_lte/below/validB\bval: 100\x18\x01\x12)\n" +
 	"\x1bexclusive/gte_lte/max/validB\bval: 256\x18\x01\x12)\n" +
-	"\x1bexclusive/gte_lte/min/validB\bval: 128\x18\x01\x12\x8d\x01\n" +
-	"\x19exclusive/gte_lte/invalidB\bval: 200\"f\n" +
-	"d\n" +
-	"\x1asfixed64.gte_lte_exclusive\x12\x03val\x1aAmust be greater than or equal to 256 or less than or equal to 128\"\x7f\n" +
+	"\x1bexclusive/gte_lte/min/validB\bval: 128\x18\x01\x12J\n" +
+	"\x19exclusive/gte_lte/invalidB\bval: 200\"#\n" +
+	"!\n" +
+	"\x1asfixed64.gte_lte_exclusive\x12\x03val\"\x7f\n" +
 	"\x0eSFixed64Ignore\x12,\n" +
 	"\x03val\x18\x01 \x01(\x10B\x1a\xbaH\x17\xd8\x01\x01b\x12\x19\x00\x01\x00\x00\x00\x00\x00\x00)\x80\x00\x00\x00\x00\x00\x00\x00R\x03val:?\x82\xa6\x1d;\n" +
 	"\x17standard_rules/sfixed64\x12 \n" +

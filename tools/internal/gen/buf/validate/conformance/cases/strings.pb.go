@@ -3043,9 +3043,9 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"val: \"bar\"\x18\x01\x125\n" +
 	"\x0enot_in/invalidB\vval: \"fizz\"\"\x16\n" +
 	"\x14\n" +
-	"\rstring.not_in\x12\x03val\"\xda\x02\n" +
+	"\rstring.not_in\x12\x03val\"\xc4\x02\n" +
 	"\tStringLen\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\x03R\x03val:\xb0\x02\x82\xa6\x1d\xab\x02\x12\x1f\n" +
+	"\x03val\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\x03R\x03val:\x9a\x02\x82\xa6\x1d\x95\x02\x12\x1f\n" +
 	"\x0flen/valid/asciiB\n" +
 	"val: \"foo\"\x18\x01\x12&\n" +
 	"\x13len/valid/multibyteB\rval: \"ʙǻɹ\"\x18\x01\x12/\n" +
@@ -3053,11 +3053,11 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\vlen/invalidB\vval: \"fizz\"\"\x13\n" +
 	"\x11\n" +
 	"\n" +
-	"string.len\x12\x03val\x12~\n" +
-	"\x1blen/invalid/emoji/compositeB4val: \"👩🏽\u200d💻🧑🏾\u200d💻👨🏼\u200d💻\"\")\n" +
-	"'\n" +
+	"string.len\x12\x03val\x12h\n" +
+	"\x1blen/invalid/emoji/compositeB4val: \"👩🏽\u200d💻🧑🏾\u200d💻👨🏼\u200d💻\"\"\x13\n" +
+	"\x11\n" +
 	"\n" +
-	"string.len\x12\x03val\x1a\x14must be 3 characters\"\xbc\x01\n" +
+	"string.len\x12\x03val\"\xbc\x01\n" +
 	"\fStringMinLen\x12\x19\n" +
 	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x03R\x03val:\x90\x01\x82\xa6\x1d\x8b\x01\x12#\n" +
 	"\x13min_len/valid/equalB\n" +

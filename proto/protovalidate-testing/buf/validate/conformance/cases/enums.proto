@@ -133,7 +133,6 @@ message EnumDefined {
             {
               rule_id: "enum.defined_only"
               field_path: "val"
-              message: "value must be one of the defined enum values"
             }
           ]
         }
