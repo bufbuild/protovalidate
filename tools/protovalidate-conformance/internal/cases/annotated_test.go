@@ -28,68 +28,46 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
+func TestExpectedToViolation(t *testing.T) {
 	t.Parallel()
 	discovered := []oracle.Violation{
 		{RuleID: "int32.gt", FieldPath: "val[0]", RulePath: "repeated.items.int32.gt", Message: "must be greater than 0"},
 		{RuleID: "required", FieldPath: "o", Message: "exactly one field is required in oneof"},
+		{
+			RuleID: "enum.defined_only", FieldPath: "val[1]", RulePath: "map.keys.enum.defined_only", ForKey: true,
+			Message: "value must be one of the defined enum values",
+		},
 	}
 	tests := []struct {
 		name         string
 		expected     *conformancepb.ExpectedViolation
 		wantRulePath string // "" means no rule path
 		wantForKey   bool
+		wantMessage  string
 		wantErr      bool
 	}{
 		{
-			name:         "oracle rule path when unset",
+			name:         "rule path and message from the oracle",
 			expected:     &conformancepb.ExpectedViolation{RuleId: "int32.gt", FieldPath: proto.String("val[0]")},
 			wantRulePath: "repeated.items.int32.gt",
+			wantMessage:  "must be greater than 0",
 		},
 		{
-			name: "explicit rule path wins",
-			expected: &conformancepb.ExpectedViolation{
-				RuleId: "int32.gt", FieldPath: proto.String("val[0]"), RulePath: proto.String("custom.path"),
-			},
-			wantRulePath: "custom.path",
+			name:        "no rule path when the oracle reports none",
+			expected:    &conformancepb.ExpectedViolation{RuleId: "required", FieldPath: proto.String("o")},
+			wantMessage: "exactly one field is required in oneof",
 		},
 		{
-			name: "empty rule path means none",
-			expected: &conformancepb.ExpectedViolation{
-				RuleId: "required", FieldPath: proto.String("o"), RulePath: proto.String(""),
-				Message: proto.String("exactly one field is required in oneof"),
-			},
-			wantRulePath: "",
-		},
-		{
-			name:         "no rule path when the oracle reports none",
-			expected:     &conformancepb.ExpectedViolation{RuleId: "required", FieldPath: proto.String("o")},
-			wantRulePath: "",
-		},
-		{
-			name: "unmatched field-level rule needs an explicit rule path",
-			expected: &conformancepb.ExpectedViolation{
-				RuleId: "string.min_len", FieldPath: proto.String("val[0]"), Message: proto.String("must be at least 1 characters"),
-			},
-			wantErr: true,
-		},
-		{
-			name: "unmatched field-level rule with an explicit rule path",
-			expected: &conformancepb.ExpectedViolation{
-				RuleId: "string.min_len", FieldPath: proto.String("val[0]"), Message: proto.String("must be at least 1 characters"),
-				RulePath: proto.String("repeated.items.string.min_len"),
-			},
-			wantRulePath: "repeated.items.string.min_len",
-		},
-		{
-			name: "explicit for_key",
-			expected: &conformancepb.ExpectedViolation{
-				RuleId: "enum.defined_only", FieldPath: proto.String("val[1]"), ForKey: proto.Bool(true),
-				RulePath: proto.String("map.keys.enum.defined_only"),
-				Message:  proto.String("value must be one of the defined enum values"),
-			},
+			name:         "for_key from the oracle",
+			expected:     &conformancepb.ExpectedViolation{RuleId: "enum.defined_only", FieldPath: proto.String("val[1]")},
 			wantRulePath: "map.keys.enum.defined_only",
 			wantForKey:   true,
+			wantMessage:  "value must be one of the defined enum values",
+		},
+		{
+			name:     "violation the oracle doesn't produce",
+			expected: &conformancepb.ExpectedViolation{RuleId: "string.min_len", FieldPath: proto.String("val[0]")},
+			wantErr:  true,
 		},
 	}
 	for _, tc := range tests {
@@ -105,9 +83,11 @@ func TestExpectedToViolationRulePathAndForKey(t *testing.T) {
 			if tc.wantRulePath == "" {
 				require.Nil(t, violation.GetRule())
 			} else {
-				require.Equal(t, tc.wantRulePath, violation.GetRule().GetElements()[0].GetFieldName())
+				wantRule := results.FieldPath(tc.wantRulePath)
+				require.True(t, proto.Equal(wantRule, violation.GetRule()), "got %v", violation.GetRule())
 			}
 			require.Equal(t, tc.wantForKey, violation.GetForKey())
+			require.Equal(t, tc.wantMessage, violation.GetMessage())
 		})
 	}
 }
