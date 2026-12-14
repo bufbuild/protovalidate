@@ -22,38 +22,23 @@ import (
 // MatchViolations pairs each declared violation with a distinct oracle
 // violation that has the same rule_id and field_path. It returns each
 // declared violation's match, or nil, and the oracle violations left over.
-// Declarations that set rule_path, for_key, or message are paired first,
-// with an oracle violation that agrees, so that a map key and its value
-// failing the same rule are told apart.
+// When a map key and its value fail the same rule, their declarations are
+// identical, so either pairing gives the same expected violations.
 func MatchViolations(
 	declared []*conformancepb.ExpectedViolation,
 	got []oracle.Violation,
 ) ([]*oracle.Violation, []oracle.Violation) {
 	used := make([]bool, len(got))
 	matches := make([]*oracle.Violation, len(declared))
-	pick := func(declaredIndex int, mustAgree bool) {
-		expected := declared[declaredIndex]
+	for declaredIndex, expected := range declared {
 		for gotIndex := range got {
 			discovered := &got[gotIndex]
 			if used[gotIndex] || discovered.RuleID != expected.GetRuleId() || discovered.FieldPath != expected.GetFieldPath() {
 				continue
 			}
-			if mustAgree && !agrees(expected, discovered) {
-				continue
-			}
 			used[gotIndex] = true
 			matches[declaredIndex] = discovered
-			return
-		}
-	}
-	for declaredIndex, expected := range declared {
-		if expected.RulePath != nil || expected.ForKey != nil || expected.Message != nil {
-			pick(declaredIndex, true)
-		}
-	}
-	for declaredIndex := range declared {
-		if matches[declaredIndex] == nil {
-			pick(declaredIndex, false)
+			break
 		}
 	}
 	var unmatched []oracle.Violation
@@ -63,11 +48,4 @@ func MatchViolations(
 		}
 	}
 	return matches, unmatched
-}
-
-// agrees reports whether discovered has every value expected sets.
-func agrees(expected *conformancepb.ExpectedViolation, discovered *oracle.Violation) bool {
-	return (expected.RulePath == nil || expected.GetRulePath() == discovered.RulePath) &&
-		(expected.ForKey == nil || expected.GetForKey() == discovered.ForKey) &&
-		(expected.Message == nil || expected.GetMessage() == discovered.Message)
 }

@@ -52,7 +52,7 @@ const (
 //
 // Violation messages, rule paths, and for_key are derived by an oracle that
 // evaluates the host's rules against the value, mirroring what runtimes
-// emit, so annotations don't need to set them.
+// emit, so annotations only identify each violation.
 func annotatedSuites() suites.Suites {
 	out := suites.Suites{}
 	declaredCases, problems := annotated.Load()
@@ -128,9 +128,8 @@ func buildCase(declaredCase *annotated.Case, oracleInstance *oracle.Oracle, now 
 }
 
 // buildViolations returns the declared violations as the expected set, each
-// with its alternate messages. The oracle fills in rule_path, message, and
-// for_key for entries it matches, and a declared entry the oracle can't match
-// must carry a literal message.
+// with its alternate messages. The oracle fills in the rule path, message, and
+// for_key, and a declared entry the oracle can't match is an error.
 func buildViolations(
 	declaredCase *annotated.Case,
 	declared []*conformancepb.ExpectedViolation,
@@ -156,55 +155,30 @@ func buildViolations(
 }
 
 // expectedToViolation builds a runtime Violation from a declared
-// ExpectedViolation. Explicit rule_path and for_key values win; otherwise
-// discovered, the oracle violation matched to it, supplies them, along with
-// the message. Without a match the contributor must supply the message, and
-// for a field-level violation the rule path.
+// ExpectedViolation and discovered, the oracle violation matched to it, which
+// supplies the rule path, for_key, and message.
 func expectedToViolation(
 	expected *conformancepb.ExpectedViolation,
 	discovered *oracle.Violation,
 ) (*validate.Violation, error) {
+	if discovered == nil {
+		return nil, fmt.Errorf(
+			"%w (the oracle did not produce this violation; check rule_id and field_path)",
+			oracle.ErrNotDerivable)
+	}
 	out := &validate.Violation{
-		RuleId: proto.String(expected.GetRuleId()),
+		RuleId:  proto.String(expected.GetRuleId()),
+		Message: proto.String(discovered.Message),
 	}
 	if path := expected.GetFieldPath(); path != "" {
 		out.Field = results.FieldPath(path)
 	}
-	var rulePath string
-	switch {
-	case expected.RulePath != nil:
-		rulePath = expected.GetRulePath()
-	case discovered != nil:
-		// An empty oracle rule path is meaningful: a oneof's required rule
-		// has none.
-		rulePath = discovered.RulePath
-	case expected.GetFieldPath() != "":
-		// The rule_id can't stand in for the rule path, which may carry a
-		// prefix such as repeated.items. or be cel[0].
-		return nil, fmt.Errorf(
-			"%w (the oracle did not produce this violation; set rule_path, or check rule_id and field_path)",
-			oracle.ErrNotDerivable)
+	// A oneof's required rule has no rule path.
+	if discovered.RulePath != "" {
+		out.Rule = results.FieldPath(discovered.RulePath)
 	}
-	if rulePath != "" {
-		out.Rule = results.FieldPath(rulePath)
-	}
-	forKey := discovered != nil && discovered.ForKey
-	if expected.ForKey != nil {
-		forKey = expected.GetForKey()
-	}
-	if forKey {
+	if discovered.ForKey {
 		out.ForKey = proto.Bool(true)
-	}
-
-	switch {
-	case expected.Message != nil:
-		out.Message = proto.String(expected.GetMessage())
-	case discovered != nil:
-		out.Message = proto.String(discovered.Message)
-	default:
-		return nil, fmt.Errorf(
-			"%w (the oracle did not produce this violation; check rule_id and field_path)",
-			oracle.ErrNotDerivable)
 	}
 	return out, nil
 }

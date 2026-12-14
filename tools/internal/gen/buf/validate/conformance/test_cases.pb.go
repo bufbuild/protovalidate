@@ -349,7 +349,9 @@ func (x *ExpectedViolations) GetViolations() []*ExpectedViolation {
 }
 
 // ExpectedViolation is the declarative counterpart to buf.validate.Violation.
-// It carries only the fields a test author needs to write by hand.
+// It carries only the fields that identify a violation. The harness derives
+// the message, rule path, and for_key by evaluating the rule against the
+// value, so the violation must be one the evaluation produces.
 type ExpectedViolation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The rule that is violated. Matches Violation.rule_id and must not be
@@ -359,25 +361,12 @@ type ExpectedViolation struct {
 	// example "val" or "stock[\"apples\"]". When empty or unset, the violation
 	// is at the message level.
 	FieldPath *string `protobuf:"bytes,2,opt,name=field_path,json=fieldPath,proto3,oneof" json:"field_path,omitempty"`
-	// The expected violation message. Leave it unset: the harness derives the
-	// message by evaluating the rule against the value. When set, it must
-	// match the derived message.
-	Message *string `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
-	// The path of the violated rule, in the same syntax as field_path, for
-	// example "repeated.items.enum.defined_only". When unset, the harness uses
-	// the path it derives by evaluating the rule.
-	// An empty string means the violation has no rule path, as for a oneof's
-	// `required` rule.
-	RulePath *string `protobuf:"bytes,4,opt,name=rule_path,json=rulePath,proto3,oneof" json:"rule_path,omitempty"`
-	// Whether the violation is for a map key rather than its value. When
-	// unset, the harness uses the value it derives by evaluating the rule.
-	ForKey *bool `protobuf:"varint,5,opt,name=for_key,json=forKey,proto3,oneof" json:"for_key,omitempty"`
-	// Other messages an implementation may report instead of the expected
+	// Other messages an implementation may report instead of the derived
 	// message, for a known difference in how runtimes render a value, such as
-	// the digits a float is printed with. The expected message is still
+	// the digits a float is printed with. The derived message is still
 	// preferred. Each must be non-empty, unique, and differ from the derived
 	// message.
-	AlternateMessages []string `protobuf:"bytes,6,rep,name=alternate_messages,json=alternateMessages,proto3" json:"alternate_messages,omitempty"`
+	AlternateMessages []string `protobuf:"bytes,3,rep,name=alternate_messages,json=alternateMessages,proto3" json:"alternate_messages,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -424,27 +413,6 @@ func (x *ExpectedViolation) GetFieldPath() string {
 		return *x.FieldPath
 	}
 	return ""
-}
-
-func (x *ExpectedViolation) GetMessage() string {
-	if x != nil && x.Message != nil {
-		return *x.Message
-	}
-	return ""
-}
-
-func (x *ExpectedViolation) GetRulePath() string {
-	if x != nil && x.RulePath != nil {
-		return *x.RulePath
-	}
-	return ""
-}
-
-func (x *ExpectedViolation) GetForKey() bool {
-	if x != nil && x.ForKey != nil {
-		return *x.ForKey
-	}
-	return false
 }
 
 func (x *ExpectedViolation) GetAlternateMessages() []string {
@@ -516,22 +484,13 @@ const file_buf_validate_conformance_test_cases_proto_rawDesc = "" +
 	"\x12ExpectedViolations\x12K\n" +
 	"\n" +
 	"violations\x18\x01 \x03(\v2+.buf.validate.conformance.ExpectedViolationR\n" +
-	"violations\"\x93\x02\n" +
+	"violations\"\x8e\x01\n" +
 	"\x11ExpectedViolation\x12\x17\n" +
 	"\arule_id\x18\x01 \x01(\tR\x06ruleId\x12\"\n" +
 	"\n" +
-	"field_path\x18\x02 \x01(\tH\x00R\tfieldPath\x88\x01\x01\x12\x1d\n" +
-	"\amessage\x18\x03 \x01(\tH\x01R\amessage\x88\x01\x01\x12 \n" +
-	"\trule_path\x18\x04 \x01(\tH\x02R\brulePath\x88\x01\x01\x12\x1c\n" +
-	"\afor_key\x18\x05 \x01(\bH\x03R\x06forKey\x88\x01\x01\x12-\n" +
-	"\x12alternate_messages\x18\x06 \x03(\tR\x11alternateMessagesB\r\n" +
-	"\v_field_pathB\n" +
-	"\n" +
-	"\b_messageB\f\n" +
-	"\n" +
-	"_rule_pathB\n" +
-	"\n" +
-	"\b_for_key:7\n" +
+	"field_path\x18\x02 \x01(\tH\x00R\tfieldPath\x88\x01\x01\x12-\n" +
+	"\x12alternate_messages\x18\x03 \x03(\tR\x11alternateMessagesB\r\n" +
+	"\v_field_path:7\n" +
 	"\x05suite\x12\x1c.google.protobuf.FileOptions\x18\xe1\xd4\x03 \x01(\tR\x05suite\x88\x01\x01:h\n" +
 	"\n" +
 	"test_cases\x12\x1f.google.protobuf.MessageOptions\x18\xe0\xd4\x03 \x01(\v2#.buf.validate.conformance.TestCasesR\ttestCases\x88\x01\x01B\xff\x01\n" +
