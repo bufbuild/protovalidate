@@ -68,6 +68,7 @@ conformance: ## Build conformance harness
 .PHONY: generate
 generate: ## Regenerate code and license headers
 	$(MAKE) generate-bazel
+	$(MAKE) generate-proto-examples
 	$(MAKE) generate-proto
 	$(MAKE) generate-license
 
@@ -78,6 +79,10 @@ bazel: generate-bazel | $(BIN)/bazelisk
 .PHONY: generate-bazel
 generate-bazel: | $(BIN)/bazelisk
 	$(BIN)/bazelisk run //:gazelle
+
+.PHONY: generate-proto-examples
+generate-proto-examples: | $(BIN)/buf  ## Format proto code blocks in comments and Markdown
+	PATH="$(abspath $(BIN)):$$PATH" $(GO) run ./tools/internal/format-proto-examples $$(git ls-files "*.proto" "*.md")
 
 .PHONY: generate-proto
 generate-proto: | $(BIN)/buf

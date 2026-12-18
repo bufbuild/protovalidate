@@ -81,18 +81,12 @@ const (
 	// are always validated, whether a value is set or not:
 	//
 	// ```proto
-	// syntax="proto3";
+	// syntax = "proto3";
 	//
 	//	message RulesApply {
-	//	  string email = 1 [
-	//	    (buf.validate.field).string.email = true
-	//	  ];
-	//	  int32 age = 2 [
-	//	    (buf.validate.field).int32.gt = 0
-	//	  ];
-	//	  repeated string labels = 3 [
-	//	    (buf.validate.field).repeated.min_items = 1
-	//	  ];
+	//	  string email = 1 [(buf.validate.field).string.email = true];
+	//	  int32 age = 2 [(buf.validate.field).int32.gt = 0];
+	//	  repeated string labels = 3 [(buf.validate.field).repeated.min_items = 1];
 	//	}
 	//
 	// ```
@@ -101,23 +95,17 @@ const (
 	// a value is set:
 	//
 	// ```proto
-	// syntax="proto3";
+	// syntax = "proto3";
 	//
 	//	message RulesApplyIfSet {
-	//	  optional string email = 1 [
-	//	    (buf.validate.field).string.email = true
-	//	  ];
+	//	  optional string email = 1 [(buf.validate.field).string.email = true];
 	//	  oneof ref {
-	//	    string reference = 2 [
-	//	      (buf.validate.field).string.uuid = true
-	//	    ];
-	//	    string name = 3 [
-	//	      (buf.validate.field).string.min_len = 4
-	//	    ];
+	//	    string reference = 2 [(buf.validate.field).string.uuid = true];
+	//	    string name = 3 [(buf.validate.field).string.min_len = 4];
 	//	  }
-	//	  SomeMessage msg = 4 [
-	//	    (buf.validate.field).cel = {/* ... */}
-	//	  ];
+	//	  SomeMessage msg = 4 [(buf.validate.field).cel = {
+	//	    /* ... */
+	//	  }];
 	//	}
 	//
 	// ```
@@ -152,9 +140,7 @@ const (
 	//	message MyMessage {
 	//	  // The field's rules will always be ignored, including any validations
 	//	  // on value's fields.
-	//	  MyOtherMessage value = 1 [
-	//	    (buf.validate.field).ignore = IGNORE_ALWAYS
-	//	  ];
+	//	  MyOtherMessage value = 1 [(buf.validate.field).ignore = IGNORE_ALWAYS];
 	//	}
 	//
 	// ```
@@ -395,9 +381,9 @@ type MessageRules struct {
 	//	message MyMessage {
 	//	  // The field `foo` must be greater than 42.
 	//	  option (buf.validate.message).cel = {
-	//	    id: "my_message.value",
-	//	    message: "must be greater than 42",
-	//	    expression: "this.foo > 42",
+	//	    id: "my_message.value"
+	//	    message: "must be greater than 42"
+	//	    expression: "this.foo > 42"
 	//	  };
 	//	  optional int32 foo = 1;
 	//	}
@@ -430,9 +416,20 @@ type MessageRules struct {
 	//
 	//	message MyMessage {
 	//	  // Only one of `field1` or `field2` _can_ be present in this message.
-	//	  option (buf.validate.message).oneof = { fields: ["field1", "field2"] };
+	//	  option (buf.validate.message).oneof = {
+	//	    fields: [
+	//	      "field1",
+	//	      "field2"
+	//	    ]
+	//	  };
 	//	  // Exactly one of `field3` or `field4` _must_ be present in this message.
-	//	  option (buf.validate.message).oneof = { fields: ["field3", "field4"], required: true };
+	//	  option (buf.validate.message).oneof = {
+	//	    fields: [
+	//	      "field3",
+	//	      "field4"
+	//	    ]
+	//	    required: true
+	//	  };
 	//	  string field1 = 1;
 	//	  bytes field2 = 2;
 	//	  bool field3 = 3;
@@ -647,9 +644,9 @@ type FieldRules struct {
 	//	message MyMessage {
 	//	  // The field `value` must be greater than 42.
 	//	  optional int32 value = 1 [(buf.validate.field).cel = {
-	//	    id: "my_message.value",
-	//	    message: "must be greater than 42",
-	//	    expression: "this > 42",
+	//	    id: "my_message.value"
+	//	    message: "must be greater than 42"
+	//	    expression: "this > 42"
 	//	  }];
 	//	}
 	//
@@ -659,21 +656,15 @@ type FieldRules struct {
 	// if the field is not set.
 	//
 	// ```proto
-	// syntax="proto3";
+	// syntax = "proto3";
 	//
 	//	message FieldsWithPresence {
 	//	  // Requires any string to be set, including the empty string.
-	//	  optional string link = 1 [
-	//	    (buf.validate.field).required = true
-	//	  ];
+	//	  optional string link = 1 [(buf.validate.field).required = true];
 	//	  // Requires true or false to be set.
-	//	  optional bool disabled = 2 [
-	//	    (buf.validate.field).required = true
-	//	  ];
+	//	  optional bool disabled = 2 [(buf.validate.field).required = true];
 	//	  // Requires a message to be set, including the empty message.
-	//	  SomeMessage msg = 4 [
-	//	    (buf.validate.field).required = true
-	//	  ];
+	//	  SomeMessage msg = 4 [(buf.validate.field).required = true];
 	//	}
 	//
 	// ```
@@ -687,22 +678,16 @@ type FieldRules struct {
 	// can be added to indicate that the field cannot be the zero value.
 	//
 	// ```proto
-	// syntax="proto3";
+	// syntax = "proto3";
 	//
 	//	message FieldsWithoutPresence {
 	//	  // `string.email` always applies, even to an empty string.
-	//	  string link = 1 [
-	//	    (buf.validate.field).string.email = true
-	//	  ];
+	//	  string link = 1 [(buf.validate.field).string.email = true];
 	//	  // `repeated.min_items` always applies, even to an empty list.
-	//	  repeated string labels = 2 [
-	//	    (buf.validate.field).repeated.min_items = 1
-	//	  ];
+	//	  repeated string labels = 2 [(buf.validate.field).repeated.min_items = 1];
 	//	  // `required`, for fields that don't track presence, indicates
 	//	  // the value of the field can't be the zero value.
-	//	  int32 zero_value_not_allowed = 3 [
-	//	    (buf.validate.field).required = true
-	//	  ];
+	//	  int32 zero_value_not_allowed = 3 [(buf.validate.field).required = true];
 	//	}
 	//
 	// ```
@@ -1173,9 +1158,9 @@ type PredefinedRules struct {
 	//	message MyMessage {
 	//	  // The field `value` must be greater than 42.
 	//	  optional int32 value = 1 [(buf.validate.predefined).cel = {
-	//	    id: "my_message.value",
-	//	    message: "must be greater than 42",
-	//	    expression: "this > 42",
+	//	    id: "my_message.value"
+	//	    message: "must be greater than 42"
+	//	    expression: "this > 42"
 	//	  }];
 	//	}
 	//
@@ -1256,7 +1241,13 @@ type FloatRules struct {
 	//
 	//	message MyFloat {
 	//	  // must be in list [1.0, 2.0, 3.0]
-	//	  float value = 1 [(buf.validate.field).float = { in: [1.0, 2.0, 3.0] }];
+	//	  float value = 1 [(buf.validate.field).float = {
+	//	    in: [
+	//	      1.0,
+	//	      2.0,
+	//	      3.0
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1269,7 +1260,13 @@ type FloatRules struct {
 	//
 	//	message MyFloat {
 	//	  // value must not be in list [1.0, 2.0, 3.0]
-	//	  float value = 1 [(buf.validate.field).float = { not_in: [1.0, 2.0, 3.0] }];
+	//	  float value = 1 [(buf.validate.field).float = {
+	//	    not_in: [
+	//	      1.0,
+	//	      2.0,
+	//	      3.0
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1470,10 +1467,16 @@ type FloatRules_Gt struct {
 	//	  float value = 1 [(buf.validate.field).float.gt = 5.0];
 	//
 	//	  // must be greater than 5 and less than 10.0 [float.gt_lt]
-	//	  float other_value = 2 [(buf.validate.field).float = { gt: 5.0, lt: 10.0 }];
+	//	  float other_value = 2 [(buf.validate.field).float = {
+	//	    gt: 5.0
+	//	    lt: 10.0
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5.0 [float.gt_lt_exclusive]
-	//	  float another_value = 3 [(buf.validate.field).float = { gt: 10.0, lt: 5.0 }];
+	//	  float another_value = 3 [(buf.validate.field).float = {
+	//	    gt: 10.0
+	//	    lt: 5.0
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1494,10 +1497,16 @@ type FloatRules_Gte struct {
 	//	  float value = 1 [(buf.validate.field).float.gte = 5.0];
 	//
 	//	  // must be greater than or equal to 5.0 and less than 10.0 [float.gte_lt]
-	//	  float other_value = 2 [(buf.validate.field).float = { gte: 5.0, lt: 10.0 }];
+	//	  float other_value = 2 [(buf.validate.field).float = {
+	//	    gte: 5.0
+	//	    lt: 10.0
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10.0 or less than 5.0 [float.gte_lt_exclusive]
-	//	  float another_value = 3 [(buf.validate.field).float = { gte: 10.0, lt: 5.0 }];
+	//	  float another_value = 3 [(buf.validate.field).float = {
+	//	    gte: 10.0
+	//	    lt: 5.0
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1542,7 +1551,13 @@ type DoubleRules struct {
 	//
 	//	message MyDouble {
 	//	  // must be in list [1.0, 2.0, 3.0]
-	//	  double value = 1 [(buf.validate.field).double = { in: [1.0, 2.0, 3.0] }];
+	//	  double value = 1 [(buf.validate.field).double = {
+	//	    in: [
+	//	      1.0,
+	//	      2.0,
+	//	      3.0
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1555,7 +1570,13 @@ type DoubleRules struct {
 	//
 	//	message MyDouble {
 	//	  // value must not be in list [1.0, 2.0, 3.0]
-	//	  double value = 1 [(buf.validate.field).double = { not_in: [1.0, 2.0, 3.0] }];
+	//	  double value = 1 [(buf.validate.field).double = {
+	//	    not_in: [
+	//	      1.0,
+	//	      2.0,
+	//	      3.0
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1756,10 +1777,16 @@ type DoubleRules_Gt struct {
 	//	  double value = 1 [(buf.validate.field).double.gt = 5.0];
 	//
 	//	  // must be greater than 5 and less than 10.0 [double.gt_lt]
-	//	  double other_value = 2 [(buf.validate.field).double = { gt: 5.0, lt: 10.0 }];
+	//	  double other_value = 2 [(buf.validate.field).double = {
+	//	    gt: 5.0
+	//	    lt: 10.0
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5.0 [double.gt_lt_exclusive]
-	//	  double another_value = 3 [(buf.validate.field).double = { gt: 10.0, lt: 5.0 }];
+	//	  double another_value = 3 [(buf.validate.field).double = {
+	//	    gt: 10.0
+	//	    lt: 5.0
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1780,10 +1807,16 @@ type DoubleRules_Gte struct {
 	//	  double value = 1 [(buf.validate.field).double.gte = 5.0];
 	//
 	//	  // must be greater than or equal to 5.0 and less than 10.0 [double.gte_lt]
-	//	  double other_value = 2 [(buf.validate.field).double = { gte: 5.0, lt: 10.0 }];
+	//	  double other_value = 2 [(buf.validate.field).double = {
+	//	    gte: 5.0
+	//	    lt: 10.0
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10.0 or less than 5.0 [double.gte_lt_exclusive]
-	//	  double another_value = 3 [(buf.validate.field).double = { gte: 10.0, lt: 5.0 }];
+	//	  double another_value = 3 [(buf.validate.field).double = {
+	//	    gte: 10.0
+	//	    lt: 5.0
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1828,7 +1861,13 @@ type Int32Rules struct {
 	//
 	//	message MyInt32 {
 	//	  // must be in list [1, 2, 3]
-	//	  int32 value = 1 [(buf.validate.field).int32 = { in: [1, 2, 3] }];
+	//	  int32 value = 1 [(buf.validate.field).int32 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -1841,7 +1880,13 @@ type Int32Rules struct {
 	//
 	//	message MyInt32 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  int32 value = 1 [(buf.validate.field).int32 = { not_in: [1, 2, 3] }];
+	//	  int32 value = 1 [(buf.validate.field).int32 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2032,10 +2077,16 @@ type Int32Rules_Gt struct {
 	//	  int32 value = 1 [(buf.validate.field).int32.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [int32.gt_lt]
-	//	  int32 other_value = 2 [(buf.validate.field).int32 = { gt: 5, lt: 10 }];
+	//	  int32 other_value = 2 [(buf.validate.field).int32 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [int32.gt_lt_exclusive]
-	//	  int32 another_value = 3 [(buf.validate.field).int32 = { gt: 10, lt: 5 }];
+	//	  int32 another_value = 3 [(buf.validate.field).int32 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2056,10 +2107,16 @@ type Int32Rules_Gte struct {
 	//	  int32 value = 1 [(buf.validate.field).int32.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [int32.gte_lt]
-	//	  int32 other_value = 2 [(buf.validate.field).int32 = { gte: 5, lt: 10 }];
+	//	  int32 other_value = 2 [(buf.validate.field).int32 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [int32.gte_lt_exclusive]
-	//	  int32 another_value = 3 [(buf.validate.field).int32 = { gte: 10, lt: 5 }];
+	//	  int32 another_value = 3 [(buf.validate.field).int32 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2104,7 +2161,13 @@ type Int64Rules struct {
 	//
 	//	message MyInt64 {
 	//	  // must be in list [1, 2, 3]
-	//	  int64 value = 1 [(buf.validate.field).int64 = { in: [1, 2, 3] }];
+	//	  int64 value = 1 [(buf.validate.field).int64 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2117,7 +2180,13 @@ type Int64Rules struct {
 	//
 	//	message MyInt64 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  int64 value = 1 [(buf.validate.field).int64 = { not_in: [1, 2, 3] }];
+	//	  int64 value = 1 [(buf.validate.field).int64 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2308,10 +2377,16 @@ type Int64Rules_Gt struct {
 	//	  int64 value = 1 [(buf.validate.field).int64.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [int64.gt_lt]
-	//	  int64 other_value = 2 [(buf.validate.field).int64 = { gt: 5, lt: 10 }];
+	//	  int64 other_value = 2 [(buf.validate.field).int64 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [int64.gt_lt_exclusive]
-	//	  int64 another_value = 3 [(buf.validate.field).int64 = { gt: 10, lt: 5 }];
+	//	  int64 another_value = 3 [(buf.validate.field).int64 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2332,10 +2407,16 @@ type Int64Rules_Gte struct {
 	//	  int64 value = 1 [(buf.validate.field).int64.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [int64.gte_lt]
-	//	  int64 other_value = 2 [(buf.validate.field).int64 = { gte: 5, lt: 10 }];
+	//	  int64 other_value = 2 [(buf.validate.field).int64 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [int64.gte_lt_exclusive]
-	//	  int64 another_value = 3 [(buf.validate.field).int64 = { gte: 10, lt: 5 }];
+	//	  int64 another_value = 3 [(buf.validate.field).int64 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2380,7 +2461,13 @@ type UInt32Rules struct {
 	//
 	//	message MyUInt32 {
 	//	  // must be in list [1, 2, 3]
-	//	  uint32 value = 1 [(buf.validate.field).uint32 = { in: [1, 2, 3] }];
+	//	  uint32 value = 1 [(buf.validate.field).uint32 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2393,7 +2480,13 @@ type UInt32Rules struct {
 	//
 	//	message MyUInt32 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  uint32 value = 1 [(buf.validate.field).uint32 = { not_in: [1, 2, 3] }];
+	//	  uint32 value = 1 [(buf.validate.field).uint32 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2584,10 +2677,16 @@ type UInt32Rules_Gt struct {
 	//	  uint32 value = 1 [(buf.validate.field).uint32.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [uint32.gt_lt]
-	//	  uint32 other_value = 2 [(buf.validate.field).uint32 = { gt: 5, lt: 10 }];
+	//	  uint32 other_value = 2 [(buf.validate.field).uint32 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [uint32.gt_lt_exclusive]
-	//	  uint32 another_value = 3 [(buf.validate.field).uint32 = { gt: 10, lt: 5 }];
+	//	  uint32 another_value = 3 [(buf.validate.field).uint32 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2608,10 +2707,16 @@ type UInt32Rules_Gte struct {
 	//	  uint32 value = 1 [(buf.validate.field).uint32.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [uint32.gte_lt]
-	//	  uint32 other_value = 2 [(buf.validate.field).uint32 = { gte: 5, lt: 10 }];
+	//	  uint32 other_value = 2 [(buf.validate.field).uint32 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [uint32.gte_lt_exclusive]
-	//	  uint32 another_value = 3 [(buf.validate.field).uint32 = { gte: 10, lt: 5 }];
+	//	  uint32 another_value = 3 [(buf.validate.field).uint32 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2656,7 +2761,13 @@ type UInt64Rules struct {
 	//
 	//	message MyUInt64 {
 	//	  // must be in list [1, 2, 3]
-	//	  uint64 value = 1 [(buf.validate.field).uint64 = { in: [1, 2, 3] }];
+	//	  uint64 value = 1 [(buf.validate.field).uint64 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2669,7 +2780,13 @@ type UInt64Rules struct {
 	//
 	//	message MyUInt64 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  uint64 value = 1 [(buf.validate.field).uint64 = { not_in: [1, 2, 3] }];
+	//	  uint64 value = 1 [(buf.validate.field).uint64 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2860,10 +2977,16 @@ type UInt64Rules_Gt struct {
 	//	  uint64 value = 1 [(buf.validate.field).uint64.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [uint64.gt_lt]
-	//	  uint64 other_value = 2 [(buf.validate.field).uint64 = { gt: 5, lt: 10 }];
+	//	  uint64 other_value = 2 [(buf.validate.field).uint64 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [uint64.gt_lt_exclusive]
-	//	  uint64 another_value = 3 [(buf.validate.field).uint64 = { gt: 10, lt: 5 }];
+	//	  uint64 another_value = 3 [(buf.validate.field).uint64 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2884,10 +3007,16 @@ type UInt64Rules_Gte struct {
 	//	  uint64 value = 1 [(buf.validate.field).uint64.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [uint64.gte_lt]
-	//	  uint64 other_value = 2 [(buf.validate.field).uint64 = { gte: 5, lt: 10 }];
+	//	  uint64 other_value = 2 [(buf.validate.field).uint64 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [uint64.gte_lt_exclusive]
-	//	  uint64 another_value = 3 [(buf.validate.field).uint64 = { gte: 10, lt: 5 }];
+	//	  uint64 another_value = 3 [(buf.validate.field).uint64 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2931,7 +3060,13 @@ type SInt32Rules struct {
 	//
 	//	message MySInt32 {
 	//	  // must be in list [1, 2, 3]
-	//	  sint32 value = 1 [(buf.validate.field).sint32 = { in: [1, 2, 3] }];
+	//	  sint32 value = 1 [(buf.validate.field).sint32 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -2944,7 +3079,13 @@ type SInt32Rules struct {
 	//
 	//	message MySInt32 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  sint32 value = 1 [(buf.validate.field).sint32 = { not_in: [1, 2, 3] }];
+	//	  sint32 value = 1 [(buf.validate.field).sint32 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3135,10 +3276,16 @@ type SInt32Rules_Gt struct {
 	//	  sint32 value = 1 [(buf.validate.field).sint32.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [sint32.gt_lt]
-	//	  sint32 other_value = 2 [(buf.validate.field).sint32 = { gt: 5, lt: 10 }];
+	//	  sint32 other_value = 2 [(buf.validate.field).sint32 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [sint32.gt_lt_exclusive]
-	//	  sint32 another_value = 3 [(buf.validate.field).sint32 = { gt: 10, lt: 5 }];
+	//	  sint32 another_value = 3 [(buf.validate.field).sint32 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3155,14 +3302,20 @@ type SInt32Rules_Gte struct {
 	// ```proto
 	//
 	//	message MySInt32 {
-	//	 // must be greater than or equal to 5 [sint32.gte]
-	//	 sint32 value = 1 [(buf.validate.field).sint32.gte = 5];
+	//	  // must be greater than or equal to 5 [sint32.gte]
+	//	  sint32 value = 1 [(buf.validate.field).sint32.gte = 5];
 	//
-	//	 // must be greater than or equal to 5 and less than 10 [sint32.gte_lt]
-	//	 sint32 other_value = 2 [(buf.validate.field).sint32 = { gte: 5, lt: 10 }];
+	//	  // must be greater than or equal to 5 and less than 10 [sint32.gte_lt]
+	//	  sint32 other_value = 2 [(buf.validate.field).sint32 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
-	//	 // must be greater than or equal to 10 or less than 5 [sint32.gte_lt_exclusive]
-	//	 sint32 another_value = 3 [(buf.validate.field).sint32 = { gte: 10, lt: 5 }];
+	//	  // must be greater than or equal to 10 or less than 5 [sint32.gte_lt_exclusive]
+	//	  sint32 another_value = 3 [(buf.validate.field).sint32 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3206,7 +3359,13 @@ type SInt64Rules struct {
 	//
 	//	message MySInt64 {
 	//	  // must be in list [1, 2, 3]
-	//	  sint64 value = 1 [(buf.validate.field).sint64 = { in: [1, 2, 3] }];
+	//	  sint64 value = 1 [(buf.validate.field).sint64 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3219,7 +3378,13 @@ type SInt64Rules struct {
 	//
 	//	message MySInt64 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  sint64 value = 1 [(buf.validate.field).sint64 = { not_in: [1, 2, 3] }];
+	//	  sint64 value = 1 [(buf.validate.field).sint64 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3410,10 +3575,16 @@ type SInt64Rules_Gt struct {
 	//	  sint64 value = 1 [(buf.validate.field).sint64.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [sint64.gt_lt]
-	//	  sint64 other_value = 2 [(buf.validate.field).sint64 = { gt: 5, lt: 10 }];
+	//	  sint64 other_value = 2 [(buf.validate.field).sint64 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [sint64.gt_lt_exclusive]
-	//	  sint64 another_value = 3 [(buf.validate.field).sint64 = { gt: 10, lt: 5 }];
+	//	  sint64 another_value = 3 [(buf.validate.field).sint64 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3434,10 +3605,16 @@ type SInt64Rules_Gte struct {
 	//	  sint64 value = 1 [(buf.validate.field).sint64.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [sint64.gte_lt]
-	//	  sint64 other_value = 2 [(buf.validate.field).sint64 = { gte: 5, lt: 10 }];
+	//	  sint64 other_value = 2 [(buf.validate.field).sint64 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [sint64.gte_lt_exclusive]
-	//	  sint64 another_value = 3 [(buf.validate.field).sint64 = { gte: 10, lt: 5 }];
+	//	  sint64 another_value = 3 [(buf.validate.field).sint64 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3481,7 +3658,13 @@ type Fixed32Rules struct {
 	//
 	//	message MyFixed32 {
 	//	  // must be in list [1, 2, 3]
-	//	  fixed32 value = 1 [(buf.validate.field).fixed32 = { in: [1, 2, 3] }];
+	//	  fixed32 value = 1 [(buf.validate.field).fixed32 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3494,7 +3677,13 @@ type Fixed32Rules struct {
 	//
 	//	message MyFixed32 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  fixed32 value = 1 [(buf.validate.field).fixed32 = { not_in: [1, 2, 3] }];
+	//	  fixed32 value = 1 [(buf.validate.field).fixed32 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3685,10 +3874,16 @@ type Fixed32Rules_Gt struct {
 	//	  fixed32 value = 1 [(buf.validate.field).fixed32.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [fixed32.gt_lt]
-	//	  fixed32 other_value = 2 [(buf.validate.field).fixed32 = { gt: 5, lt: 10 }];
+	//	  fixed32 other_value = 2 [(buf.validate.field).fixed32 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [fixed32.gt_lt_exclusive]
-	//	  fixed32 another_value = 3 [(buf.validate.field).fixed32 = { gt: 10, lt: 5 }];
+	//	  fixed32 another_value = 3 [(buf.validate.field).fixed32 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3709,10 +3904,16 @@ type Fixed32Rules_Gte struct {
 	//	  fixed32 value = 1 [(buf.validate.field).fixed32.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [fixed32.gte_lt]
-	//	  fixed32 other_value = 2 [(buf.validate.field).fixed32 = { gte: 5, lt: 10 }];
+	//	  fixed32 other_value = 2 [(buf.validate.field).fixed32 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [fixed32.gte_lt_exclusive]
-	//	  fixed32 another_value = 3 [(buf.validate.field).fixed32 = { gte: 10, lt: 5 }];
+	//	  fixed32 another_value = 3 [(buf.validate.field).fixed32 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3756,7 +3957,13 @@ type Fixed64Rules struct {
 	//
 	//	message MyFixed64 {
 	//	  // must be in list [1, 2, 3]
-	//	  fixed64 value = 1 [(buf.validate.field).fixed64 = { in: [1, 2, 3] }];
+	//	  fixed64 value = 1 [(buf.validate.field).fixed64 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3769,7 +3976,13 @@ type Fixed64Rules struct {
 	//
 	//	message MyFixed64 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  fixed64 value = 1 [(buf.validate.field).fixed64 = { not_in: [1, 2, 3] }];
+	//	  fixed64 value = 1 [(buf.validate.field).fixed64 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3960,10 +4173,16 @@ type Fixed64Rules_Gt struct {
 	//	  fixed64 value = 1 [(buf.validate.field).fixed64.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [fixed64.gt_lt]
-	//	  fixed64 other_value = 2 [(buf.validate.field).fixed64 = { gt: 5, lt: 10 }];
+	//	  fixed64 other_value = 2 [(buf.validate.field).fixed64 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [fixed64.gt_lt_exclusive]
-	//	  fixed64 another_value = 3 [(buf.validate.field).fixed64 = { gt: 10, lt: 5 }];
+	//	  fixed64 another_value = 3 [(buf.validate.field).fixed64 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -3984,10 +4203,16 @@ type Fixed64Rules_Gte struct {
 	//	  fixed64 value = 1 [(buf.validate.field).fixed64.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [fixed64.gte_lt]
-	//	  fixed64 other_value = 2 [(buf.validate.field).fixed64 = { gte: 5, lt: 10 }];
+	//	  fixed64 other_value = 2 [(buf.validate.field).fixed64 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [fixed64.gte_lt_exclusive]
-	//	  fixed64 another_value = 3 [(buf.validate.field).fixed64 = { gte: 10, lt: 5 }];
+	//	  fixed64 another_value = 3 [(buf.validate.field).fixed64 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4031,7 +4256,13 @@ type SFixed32Rules struct {
 	//
 	//	message MySFixed32 {
 	//	  // must be in list [1, 2, 3]
-	//	  sfixed32 value = 1 [(buf.validate.field).sfixed32 = { in: [1, 2, 3] }];
+	//	  sfixed32 value = 1 [(buf.validate.field).sfixed32 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4044,7 +4275,13 @@ type SFixed32Rules struct {
 	//
 	//	message MySFixed32 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  sfixed32 value = 1 [(buf.validate.field).sfixed32 = { not_in: [1, 2, 3] }];
+	//	  sfixed32 value = 1 [(buf.validate.field).sfixed32 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4235,10 +4472,16 @@ type SFixed32Rules_Gt struct {
 	//	  sfixed32 value = 1 [(buf.validate.field).sfixed32.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [sfixed32.gt_lt]
-	//	  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = { gt: 5, lt: 10 }];
+	//	  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [sfixed32.gt_lt_exclusive]
-	//	  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = { gt: 10, lt: 5 }];
+	//	  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4259,10 +4502,16 @@ type SFixed32Rules_Gte struct {
 	//	  sfixed32 value = 1 [(buf.validate.field).sfixed32.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [sfixed32.gte_lt]
-	//	  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = { gte: 5, lt: 10 }];
+	//	  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [sfixed32.gte_lt_exclusive]
-	//	  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = { gte: 10, lt: 5 }];
+	//	  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4306,7 +4555,13 @@ type SFixed64Rules struct {
 	//
 	//	message MySFixed64 {
 	//	  // must be in list [1, 2, 3]
-	//	  sfixed64 value = 1 [(buf.validate.field).sfixed64 = { in: [1, 2, 3] }];
+	//	  sfixed64 value = 1 [(buf.validate.field).sfixed64 = {
+	//	    in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4319,7 +4574,13 @@ type SFixed64Rules struct {
 	//
 	//	message MySFixed64 {
 	//	  // value must not be in list [1, 2, 3]
-	//	  sfixed64 value = 1 [(buf.validate.field).sfixed64 = { not_in: [1, 2, 3] }];
+	//	  sfixed64 value = 1 [(buf.validate.field).sfixed64 = {
+	//	    not_in: [
+	//	      1,
+	//	      2,
+	//	      3
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4510,10 +4771,16 @@ type SFixed64Rules_Gt struct {
 	//	  sfixed64 value = 1 [(buf.validate.field).sfixed64.gt = 5];
 	//
 	//	  // must be greater than 5 and less than 10 [sfixed64.gt_lt]
-	//	  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = { gt: 5, lt: 10 }];
+	//	  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = {
+	//	    gt: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than 10 or less than 5 [sfixed64.gt_lt_exclusive]
-	//	  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = { gt: 10, lt: 5 }];
+	//	  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = {
+	//	    gt: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4534,10 +4801,16 @@ type SFixed64Rules_Gte struct {
 	//	  sfixed64 value = 1 [(buf.validate.field).sfixed64.gte = 5];
 	//
 	//	  // must be greater than or equal to 5 and less than 10 [sfixed64.gte_lt]
-	//	  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = { gte: 5, lt: 10 }];
+	//	  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = {
+	//	    gte: 5
+	//	    lt: 10
+	//	  }];
 	//
 	//	  // must be greater than or equal to 10 or less than 5 [sfixed64.gte_lt_exclusive]
-	//	  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = { gte: 10, lt: 5 }];
+	//	  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = {
+	//	    gte: 10
+	//	    lt: 5
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4800,7 +5073,12 @@ type StringRules struct {
 	//
 	//	message MyString {
 	//	  // must be in list ["apple", "banana"]
-	//	  string value = 1 [(buf.validate.field).string = { in: ["apple", "banana"] }];
+	//	  string value = 1 [(buf.validate.field).string = {
+	//	    in: [
+	//	      "apple",
+	//	      "banana"
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -4812,7 +5090,12 @@ type StringRules struct {
 	//
 	//	message MyString {
 	//	  // value must not be in list ["orange", "grape"]
-	//	  string value = 1 [(buf.validate.field).string = { not_in: ["orange", "grape"] }];
+	//	  string value = 1 [(buf.validate.field).string = {
+	//	    not_in: [
+	//	      "orange",
+	//	      "grape"
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -5434,7 +5717,7 @@ type StringRules_IpWithPrefixlen struct {
 	//
 	//	message MyString {
 	//	  // must be a valid IP with prefix length
-	//	   string value = 1 [(buf.validate.field).string.ip_with_prefixlen = true];
+	//	  string value = 1 [(buf.validate.field).string.ip_with_prefixlen = true];
 	//	}
 	//
 	// ```
@@ -5451,7 +5734,7 @@ type StringRules_Ipv4WithPrefixlen struct {
 	//
 	//	message MyString {
 	//	  // must be a valid IPv4 address with prefix length
-	//	   string value = 1 [(buf.validate.field).string.ipv4_with_prefixlen = true];
+	//	  string value = 1 [(buf.validate.field).string.ipv4_with_prefixlen = true];
 	//	}
 	//
 	// ```
@@ -5468,7 +5751,7 @@ type StringRules_Ipv6WithPrefixlen struct {
 	//
 	//	message MyString {
 	//	  // must be a valid IPv6 address prefix length
-	//	   string value = 1 [(buf.validate.field).string.ipv6_with_prefixlen = true];
+	//	  string value = 1 [(buf.validate.field).string.ipv6_with_prefixlen = true];
 	//	}
 	//
 	// ```
@@ -5490,7 +5773,7 @@ type StringRules_IpPrefix struct {
 	//
 	//	message MyString {
 	//	  // must be a valid IP prefix
-	//	   string value = 1 [(buf.validate.field).string.ip_prefix = true];
+	//	  string value = 1 [(buf.validate.field).string.ip_prefix = true];
 	//	}
 	//
 	// ```
@@ -5512,7 +5795,7 @@ type StringRules_Ipv4Prefix struct {
 	//
 	//	message MyString {
 	//	  // must be a valid IPv4 prefix
-	//	   string value = 1 [(buf.validate.field).string.ipv4_prefix = true];
+	//	  string value = 1 [(buf.validate.field).string.ipv4_prefix = true];
 	//	}
 	//
 	// ```
@@ -5534,7 +5817,7 @@ type StringRules_Ipv6Prefix struct {
 	//
 	//	message MyString {
 	//	  // must be a valid IPv6 prefix
-	//	   string value = 1 [(buf.validate.field).string.ipv6_prefix = true];
+	//	  string value = 1 [(buf.validate.field).string.ipv6_prefix = true];
 	//	}
 	//
 	// ```
@@ -5815,7 +6098,13 @@ type BytesRules struct {
 	//
 	//	message MyBytes {
 	//	  // value must in ["\x01\x02", "\x02\x03", "\x03\x04"]
-	//	  optional bytes value = 1 [(buf.validate.field).bytes = { in: ["\x01\x02", "\x02\x03", "\x03\x04"] }];
+	//	  optional bytes value = 1 [(buf.validate.field).bytes = {
+	//	    in: [
+	//	      "\x01\x02",
+	//	      "\x02\x03",
+	//	      "\x03\x04"
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -5829,7 +6118,13 @@ type BytesRules struct {
 	//
 	//	message MyBytes {
 	//	  // value must not in ["\x01\x02", "\x02\x03", "\x03\x04"]
-	//	  optional bytes value = 1 [(buf.validate.field).bytes = { not_in: ["\x01\x02", "\x02\x03", "\x03\x04"] }];
+	//	  optional bytes value = 1 [(buf.validate.field).bytes = {
+	//	    not_in: [
+	//	      "\x01\x02",
+	//	      "\x02\x03",
+	//	      "\x03\x04"
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -6142,7 +6437,12 @@ type EnumRules struct {
 	//
 	//	message MyMessage {
 	//	  // The field `value` must be equal to one of the specified values.
-	//	  MyEnum value = 1 [(buf.validate.field).enum = { in: [1, 2]}];
+	//	  MyEnum value = 1 [(buf.validate.field).enum = {
+	//	    in: [
+	//	      1,
+	//	      2
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -6161,7 +6461,12 @@ type EnumRules struct {
 	//
 	//	message MyMessage {
 	//	  // The field `value` must not be equal to any of the specified values.
-	//	  MyEnum value = 1 [(buf.validate.field).enum = { not_in: [1, 2]}];
+	//	  MyEnum value = 1 [(buf.validate.field).enum = {
+	//	    not_in: [
+	//	      1,
+	//	      2
+	//	    ]
+	//	  }];
 	//	}
 	//
 	// ```
@@ -6524,7 +6829,10 @@ type AnyRules struct {
 	//	message MyAny {
 	//	  //  The `value` field must have a `type_url` equal to one of the specified values.
 	//	  google.protobuf.Any value = 1 [(buf.validate.field).any = {
-	//	      in: ["type.googleapis.com/MyType1", "type.googleapis.com/MyType2"]
+	//	    in: [
+	//	      "type.googleapis.com/MyType1",
+	//	      "type.googleapis.com/MyType2"
+	//	    ]
 	//	  }];
 	//	}
 	//
@@ -6537,7 +6845,10 @@ type AnyRules struct {
 	//	message MyAny {
 	//	  //  The `value` field must not have a `type_url` equal to any of the specified values.
 	//	  google.protobuf.Any value = 1 [(buf.validate.field).any = {
-	//	      not_in: ["type.googleapis.com/ForbiddenType1", "type.googleapis.com/ForbiddenType2"]
+	//	    not_in: [
+	//	      "type.googleapis.com/ForbiddenType1",
+	//	      "type.googleapis.com/ForbiddenType2"
+	//	    ]
 	//	  }];
 	//	}
 	//
@@ -6602,7 +6913,7 @@ type DurationRules struct {
 	//
 	//	message MyDuration {
 	//	  // value must equal 5s
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.const = { seconds: 5 }];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.const = {seconds: 5}];
 	//	}
 	//
 	// ```
@@ -6626,7 +6937,11 @@ type DurationRules struct {
 	//	message MyDuration {
 	//	  // must be in list [1s, 2s, 3s]
 	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration = {
-	//	    in: [{ seconds: 1 }, { seconds: 2 }, { seconds: 3 }]
+	//	    in: [
+	//	      {seconds: 1},
+	//	      {seconds: 2},
+	//	      {seconds: 3}
+	//	    ]
 	//	  }];
 	//	}
 	//
@@ -6642,7 +6957,11 @@ type DurationRules struct {
 	//	message MyDuration {
 	//	  // value must not be in list [1s, 2s, 3s]
 	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration = {
-	//	    not_in: [{ seconds: 1 }, { seconds: 2 }, { seconds: 3 }]
+	//	    not_in: [
+	//	      {seconds: 1},
+	//	      {seconds: 2},
+	//	      {seconds: 3}
+	//	    ]
 	//	  }];
 	//	}
 	//
@@ -6656,8 +6975,8 @@ type DurationRules struct {
 	//
 	//	message MyDuration {
 	//	  google.protobuf.Duration value = 1 [
-	//	    (buf.validate.field).duration.example = { seconds: 1 },
-	//	    (buf.validate.field).duration.example = { seconds: 2 }
+	//	    (buf.validate.field).duration.example = {seconds: 1},
+	//	    (buf.validate.field).duration.example = {seconds: 2}
 	//	  ];
 	//	}
 	//
@@ -6789,7 +7108,7 @@ type DurationRules_Lt struct {
 	//
 	//	message MyDuration {
 	//	  // must be less than 5s
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lt = { seconds: 5 }];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lt = {seconds: 5}];
 	//	}
 	//
 	// ```
@@ -6805,7 +7124,7 @@ type DurationRules_Lte struct {
 	//
 	//	message MyDuration {
 	//	  // must be less than or equal to 10s
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lte = { seconds: 10 }];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lte = {seconds: 10}];
 	//	}
 	//
 	// ```
@@ -6831,13 +7150,19 @@ type DurationRules_Gt struct {
 	//
 	//	message MyDuration {
 	//	  // duration must be greater than 5s [duration.gt]
-	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.gt = { seconds: 5 }];
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.gt = {seconds: 5}];
 	//
 	//	  // duration must be greater than 5s and less than 10s [duration.gt_lt]
-	//	  google.protobuf.Duration another_value = 2 [(buf.validate.field).duration = { gt: { seconds: 5 }, lt: { seconds: 10 } }];
+	//	  google.protobuf.Duration another_value = 2 [(buf.validate.field).duration = {
+	//	    gt: {seconds: 5}
+	//	    lt: {seconds: 10}
+	//	  }];
 	//
 	//	  // duration must be greater than 10s or less than 5s [duration.gt_lt_exclusive]
-	//	  google.protobuf.Duration other_value = 3 [(buf.validate.field).duration = { gt: { seconds: 10 }, lt: { seconds: 5 } }];
+	//	  google.protobuf.Duration other_value = 3 [(buf.validate.field).duration = {
+	//	    gt: {seconds: 10}
+	//	    lt: {seconds: 5}
+	//	  }];
 	//	}
 	//
 	// ```
@@ -6854,14 +7179,20 @@ type DurationRules_Gte struct {
 	// ```proto
 	//
 	//	message MyDuration {
-	//	 // duration must be greater than or equal to 5s [duration.gte]
-	//	 google.protobuf.Duration value = 1 [(buf.validate.field).duration.gte = { seconds: 5 }];
+	//	  // duration must be greater than or equal to 5s [duration.gte]
+	//	  google.protobuf.Duration value = 1 [(buf.validate.field).duration.gte = {seconds: 5}];
 	//
-	//	 // duration must be greater than or equal to 5s and less than 10s [duration.gte_lt]
-	//	 google.protobuf.Duration another_value = 2 [(buf.validate.field).duration = { gte: { seconds: 5 }, lt: { seconds: 10 } }];
+	//	  // duration must be greater than or equal to 5s and less than 10s [duration.gte_lt]
+	//	  google.protobuf.Duration another_value = 2 [(buf.validate.field).duration = {
+	//	    gte: {seconds: 5}
+	//	    lt: {seconds: 10}
+	//	  }];
 	//
-	//	 // duration must be greater than or equal to 10s or less than 5s [duration.gte_lt_exclusive]
-	//	 google.protobuf.Duration other_value = 3 [(buf.validate.field).duration = { gte: { seconds: 10 }, lt: { seconds: 5 } }];
+	//	  // duration must be greater than or equal to 10s or less than 5s [duration.gte_lt_exclusive]
+	//	  google.protobuf.Duration other_value = 3 [(buf.validate.field).duration = {
+	//	    gte: {seconds: 10}
+	//	    lt: {seconds: 5}
+	//	  }];
 	//	}
 	//
 	// ```
@@ -6884,7 +7215,7 @@ type FieldMaskRules struct {
 	//	message MyFieldMask {
 	//	  // value must equal ["a"]
 	//	  google.protobuf.FieldMask value = 1 [(buf.validate.field).field_mask.const = {
-	//	      paths: ["a"]
+	//	    paths: ["a"]
 	//	  }];
 	//	}
 	//
@@ -6901,7 +7232,11 @@ type FieldMaskRules struct {
 	//	message MyFieldMask {
 	//	  //  The `value` FieldMask must only contain paths listed in `in`.
 	//	  google.protobuf.FieldMask value = 1 [(buf.validate.field).field_mask = {
-	//	      in: ["a", "b", "c.a"]
+	//	    in: [
+	//	      "a",
+	//	      "b",
+	//	      "c.a"
+	//	    ]
 	//	  }];
 	//	}
 	//
@@ -6918,7 +7253,11 @@ type FieldMaskRules struct {
 	//	message MyFieldMask {
 	//	  //  The `value` FieldMask shall not contain paths listed in `not_in`.
 	//	  google.protobuf.FieldMask value = 1 [(buf.validate.field).field_mask = {
-	//	      not_in: ["forbidden", "immutable", "c.a"]
+	//	    not_in: [
+	//	      "forbidden",
+	//	      "immutable",
+	//	      "c.a"
+	//	    ]
 	//	  }];
 	//	}
 	//
@@ -6932,8 +7271,18 @@ type FieldMaskRules struct {
 	//
 	//	message MyFieldMask {
 	//	  google.protobuf.FieldMask value = 1 [
-	//	    (buf.validate.field).field_mask.example = { paths: ["a", "b"] },
-	//	    (buf.validate.field).field_mask.example = { paths: ["c.a", "d"] }
+	//	    (buf.validate.field).field_mask.example = {
+	//	      paths: [
+	//	        "a",
+	//	        "b"
+	//	      ]
+	//	    },
+	//	    (buf.validate.field).field_mask.example = {
+	//	      paths: [
+	//	        "c.a",
+	//	        "d"
+	//	      ]
+	//	    }
 	//	  ];
 	//	}
 	//
@@ -7047,8 +7396,8 @@ type TimestampRules struct {
 	//
 	//	message MyTimestamp {
 	//	  google.protobuf.Timestamp value = 1 [
-	//	    (buf.validate.field).timestamp.example = { seconds: 1672444800 },
-	//	    (buf.validate.field).timestamp.example = { seconds: 1672531200 }
+	//	    (buf.validate.field).timestamp.example = {seconds: 1672444800},
+	//	    (buf.validate.field).timestamp.example = {seconds: 1672531200}
 	//	  ];
 	//	}
 	//
@@ -7189,7 +7538,7 @@ type TimestampRules_Lt struct {
 	//
 	//	message MyTimestamp {
 	//	  // timestamp must be less than '2023-01-01T00:00:00Z' [timestamp.lt]
-	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.lt = { seconds: 1672444800 }];
+	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.lt = {seconds: 1672444800}];
 	//	}
 	//
 	// ```
@@ -7203,7 +7552,7 @@ type TimestampRules_Lte struct {
 	//
 	//	message MyTimestamp {
 	//	  // timestamp must be less than or equal to '2023-05-14T00:00:00Z' [timestamp.lte]
-	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.lte = { seconds: 1678867200 }];
+	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.lte = {seconds: 1678867200}];
 	//	}
 	//
 	// ```
@@ -7216,7 +7565,7 @@ type TimestampRules_LtNow struct {
 	// ```proto
 	//
 	//	message MyTimestamp {
-	//	 // must be less than now
+	//	  // must be less than now
 	//	  google.protobuf.Timestamp created_at = 1 [(buf.validate.field).timestamp.lt_now = true];
 	//	}
 	//
@@ -7245,13 +7594,19 @@ type TimestampRules_Gt struct {
 	//
 	//	message MyTimestamp {
 	//	  // timestamp must be greater than '2023-01-01T00:00:00Z' [timestamp.gt]
-	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.gt = { seconds: 1672444800 }];
+	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.gt = {seconds: 1672444800}];
 	//
 	//	  // timestamp must be greater than '2023-01-01T00:00:00Z' and less than '2023-01-02T00:00:00Z' [timestamp.gt_lt]
-	//	  google.protobuf.Timestamp another_value = 2 [(buf.validate.field).timestamp = { gt: { seconds: 1672444800 }, lt: { seconds: 1672531200 } }];
+	//	  google.protobuf.Timestamp another_value = 2 [(buf.validate.field).timestamp = {
+	//	    gt: {seconds: 1672444800}
+	//	    lt: {seconds: 1672531200}
+	//	  }];
 	//
 	//	  // timestamp must be greater than '2023-01-02T00:00:00Z' or less than '2023-01-01T00:00:00Z' [timestamp.gt_lt_exclusive]
-	//	  google.protobuf.Timestamp other_value = 3 [(buf.validate.field).timestamp = { gt: { seconds: 1672531200 }, lt: { seconds: 1672444800 } }];
+	//	  google.protobuf.Timestamp other_value = 3 [(buf.validate.field).timestamp = {
+	//	    gt: {seconds: 1672531200}
+	//	    lt: {seconds: 1672444800}
+	//	  }];
 	//	}
 	//
 	// ```
@@ -7269,13 +7624,19 @@ type TimestampRules_Gte struct {
 	//
 	//	message MyTimestamp {
 	//	  // timestamp must be greater than or equal to '2023-01-01T00:00:00Z' [timestamp.gte]
-	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.gte = { seconds: 1672444800 }];
+	//	  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.gte = {seconds: 1672444800}];
 	//
 	//	  // timestamp must be greater than or equal to '2023-01-01T00:00:00Z' and less than '2023-01-02T00:00:00Z' [timestamp.gte_lt]
-	//	  google.protobuf.Timestamp another_value = 2 [(buf.validate.field).timestamp = { gte: { seconds: 1672444800 }, lt: { seconds: 1672531200 } }];
+	//	  google.protobuf.Timestamp another_value = 2 [(buf.validate.field).timestamp = {
+	//	    gte: {seconds: 1672444800}
+	//	    lt: {seconds: 1672531200}
+	//	  }];
 	//
 	//	  // timestamp must be greater than or equal to '2023-01-02T00:00:00Z' or less than '2023-01-01T00:00:00Z' [timestamp.gte_lt_exclusive]
-	//	  google.protobuf.Timestamp other_value = 3 [(buf.validate.field).timestamp = { gte: { seconds: 1672531200 }, lt: { seconds: 1672444800 } }];
+	//	  google.protobuf.Timestamp other_value = 3 [(buf.validate.field).timestamp = {
+	//	    gte: {seconds: 1672531200}
+	//	    lt: {seconds: 1672444800}
+	//	  }];
 	//	}
 	//
 	// ```
@@ -7360,10 +7721,10 @@ func (x *Violations) GetViolations() []*Violation {
 // ```proto
 //
 //	message User {
-//	    int32 age = 1 [(buf.validate.field).cel = {
-//	        id: "user.age",
-//	        expression: "this < 18 ? 'User must be at least 18 years old' : ''",
-//	    }];
+//	  int32 age = 1 [(buf.validate.field).cel = {
+//	    id: "user.age"
+//	    expression: "this < 18 ? 'User must be at least 18 years old' : ''"
+//	  }];
 //	}
 //
 // ```
@@ -7434,7 +7795,7 @@ type Violation struct {
 	//	message Message {
 	//	  bool a = 1 [(buf.validate.field).required = true];
 	//	  bool b = 2 [(buf.validate.field).cel = {
-	//	    id: "custom_rule",
+	//	    id: "custom_rule"
 	//	    expression: "!this ? 'b must be true': ''"
 	//	  }];
 	//	}
@@ -7850,9 +8211,9 @@ var (
 	//
 	//	extend buf.validate.Int32Rules {
 	//	  bool is_zero = 1001 [(buf.validate.predefined).cel = {
-	//	    id: "int32.is_zero",
-	//	    message: "must be zero",
-	//	    expression: "!rule || this == 0",
+	//	    id: "int32.is_zero"
+	//	    message: "must be zero"
+	//	    expression: "!rule || this == 0"
 	//	  }];
 	//	}
 	//
