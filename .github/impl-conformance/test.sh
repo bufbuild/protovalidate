@@ -81,7 +81,59 @@ if ! printf '%s\n' "${results[@]}" | jq -n --arg mode comment --slurpfile result
   echo "FAIL: comment doesn't report the new failures" >&2
   failures=$((failures + 1))
 fi
+
+# Runs a command that calls the harness with MODE set to a, to b, and unset,
+# through "impl-conformance.sh run" with the given arguments. The fake harness
+# fails at head and passes at base, so the result's new failures name the
+# modes of the calls that ran.
+failing_modes() (
+  local tmp="${1}"
+  shift
+  export CONFORMANCE_DIR="${tmp}/conformance" RESULTS_DIR="${tmp}/results" GITHUB_STEP_SUMMARY=/dev/null
+  ./impl-conformance.sh run impl target "${@}" \
+    bash -c 'MODE=a "${0}"; MODE=b "${0}"; "${0}"' "${tmp}/bin/protovalidate-conformance" >/dev/null 2>&1 || return
+  jq -r '[.newFailures[].case] | sort | join(" ")' "${RESULTS_DIR}/impl-target.json"
+)
+
+only_tmp="$(mktemp -d)"
+trap 'rm -rf "${only_tmp}"' EXIT
+for side in head base; do
+  outcome="passed"
+  if [ "${side}" = "head" ]; then
+    outcome="failed"
+  fi
+  mkdir -p "${only_tmp}/conformance/${side}"
+  cat >"${only_tmp}/conformance/${side}/protovalidate-conformance" <<EOF
+#!/usr/bin/env bash
+if [ "\${1}" = "--help" ]; then
+  echo "--report_json"
+  exit 0
+fi
+jq -n --arg mode "\${MODE:-unset}" '{tests: [{suite: "suite", case: \$mode, outcome: "${outcome}"}]}' >"\${2}"
+EOF
+done
+CONFORMANCE_DIR="${only_tmp}/conformance" ./impl-conformance.sh install "${only_tmp}/bin/protovalidate-conformance"
+
+# name|run arguments|expected modes, or "error" if run must fail
+ONLY_CASES=(
+  "no --only runs every call||a b unset"
+  "--only runs the matching calls|--only MODE=a|a"
+  "--only with an empty value runs the calls without the variable|--only MODE=|unset"
+  "--only with an invalid name fails|--only 1MODE=a|error"
+)
+for test_case in "${ONLY_CASES[@]}"; do
+  IFS="|" read -r name args expected <<<"${test_case}"
+  read -r -a run_args <<<"${args}"
+  if ! actual="$(failing_modes "${only_tmp}" ${run_args[@]+"${run_args[@]}"})"; then
+    actual="error"
+  fi
+  if [ "${actual}" != "${expected}" ]; then
+    echo "FAIL: ${name}: got ${actual}, want ${expected}" >&2
+    failures=$((failures + 1))
+  fi
+done
+
 if [ "${failures}" -gt 0 ]; then
   exit 1
 fi
-echo "All ${#CASES[@]} cases passed."
+echo "All $((${#CASES[@]} + ${#ONLY_CASES[@]})) cases passed."
