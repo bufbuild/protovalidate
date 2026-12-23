@@ -117,3 +117,45 @@ message StringEmailMaxLen {
     ]
   };
 }
+
+// This is an example of an invalid message used to demonstrate
+// the problems detected by protovalidate-conformance-check
+//
+//message StringConstBroken {
+//  string val = 1 [(buf.validate.field).string.const = "foo"];
+//
+//  option (buf.validate.conformance.test_cases) = {
+//    cases: [
+//      {
+//        // Declared valid, but "bar" fails string.const.
+//        name: "StringConstBroken/good/0"
+//        text: 'val: "bar"'
+//        valid: true
+//      },
+//      {
+//        // Declares a violation, but "foo" is valid.
+//        name: "StringConstBroken/bad/0"
+//        text: 'val: "foo"'
+//        violations: {
+//          violations: [{rule_id: "string.const" field_path: "val"}]
+//        }
+//      },
+//      {
+//        // Declares the wrong rule, and misses the one that fails.
+//        name: "StringConstBroken/bad/1"
+//        text: 'val: "baz"'
+//        violations: {
+//          violations: [{rule_id: "string.len" field_path: "val"}]
+//        }
+//      },
+//      {
+//        // Declares the right rule on the wrong field.
+//        name: "StringConstBroken/bad/2"
+//        text: 'val: "baz"'
+//        violations: {
+//          violations: [{rule_id: "string.const" field_path: "not_val"}]
+//        }
+//      }
+//    ]
+//  };
+//}
