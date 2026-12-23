@@ -1,0 +1,451 @@
+# Copyright 2023-2026 Buf Technologies, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# The functions and variables that protovalidate adds to standard CEL, in
+# cel-go's environment config format. This is a placeholder for the file that
+# https://github.com/bufbuild/protovalidate/issues/563 proposes, and mirrors
+# NewLibrary; TestLibraryConfigMatchesLibrary checks that the two agree.
+#
+# Every example becomes conformance cases, so it must have the form
+# "<call> // <result>", where <call> calls the overload it is listed under and
+# both sides are CEL expressions that use no variables. The cases are numbered
+# in order, so add new examples at the end of a list. Run "make generate"
+# after any change.
+name: protovalidate
+extensions:
+  # protovalidate-go doesn't pin a version. The extension's functions are also
+  # listed below, because this section can't hold examples.
+  - name: strings
+    version: latest
+variables:
+  - name: now
+    description: The current time, which is the same for every rule in one validation.
+    type: timestamp
+functions:
+  - name: contains
+    description: Test whether the bytes contain the given bytes.
+    overloads:
+      - id: contains_bytes
+        target: bytes
+        args: [bytes]
+        return: bool
+        examples:
+          - "b'hello'.contains(b'ell') // true"
+          - "b'hello'.contains(b'low') // false"
+          - "b'\\x00\\xff\\x01'.contains(b'\\xff') // true"
+  - name: endsWith
+    description: Test whether the bytes end with the given bytes.
+    overloads:
+      - id: ends_with_bytes
+        target: bytes
+        args: [bytes]
+        return: bool
+        examples:
+          - "b'hello'.endsWith(b'llo') // true"
+          - "b'hello'.endsWith(b'hel') // false"
+  - name: startsWith
+    description: Test whether the bytes start with the given bytes.
+    overloads:
+      - id: starts_with_bytes
+        target: bytes
+        args: [bytes]
+        return: bool
+        examples:
+          - "b'hello'.startsWith(b'hel') // true"
+          - "b'hello'.startsWith(b'llo') // false"
+  - name: getField
+    description: |-
+      Return the value of the message field with the given name. Use it for
+      fields whose name is a reserved word in CEL.
+    overloads:
+      - id: get_field_any_string
+        args: [dyn, string]
+        return: dyn
+        examples:
+          - "getField(buf.validate.StringRules{min_len: 3u}, 'min_len') // 3u"
+          - "getField(buf.validate.StringRules{prefix: 'foo'}, 'prefix') // 'foo'"
+  - name: isEmail
+    description: |-
+      Test whether the string is a valid email address, as the HTML standard
+      defines it. That is stricter than RFC 5322.
+    overloads:
+      - id: string_is_email_bool
+        target: string
+        return: bool
+        examples:
+          - "'foo@example.com'.isEmail() // true"
+          - "'foo'.isEmail() // false"
+          - "'Foo <foo@example.com>'.isEmail() // false"
+  - name: isHostAndPort
+    description: |-
+      Test whether the string is a host and an optional port. The host is a
+      hostname, an IPv4 address, or an IPv6 address in square brackets. If the
+      argument is true, the port is required.
+    overloads:
+      - id: string_bool_is_host_and_port_bool
+        target: string
+        args: [bool]
+        return: bool
+        examples:
+          - "'example.com:8080'.isHostAndPort(true) // true"
+          - "'example.com'.isHostAndPort(true) // false"
+          - "'example.com'.isHostAndPort(false) // true"
+          - "'[::1]:8080'.isHostAndPort(true) // true"
+  - name: isHostname
+    description: |-
+      Test whether the string is a valid hostname: dot-separated labels of 1 to
+      63 letters, digits and hyphens. A label must not start or end with a
+      hyphen, and the last one must not be all digits.
+    overloads:
+      - id: string_is_hostname_bool
+        target: string
+        return: bool
+        examples:
+          - "'foo.example.com'.isHostname() // true"
+          - "'foo_bar.example.com'.isHostname() // false"
+          - "'127.0.0.1'.isHostname() // false"
+  - name: isInf
+    description: |-
+      Test whether the double is infinite. With an int argument, a positive
+      number requires positive infinity, a negative number requires negative
+      infinity, and 0 accepts either.
+    overloads:
+      - id: double_is_inf_bool
+        target: double
+        return: bool
+        examples:
+          - "(1.0 / 0.0).isInf() // true"
+          - "(-1.0 / 0.0).isInf() // true"
+          - "1.5.isInf() // false"
+      - id: double_int_is_inf_bool
+        target: double
+        args: [int]
+        return: bool
+        examples:
+          - "(1.0 / 0.0).isInf(1) // true"
+          - "(1.0 / 0.0).isInf(-1) // false"
+          - "(-1.0 / 0.0).isInf(-1) // true"
+          - "(-1.0 / 0.0).isInf(0) // true"
+  - name: isIp
+    description: |-
+      Test whether the string is a valid IPv4 or IPv6 address. With an int
+      argument, require that IP version: 4 or 6, or 0 for either. Any other
+      version returns false.
+    overloads:
+      - id: string_is_ip_bool
+        target: string
+        return: bool
+        examples:
+          - "'127.0.0.1'.isIp() // true"
+          - "'::1'.isIp() // true"
+          - "'256.0.0.1'.isIp() // false"
+      - id: string_int_is_ip_bool
+        target: string
+        args: [int]
+        return: bool
+        examples:
+          - "'::1'.isIp(6) // true"
+          - "'::1'.isIp(4) // false"
+          - "'::1'.isIp(0) // true"
+          - "'::1'.isIp(5) // false"
+  - name: isIpPrefix
+    description: |-
+      Test whether the string is a valid IP address with a prefix length. An
+      int argument requires that IP version: 4 or 6, or 0 for either. A bool
+      argument of true requires every bit after the prefix to be zero.
+    overloads:
+      - id: string_is_ip_prefix_bool
+        target: string
+        return: bool
+        examples:
+          - "'192.168.1.5/24'.isIpPrefix() // true"
+          - "'192.168.1.0'.isIpPrefix() // false"
+      - id: string_int_is_ip_prefix_bool
+        target: string
+        args: [int]
+        return: bool
+        examples:
+          - "'2001:db8::1/64'.isIpPrefix(6) // true"
+          - "'2001:db8::1/64'.isIpPrefix(4) // false"
+      - id: string_bool_is_ip_prefix_bool
+        target: string
+        args: [bool]
+        return: bool
+        examples:
+          - "'192.168.1.0/24'.isIpPrefix(true) // true"
+          - "'192.168.1.5/24'.isIpPrefix(true) // false"
+          - "'192.168.1.5/24'.isIpPrefix(false) // true"
+      - id: string_int_bool_is_ip_prefix_bool
+        target: string
+        args: [int, bool]
+        return: bool
+        examples:
+          - "'192.168.1.0/24'.isIpPrefix(4, true) // true"
+          - "'192.168.1.5/24'.isIpPrefix(4, true) // false"
+          - "'192.168.1.0/24'.isIpPrefix(6, true) // false"
+  - name: isNan
+    description: Test whether the double is NaN.
+    overloads:
+      - id: double_is_nan_bool
+        target: double
+        return: bool
+        examples:
+          - "double('NaN').isNan() // true"
+          - "1.5.isNan() // false"
+  - name: isUri
+    description: |-
+      Test whether the string is a valid URI, as RFC 3986 defines it. Relative
+      references aren't URIs.
+    overloads:
+      - id: string_is_uri_bool
+        target: string
+        return: bool
+        examples:
+          - "'https://example.com/foo?bar=baz#frag'.isUri() // true"
+          - "'./foo/bar'.isUri() // false"
+          - "'https://example.com/a b'.isUri() // false"
+  - name: isUriRef
+    description: |-
+      Test whether the string is a valid URI reference, as RFC 3986 defines
+      it: a URI or a relative reference.
+    overloads:
+      - id: string_is_uri_ref_bool
+        target: string
+        return: bool
+        examples:
+          - "'https://example.com/foo'.isUriRef() // true"
+          - "'./foo/bar?query'.isUriRef() // true"
+          - "'./foo bar'.isUriRef() // false"
+  - name: unique
+    description: Test whether no two items in the list are equal.
+    overloads:
+      - id: bool_unique_bool
+        target: list<bool>
+        return: bool
+        examples:
+          - "[true, false].unique() // true"
+          - "[true, true].unique() // false"
+      - id: bytes_unique_bool
+        target: list<bytes>
+        return: bool
+        examples:
+          - "[b'a', b'b'].unique() // true"
+          - "[b'a', b'\\xff', b'a'].unique() // false"
+      - id: double_unique_bool
+        target: list<double>
+        return: bool
+        examples:
+          - "[1.5, 2.5].unique() // true"
+          - "[1.5, 2.5, 1.5].unique() // false"
+      - id: int_unique_bool
+        target: list<int>
+        return: bool
+        examples:
+          - "[1, 2].unique() // true"
+          - "[1, 2, 1].unique() // false"
+      - id: string_unique_bool
+        target: list<string>
+        return: bool
+        examples:
+          - "['a', 'A'].unique() // true"
+          - "['a', 'b', 'a'].unique() // false"
+      - id: uint_unique_bool
+        target: list<uint>
+        return: bool
+        examples:
+          - "[1u, 2u].unique() // true"
+          - "[1u, 2u, 1u].unique() // false"
+  # The rest are the CEL strings extension:
+  # https://github.com/cel-expr/cel-spec/blob/master/doc/extensions/strings.md
+  - name: charAt
+    description: |-
+      Return the character at the zero-based position. The position just past
+      the end returns an empty string.
+    overloads:
+      - id: string_char_at_int
+        target: string
+        args: [int]
+        return: string
+        examples:
+          - "'hello'.charAt(4) // 'o'"
+          - "'hello'.charAt(5) // ''"
+  - name: format
+    description: |-
+      Return the string with each printf-style clause, such as %s or %d,
+      replaced by the matching item of the list.
+    overloads:
+      - id: string_format
+        target: string
+        args: ["list<dyn>"]
+        return: string
+        examples:
+          - "'%s has %d items'.format(['cart', 42]) // 'cart has 42 items'"
+          - "'%.2f'.format([3.14159]) // '3.14'"
+          - "'%x'.format([26]) // '1a'"
+  - name: indexOf
+    description: |-
+      Return the zero-based position of the first occurrence of the given
+      string, or -1 if there is none. The int argument is the position to start
+      searching from.
+    overloads:
+      - id: string_index_of_string
+        target: string
+        args: [string]
+        return: int
+        examples:
+          - "'hello mellow'.indexOf('ello') // 1"
+          - "'hello mellow'.indexOf('jello') // -1"
+      - id: string_index_of_string_int
+        target: string
+        args: [string, int]
+        return: int
+        examples:
+          - "'hello mellow'.indexOf('ello', 2) // 7"
+          - "'hello mellow'.indexOf('ello', 8) // -1"
+  - name: join
+    description: |-
+      Return the list's strings joined into one, with the argument between them
+      if there is one.
+    overloads:
+      - id: list_join
+        target: list<string>
+        return: string
+        examples:
+          - "['hello', 'mellow'].join() // 'hellomellow'"
+      - id: list_join_string
+        target: list<string>
+        args: [string]
+        return: string
+        examples:
+          - "['hello', 'mellow'].join(' ') // 'hello mellow'"
+  - name: lastIndexOf
+    description: |-
+      Return the zero-based position of the last occurrence of the given
+      string, or -1 if there is none. The int argument is the last position
+      where a match may start.
+    overloads:
+      - id: string_last_index_of_string
+        target: string
+        args: [string]
+        return: int
+        examples:
+          - "'hello mellow'.lastIndexOf('ello') // 7"
+          - "'hello mellow'.lastIndexOf('jello') // -1"
+      - id: string_last_index_of_string_int
+        target: string
+        args: [string, int]
+        return: int
+        examples:
+          - "'hello mellow'.lastIndexOf('ello', 6) // 1"
+  - name: lowerAscii
+    description: Return the string with its ASCII letters in lower case.
+    overloads:
+      - id: string_lower_ascii
+        target: string
+        return: string
+        examples:
+          - "'TacoCat'.lowerAscii() // 'tacocat'"
+          - "'TacoCÆt'.lowerAscii() // 'tacocÆt'"
+  - name: replace
+    description: |-
+      Return the string with occurrences of the first argument replaced by the
+      second. The int argument limits the number of replacements; a negative
+      limit replaces all.
+    overloads:
+      - id: string_replace_string_string
+        target: string
+        args: [string, string]
+        return: string
+        examples:
+          - "'hello hello'.replace('he', 'we') // 'wello wello'"
+      - id: string_replace_string_string_int
+        target: string
+        args: [string, string, int]
+        return: string
+        examples:
+          - "'hello hello'.replace('he', 'we', 1) // 'wello hello'"
+          - "'hello hello'.replace('he', 'we', 0) // 'hello hello'"
+          - "'hello hello'.replace('he', 'we', -1) // 'wello wello'"
+  - name: reverse
+    description: Return the string with its characters in reverse order.
+    overloads:
+      - id: string_reverse
+        target: string
+        return: string
+        examples:
+          - "'gums'.reverse() // 'smug'"
+  - name: split
+    description: |-
+      Return the parts of the string between occurrences of the given
+      separator. The int argument limits the number of parts; a negative limit
+      returns all.
+    overloads:
+      - id: string_split_string
+        target: string
+        args: [string]
+        return: list<string>
+        examples:
+          - "'a b c'.split(' ') // ['a', 'b', 'c']"
+      - id: string_split_string_int
+        target: string
+        args: [string, int]
+        return: list<string>
+        examples:
+          - "'a b c'.split(' ', 2) // ['a', 'b c']"
+          - "'a b c'.split(' ', 0) // []"
+          - "'a b c'.split(' ', -1) // ['a', 'b', 'c']"
+  - name: strings.quote
+    description: |-
+      Return the string in double quotes, with quotes, backslashes and control
+      characters escaped.
+    overloads:
+      - id: strings_quote
+        args: [string]
+        return: string
+        examples:
+          - "strings.quote('say \"hi\"') // '\"say \\\\\"hi\\\\\"\"'"
+  - name: substring
+    description: |-
+      Return the part of the string from the first position up to, but not
+      including, the second, or to the end if there is only one.
+    overloads:
+      - id: string_substring_int
+        target: string
+        args: [int]
+        return: string
+        examples:
+          - "'tacocat'.substring(4) // 'cat'"
+      - id: string_substring_int_int
+        target: string
+        args: [int, int]
+        return: string
+        examples:
+          - "'tacocat'.substring(0, 4) // 'taco'"
+  - name: trim
+    description: Return the string without leading and trailing Unicode whitespace.
+    overloads:
+      - id: string_trim
+        target: string
+        return: string
+        examples:
+          - "' \\ttrim\\n '.trim() // 'trim'"
+  - name: upperAscii
+    description: Return the string with its ASCII letters in upper case.
+    overloads:
+      - id: string_upper_ascii
+        target: string
+        return: string
+        examples:
+          - "'TacoCat'.upperAscii() // 'TACOCAT'"
+          - "'TacoCæt'.upperAscii() // 'TACOCæT'"

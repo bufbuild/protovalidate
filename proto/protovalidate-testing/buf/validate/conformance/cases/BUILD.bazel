@@ -33,6 +33,7 @@ proto_library(
         "ignore_proto_editions.proto",
         "kitchen_sink.proto",
         "library.proto",
+        "library_examples.proto",
         "maps.proto",
         "messages.proto",
         "numbers.proto",

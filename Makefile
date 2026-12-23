@@ -12,6 +12,8 @@ LICENSE_IGNORE := -e internal/testdata/
 BUF_VERSION := v1.72.0
 GOLANGCI_LINT_VERSION := v2.15.0
 BAZELISK_VERSION := v1.27.0
+# Conformance cases generated from tools/internal/celenv/library.yaml.
+LIBRARY_EXAMPLES := proto/protovalidate-testing/buf/validate/conformance/cases/library_examples.proto
 # Set to use a different compiler. For example, `GO=go1.18rc1 make test`.
 GO ?= go
 ARGS ?=
@@ -71,6 +73,7 @@ conformance: ## Build conformance harness
 
 .PHONY: generate
 generate: ## Regenerate code and license headers
+	$(MAKE) generate-conformance-cases
 	$(MAKE) generate-bazel
 	$(MAKE) generate-proto
 	$(MAKE) generate-license
@@ -78,6 +81,13 @@ generate: ## Regenerate code and license headers
 .PHONY: bazel
 bazel: generate-bazel | $(BIN)/bazelisk
 	$(BIN)/bazelisk build //...
+
+.PHONY: generate-conformance-cases
+generate-conformance-cases: | $(BIN)/buf $(BIN)/license-header ## Regenerate the conformance cases for library.yaml's examples
+	$(GO) run ./tools/internal/protovalidate-conformance-generate $(LIBRARY_EXAMPLES)
+	$(BIN)/buf format -w $(LIBRARY_EXAMPLES)
+	@# buf generate copies the license header, so it has to be there first.
+	$(MAKE) generate-license
 
 .PHONY: generate-bazel
 generate-bazel: | $(BIN)/bazelisk
