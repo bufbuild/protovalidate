@@ -21,6 +21,8 @@ proto_library(
     srcs = [
         "bool.proto",
         "bytes.proto",
+        "cel_type_references.proto",
+        "cel_type_references_rules.proto",
         "enums.proto",
         "filename-with-dash.proto",
         "groups_editions.proto",

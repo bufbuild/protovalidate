@@ -1,0 +1,115 @@
+// Copyright 2023-2026 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto2";
+
+package buf.validate.conformance.cases;
+
+import "buf/validate/conformance/cases/cel_type_references_rules.proto";
+import "buf/validate/conformance/test_cases.proto";
+import "buf/validate/validate.proto";
+
+// The messages in this file have CEL rules that name an enum value declared
+// in cel_type_references_rules.proto by its fully qualified name. Executors
+// build these messages from the request's descriptors, so the rules compile
+// only if the implementation registers the types that the containing
+// message's file and the predefined rule extension's file declare or import.
+
+message CelTypeReferencePredefined {
+  optional CelTypeReferenceLevel val = 1 [(buf.validate.field).enum.(enum_not_high_cel_type_reference) = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "predefined_rules"
+    cases: [
+      {
+        name: "cel_type_reference/enum/valid"
+        text: 'val: CEL_TYPE_REFERENCE_LEVEL_LOW'
+        valid: true
+      },
+      {
+        name: "cel_type_reference/enum/invalid"
+        text: 'val: CEL_TYPE_REFERENCE_LEVEL_HIGH'
+        violations: {
+          violations: [
+            {
+              rule_id: "enum.not_high.cel_type_reference"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
+}
+
+message CelTypeReferenceField {
+  optional CelTypeReferenceLevel val = 1 [(buf.validate.field).cel = {
+    id: "field_expression.type_reference"
+    message: "test message field_expression.type_reference"
+    expression: "this != buf.validate.conformance.cases.CelTypeReferenceLevel.CEL_TYPE_REFERENCE_LEVEL_HIGH"
+  }];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "custom_rules"
+    cases: [
+      {
+        name: "field_expression/type_reference/valid"
+        text: 'val: CEL_TYPE_REFERENCE_LEVEL_LOW'
+        valid: true
+      },
+      {
+        name: "field_expression/type_reference/invalid"
+        text: 'val: CEL_TYPE_REFERENCE_LEVEL_HIGH'
+        violations: {
+          violations: [
+            {
+              rule_id: "field_expression.type_reference"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
+}
+
+message CelTypeReferenceMessage {
+  optional CelTypeReferenceLevel val = 1;
+
+  option (buf.validate.message).cel = {
+    id: "message_expression.type_reference"
+    message: "test message message_expression.type_reference"
+    expression: "this.val != buf.validate.conformance.cases.CelTypeReferenceLevel.CEL_TYPE_REFERENCE_LEVEL_HIGH"
+  };
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "custom_rules"
+    cases: [
+      {
+        name: "message_expression/type_reference/valid"
+        text: 'val: CEL_TYPE_REFERENCE_LEVEL_LOW'
+        valid: true
+      },
+      {
+        name: "message_expression/type_reference/invalid"
+        text: 'val: CEL_TYPE_REFERENCE_LEVEL_HIGH'
+        violations: {
+          violations: [
+            {rule_id: "message_expression.type_reference"}
+          ]
+        }
+      }
+    ]
+  };
+}
