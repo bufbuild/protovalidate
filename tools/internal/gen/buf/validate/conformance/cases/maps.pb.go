@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -628,67 +629,122 @@ var File_buf_validate_conformance_cases_maps_proto protoreflect.FileDescriptor
 
 const file_buf_validate_conformance_cases_maps_proto_rawDesc = "" +
 	"\n" +
-	")buf/validate/conformance/cases/maps.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x85\x01\n" +
+	")buf/validate/conformance/cases/maps.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xd3\x01\n" +
 	"\aMapNone\x12B\n" +
 	"\x03val\x18\x01 \x03(\v20.buf.validate.conformance.cases.MapNone.ValEntryR\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\rR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"\x8d\x01\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01:L\x82\xa6\x1dH\x12F\n" +
+	"\n" +
+	"none/validB6val: [{key: 123 value: true}, {key: 456 value: false}]\x18\x01\"\xf9\x02\n" +
 	"\x06MapMin\x12K\n" +
 	"\x03val\x18\x01 \x03(\v2/.buf.validate.conformance.cases.MapMin.ValEntryB\b\xbaH\x05\x9a\x01\x02\b\x02R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x02R\x05value:\x028\x01\"\x8d\x01\n" +
+	"\x05value\x18\x02 \x01(\x02R\x05value:\x028\x01:\xe9\x01\x82\xa6\x1d\xe4\x01\x12S\n" +
+	"\x0fmin_pairs/validB>val: [{key: 1 value: 2}, {key: 3 value: 4}, {key: 5 value: 6}]\x18\x01\x12F\n" +
+	"\x15min_pairs/equal/validB+val: [{key: 1 value: 2}, {key: 3 value: 4}]\x18\x01\x12E\n" +
+	"\x11min_pairs/invalidB\x18val: [{key: 1 value: 2}]\"\x16\n" +
+	"\x14\n" +
+	"\rmap.min_pairs\x12\x03val\"\xb2\x03\n" +
 	"\x06MapMax\x12K\n" +
 	"\x03val\x18\x01 \x03(\v2/.buf.validate.conformance.cases.MapMax.ValEntryB\b\xbaH\x05\x9a\x01\x02\x10\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x03R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x01R\x05value:\x028\x01\"\x95\x01\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value:\x028\x01:\xa2\x02\x82\xa6\x1d\x9d\x02\x12@\n" +
+	"\x0fmax_pairs/validB+val: [{key: 1 value: 2}, {key: 3 value: 4}]\x18\x01\x12Y\n" +
+	"\x15max_pairs/equal/validB>val: [{key: 1 value: 2}, {key: 3 value: 4}, {key: 5 value: 6}]\x18\x01\x12~\n" +
+	"\x11max_pairs/invalidBQval: [{key: 1 value: 2}, {key: 3 value: 4}, {key: 5 value: 6}, {key: 7 value: 8}]\"\x16\n" +
+	"\x14\n" +
+	"\rmap.max_pairs\x12\x03val\"\xb5\x05\n" +
 	"\tMapMinMax\x12P\n" +
 	"\x03val\x18\x01 \x03(\v22.buf.validate.conformance.cases.MapMinMax.ValEntryB\n" +
 	"\xbaH\a\x9a\x01\x04\b\x02\x10\x04R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"\x93\x01\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01:\x9d\x04\x82\xa6\x1d\x98\x04\x12a\n" +
+	"\rmin/max/validBNval: [{key: \"a\" value: true}, {key: \"b\" value: false}, {key: \"c\" value: true}]\x18\x01\x12M\n" +
+	"\x11min/max/min/validB6val: [{key: \"a\" value: true}, {key: \"b\" value: false}]\x18\x01\x12~\n" +
+	"\x11min/max/max/validBgval: [{key: \"a\" value: true}, {key: \"b\" value: false}, {key: \"c\" value: true}, {key: \"d\" value: false}]\x18\x01\x121\n" +
+	"\x15min/max/below/invalidB\x00\"\x16\n" +
+	"\x14\n" +
+	"\rmap.min_pairs\x12\x03val\x12\xb0\x01\n" +
+	"\x15min/max/above/invalidB\x7fval: [{key: \"a\" value: true}, {key: \"b\" value: false}, {key: \"c\" value: true}, {key: \"d\" value: false}, {key: \"e\" value: true}]\"\x16\n" +
+	"\x14\n" +
+	"\rmap.max_pairs\x12\x03val\"\xdd\x03\n" +
 	"\bMapExact\x12O\n" +
 	"\x03val\x18\x01 \x03(\v21.buf.validate.conformance.cases.MapExact.ValEntryB\n" +
 	"\xbaH\a\x9a\x01\x04\b\x03\x10\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x04R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x93\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\xc7\x02\x82\xa6\x1d\xc2\x02\x12U\n" +
+	"\vexact/validBDval: [{key: 1 value: \"a\"}, {key: 2 value: \"b\"}, {key: 3 value: \"c\"}]\x18\x01\x12^\n" +
+	"\x13exact/below/invalidB/val: [{key: 1 value: \"a\"}, {key: 2 value: \"b\"}]\"\x16\n" +
+	"\x14\n" +
+	"\rmap.min_pairs\x12\x03val\x12\x88\x01\n" +
+	"\x13exact/above/invalidBYval: [{key: 1 value: \"a\"}, {key: 2 value: \"b\"}, {key: 3 value: \"c\"}, {key: 4 value: \"d\"}]\"\x16\n" +
+	"\x14\n" +
+	"\rmap.max_pairs\x12\x03val\"\xb9\x02\n" +
 	"\aMapKeys\x12P\n" +
 	"\x03val\x18\x01 \x03(\v20.buf.validate.conformance.cases.MapKeys.ValEntryB\f\xbaH\t\x9a\x01\x06\"\x04B\x02\x10\x00R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x12R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x97\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\xa3\x01\x82\xa6\x1d\x9e\x01\x12A\n" +
+	"\n" +
+	"keys/validB1val: [{key: -1 value: \"a\"}, {key: -2 value: \"b\"}]\x18\x01\x12\x16\n" +
+	"\x10keys/empty/validB\x00\x18\x01\x12A\n" +
+	"\fkeys/invalidB\x1aval: [{key: 1 value: \"a\"}]\"\x15\n" +
+	"\x13\n" +
+	"\tsint64.lt\x12\x06val[1]\"\x88\x03\n" +
 	"\tMapValues\x12R\n" +
 	"\x03val\x18\x01 \x03(\v22.buf.validate.conformance.cases.MapValues.ValEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x10\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb0\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\xee\x01\x82\xa6\x1d\xe9\x01\x12L\n" +
+	"\fvalues/validB:val: [{key: \"a\" value: \"Alpha\"}, {key: \"b\" value: \"Beta\"}]\x18\x01\x12\x18\n" +
+	"\x12values/empty/validB\x00\x18\x01\x12\x7f\n" +
+	"\x0evalues/invalidB3val: [{key: \"a\" value: \"A\"}, {key: \"b\" value: \"B\"}]\"8\n" +
+	"\x1a\n" +
+	"\x0estring.min_len\x12\bval[\"a\"]\n" +
+	"\x1a\n" +
+	"\x0estring.min_len\x12\bval[\"b\"]\"\xeb\x02\n" +
 	"\x0eMapKeysPattern\x12f\n" +
 	"\x03val\x18\x01 \x03(\v27.buf.validate.conformance.cases.MapKeysPattern.ValEntryB\x1b\xbaH\x18\x9a\x01\x15\"\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb4\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\xb8\x01\x82\xa6\x1d\xb3\x01\x124\n" +
+	"\x12keys/pattern/validB\x1cval: [{key: \"A\" value: \"a\"}]\x18\x01\x12{\n" +
+	"\x14keys/pattern/invalidB<val: [{key: \"!@#$%^&*()\" value: \"b\"}, {key: \"A\" value: \"a\"}]\"%\n" +
+	"#\n" +
+	"\x0estring.pattern\x12\x11val[\"!@#$%^&*()\"]\"\xea\x02\n" +
 	"\x10MapValuesPattern\x12h\n" +
 	"\x03val\x18\x01 \x03(\v29.buf.validate.conformance.cases.MapValuesPattern.ValEntryB\x1b\xbaH\x18\x9a\x01\x15*\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe3\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\xb3\x01\x82\xa6\x1d\xae\x01\x126\n" +
+	"\x14values/pattern/validB\x1cval: [{key: \"a\" value: \"A\"}]\x18\x01\x12t\n" +
+	"\x16values/pattern/invalidB<val: [{key: \"a\" value: \"A\"}, {key: \"b\" value: \"!@#$%^&*()\"}]\"\x1c\n" +
+	"\x1a\n" +
+	"\x0estring.pattern\x12\bval[\"b\"]\"\xf5\x02\n" +
 	"\fMapRecursive\x12G\n" +
 	"\x03val\x18\x01 \x03(\v25.buf.validate.conformance.cases.MapRecursive.ValEntryR\x03val\x1ah\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\rR\x03key\x12F\n" +
 	"\x05value\x18\x02 \x01(\v20.buf.validate.conformance.cases.MapRecursive.MsgR\x05value:\x028\x01\x1a \n" +
 	"\x03Msg\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x03R\x03val\"\xa2\x01\n" +
+	"\x03val\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x03R\x03val:\x8f\x01\x82\xa6\x1d\x8a\x01\x128\n" +
+	"\x0frecursive/validB#val: [{key: 1 value: {val: \"abc\"}}]\x18\x01\x12N\n" +
+	"\x11recursive/invalidB\x19val: [{key: 1 value: {}}]\"\x1e\n" +
+	"\x1c\n" +
+	"\x0estring.min_len\x12\n" +
+	"val[1].val\"\xc8\x01\n" +
 	"\x0eMapExactIgnore\x12X\n" +
 	"\x03val\x18\x01 \x03(\v27.buf.validate.conformance.cases.MapExactIgnore.ValEntryB\r\xbaH\n" +
 	"\xd8\x01\x01\x9a\x01\x04\b\x03\x10\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x04R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd7\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:$\x82\xa6\x1d \x12\x1e\n" +
+	"\x18exact/ignore_empty/validB\x00\x18\x01\"\xdd\x04\n" +
 	"\fMultipleMaps\x12[\n" +
 	"\x05first\x18\x01 \x03(\v27.buf.validate.conformance.cases.MultipleMaps.FirstEntryB\f\xbaH\t\x9a\x01\x06\"\x04*\x02 \x00R\x05first\x12^\n" +
 	"\x06second\x18\x02 \x03(\v28.buf.validate.conformance.cases.MultipleMaps.SecondEntryB\f\xbaH\t\x9a\x01\x06\"\x04\x1a\x02\x10\x00R\x06second\x12[\n" +
@@ -703,7 +759,8 @@ const file_buf_validate_conformance_cases_maps_proto_rawDesc = "" +
 	"\n" +
 	"ThirdEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01B\xa0\x02\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01:\x83\x01\x82\xa6\x1d\x7f\x12}\n" +
+	"\x0emultiple/validBifirst: [{key: 1 value: \"a\"}, {key: 2 value: \"b\"}] second: [{key: -1 value: true}, {key: -2 value: false}]\x18\x01B\xb6\x02\x8a\xa6\x1d\x12standard_rules/map\n" +
 	"\"com.buf.validate.conformance.casesB\tMapsProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

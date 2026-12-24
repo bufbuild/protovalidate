@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	other_package "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases/other_package"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1127,111 +1128,181 @@ var File_buf_validate_conformance_cases_messages_proto protoreflect.FileDescript
 
 const file_buf_validate_conformance_cases_messages_proto_rawDesc = "" +
 	"\n" +
-	"-buf/validate/conformance/cases/messages.proto\x12\x1ebuf.validate.conformance.cases\x1a8buf/validate/conformance/cases/other_package/embed.proto\x1a\x1bbuf/validate/validate.proto\"l\n" +
+	"-buf/validate/conformance/cases/messages.proto\x12\x1ebuf.validate.conformance.cases\x1a8buf/validate/conformance/cases/other_package/embed.proto\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"l\n" +
 	"\aTestMsg\x12 \n" +
 	"\x05const\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
 	"\x03fooR\x05const\x12?\n" +
-	"\x06nested\x18\x02 \x01(\v2'.buf.validate.conformance.cases.TestMsgR\x06nested\"_\n" +
+	"\x06nested\x18\x02 \x01(\v2'.buf.validate.conformance.cases.TestMsgR\x06nested\"\x96\x01\n" +
 	"\vMessageNone\x12E\n" +
 	"\x03val\x18\x01 \x01(\v23.buf.validate.conformance.cases.MessageNone.NoneMsgR\x03val\x1a\t\n" +
-	"\aNoneMsg\"D\n" +
+	"\aNoneMsg:5\x82\xa6\x1d1\x12\x17\n" +
+	"\n" +
+	"none/validB\aval: {}\x18\x01\x12\x16\n" +
+	"\x10none/unset/validB\x00\x18\x01\"\xa2\x02\n" +
 	"\aMessage\x129\n" +
-	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgR\x03val\"\\\n" +
+	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgR\x03val:\xdb\x01\x82\xa6\x1d\xd6\x01\x12$\n" +
+	"\vfield/validB\x13val: {const: \"foo\"}\x18\x01\x12\x17\n" +
+	"\x11field/unset/validB\x00\x18\x01\x125\n" +
+	"\rfield/invalidB\aval: {}\"\x1b\n" +
+	"\x19\n" +
+	"\fstring.const\x12\tval.const\x12^\n" +
+	"\x18field/transitive/invalidB\x1eval: {nested: {} const: \"foo\"}\"\"\n" +
+	" \n" +
+	"\fstring.const\x12\x10val.nested.const\"\xd4\x02\n" +
 	"\x13MessageCrossPackage\x12E\n" +
-	"\x03val\x18\x01 \x01(\v23.buf.validate.conformance.cases.other_package.EmbedR\x03val\"P\n" +
+	"\x03val\x18\x01 \x01(\v23.buf.validate.conformance.cases.other_package.EmbedR\x03val:\xf5\x01\x82\xa6\x1d\xf0\x01\x121\n" +
+	"\x1ecross-package-embed-none/validB\rval: {val: 1}\x18\x01\x12(\n" +
+	"\"cross-package-embed-none/nil/validB\x00\x18\x01\x12F\n" +
+	"$cross-package-embed-none/empty/validB\aval: {}\"\x15\n" +
+	"\x13\n" +
+	"\bint64.gt\x12\aval.val\x12I\n" +
+	" cross-package-embed-none/invalidB\x0eval: {val: -1}\"\x15\n" +
+	"\x13\n" +
+	"\bint64.gt\x12\aval.val\"o\n" +
 	"\vMessageSkip\x12A\n" +
-	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xd8\x01\x03R\x03val\"T\n" +
+	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xd8\x01\x03R\x03val:\x1d\x82\xa6\x1d\x19\x12\x17\n" +
+	"\n" +
+	"skip/validB\aval: {}\x18\x01\"\xac\x01\n" +
 	"\x0fMessageRequired\x12A\n" +
-	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xc8\x01\x01R\x03val\"l\n" +
+	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xc8\x01\x01R\x03val:V\x82\xa6\x1dR\x12'\n" +
+	"\x0erequired/validB\x13val: {const: \"foo\"}\x18\x01\x12'\n" +
+	"\x10required/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"\xd1\x01\n" +
 	"\x1aMessageRequiredButOptional\x12F\n" +
-	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xc8\x01\x01H\x00R\x03val\x88\x01\x01B\x06\n" +
-	"\x04_val\"i\n" +
+	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xc8\x01\x01H\x00R\x03val\x88\x01\x01:c\x82\xa6\x1d_\x120\n" +
+	"\x17optional/required/validB\x13val: {const: \"foo\"}\x18\x01\x12+\n" +
+	"\x14required/unset/validB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03valB\x06\n" +
+	"\x04_val\"\xde\x01\n" +
 	"\x14MessageRequiredOneof\x12C\n" +
-	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xc8\x01\x01H\x00R\x03valB\f\n" +
+	"\x03val\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xc8\x01\x01H\x00R\x03val:s\x82\xa6\x1do\x12-\n" +
+	"\x14required/oneof/validB\x13val: {const: \"foo\"}\x18\x01\x12>\n" +
+	"\x16required/oneof/invalidB\x00\"\"\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03one\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03valB\f\n" +
 	"\x03one\x12\x05\xbaH\x02\b\x01\"\x15\n" +
-	"\x13MessageWith3dInside\"g\n" +
+	"\x13MessageWith3dInside\"\xad\x01\n" +
 	"\x17MessageOneofSingleField\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12\x1d\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bR\tboolField:\x10\xbaH\r\"\v\n" +
-	"\tstr_field\"q\n" +
+	"bool_field\x18\x02 \x01(\bR\tboolField:V\xbaH\r\"\v\n" +
+	"\tstr_field\x82\xa6\x1dB\x12@\n" +
+	"\x18oneof/single-field/validB\"bool_field: true str_field: \"test\"\x18\x01\"\x8e\x02\n" +
 	"\x1fMessageOneofSingleFieldRequired\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12\x1d\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bR\tboolField:\x12\xbaH\x0f\"\r\n" +
-	"\tstr_field\x10\x01\"v\n" +
+	"bool_field\x18\x02 \x01(\bR\tboolField:\xae\x01\xbaH\x0f\"\r\n" +
+	"\tstr_field\x10\x01\x82\xa6\x1d\x97\x01\x12I\n" +
+	"!oneof/single-field/required/validB\"bool_field: true str_field: \"test\"\x18\x01\x12J\n" +
+	"#oneof/single-field/required/invalidB\x10bool_field: true\"\x11\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\"\xfe\x01\n" +
 	"\x1aMessageOneofMultipleFields\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12\x1d\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bR\tboolField:\x1c\xbaH\x19\"\x17\n" +
+	"bool_field\x18\x02 \x01(\bR\tboolField:\xa3\x01\xbaH\x19\"\x17\n" +
 	"\tstr_field\n" +
 	"\n" +
-	"bool_field\"\x80\x01\n" +
+	"bool_field\x82\xa6\x1d\x82\x01\x12-\n" +
+	"\x16oneof/two-fields/validB\x11str_field: \"test\"\x18\x01\x12Q\n" +
+	"\x18oneof/two-fields/invalidB\"bool_field: true str_field: \"test\"\"\x11\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\"\xf2\x02\n" +
 	"\"MessageOneofMultipleFieldsRequired\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12\x1d\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bR\tboolField:\x1e\xbaH\x1b\"\x19\n" +
+	"bool_field\x18\x02 \x01(\bR\tboolField:\x8f\x02\xbaH\x1b\"\x19\n" +
 	"\tstr_field\n" +
 	"\n" +
-	"bool_field\x10\x01\"\xb5\x01\n" +
+	"bool_field\x10\x01\x82\xa6\x1d\xec\x01\x12;\n" +
+	"$oneof/multiple-fields/required/validB\x11str_field: \"test\"\x18\x01\x12=\n" +
+	"&oneof/multiple-fields/required/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\x12n\n" +
+	"5oneof/multiple-fields/required/two-fields-set/invalidB\"bool_field: true str_field: \"test\"\"\x11\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\"\xd5\x02\n" +
 	" MessageOneofMultipleSharedFields\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12\x1d\n" +
 	"\n" +
 	"bool_field\x18\x02 \x01(\bR\tboolField\x12\x1b\n" +
-	"\tint_field\x18\x03 \x01(\x05R\bintField:8\xbaH5\"\x19\n" +
+	"\tint_field\x18\x03 \x01(\x05R\bintField:\xd7\x01\xbaH5\"\x19\n" +
 	"\tstr_field\n" +
 	"\n" +
 	"bool_field\x10\x01\"\x18\n" +
 	"\tstr_field\n" +
-	"\tint_field\x10\x01\"G\n" +
+	"\tint_field\x10\x01\x82\xa6\x1d\x9a\x01\x12B\n" +
+	"+oneof/multiple-shared-fields/required/validB\x11str_field: \"test\"\x18\x01\x12T\n" +
+	"-oneof/multiple-shared-fields/required/invalidB\x10bool_field: true\"\x11\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\"\xc9\x01\n" +
 	"\x1cMessageOneofUnknownFieldName\x12\x1b\n" +
-	"\tstr_field\x18\x01 \x01(\tR\bstrField:\n" +
-	"\xbaH\a\"\x05\n" +
-	"\x03xxx\"\x81\x01\n" +
+	"\tstr_field\x18\x01 \x01(\tR\bstrField:\x8b\x01\xbaH\a\"\x05\n" +
+	"\x03xxx\x82\xa6\x1d}\x12{\n" +
+	"\x1boneof/unknown-field/invalidB\x00*Zfield xxx not found in message buf.validate.conformance.cases.MessageOneofUnknownFieldName\"\x98\x02\n" +
 	"\x1aMessageOneofDuplicateField\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12\x1d\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bR\tboolField:'\xbaH$\"\"\n" +
+	"bool_field\x18\x02 \x01(\bR\tboolField:\xbd\x01\xbaH$\"\"\n" +
 	"\tstr_field\n" +
 	"\n" +
 	"bool_field\n" +
-	"\tstr_field\"[\n" +
+	"\tstr_field\x82\xa6\x1d\x91\x01\x12\x8e\x01\n" +
+	"\x1doneof/duplicate-field/invalidB\x00*kduplicate str_field in oneof rule for the message buf.validate.conformance.cases.MessageOneofDuplicateField\"\xfb\x01\n" +
 	"\x16MessageOneofZeroFields\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12\x1d\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bR\tboolField:\x05\xbaH\x02\"\x00\"h\n" +
+	"bool_field\x18\x02 \x01(\bR\tboolField:\xa4\x01\xbaH\x02\"\x00\x82\xa6\x1d\x9a\x01\x12\x97\x01\n" +
+	"\x19oneof/zero-fields/invalidB\x00*xat least one field must be specified in oneof rule for the message buf.validate.conformance.cases.MessageOneofZeroFields\"\xc2\x01\n" +
 	"\x19MessageOneofUnsatisfiable\x12\f\n" +
 	"\x01a\x18\x01 \x01(\bR\x01a\x12\f\n" +
 	"\x01b\x18\x02 \x01(\bR\x01b\x12\f\n" +
-	"\x01c\x18\x03 \x01(\bR\x01c:!\xbaH\x1e\"\b\n" +
+	"\x01c\x18\x03 \x01(\bR\x01c:{\xbaH\x1e\"\b\n" +
 	"\x01a\n" +
 	"\x01b\x10\x01\"\b\n" +
 	"\x01b\n" +
 	"\x01c\x10\x01\"\b\n" +
 	"\x01a\n" +
-	"\x01c\x10\x01\"\x82\x01\n" +
+	"\x01c\x10\x01\x82\xa6\x1dV\x12T\n" +
+	"\x1boneof/unsatisfiable/invalidB\x00\"3\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\"\xa9\x01\n" +
 	"\x1dMessageOneofIgnoreUnpopulated\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12&\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bB\a\xbaH\x04j\x02\b\x01R\tboolField:\x1c\xbaH\x19\"\x17\n" +
+	"bool_field\x18\x02 \x01(\bB\a\xbaH\x04j\x02\b\x01R\tboolField:C\xbaH\x19\"\x17\n" +
 	"\tstr_field\n" +
 	"\n" +
-	"bool_field\"\x8c\x01\n" +
+	"bool_field\x82\xa6\x1d#\x12!\n" +
+	"\x1boneof/implicit-ignore/validB\x00\x18\x01\"\x8d\x02\n" +
 	"%MessageOneofIgnoreUnpopulatedRequired\x12\x1b\n" +
 	"\tstr_field\x18\x01 \x01(\tR\bstrField\x12&\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bB\a\xbaH\x04j\x02\b\x01R\tboolField:\x1e\xbaH\x1b\"\x19\n" +
+	"bool_field\x18\x02 \x01(\bB\a\xbaH\x04j\x02\b\x01R\tboolField:\x9e\x01\xbaH\x1b\"\x19\n" +
 	"\tstr_field\n" +
 	"\n" +
-	"bool_field\x10\x01\"\xa7\x01\n" +
+	"bool_field\x10\x01\x82\xa6\x1d|\x12;\n" +
+	"$oneof/implicit-ignore/required/validB\x11str_field: \"test\"\x18\x01\x12=\n" +
+	"&oneof/implicit-ignore/required/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\rmessage.oneof\"\xef\x01\n" +
 	"\x1aMessageOneofIgnoreOverride\x12L\n" +
 	"\tmsg_field\x18\x01 \x01(\v2'.buf.validate.conformance.cases.TestMsgB\x06\xbaH\x03\xd8\x01\x03R\bmsgField\x12\x1d\n" +
 	"\n" +
-	"bool_field\x18\x02 \x01(\bR\tboolField:\x1c\xbaH\x19\"\x17\n" +
+	"bool_field\x18\x02 \x01(\bR\tboolField:d\xbaH\x19\"\x17\n" +
 	"\tmsg_field\n" +
 	"\n" +
-	"bool_fieldB\xa4\x02\n" +
+	"bool_field\x82\xa6\x1dD\x12B\n" +
+	"\x1boneof/ignore-override/validB!msg_field: {const: \"wrong value\"}\x18\x01B\xbe\x02\x8a\xa6\x1d\x16standard_rules/message\n" +
 	"\"com.buf.validate.conformance.casesB\rMessagesProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

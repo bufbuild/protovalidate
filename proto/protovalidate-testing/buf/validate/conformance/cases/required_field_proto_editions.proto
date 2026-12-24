@@ -16,16 +16,56 @@ edition = "2023";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/required";
 
 message RequiredEditionsScalarExplicitPresence {
   string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence/nonzero"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/zero"
+        text: 'val: ""'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsScalarExplicitPresenceIgnoreAlways {
   string val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsScalarExplicitPresenceDefault {
@@ -33,6 +73,38 @@ message RequiredEditionsScalarExplicitPresenceDefault {
     (buf.validate.field).required = true,
     default = "foo"
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/nonzero"
+        text: 'val: "bar"'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/zero"
+        text: 'val: ""'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/default"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsScalarExplicitPresenceDefaultIgnoreAlways {
   string val = 1 [
@@ -40,6 +112,16 @@ message RequiredEditionsScalarExplicitPresenceDefaultIgnoreAlways {
     default = "foo",
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/explicit_presence_with_default/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsScalarImplicitPresence {
@@ -47,6 +129,28 @@ message RequiredEditionsScalarImplicitPresence {
     features.field_presence = IMPLICIT,
     (buf.validate.field).required = true
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/implicit_presence/nonzero"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/implicit_presence/zero"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsScalarImplicitPresenceIgnoreAlways {
   string val = 1 [
@@ -54,6 +158,16 @@ message RequiredEditionsScalarImplicitPresenceIgnoreAlways {
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/implicit_presence/zero/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsScalarLegacyRequired {
@@ -61,6 +175,21 @@ message RequiredEditionsScalarLegacyRequired {
     features.field_presence = LEGACY_REQUIRED,
     (buf.validate.field).required = true
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/scalar/legacy_required/nonzero"
+        text: 'val: "foo"'
+        valid: true
+      },
+      {
+        name: "proto/2023/scalar/legacy_required/zero"
+        text: 'val: ""'
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsMessageExplicitPresence {
@@ -68,6 +197,33 @@ message RequiredEditionsMessageExplicitPresence {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/zero"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsMessageExplicitPresenceIgnoreAlways {
   Msg val = 1 [
@@ -77,6 +233,16 @@ message RequiredEditionsMessageExplicitPresenceIgnoreAlways {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/length_prefixed/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsMessageExplicitPresenceDelimited {
@@ -87,6 +253,33 @@ message RequiredEditionsMessageExplicitPresenceDelimited {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/delimited/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/zero"
+        text: 'val: {}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/explicit_presence/delimited/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsMessageExplicitPresenceDelimitedIgnoreAlways {
   Msg val = 1 [
@@ -97,6 +290,16 @@ message RequiredEditionsMessageExplicitPresenceDelimitedIgnoreAlways {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/explicit_presence/delimited/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsMessageLegacyRequired {
@@ -107,6 +310,21 @@ message RequiredEditionsMessageLegacyRequired {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/length_prefixed/zero"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsMessageLegacyRequiredDelimited {
@@ -118,6 +336,21 @@ message RequiredEditionsMessageLegacyRequiredDelimited {
   message Msg {
     string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/message/legacy_required/delimited/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/message/legacy_required/delimited/zero"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsOneof {
@@ -125,6 +358,45 @@ message RequiredEditionsOneof {
     string a = 1 [(buf.validate.field).required = true];
     string b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof/nonzero"
+        text: 'a: "foo"'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/zero"
+        text: 'a: ""'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/other_member"
+        text: 'b: "foo"'
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto/2023/oneof/unset"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "a"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsOneofIgnoreAlways {
   oneof val {
@@ -134,16 +406,63 @@ message RequiredEditionsOneofIgnoreAlways {
     ];
     string b = 2;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/oneof/other_member/ignore_always"
+        text: 'b: "foo"'
+        valid: true
+      },
+      {
+        name: "proto/2023/oneof/unset/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsRepeated {
   repeated string val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/nonempty"
+        text: 'val: ["foo"]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/compact/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsRepeatedIgnoreAlways {
   repeated string val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/compact/empty/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsRepeatedExpanded {
@@ -151,6 +470,28 @@ message RequiredEditionsRepeatedExpanded {
     features.repeated_field_encoding = EXPANDED,
     (buf.validate.field).required = true
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/nonempty"
+        text: 'val: ["foo"]'
+        valid: true
+      },
+      {
+        name: "proto/2023/repeated/expanded/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsRepeatedExpandedIgnoreAlways {
   repeated string val = 1 [
@@ -158,14 +499,56 @@ message RequiredEditionsRepeatedExpandedIgnoreAlways {
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/repeated/expanded/empty/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message RequiredEditionsMap {
   map<string, string> val = 1 [(buf.validate.field).required = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/nonempty"
+        text: 'val: {key: "foo" value: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto/2023/map/empty"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "required"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 message RequiredEditionsMapIgnoreAlways {
   map<string, string> val = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).ignore = IGNORE_ALWAYS
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto/2023/map/empty/ignore_always"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
