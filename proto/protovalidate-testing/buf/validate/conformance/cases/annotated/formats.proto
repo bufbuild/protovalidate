@@ -1,0 +1,41 @@
+// Copyright 2023-2026 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// The standard_rules/string suite covers the string format rules. This file
+// keeps the one format case it lacks.
+
+syntax = "proto3";
+
+package buf.validate.conformance.cases.annotated;
+
+import "buf/validate/conformance/test_cases.proto";
+import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "annotated";
+
+// StringNotIP sets the ip rule to false, which leaves it inactive, so even the
+// empty string passes.
+message StringNotIP {
+  string val = 1 [(buf.validate.field).string.ip = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "StringNotIP/good/0"
+        text: 'val: ""'
+        valid: true
+      }
+    ]
+  };
+}
