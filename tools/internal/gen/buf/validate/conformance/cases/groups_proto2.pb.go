@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -400,31 +401,50 @@ var File_buf_validate_conformance_cases_groups_proto2_proto protoreflect.FileDes
 
 const file_buf_validate_conformance_cases_groups_proto2_proto_rawDesc = "" +
 	"\n" +
-	"2buf/validate/conformance/cases/groups_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"\x91\x01\n" +
+	"2buf/validate/conformance/cases/groups_proto2.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xc3\x02\n" +
 	"\rGroupOptional\x12R\n" +
 	"\boptional\x18\x01 \x01(\n" +
 	"26.buf.validate.conformance.cases.GroupOptional.OptionalR\boptional\x1a,\n" +
 	"\bOptional\x12 \n" +
 	"\x05value\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
-	"\x03fooR\x05value\"\x8e\x01\n" +
+	"\x03fooR\x05value:\xaf\x01\x82\xa6\x1d\xaa\x01\x12 \n" +
+	"\x1aoptional/valid/unpopulatedB\x00\x18\x01\x126\n" +
+	"\x18optional/valid/populatedB\x18Optional: {value: \"foo\"}\x18\x01\x12N\n" +
+	"\x10optional/invalidB\x18Optional: {value: \"bar\"}\" \n" +
+	"\x1e\n" +
+	"\fstring.const\x12\x0eoptional.value\"\xc3\x02\n" +
 	"\rGroupRepeated\x12R\n" +
 	"\brepeated\x18\x01 \x03(\n" +
 	"26.buf.validate.conformance.cases.GroupRepeated.RepeatedR\brepeated\x1a)\n" +
 	"\bRepeated\x12\x1d\n" +
-	"\x05value\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x05value\"\x8e\x01\n" +
+	"\x05value\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x05value:\xb2\x01\x82\xa6\x1d\xad\x01\x12\x1a\n" +
+	"\x14repeated/valid/emptyB\x00\x18\x01\x126\n" +
+	"\x0erepeated/validB\"Repeated: [{value: 1}, {value: 2}]\x18\x01\x12W\n" +
+	"\x10repeated/invalidB\"Repeated: [{value: 1}, {value: 0}]\"\x1f\n" +
+	"\x1d\n" +
+	"\bint32.gt\x12\x11repeated[1].value\"\x8f\x02\n" +
 	"\rGroupRequired\x12R\n" +
 	"\brequired\x18\x01 \x02(\n" +
 	"26.buf.validate.conformance.cases.GroupRequired.RequiredR\brequired\x1a)\n" +
 	"\bRequired\x12\x1d\n" +
-	"\x05value\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x05value\"\xe1\x01\n" +
+	"\x05value\x18\x01 \x01(\bB\a\xbaH\x04j\x02\b\x01R\x05value:\x7f\x82\xa6\x1d{\x12+\n" +
+	"\x0erequired/validB\x17Required: {value: true}\x18\x01\x12L\n" +
+	"\x10required/invalidB\x18Required: {value: false}\"\x1e\n" +
+	"\x1c\n" +
+	"\n" +
+	"bool.const\x12\x0erequired.value\"\xdf\x02\n" +
 	"\vGroupCustom\x12J\n" +
 	"\x06custom\x18\x01 \x01(\n" +
 	"22.buf.validate.conformance.cases.GroupCustom.CustomR\x06custom\x1a\x85\x01\n" +
 	"\x06Custom\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\x05R\x05value\x12\x10\n" +
 	"\x03div\x18\x02 \x01(\x05R\x03div:S\xbaHP\x1aN\n" +
-	"\x10group.custom.div\x12\x1evalue must be divisible by div\x1a\x1athis.value % this.div == 0B\xa8\x02\n" +
+	"\x10group.custom.div\x12\x1evalue must be divisible by div\x1a\x1athis.value % this.div == 0:|\x82\xa6\x1dx\x12+\n" +
+	"\fcustom/validB\x19Custom: {value: 4 div: 2}\x18\x01\x12I\n" +
+	"\x0ecustom/invalidB\x19Custom: {value: 4 div: 3}\"\x1c\n" +
+	"\x1a\n" +
+	"\x10group.custom.div\x12\x06customB\xb2\x02\x8a\xa6\x1d\x06groups\n" +
 	"\"com.buf.validate.conformance.casesB\x11GroupsProto2ProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Cases"
 
 var (

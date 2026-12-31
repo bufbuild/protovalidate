@@ -16,10 +16,52 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/ignore";
 
 message Proto3ScalarOptionalIgnoreUnspecified {
   optional int32 val = 1 [(buf.validate.field).int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/optional/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/scalar/optional/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3ScalarOptionalIgnoreEmpty {
@@ -27,6 +69,45 @@ message Proto3ScalarOptionalIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/optional/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/scalar/optional/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3ScalarOptionalIgnoreAlways {
@@ -34,10 +115,69 @@ message Proto3ScalarOptionalIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/optional/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/optional/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3ScalarIgnoreUnspecified {
   int32 val = 1 [(buf.validate.field).int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/scalar/ignore_unspecified/invalid/default"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3ScalarIgnoreEmpty {
@@ -45,6 +185,33 @@ message Proto3ScalarIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/scalar/ignore_empty/valid/default"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3ScalarIgnoreAlways {
@@ -52,6 +219,26 @@ message Proto3ScalarIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/scalar/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto3/scalar/ignore_always/valid/default_invalid_value"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MessageOptionalIgnoreUnspecified {
@@ -63,6 +250,45 @@ message Proto3MessageOptionalIgnoreUnspecified {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/message/optional/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/message/optional/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto3/message/optional/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/message/optional/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3MessageOptionalIgnoreEmpty {
@@ -77,6 +303,45 @@ message Proto3MessageOptionalIgnoreEmpty {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/message/optional/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/message/optional/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto3/message/optional/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/message/optional/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3MessageOptionalIgnoreAlways {
@@ -91,6 +356,31 @@ message Proto3MessageOptionalIgnoreAlways {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/message/optional/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/message/optional/ignore_always/valid/populated_valid_value"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto3/message/optional/ignore_always/valid/populated_invalid_value"
+        text: 'val: {val: "bar"}'
+        valid: true
+      },
+      {
+        name: "proto3/message/optional/ignore_always/valid/default_invalid_value"
+        text: 'val: {}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MessageIgnoreUnspecified {
@@ -102,6 +392,40 @@ message Proto3MessageIgnoreUnspecified {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/message/ignore_unspecified/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto3/message/ignore_unspecified/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/message/ignore_unspecified/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3MessageIgnoreEmpty {
@@ -116,12 +440,85 @@ message Proto3MessageIgnoreEmpty {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/message/ignore_empty/valid/populated"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto3/message/ignore_empty/invalid/populated"
+        text: 'val: {val: "bar"}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/message/ignore_empty/invalid/default"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "proto3.message.ignore.empty"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3OneofIgnoreUnspecified {
   oneof o {
     int32 val = 1 [(buf.validate.field).int32.gt = 0];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/oneof/ignore_unspecified/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/oneof/ignore_unspecified/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/oneof/ignore_unspecified/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/oneof/ignore_unspecified/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3OneofIgnoreEmpty {
@@ -131,6 +528,45 @@ message Proto3OneofIgnoreEmpty {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/oneof/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/oneof/ignore_empty/valid/populated"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/oneof/ignore_empty/invalid/populated"
+        text: 'val: -123'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/oneof/ignore_empty/invalid/default"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3OneofIgnoreAlways {
@@ -140,10 +576,69 @@ message Proto3OneofIgnoreAlways {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/oneof/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/oneof/ignore_always/valid/populated_valid_value"
+        text: 'val: 123'
+        valid: true
+      },
+      {
+        name: "proto3/oneof/ignore_always/valid/populated_invalid_value"
+        text: 'val: -123'
+        valid: true
+      },
+      {
+        name: "proto3/oneof/ignore_always/valid/default_invalid_value"
+        text: 'val: 0'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3RepeatedIgnoreUnspecified {
   repeated int32 val = 1 [(buf.validate.field).repeated.min_items = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/ignore_unspecified/invalid/unpopulated"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/repeated/ignore_unspecified/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/repeated/ignore_unspecified/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3RepeatedIgnoreEmpty {
@@ -151,6 +646,33 @@ message Proto3RepeatedIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/repeated/ignore_empty/invalid/populated"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/repeated/ignore_empty/valid/populated"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3RepeatedIgnoreAlways {
@@ -158,10 +680,64 @@ message Proto3RepeatedIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/repeated/ignore_always/valid/populated_invalid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/ignore_always/valid/populated_valid_value"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MapIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.min_pairs = 3];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/ignore_unspecified/invalid/unpopulated"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/map/ignore_unspecified/invalid/populated"
+        text: 'val: {key: 1 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/map/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MapIgnoreEmpty {
@@ -169,6 +745,33 @@ message Proto3MapIgnoreEmpty {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/ignore_empty/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/map/ignore_empty/invalid/populated"
+        text: 'val: {key: 1 value: 1}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/map/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MapIgnoreAlways {
@@ -176,10 +779,64 @@ message Proto3MapIgnoreAlways {
     (buf.validate.field).ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/ignore_always/valid/unpopulated"
+        text: ''
+        valid: true
+      },
+      {
+        name: "proto3/map/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/map/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3RepeatedItemIgnoreUnspecified {
   repeated int32 val = 1 [(buf.validate.field).repeated.items.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/items/ignore_unspecified/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/items/ignore_unspecified/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/repeated/items/ignore_unspecified/invalid/zero"
+        text: 'val: [0]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3RepeatedItemIgnoreEmpty {
@@ -187,6 +844,33 @@ message Proto3RepeatedItemIgnoreEmpty {
     (buf.validate.field).repeated.items.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/items/ignore_empty/valid/populated"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/items/ignore_empty/invalid/populated"
+        text: 'val: [-42]'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/repeated/items/ignore_empty/valid/zero"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3RepeatedItemIgnoreAlways {
@@ -194,10 +878,64 @@ message Proto3RepeatedItemIgnoreAlways {
     (buf.validate.field).repeated.items.ignore = IGNORE_ALWAYS,
     (buf.validate.field).repeated.items.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/repeated/items/ignore_always/valid/populated_valid_value"
+        text: 'val: [1]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/items/ignore_always/valid/populated_invalid_value"
+        text: 'val: [-42]'
+        valid: true
+      },
+      {
+        name: "proto3/repeated/items/ignore_always/valid/zero_invalid_value"
+        text: 'val: [0]'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MapKeyIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.keys.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/keys/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/map/keys/ignore_unspecified/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/map/keys/ignore_unspecified/invalid/zero"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3MapKeyIgnoreEmpty {
@@ -205,6 +943,33 @@ message Proto3MapKeyIgnoreEmpty {
     (buf.validate.field).map.keys.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.keys.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/keys/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/map/keys/ignore_empty/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/map/keys/ignore_empty/valid/zero"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MapKeyIgnoreAlways {
@@ -212,10 +977,64 @@ message Proto3MapKeyIgnoreAlways {
     (buf.validate.field).map.keys.ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.keys.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/keys/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/map/keys/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: -42 value: -42}'
+        valid: true
+      },
+      {
+        name: "proto3/map/keys/ignore_always/valid/zero_invalid_value"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MapValueIgnoreUnspecified {
   map<int32, int32> val = 1 [(buf.validate.field).map.values.int32.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/values/ignore_unspecified/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/map/values/ignore_unspecified/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/map/values/ignore_unspecified/invalid/zero"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[0]"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message Proto3MapValueIgnoreEmpty {
@@ -223,6 +1042,33 @@ message Proto3MapValueIgnoreEmpty {
     (buf.validate.field).map.values.ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.values.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/values/ignore_empty/valid/populated"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/map/values/ignore_empty/invalid/populated"
+        text: 'val: {key: -42 value: -42}'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val[-42]"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto3/map/values/ignore_empty/valid/zero"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }
 
 message Proto3MapValueIgnoreAlways {
@@ -230,4 +1076,24 @@ message Proto3MapValueIgnoreAlways {
     (buf.validate.field).map.values.ignore = IGNORE_ALWAYS,
     (buf.validate.field).map.values.int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto3/map/values/ignore_always/valid/populated_valid_value"
+        text: 'val: {key: 1 value: 1}'
+        valid: true
+      },
+      {
+        name: "proto3/map/values/ignore_always/valid/populated_invalid_value"
+        text: 'val: {key: -42 value: -42}'
+        valid: true
+      },
+      {
+        name: "proto3/map/values/ignore_always/valid/zero_invalid_value"
+        text: 'val: {key: 0 value: 0}'
+        valid: true
+      }
+    ]
+  };
 }

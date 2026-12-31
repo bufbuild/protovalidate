@@ -16,11 +16,35 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases.yet_another_package;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
 
 // Validate message embedding across packages.
 message Embed {
   int64 val = 1 [(buf.validate.field).int64.gt = 0];
+
+  option (buf.validate.conformance.test_cases) = {
+    suite: "standard_rules/message"
+    cases: [
+      {
+        name: "cross-package-embed/yet_another_package/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "cross-package-embed/yet_another_package/invalid"
+        text: 'val: -1'
+        violations: {
+          violations: [
+            {
+              rule_id: "int64.gt"
+              field_path: 'val'
+            }
+          ]
+        }
+      }
+    ]
+  };
 
   enum Enumerated {
     ENUMERATED_UNSPECIFIED = 0;

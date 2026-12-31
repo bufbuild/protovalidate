@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -3122,192 +3123,527 @@ var File_buf_validate_conformance_cases_ignore_proto_editions_proto protoreflect
 
 const file_buf_validate_conformance_cases_ignore_proto_editions_proto_rawDesc = "" +
 	"\n" +
-	":buf/validate/conformance/cases/ignore_proto_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"L\n" +
+	":buf/validate/conformance/cases/ignore_proto_editions.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\xc9\x03\n" +
 	"/EditionsScalarExplicitPresenceIgnoreUnspecified\x12\x19\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x03val\"\\\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x03val:\xfa\x02\x82\xa6\x1d\xf5\x02\x12N\n" +
+	"Hproto/2023/scalar/explicit_presence/ignore_unspecified/valid/unpopulatedB\x00\x18\x01\x12T\n" +
+	"Fproto/2023/scalar/explicit_presence/ignore_unspecified/valid/populatedB\bval: 123\x18\x01\x12h\n" +
+	"Hproto/2023/scalar/explicit_presence/ignore_unspecified/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12c\n" +
+	"Fproto/2023/scalar/explicit_presence/ignore_unspecified/invalid/defaultB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xfe\x04\n" +
 	":EditionsScalarExplicitPresenceIgnoreUnspecifiedWithDefault\x12\x1e\n" +
-	"\x03val\x18\x01 \x01(\x05:\x03-42B\a\xbaH\x04\x1a\x02 \x00R\x03val\"I\n" +
+	"\x03val\x18\x01 \x01(\x05:\x03-42B\a\xbaH\x04\x1a\x02 \x00R\x03val:\x9f\x04\x82\xa6\x1d\x9a\x04\x12[\n" +
+	"Uproto/2023/scalar/explicit_presence_with_default/ignore_unspecified/valid/unpopulatedB\x00\x18\x01\x12a\n" +
+	"Sproto/2023/scalar/explicit_presence_with_default/ignore_unspecified/valid/populatedB\bval: 123\x18\x01\x12r\n" +
+	"Sproto/2023/scalar/explicit_presence_with_default/ignore_unspecified/invalid/defaultB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12u\n" +
+	"Uproto/2023/scalar/explicit_presence_with_default/ignore_unspecified/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12m\n" +
+	"Pproto/2023/scalar/explicit_presence_with_default/ignore_unspecified/invalid/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xae\x03\n" +
 	")EditionsScalarExplicitPresenceIgnoreEmpty\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val\"Y\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val:\xe2\x02\x82\xa6\x1d\xdd\x02\x12H\n" +
+	"Bproto/2023/scalar/explicit_presence/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12N\n" +
+	"@proto/2023/scalar/explicit_presence/ignore_empty/valid/populatedB\bval: 123\x18\x01\x12b\n" +
+	"Bproto/2023/scalar/explicit_presence/ignore_empty/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12]\n" +
+	"@proto/2023/scalar/explicit_presence/ignore_empty/invalid/defaultB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xdd\x04\n" +
 	"4EditionsScalarExplicitPresenceIgnoreEmptyWithDefault\x12!\n" +
 	"\x03val\x18\x01 \x01(\x05:\x03-42B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val\"J\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00R\x03val:\x81\x04\x82\xa6\x1d\xfc\x03\x12U\n" +
+	"Oproto/2023/scalar/explicit_presence_with_default/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12[\n" +
+	"Mproto/2023/scalar/explicit_presence_with_default/ignore_empty/valid/populatedB\bval: 123\x18\x01\x12l\n" +
+	"Mproto/2023/scalar/explicit_presence_with_default/ignore_empty/invalid/defaultB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12o\n" +
+	"Oproto/2023/scalar/explicit_presence_with_default/ignore_empty/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12g\n" +
+	"Jproto/2023/scalar/explicit_presence_with_default/ignore_empty/invalid/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xb5\x03\n" +
 	"*EditionsScalarExplicitPresenceIgnoreAlways\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
-	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00R\x03val\"Z\n" +
+	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00R\x03val:\xe8\x02\x82\xa6\x1d\xe3\x02\x12I\n" +
+	"Cproto/2023/scalar/explicit_presence/ignore_always/valid/unpopulatedB\x00\x18\x01\x12[\n" +
+	"Mproto/2023/scalar/explicit_presence/ignore_always/valid/populated_valid_valueB\bval: 123\x18\x01\x12^\n" +
+	"Oproto/2023/scalar/explicit_presence/ignore_always/valid/populated_invalid_valueB\tval: -123\x18\x01\x12Y\n" +
+	"Mproto/2023/scalar/explicit_presence/ignore_always/valid/default_invalid_valueB\x06val: 0\x18\x01\"\xe0\x04\n" +
 	"5EditionsScalarExplicitPresenceIgnoreAlwaysWithDefault\x12!\n" +
 	"\x03val\x18\x01 \x01(\x05:\x03-42B\n" +
-	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00R\x03val\"Q\n" +
+	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00R\x03val:\x83\x04\x82\xa6\x1d\xfe\x03\x12V\n" +
+	"Pproto/2023/scalar/explicit_presence_with_default/ignore_always/valid/unpopulatedB\x00\x18\x01\x12h\n" +
+	"Zproto/2023/scalar/explicit_presence_with_default/ignore_always/valid/populated_valid_valueB\bval: 123\x18\x01\x12h\n" +
+	"Zproto/2023/scalar/explicit_presence_with_default/ignore_always/valid/default_invalid_valueB\bval: -42\x18\x01\x12k\n" +
+	"\\proto/2023/scalar/explicit_presence_with_default/ignore_always/valid/populated_invalid_valueB\tval: -123\x18\x01\x12c\n" +
+	"Wproto/2023/scalar/explicit_presence_with_default/ignore_always/valid/zero_invalid_valueB\x06val: 0\x18\x01\"\xf8\x02\n" +
 	"/EditionsScalarImplicitPresenceIgnoreUnspecified\x12\x1e\n" +
-	"\x03val\x18\x01 \x01(\x05B\f\xbaH\x04\x1a\x02 \x00\xaa\x01\x02\b\x02R\x03val\"N\n" +
+	"\x03val\x18\x01 \x01(\x05B\f\xbaH\x04\x1a\x02 \x00\xaa\x01\x02\b\x02R\x03val:\xa4\x02\x82\xa6\x1d\x9f\x02\x12T\n" +
+	"Fproto/2023/scalar/implicit_presence/ignore_unspecified/valid/populatedB\bval: 123\x18\x01\x12h\n" +
+	"Hproto/2023/scalar/implicit_presence/ignore_unspecified/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12]\n" +
+	"Fproto/2023/scalar/implicit_presence/ignore_unspecified/invalid/defaultB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xd0\x02\n" +
 	")EditionsScalarImplicitPresenceIgnoreEmpty\x12!\n" +
-	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\b\x02R\x03val\"O\n" +
+	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\b\x02R\x03val:\xff\x01\x82\xa6\x1d\xfa\x01\x12N\n" +
+	"@proto/2023/scalar/implicit_presence/ignore_empty/valid/populatedB\bval: 123\x18\x01\x12b\n" +
+	"Bproto/2023/scalar/implicit_presence/ignore_empty/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12D\n" +
+	">proto/2023/scalar/implicit_presence/ignore_empty/valid/defaultB\x00\x18\x01\"\xe9\x02\n" +
 	"*EditionsScalarImplicitPresenceIgnoreAlways\x12!\n" +
-	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\b\x02R\x03val\"O\n" +
+	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\b\x02R\x03val:\x97\x02\x82\xa6\x1d\x92\x02\x12[\n" +
+	"Mproto/2023/scalar/implicit_presence/ignore_always/valid/populated_valid_valueB\bval: 123\x18\x01\x12^\n" +
+	"Oproto/2023/scalar/implicit_presence/ignore_always/valid/populated_invalid_valueB\tval: -123\x18\x01\x12S\n" +
+	"Mproto/2023/scalar/implicit_presence/ignore_always/valid/default_invalid_valueB\x00\x18\x01\"\xf6\x02\n" +
 	"-EditionsScalarLegacyRequiredIgnoreUnspecified\x12\x1e\n" +
-	"\x03val\x18\x01 \x01(\x05B\f\xbaH\x04\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val\"_\n" +
+	"\x03val\x18\x01 \x01(\x05B\f\xbaH\x04\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val:\xa4\x02\x82\xa6\x1d\x9f\x02\x12R\n" +
+	"Dproto/2023/scalar/legacy_required/ignore_unspecified/valid/populatedB\bval: 123\x18\x01\x12f\n" +
+	"Fproto/2023/scalar/legacy_required/ignore_unspecified/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12a\n" +
+	"Dproto/2023/scalar/legacy_required/ignore_unspecified/invalid/defaultB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\x80\x04\n" +
 	"8EditionsScalarLegacyRequiredIgnoreUnspecifiedWithDefault\x12#\n" +
-	"\x03val\x18\x01 \x01(\x05:\x03-42B\f\xbaH\x04\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val\"L\n" +
+	"\x03val\x18\x01 \x01(\x05:\x03-42B\f\xbaH\x04\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val:\x9e\x03\x82\xa6\x1d\x99\x03\x12X\n" +
+	"Jproto/2023/scalar/required_with_default/ignore_unspecified/valid/populatedB\bval: 123\x18\x01\x12i\n" +
+	"Jproto/2023/scalar/required_with_default/ignore_unspecified/invalid/defaultB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12l\n" +
+	"Lproto/2023/scalar/required_with_default/ignore_unspecified/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12d\n" +
+	"Gproto/2023/scalar/required_with_default/ignore_unspecified/invalid/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xe1\x02\n" +
 	"'EditionsScalarLegacyRequiredIgnoreEmpty\x12!\n" +
-	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val\"\\\n" +
+	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val:\x92\x02\x82\xa6\x1d\x8d\x02\x12L\n" +
+	">proto/2023/scalar/legacy_required/ignore_empty/valid/populatedB\bval: 123\x18\x01\x12`\n" +
+	"@proto/2023/scalar/legacy_required/ignore_empty/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12[\n" +
+	">proto/2023/scalar/legacy_required/ignore_empty/invalid/defaultB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xe5\x03\n" +
 	"2EditionsScalarLegacyRequiredIgnoreEmptyWithDefault\x12&\n" +
-	"\x03val\x18\x01 \x01(\x05:\x03-42B\x0f\xbaH\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val\"M\n" +
+	"\x03val\x18\x01 \x01(\x05:\x03-42B\x0f\xbaH\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val:\x86\x03\x82\xa6\x1d\x81\x03\x12R\n" +
+	"Dproto/2023/scalar/required_with_default/ignore_empty/valid/populatedB\bval: 123\x18\x01\x12c\n" +
+	"Dproto/2023/scalar/required_with_default/ignore_empty/invalid/defaultB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12f\n" +
+	"Fproto/2023/scalar/required_with_default/ignore_empty/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12^\n" +
+	"Aproto/2023/scalar/required_with_default/ignore_empty/invalid/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\"\xe7\x02\n" +
 	"(EditionsScalarLegacyRequiredIgnoreAlways\x12!\n" +
-	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val\"]\n" +
+	"\x03val\x18\x01 \x01(\x05B\x0f\xbaH\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val:\x97\x02\x82\xa6\x1d\x92\x02\x12Y\n" +
+	"Kproto/2023/scalar/legacy_required/ignore_always/valid/populated_valid_valueB\bval: 123\x18\x01\x12\\\n" +
+	"Mproto/2023/scalar/legacy_required/ignore_always/valid/populated_invalid_valueB\tval: -123\x18\x01\x12W\n" +
+	"Kproto/2023/scalar/legacy_required/ignore_always/valid/default_invalid_valueB\x06val: 0\x18\x01\"\xe7\x03\n" +
 	"3EditionsScalarLegacyRequiredIgnoreAlwaysWithDefault\x12&\n" +
-	"\x03val\x18\x01 \x01(\x05:\x03-42B\x0f\xbaH\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val\"\xfc\x01\n" +
+	"\x03val\x18\x01 \x01(\x05:\x03-42B\x0f\xbaH\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\b\x03R\x03val:\x87\x03\x82\xa6\x1d\x82\x03\x12_\n" +
+	"Qproto/2023/scalar/required_with_default/ignore_always/valid/populated_valid_valueB\bval: 123\x18\x01\x12_\n" +
+	"Qproto/2023/scalar/required_with_default/ignore_always/valid/default_invalid_valueB\bval: -42\x18\x01\x12b\n" +
+	"Sproto/2023/scalar/required_with_default/ignore_always/valid/populated_invalid_valueB\tval: -123\x18\x01\x12Z\n" +
+	"Nproto/2023/scalar/required_with_default/ignore_always/valid/zero_invalid_valueB\x06val: 0\x18\x01\"\x87\x06\n" +
 	"0EditionsMessageExplicitPresenceIgnoreUnspecified\x12\xae\x01\n" +
 	"\x03val\x18\x01 \x01(\v2T.buf.validate.conformance.cases.EditionsMessageExplicitPresenceIgnoreUnspecified.MsgBF\xbaHC\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\x93\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\x88\x04\x82\xa6\x1d\x83\x04\x12_\n" +
+	"Yproto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/valid/unpopulatedB\x00\x18\x01\x12n\n" +
+	"Wproto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x9c\x01\n" +
+	"Yproto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x90\x01\n" +
+	"Wproto/2023/message/explicit_presence/length_prefixed/ignore_unspecified/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\x86\x06\n" +
 	"9EditionsMessageExplicitPresenceDelimitedIgnoreUnspecified\x12\xbc\x01\n" +
 	"\x03val\x18\x01 \x01(\v2].buf.validate.conformance.cases.EditionsMessageExplicitPresenceDelimitedIgnoreUnspecified.MsgBK\xbaHC\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xaa\x01\x02(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\xf3\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xf0\x03\x82\xa6\x1d\xeb\x03\x12Y\n" +
+	"Sproto/2023/message/explicit_presence/delimited/ignore_unspecified/valid/unpopulatedB\x00\x18\x01\x12h\n" +
+	"Qproto/2023/message/explicit_presence/delimited/ignore_unspecified/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x96\x01\n" +
+	"Sproto/2023/message/explicit_presence/delimited/ignore_unspecified/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x8a\x01\n" +
+	"Qproto/2023/message/explicit_presence/delimited/ignore_unspecified/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\xe6\x05\n" +
 	"*EditionsMessageExplicitPresenceIgnoreEmpty\x12\xab\x01\n" +
 	"\x03val\x18\x01 \x01(\v2N.buf.validate.conformance.cases.EditionsMessageExplicitPresenceIgnoreEmpty.MsgBI\xbaHF\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\x8a\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xf0\x03\x82\xa6\x1d\xeb\x03\x12Y\n" +
+	"Sproto/2023/message/explicit_presence/length_prefixed/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12h\n" +
+	"Qproto/2023/message/explicit_presence/length_prefixed/ignore_empty/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x96\x01\n" +
+	"Sproto/2023/message/explicit_presence/length_prefixed/ignore_empty/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x8a\x01\n" +
+	"Qproto/2023/message/explicit_presence/length_prefixed/ignore_empty/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\xe5\x05\n" +
 	"3EditionsMessageExplicitPresenceDelimitedIgnoreEmpty\x12\xb9\x01\n" +
 	"\x03val\x18\x01 \x01(\v2W.buf.validate.conformance.cases.EditionsMessageExplicitPresenceDelimitedIgnoreEmpty.MsgBN\xbaHF\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01\xaa\x01\x02(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\xf6\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xd8\x03\x82\xa6\x1d\xd3\x03\x12S\n" +
+	"Mproto/2023/message/explicit_presence/delimited/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12b\n" +
+	"Kproto/2023/message/explicit_presence/delimited/ignore_empty/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x90\x01\n" +
+	"Mproto/2023/message/explicit_presence/delimited/ignore_empty/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x84\x01\n" +
+	"Kproto/2023/message/explicit_presence/delimited/ignore_empty/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\xb7\x05\n" +
 	"+EditionsMessageExplicitPresenceIgnoreAlways\x12\xad\x01\n" +
 	"\x03val\x18\x01 \x01(\v2O.buf.validate.conformance.cases.EditionsMessageExplicitPresenceIgnoreAlways.MsgBJ\xbaHG\xba\x01A\n" +
 	"$proto.editions.message.ignore.always\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x03R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\x8d\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xbe\x03\x82\xa6\x1d\xb9\x03\x12Z\n" +
+	"Tproto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/unpopulatedB\x00\x18\x01\x12u\n" +
+	"^proto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/populated_valid_valueB\x11val: {val: \"foo\"}\x18\x01\x12w\n" +
+	"`proto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/populated_invalid_valueB\x11val: {val: \"bar\"}\x18\x01\x12k\n" +
+	"^proto/2023/message/explicit_presence/length_prefixed/ignore_always/valid/default_invalid_valueB\aval: {}\x18\x01\"\xb6\x05\n" +
 	"4EditionsMessageExplicitPresenceDelimitedIgnoreAlways\x12\xbb\x01\n" +
 	"\x03val\x18\x01 \x01(\v2X.buf.validate.conformance.cases.EditionsMessageExplicitPresenceDelimitedIgnoreAlways.MsgBO\xbaHG\xba\x01A\n" +
 	"$proto.editions.message.ignore.always\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x03\xaa\x01\x02(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\xfd\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xa6\x03\x82\xa6\x1d\xa1\x03\x12T\n" +
+	"Nproto/2023/message/explicit_presence/delimited/ignore_always/valid/unpopulatedB\x00\x18\x01\x12o\n" +
+	"Xproto/2023/message/explicit_presence/delimited/ignore_always/valid/populated_valid_valueB\x11val: {val: \"foo\"}\x18\x01\x12q\n" +
+	"Zproto/2023/message/explicit_presence/delimited/ignore_always/valid/populated_invalid_valueB\x11val: {val: \"bar\"}\x18\x01\x12e\n" +
+	"Xproto/2023/message/explicit_presence/delimited/ignore_always/valid/default_invalid_valueB\aval: {}\x18\x01\"\xa1\x05\n" +
 	".EditionsMessageLegacyRequiredIgnoreUnspecified\x12\xb1\x01\n" +
 	"\x03val\x18\x01 \x01(\v2R.buf.validate.conformance.cases.EditionsMessageLegacyRequiredIgnoreUnspecified.MsgBK\xbaHC\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xaa\x01\x02\b\x03R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\x91\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xa1\x03\x82\xa6\x1d\x9c\x03\x12l\n" +
+	"Uproto/2023/message/legacy_required/length_prefixed/ignore_unspecified/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x9a\x01\n" +
+	"Wproto/2023/message/legacy_required/length_prefixed/ignore_unspecified/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x8e\x01\n" +
+	"Uproto/2023/message/legacy_required/length_prefixed/ignore_unspecified/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\xa3\x05\n" +
 	"7EditionsMessageLegacyRequiredDelimitedIgnoreUnspecified\x12\xbc\x01\n" +
 	"\x03val\x18\x01 \x01(\v2[.buf.validate.conformance.cases.EditionsMessageLegacyRequiredDelimitedIgnoreUnspecified.MsgBM\xbaHC\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xaa\x01\x04\b\x03(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\xf4\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\x8f\x03\x82\xa6\x1d\x8a\x03\x12f\n" +
+	"Oproto/2023/message/legacy_required/delimited/ignore_unspecified/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x94\x01\n" +
+	"Qproto/2023/message/legacy_required/delimited/ignore_unspecified/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x88\x01\n" +
+	"Oproto/2023/message/legacy_required/delimited/ignore_unspecified/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\x86\x05\n" +
 	"(EditionsMessageLegacyRequiredIgnoreEmpty\x12\xae\x01\n" +
 	"\x03val\x18\x01 \x01(\v2L.buf.validate.conformance.cases.EditionsMessageLegacyRequiredIgnoreEmpty.MsgBN\xbaHF\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01\xaa\x01\x02\b\x03R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\x88\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\x8f\x03\x82\xa6\x1d\x8a\x03\x12f\n" +
+	"Oproto/2023/message/legacy_required/length_prefixed/ignore_empty/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x94\x01\n" +
+	"Qproto/2023/message/legacy_required/length_prefixed/ignore_empty/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x88\x01\n" +
+	"Oproto/2023/message/legacy_required/length_prefixed/ignore_empty/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\x88\x05\n" +
 	"1EditionsMessageLegacyRequiredDelimitedIgnoreEmpty\x12\xb9\x01\n" +
 	"\x03val\x18\x01 \x01(\v2U.buf.validate.conformance.cases.EditionsMessageLegacyRequiredDelimitedIgnoreEmpty.MsgBP\xbaHF\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x01\xaa\x01\x04\b\x03(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\xf6\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xfd\x02\x82\xa6\x1d\xf8\x02\x12`\n" +
+	"Iproto/2023/message/legacy_required/delimited/ignore_empty/valid/populatedB\x11val: {val: \"foo\"}\x18\x01\x12\x8e\x01\n" +
+	"Kproto/2023/message/legacy_required/delimited/ignore_empty/invalid/populatedB\x11val: {val: \"bar\"}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\x12\x82\x01\n" +
+	"Iproto/2023/message/legacy_required/delimited/ignore_empty/invalid/defaultB\aval: {}\",\n" +
+	"*\n" +
+	"#proto.editions.message.ignore.empty\x12\x03val\"\xd5\x04\n" +
 	")EditionsMessageLegacyRequiredIgnoreAlways\x12\xaf\x01\n" +
 	"\x03val\x18\x01 \x01(\v2M.buf.validate.conformance.cases.EditionsMessageLegacyRequiredIgnoreAlways.MsgBN\xbaHF\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x03\xaa\x01\x02\b\x03R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\x8a\x02\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xdc\x02\x82\xa6\x1d\xd7\x02\x12s\n" +
+	"\\proto/2023/message/legacy_required/length_prefixed/ignore_always/valid/populated_valid_valueB\x11val: {val: \"foo\"}\x18\x01\x12u\n" +
+	"^proto/2023/message/legacy_required/length_prefixed/ignore_always/valid/populated_invalid_valueB\x11val: {val: \"bar\"}\x18\x01\x12i\n" +
+	"\\proto/2023/message/legacy_required/length_prefixed/ignore_always/valid/default_invalid_valueB\aval: {}\x18\x01\"\xd7\x04\n" +
 	"2EditionsMessageLegacyRequiredDelimitedIgnoreAlways\x12\xba\x01\n" +
 	"\x03val\x18\x01 \x01(\v2V.buf.validate.conformance.cases.EditionsMessageLegacyRequiredDelimitedIgnoreAlways.MsgBP\xbaHF\xba\x01@\n" +
 	"#proto.editions.message.ignore.empty\x12\x06foobar\x1a\x11this.val == 'foo'\xd8\x01\x03\xaa\x01\x04\b\x03(\x02R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"B\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\xca\x02\x82\xa6\x1d\xc5\x02\x12m\n" +
+	"Vproto/2023/message/legacy_required/delimited/ignore_always/valid/populated_valid_valueB\x11val: {val: \"foo\"}\x18\x01\x12o\n" +
+	"Xproto/2023/message/legacy_required/delimited/ignore_always/valid/populated_invalid_valueB\x11val: {val: \"bar\"}\x18\x01\x12c\n" +
+	"Vproto/2023/message/legacy_required/delimited/ignore_always/valid/default_invalid_valueB\aval: {}\x18\x01\"\xf3\x02\n" +
 	"\x1eEditionsOneofIgnoreUnspecified\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00H\x00R\x03valB\x03\n" +
-	"\x01o\"R\n" +
+	"\x03val\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00H\x00R\x03val:\xae\x02\x82\xa6\x1d\xa9\x02\x12;\n" +
+	"5proto/2023/oneof/ignore_unspecified/valid/unpopulatedB\x00\x18\x01\x12A\n" +
+	"3proto/2023/oneof/ignore_unspecified/valid/populatedB\bval: 123\x18\x01\x12U\n" +
+	"5proto/2023/oneof/ignore_unspecified/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12P\n" +
+	"3proto/2023/oneof/ignore_unspecified/invalid/defaultB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03valB\x03\n" +
+	"\x01o\"\x95\x04\n" +
 	")EditionsOneofIgnoreUnspecifiedWithDefault\x12 \n" +
-	"\x03val\x18\x01 \x01(\x05:\x03-42B\a\xbaH\x04\x1a\x02 \x00H\x00R\x03valB\x03\n" +
-	"\x01o\"?\n" +
+	"\x03val\x18\x01 \x01(\x05:\x03-42B\a\xbaH\x04\x1a\x02 \x00H\x00R\x03val:\xc0\x03\x82\xa6\x1d\xbb\x03\x12H\n" +
+	"Bproto/2023/oneof_with_default/ignore_unspecified/valid/unpopulatedB\x00\x18\x01\x12N\n" +
+	"@proto/2023/oneof_with_default/ignore_unspecified/valid/populatedB\bval: 123\x18\x01\x12b\n" +
+	"Bproto/2023/oneof_with_default/ignore_unspecified/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12_\n" +
+	"@proto/2023/oneof_with_default/ignore_unspecified/invalid/defaultB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12Z\n" +
+	"=proto/2023/oneof_with_default/ignore_unspecified/invalid/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03valB\x03\n" +
+	"\x01o\"\xd8\x02\n" +
 	"\x18EditionsOneofIgnoreEmpty\x12\x1e\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00H\x00R\x03valB\x03\n" +
-	"\x01o\"O\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00H\x00R\x03val:\x96\x02\x82\xa6\x1d\x91\x02\x125\n" +
+	"/proto/2023/oneof/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12;\n" +
+	"-proto/2023/oneof/ignore_empty/valid/populatedB\bval: 123\x18\x01\x12O\n" +
+	"/proto/2023/oneof/ignore_empty/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12J\n" +
+	"-proto/2023/oneof/ignore_empty/invalid/defaultB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03valB\x03\n" +
+	"\x01o\"\xf4\x03\n" +
 	"#EditionsOneofIgnoreEmptyWithDefault\x12#\n" +
 	"\x03val\x18\x01 \x01(\x05:\x03-42B\n" +
-	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00H\x00R\x03valB\x03\n" +
-	"\x01o\"@\n" +
+	"\xbaH\a\xd8\x01\x01\x1a\x02 \x00H\x00R\x03val:\xa2\x03\x82\xa6\x1d\x9d\x03\x12B\n" +
+	"<proto/2023/oneof_with_default/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12H\n" +
+	":proto/2023/oneof_with_default/ignore_empty/valid/populatedB\bval: 123\x18\x01\x12\\\n" +
+	"<proto/2023/oneof_with_default/ignore_empty/invalid/populatedB\tval: -123\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12Y\n" +
+	":proto/2023/oneof_with_default/ignore_empty/invalid/defaultB\bval: -42\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03val\x12T\n" +
+	"7proto/2023/oneof_with_default/ignore_empty/invalid/zeroB\x06val: 0\"\x11\n" +
+	"\x0f\n" +
+	"\bint32.gt\x12\x03valB\x03\n" +
+	"\x01o\"\xdf\x02\n" +
 	"\x19EditionsOneofIgnoreAlways\x12\x1e\n" +
 	"\x03val\x18\x01 \x01(\x05B\n" +
-	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00H\x00R\x03valB\x03\n" +
-	"\x01o\"P\n" +
+	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00H\x00R\x03val:\x9c\x02\x82\xa6\x1d\x97\x02\x126\n" +
+	"0proto/2023/oneof/ignore_always/valid/unpopulatedB\x00\x18\x01\x12H\n" +
+	":proto/2023/oneof/ignore_always/valid/populated_valid_valueB\bval: 123\x18\x01\x12K\n" +
+	"<proto/2023/oneof/ignore_always/valid/populated_invalid_valueB\tval: -123\x18\x01\x12F\n" +
+	":proto/2023/oneof/ignore_always/valid/default_invalid_valueB\x06val: 0\x18\x01B\x03\n" +
+	"\x01o\"\xf7\x03\n" +
 	"$EditionsOneofIgnoreAlwaysWithDefault\x12#\n" +
 	"\x03val\x18\x01 \x01(\x05:\x03-42B\n" +
-	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00H\x00R\x03valB\x03\n" +
-	"\x01o\"?\n" +
+	"\xbaH\a\xd8\x01\x03\x1a\x02 \x00H\x00R\x03val:\xa4\x03\x82\xa6\x1d\x9f\x03\x12C\n" +
+	"=proto/2023/oneof_with_default/ignore_always/valid/unpopulatedB\x00\x18\x01\x12U\n" +
+	"Gproto/2023/oneof_with_default/ignore_always/valid/populated_valid_valueB\bval: 123\x18\x01\x12X\n" +
+	"Iproto/2023/oneof_with_default/ignore_always/valid/populated_invalid_valueB\tval: -123\x18\x01\x12U\n" +
+	"Gproto/2023/oneof_with_default/ignore_always/valid/default_invalid_valueB\bval: -42\x18\x01\x12P\n" +
+	"Dproto/2023/oneof_with_default/ignore_always/valid/zero_invalid_valueB\x06val: 0\x18\x01B\x03\n" +
+	"\x01o\"\xeb\x02\n" +
 	"!EditionsRepeatedIgnoreUnspecified\x12\x1a\n" +
-	"\x03val\x18\x01 \x03(\x05B\b\xbaH\x05\x92\x01\x02\b\x03R\x03val\"L\n" +
+	"\x03val\x18\x01 \x03(\x05B\b\xbaH\x05\x92\x01\x02\b\x03R\x03val:\xa9\x02\x82\xa6\x1d\xa4\x02\x12c\n" +
+	"Bproto/2023/repeated/compact/ignore_unspecified/invalid/unpopulatedB\x00\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.min_items\x12\x03val\x12i\n" +
+	"@proto/2023/repeated/compact/ignore_unspecified/invalid/populatedB\bval: [1]\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.min_items\x12\x03val\x12R\n" +
+	">proto/2023/repeated/compact/ignore_unspecified/valid/populatedB\x0eval: [1, 2, 3]\x18\x01\"\xfb\x02\n" +
 	")EditionsRepeatedExpandedIgnoreUnspecified\x12\x1f\n" +
-	"\x03val\x18\x01 \x03(\x05B\r\xbaH\x05\x92\x01\x02\b\x03\xaa\x01\x02\x18\x02R\x03val\"<\n" +
+	"\x03val\x18\x01 \x03(\x05B\r\xbaH\x05\x92\x01\x02\b\x03\xaa\x01\x02\x18\x02R\x03val:\xac\x02\x82\xa6\x1d\xa7\x02\x12d\n" +
+	"Cproto/2023/repeated/expanded/ignore_unspecified/invalid/unpopulatedB\x00\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.min_items\x12\x03val\x12j\n" +
+	"Aproto/2023/repeated/expanded/ignore_unspecified/invalid/populatedB\bval: [1]\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.min_items\x12\x03val\x12S\n" +
+	"?proto/2023/repeated/expanded/ignore_unspecified/valid/populatedB\x0eval: [1, 2, 3]\x18\x01\"\xb9\x02\n" +
 	"\x1bEditionsRepeatedIgnoreEmpty\x12\x1d\n" +
-	"\x03val\x18\x01 \x03(\x05B\v\xbaH\b\xd8\x01\x01\x92\x01\x02\b\x03R\x03val\"I\n" +
+	"\x03val\x18\x01 \x03(\x05B\v\xbaH\b\xd8\x01\x01\x92\x01\x02\b\x03R\x03val:\xfa\x01\x82\xa6\x1d\xf5\x01\x12@\n" +
+	":proto/2023/repeated/compact/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12c\n" +
+	":proto/2023/repeated/compact/ignore_empty/invalid/populatedB\bval: [1]\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.min_items\x12\x03val\x12L\n" +
+	"8proto/2023/repeated/compact/ignore_empty/valid/populatedB\x0eval: [1, 2, 3]\x18\x01\"\xc9\x02\n" +
 	"#EditionsRepeatedExpandedIgnoreEmpty\x12\"\n" +
-	"\x03val\x18\x01 \x03(\x05B\x10\xbaH\b\xd8\x01\x01\x92\x01\x02\b\x03\xaa\x01\x02\x18\x02R\x03val\"=\n" +
+	"\x03val\x18\x01 \x03(\x05B\x10\xbaH\b\xd8\x01\x01\x92\x01\x02\b\x03\xaa\x01\x02\x18\x02R\x03val:\xfd\x01\x82\xa6\x1d\xf8\x01\x12A\n" +
+	";proto/2023/repeated/expanded/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12d\n" +
+	";proto/2023/repeated/expanded/ignore_empty/invalid/populatedB\bval: [1]\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.min_items\x12\x03val\x12M\n" +
+	"9proto/2023/repeated/expanded/ignore_empty/valid/populatedB\x0eval: [1, 2, 3]\x18\x01\"\xba\x02\n" +
 	"\x1cEditionsRepeatedIgnoreAlways\x12\x1d\n" +
-	"\x03val\x18\x01 \x03(\x05B\v\xbaH\b\xd8\x01\x03\x92\x01\x02\b\x03R\x03val\"J\n" +
+	"\x03val\x18\x01 \x03(\x05B\v\xbaH\b\xd8\x01\x03\x92\x01\x02\b\x03R\x03val:\xfa\x01\x82\xa6\x1d\xf5\x01\x12A\n" +
+	";proto/2023/repeated/compact/ignore_always/valid/unpopulatedB\x00\x18\x01\x12S\n" +
+	"Eproto/2023/repeated/compact/ignore_always/valid/populated_valid_valueB\bval: [1]\x18\x01\x12[\n" +
+	"Gproto/2023/repeated/compact/ignore_always/valid/populated_invalid_valueB\x0eval: [1, 2, 3]\x18\x01\"\xca\x02\n" +
 	"$EditionsRepeatedExpandedIgnoreAlways\x12\"\n" +
-	"\x03val\x18\x01 \x03(\x05B\x10\xbaH\b\xd8\x01\x03\x92\x01\x02\b\x03\xaa\x01\x02\x18\x02R\x03val\"\xb9\x01\n" +
+	"\x03val\x18\x01 \x03(\x05B\x10\xbaH\b\xd8\x01\x03\x92\x01\x02\b\x03\xaa\x01\x02\x18\x02R\x03val:\xfd\x01\x82\xa6\x1d\xf8\x01\x12B\n" +
+	"<proto/2023/repeated/expanded/ignore_always/valid/unpopulatedB\x00\x18\x01\x12T\n" +
+	"Fproto/2023/repeated/expanded/ignore_always/valid/populated_valid_valueB\bval: [1]\x18\x01\x12\\\n" +
+	"Hproto/2023/repeated/expanded/ignore_always/valid/populated_invalid_valueB\x0eval: [1, 2, 3]\x18\x01\"\xf8\x03\n" +
 	"\x1cEditionsMapIgnoreUnspecified\x12a\n" +
 	"\x03val\x18\x01 \x03(\v2E.buf.validate.conformance.cases.EditionsMapIgnoreUnspecified.ValEntryB\b\xbaH\x05\x9a\x01\x02\b\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xb0\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xbc\x02\x82\xa6\x1d\xb7\x02\x12Q\n" +
+	"5proto/2023/map/ignore_unspecified/invalid/unpopulatedB\x00\"\x16\n" +
+	"\x14\n" +
+	"\rmap.min_pairs\x12\x03val\x12e\n" +
+	"3proto/2023/map/ignore_unspecified/invalid/populatedB\x16val: {key: 1 value: 1}\"\x16\n" +
+	"\x14\n" +
+	"\rmap.min_pairs\x12\x03val\x12{\n" +
+	"1proto/2023/map/ignore_unspecified/valid/populatedBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}\x18\x01\"\xc5\x03\n" +
 	"\x16EditionsMapIgnoreEmpty\x12^\n" +
 	"\x03val\x18\x01 \x03(\v2?.buf.validate.conformance.cases.EditionsMapIgnoreEmpty.ValEntryB\v\xbaH\b\xd8\x01\x01\x9a\x01\x02\b\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xb2\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\x92\x02\x82\xa6\x1d\x8d\x02\x123\n" +
+	"-proto/2023/map/ignore_empty/valid/unpopulatedB\x00\x18\x01\x12_\n" +
+	"-proto/2023/map/ignore_empty/invalid/populatedB\x16val: {key: 1 value: 1}\"\x16\n" +
+	"\x14\n" +
+	"\rmap.min_pairs\x12\x03val\x12u\n" +
+	"+proto/2023/map/ignore_empty/valid/populatedBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}\x18\x01\"\xb4\x03\n" +
 	"\x17EditionsMapIgnoreAlways\x12_\n" +
 	"\x03val\x18\x01 \x03(\v2@.buf.validate.conformance.cases.EditionsMapIgnoreAlways.ValEntryB\v\xbaH\b\xd8\x01\x03\x9a\x01\x02\b\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"G\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xff\x01\x82\xa6\x1d\xfa\x01\x124\n" +
+	".proto/2023/map/ignore_always/valid/unpopulatedB\x00\x18\x01\x12J\n" +
+	".proto/2023/map/ignore_always/invalid/populatedB\x16val: {key: 1 value: 1}\x18\x01\x12v\n" +
+	",proto/2023/map/ignore_always/valid/populatedBDval: {key: 1 value: 1} val: {key: 2 value: 2} val: {key: 3 value: 3}\x18\x01\"\xf4\x02\n" +
 	"%EditionsRepeatedItemIgnoreUnspecified\x12\x1e\n" +
-	"\x03val\x18\x01 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00R\x03val\"T\n" +
+	"\x03val\x18\x01 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00R\x03val:\xaa\x02\x82\xa6\x1d\xa5\x02\x12R\n" +
+	"Dproto/2023/repeated/compact/items/ignore_unspecified/valid/populatedB\bval: [1]\x18\x01\x12j\n" +
+	"Fproto/2023/repeated/compact/items/ignore_unspecified/invalid/populatedB\n" +
+	"val: [-42]\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\x12c\n" +
+	"Aproto/2023/repeated/compact/items/ignore_unspecified/invalid/zeroB\bval: [0]\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\"\x84\x03\n" +
 	"-EditionsRepeatedExpandedItemIgnoreUnspecified\x12#\n" +
-	"\x03val\x18\x01 \x03(\x05B\x11\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00\xaa\x01\x02\x18\x02R\x03val\"D\n" +
+	"\x03val\x18\x01 \x03(\x05B\x11\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00\xaa\x01\x02\x18\x02R\x03val:\xad\x02\x82\xa6\x1d\xa8\x02\x12S\n" +
+	"Eproto/2023/repeated/expanded/items/ignore_unspecified/valid/populatedB\bval: [1]\x18\x01\x12k\n" +
+	"Gproto/2023/repeated/expanded/items/ignore_unspecified/invalid/populatedB\n" +
+	"val: [-42]\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\x12d\n" +
+	"Bproto/2023/repeated/expanded/items/ignore_unspecified/invalid/zeroB\bval: [0]\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\"\xc9\x02\n" +
 	"\x1fEditionsRepeatedItemIgnoreEmpty\x12!\n" +
-	"\x03val\x18\x01 \x03(\x05B\x0f\xbaH\f\x92\x01\t\"\a\xd8\x01\x01\x1a\x02 \x00R\x03val\"Q\n" +
+	"\x03val\x18\x01 \x03(\x05B\x0f\xbaH\f\x92\x01\t\"\a\xd8\x01\x01\x1a\x02 \x00R\x03val:\x82\x02\x82\xa6\x1d\xfd\x01\x12L\n" +
+	">proto/2023/repeated/compact/items/ignore_empty/valid/populatedB\bval: [1]\x18\x01\x12d\n" +
+	"@proto/2023/repeated/compact/items/ignore_empty/invalid/populatedB\n" +
+	"val: [-42]\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\x12G\n" +
+	"9proto/2023/repeated/compact/items/ignore_empty/valid/zeroB\bval: [0]\x18\x01\"\xd9\x02\n" +
 	"'EditionsRepeatedExpandedItemIgnoreEmpty\x12&\n" +
-	"\x03val\x18\x01 \x03(\x05B\x14\xbaH\f\x92\x01\t\"\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\x18\x02R\x03val\"E\n" +
+	"\x03val\x18\x01 \x03(\x05B\x14\xbaH\f\x92\x01\t\"\a\xd8\x01\x01\x1a\x02 \x00\xaa\x01\x02\x18\x02R\x03val:\x85\x02\x82\xa6\x1d\x80\x02\x12M\n" +
+	"?proto/2023/repeated/expanded/items/ignore_empty/valid/populatedB\bval: [1]\x18\x01\x12e\n" +
+	"Aproto/2023/repeated/expanded/items/ignore_empty/invalid/populatedB\n" +
+	"val: [-42]\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\x12H\n" +
+	":proto/2023/repeated/expanded/items/ignore_empty/valid/zeroB\bval: [0]\x18\x01\"\xdf\x02\n" +
 	" EditionsRepeatedItemIgnoreAlways\x12!\n" +
-	"\x03val\x18\x01 \x03(\x05B\x0f\xbaH\f\x92\x01\t\"\a\xd8\x01\x03\x1a\x02 \x00R\x03val\"R\n" +
+	"\x03val\x18\x01 \x03(\x05B\x0f\xbaH\f\x92\x01\t\"\a\xd8\x01\x03\x1a\x02 \x00R\x03val:\x97\x02\x82\xa6\x1d\x92\x02\x12Y\n" +
+	"Kproto/2023/repeated/compact/items/ignore_always/valid/populated_valid_valueB\bval: [1]\x18\x01\x12]\n" +
+	"Mproto/2023/repeated/compact/items/ignore_always/valid/populated_invalid_valueB\n" +
+	"val: [-42]\x18\x01\x12V\n" +
+	"Hproto/2023/repeated/compact/items/ignore_always/valid/zero_invalid_valueB\bval: [0]\x18\x01\"\xef\x02\n" +
 	"(EditionsRepeatedExpandedItemIgnoreAlways\x12&\n" +
-	"\x03val\x18\x01 \x03(\x05B\x14\xbaH\f\x92\x01\t\"\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\x18\x02R\x03val\"\xc3\x01\n" +
+	"\x03val\x18\x01 \x03(\x05B\x14\xbaH\f\x92\x01\t\"\a\xd8\x01\x03\x1a\x02 \x00\xaa\x01\x02\x18\x02R\x03val:\x9a\x02\x82\xa6\x1d\x95\x02\x12Z\n" +
+	"Lproto/2023/repeated/expanded/items/ignore_always/valid/populated_valid_valueB\bval: [1]\x18\x01\x12^\n" +
+	"Nproto/2023/repeated/expanded/items/ignore_always/valid/populated_invalid_valueB\n" +
+	"val: [-42]\x18\x01\x12W\n" +
+	"Iproto/2023/repeated/expanded/items/ignore_always/valid/zero_invalid_valueB\bval: [0]\x18\x01\"\xf4\x03\n" +
 	"\x1fEditionsMapKeyIgnoreUnspecified\x12h\n" +
 	"\x03val\x18\x01 \x03(\v2H.buf.validate.conformance.cases.EditionsMapKeyIgnoreUnspecified.ValEntryB\f\xbaH\t\x9a\x01\x06\"\x04\x1a\x02 \x00R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xba\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xae\x02\x82\xa6\x1d\xa9\x02\x12R\n" +
+	"6proto/2023/map/keys/ignore_unspecified/valid/populatedB\x16val: {key: 1 value: 1}\x18\x01\x12n\n" +
+	"8proto/2023/map/keys/ignore_unspecified/invalid/populatedB\x1aval: {key: -42 value: -42}\"\x16\n" +
+	"\x14\n" +
+	"\bint32.gt\x12\bval[-42]\x12c\n" +
+	"3proto/2023/map/keys/ignore_unspecified/invalid/zeroB\x16val: {key: 0 value: 0}\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\"\xc3\x03\n" +
 	"\x19EditionsMapKeyIgnoreEmpty\x12e\n" +
 	"\x03val\x18\x01 \x03(\v2B.buf.validate.conformance.cases.EditionsMapKeyIgnoreEmpty.ValEntryB\x0f\xbaH\f\x9a\x01\t\"\a\xd8\x01\x01\x1a\x02 \x00R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xbc\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\x86\x02\x82\xa6\x1d\x81\x02\x12L\n" +
+	"0proto/2023/map/keys/ignore_empty/valid/populatedB\x16val: {key: 1 value: 1}\x18\x01\x12h\n" +
+	"2proto/2023/map/keys/ignore_empty/invalid/populatedB\x1aval: {key: -42 value: -42}\"\x16\n" +
+	"\x14\n" +
+	"\bint32.gt\x12\bval[-42]\x12G\n" +
+	"+proto/2023/map/keys/ignore_empty/valid/zeroB\x16val: {key: 0 value: 0}\x18\x01\"\xd8\x03\n" +
 	"\x1aEditionsMapKeyIgnoreAlways\x12f\n" +
 	"\x03val\x18\x01 \x03(\v2C.buf.validate.conformance.cases.EditionsMapKeyIgnoreAlways.ValEntryB\x0f\xbaH\f\x9a\x01\t\"\a\xd8\x01\x03\x1a\x02 \x00R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xc7\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\x99\x02\x82\xa6\x1d\x94\x02\x12Y\n" +
+	"=proto/2023/map/keys/ignore_always/valid/populated_valid_valueB\x16val: {key: 1 value: 1}\x18\x01\x12_\n" +
+	"?proto/2023/map/keys/ignore_always/valid/populated_invalid_valueB\x1aval: {key: -42 value: -42}\x18\x01\x12V\n" +
+	":proto/2023/map/keys/ignore_always/valid/zero_invalid_valueB\x16val: {key: 0 value: 0}\x18\x01\"\xfe\x03\n" +
 	"!EditionsMapValueIgnoreUnspecified\x12j\n" +
 	"\x03val\x18\x01 \x03(\v2J.buf.validate.conformance.cases.EditionsMapValueIgnoreUnspecified.ValEntryB\f\xbaH\t\x9a\x01\x06*\x04\x1a\x02 \x00R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xbe\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\xb4\x02\x82\xa6\x1d\xaf\x02\x12T\n" +
+	"8proto/2023/map/values/ignore_unspecified/valid/populatedB\x16val: {key: 1 value: 1}\x18\x01\x12p\n" +
+	":proto/2023/map/values/ignore_unspecified/invalid/populatedB\x1aval: {key: -42 value: -42}\"\x16\n" +
+	"\x14\n" +
+	"\bint32.gt\x12\bval[-42]\x12e\n" +
+	"5proto/2023/map/values/ignore_unspecified/invalid/zeroB\x16val: {key: 0 value: 0}\"\x14\n" +
+	"\x12\n" +
+	"\bint32.gt\x12\x06val[0]\"\xcd\x03\n" +
 	"\x1bEditionsMapValueIgnoreEmpty\x12g\n" +
 	"\x03val\x18\x01 \x03(\v2D.buf.validate.conformance.cases.EditionsMapValueIgnoreEmpty.ValEntryB\x0f\xbaH\f\x9a\x01\t*\a\xd8\x01\x01\x1a\x02 \x00R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xc0\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\x8c\x02\x82\xa6\x1d\x87\x02\x12N\n" +
+	"2proto/2023/map/values/ignore_empty/valid/populatedB\x16val: {key: 1 value: 1}\x18\x01\x12j\n" +
+	"4proto/2023/map/values/ignore_empty/invalid/populatedB\x1aval: {key: -42 value: -42}\"\x16\n" +
+	"\x14\n" +
+	"\bint32.gt\x12\bval[-42]\x12I\n" +
+	"-proto/2023/map/values/ignore_empty/valid/zeroB\x16val: {key: 0 value: 0}\x18\x01\"\xe2\x03\n" +
 	"\x1cEditionsMapValueIgnoreAlways\x12h\n" +
 	"\x03val\x18\x01 \x03(\v2E.buf.validate.conformance.cases.EditionsMapValueIgnoreAlways.ValEntryB\x0f\xbaH\f\x9a\x01\t*\a\xd8\x01\x03\x1a\x02 \x00R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01B\xaf\x02\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01:\x9f\x02\x82\xa6\x1d\x9a\x02\x12[\n" +
+	"?proto/2023/map/values/ignore_always/valid/populated_valid_valueB\x16val: {key: 1 value: 1}\x18\x01\x12a\n" +
+	"Aproto/2023/map/values/ignore_always/valid/populated_invalid_valueB\x1aval: {key: -42 value: -42}\x18\x01\x12X\n" +
+	"<proto/2023/map/values/ignore_always/valid/zero_invalid_valueB\x16val: {key: 0 value: 0}\x18\x01B\xc8\x02\x8a\xa6\x1d\x15standard_rules/ignore\n" +
 	"\"com.buf.validate.conformance.casesB\x18IgnoreProtoEditionsProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\beditionsp\xe8\a"
 
 var (

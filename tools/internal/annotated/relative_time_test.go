@@ -157,6 +157,30 @@ func TestCaseViolationsRelativeToNow(t *testing.T) {
 	}
 }
 
+func TestLoadRelativeToNowCases(t *testing.T) {
+	t.Parallel()
+	cases, problems := Load()
+	require.Empty(t, problems)
+	var names []string
+	for _, loadedCase := range cases {
+		if loadedCase.Spec.GetRelativeToNow() {
+			assert.Equal(t, "standard_rules/well_known_types/timestamp", loadedCase.Suite)
+			names = append(names, loadedCase.Spec.GetName())
+		}
+	}
+	assert.ElementsMatch(t, []string{
+		"within/valid",
+		"within/invalid/above",
+		"lt_now/within/valid",
+		"lt_now/within/invalid/lt",
+		"lt_now/invalid",
+		"lt_now/invalid/not_checked",
+		"gt_now/valid",
+		"gt_now/within/valid",
+		"gt_now/within/invalid/within",
+	}, names)
+}
+
 // newTimestampMapDescriptor builds a message with a map<string, Timestamp>
 // field, which none of the generated test messages have.
 func newTimestampMapDescriptor(t *testing.T) protoreflect.MessageDescriptor {

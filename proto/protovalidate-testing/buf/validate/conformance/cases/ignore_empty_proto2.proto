@@ -16,13 +16,55 @@ syntax = "proto2";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/ignore_empty";
 
 message IgnoreEmptyProto2ScalarOptional {
   optional int32 val = 1 [
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional/nonzero/valid"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyProto2ScalarOptionalWithDefault {
@@ -31,6 +73,50 @@ message IgnoreEmptyProto2ScalarOptionalWithDefault {
     (buf.validate.field).int32.gt = 0,
     default = 42
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/optional_with_default/nonzero/valid"
+        text: 'val: 1'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional_with_default/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/optional_with_default/default"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/optional_with_default/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyProto2ScalarRequired {
@@ -38,6 +124,40 @@ message IgnoreEmptyProto2ScalarRequired {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gt = 0
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/scalar/required/nonzero/valid"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto2/scalar/required/nonzero/invalid"
+        text: 'val: -42'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/scalar/required/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyProto2Message {
@@ -52,6 +172,33 @@ message IgnoreEmptyProto2Message {
   message Msg {
     optional string val = 1;
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/message/nonzero"
+        text: 'val: {val: "foo"}'
+        valid: true
+      },
+      {
+        name: "proto2/message/zero"
+        text: 'val: {}'
+        violations: {
+          violations: [
+            {
+              rule_id: "ignore_empty.proto2.message"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/message/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyProto2Oneof {
@@ -61,6 +208,33 @@ message IgnoreEmptyProto2Oneof {
       (buf.validate.field).int32.gt = 0
     ];
   }
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/oneof/nonzero"
+        text: 'val: 42'
+        valid: true
+      },
+      {
+        name: "proto2/oneof/zero"
+        text: 'val: 0'
+        violations: {
+          violations: [
+            {
+              rule_id: "int32.gt"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/oneof/unset"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyProto2Repeated {
@@ -68,6 +242,33 @@ message IgnoreEmptyProto2Repeated {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).repeated.min_items = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/repeated/nonempty/valid"
+        text: 'val: [1, 2, 3]'
+        valid: true
+      },
+      {
+        name: "proto2/repeated/noempty/invalid"
+        text: 'val: [1]'
+        violations: {
+          violations: [
+            {
+              rule_id: "repeated.min_items"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/repeated/empty"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }
 
 message IgnoreEmptyProto2Map {
@@ -75,4 +276,31 @@ message IgnoreEmptyProto2Map {
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).map.min_pairs = 3
   ];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "proto2/map/nonempty/valid"
+        text: 'val: {key: 1 value: 2} val: {key: 3 value: 4} val: {key: 5 value: 6}'
+        valid: true
+      },
+      {
+        name: "proto2/map/nonempty/invalid"
+        text: 'val: {key: 0 value: 0}'
+        violations: {
+          violations: [
+            {
+              rule_id: "map.min_pairs"
+              field_path: "val"
+            }
+          ]
+        }
+      },
+      {
+        name: "proto2/map/empty"
+        text: ''
+        valid: true
+      }
+    ]
+  };
 }

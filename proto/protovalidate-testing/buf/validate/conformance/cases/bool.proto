@@ -16,17 +16,87 @@ syntax = "proto3";
 
 package buf.validate.conformance.cases;
 
+import "buf/validate/conformance/test_cases.proto";
 import "buf/validate/validate.proto";
+
+option (buf.validate.conformance.suite) = "standard_rules/bool";
 
 message BoolNone {
   bool val = 1;
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "none/valid"
+        text: 'val: true'
+        valid: true
+      }
+    ]
+  };
 }
+
 message BoolConstTrue {
   bool val = 1 [(buf.validate.field).bool.const = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "const/true/valid"
+        text: 'val: true'
+        valid: true
+      },
+      {
+        name: "const/true/invalid"
+        text: ''
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BoolConstFalse {
   bool val = 1 [(buf.validate.field).bool.const = false];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "const/false/valid"
+        text: ''
+        valid: true
+      },
+      {
+        name: "const/false/invalid"
+        text: 'val: true'
+        violations: {
+          violations: [
+            {
+              rule_id: "bool.const"
+              field_path: "val"
+            }
+          ]
+        }
+      }
+    ]
+  };
 }
+
 message BoolExample {
   bool val = 1 [(buf.validate.field).bool.example = true];
+
+  option (buf.validate.conformance.test_cases) = {
+    cases: [
+      {
+        name: "example/valid"
+        text: 'val: true'
+        valid: true
+      }
+    ]
+  };
 }

@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -996,70 +997,135 @@ var File_buf_validate_conformance_cases_required_field_proto3_proto protoreflect
 
 const file_buf_validate_conformance_cases_required_field_proto3_proto_rawDesc = "" +
 	"\n" +
-	":buf/validate/conformance/cases/required_field_proto3.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\"0\n" +
+	":buf/validate/conformance/cases/required_field_proto3.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\"\x88\x01\n" +
 	"\x14RequiredProto3Scalar\x12\x18\n" +
-	"\x03val\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x03val\"?\n" +
+	"\x03val\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x03val:V\x82\xa6\x1dR\x12%\n" +
+	"\x15proto3/scalar/nonzeroB\n" +
+	"val: \"foo\"\x18\x01\x12)\n" +
+	"\x12proto3/scalar/zeroB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"m\n" +
 	" RequiredProto3ScalarIgnoreAlways\x12\x1b\n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03R\x03val\"E\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03R\x03val:,\x82\xa6\x1d(\x12&\n" +
+	" proto3/scalar/zero/ignore_alwaysB\x00\x18\x01\"\xdc\x01\n" +
 	"\x1cRequiredProto3OptionalScalar\x12\x1d\n" +
-	"\x03val\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01H\x00R\x03val\x88\x01\x01B\x06\n" +
-	"\x04_val\"T\n" +
+	"\x03val\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01H\x00R\x03val\x88\x01\x01:\x94\x01\x82\xa6\x1d\x8f\x01\x12.\n" +
+	"\x1eproto3/scalar/optional/nonzeroB\n" +
+	"val: \"foo\"\x18\x01\x12(\n" +
+	"\x1bproto3/scalar/optional/zeroB\aval: \"\"\x18\x01\x123\n" +
+	"\x1cproto3/scalar/optional/unsetB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03valB\x06\n" +
+	"\x04_val\"\x8c\x01\n" +
 	"(RequiredProto3OptionalScalarIgnoreAlways\x12 \n" +
-	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03H\x00R\x03val\x88\x01\x01B\x06\n" +
-	"\x04_val\"\x85\x01\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03H\x00R\x03val\x88\x01\x01:6\x82\xa6\x1d2\x120\n" +
+	"*proto3/scalar/optional/unset/ignore_alwaysB\x00\x18\x01B\x06\n" +
+	"\x04_val\"\x8a\x02\n" +
 	"\x15RequiredProto3Message\x12S\n" +
 	"\x03val\x18\x01 \x01(\v29.buf.validate.conformance.cases.RequiredProto3Message.MsgB\x06\xbaH\x03\xc8\x01\x01R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"\xa0\x01\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:\x82\x01\x82\xa6\x1d~\x12-\n" +
+	"\x16proto3/message/nonzeroB\x11val: {val: \"foo\"}\x18\x01\x12 \n" +
+	"\x13proto3/message/zeroB\aval: {}\x18\x01\x12+\n" +
+	"\x14proto3/message/unsetB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"\xd0\x01\n" +
 	"!RequiredProto3MessageIgnoreAlways\x12b\n" +
 	"\x03val\x18\x01 \x01(\v2E.buf.validate.conformance.cases.RequiredProto3MessageIgnoreAlways.MsgB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03R\x03val\x1a\x17\n" +
 	"\x03Msg\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\tR\x03val\"D\n" +
+	"\x03val\x18\x01 \x01(\tR\x03val:.\x82\xa6\x1d*\x12(\n" +
+	"\"proto3/message/unset/ignore_alwaysB\x00\x18\x01\"\xef\x01\n" +
 	"\x13RequiredProto3OneOf\x12\x16\n" +
 	"\x01a\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01H\x00R\x01a\x12\x0e\n" +
-	"\x01b\x18\x02 \x01(\tH\x00R\x01bB\x05\n" +
-	"\x03val\"S\n" +
+	"\x01b\x18\x02 \x01(\tH\x00R\x01b:\xa8\x01\x82\xa6\x1d\xa3\x01\x12\"\n" +
+	"\x14proto3/oneof/nonzeroB\ba: \"foo\"\x18\x01\x12\x1c\n" +
+	"\x11proto3/oneof/zeroB\x05a: \"\"\x18\x01\x126\n" +
+	"\x19proto3/oneof/other_memberB\bb: \"foo\"\"\x0f\n" +
+	"\r\n" +
+	"\brequired\x12\x01a\x12'\n" +
+	"\x12proto3/oneof/unsetB\x00\"\x0f\n" +
+	"\r\n" +
+	"\brequired\x12\x01aB\x05\n" +
+	"\x03val\"\xb8\x01\n" +
 	"\x1fRequiredProto3OneOfIgnoreAlways\x12\x19\n" +
 	"\x01a\x18\x01 \x01(\tB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03H\x00R\x01a\x12\x0e\n" +
-	"\x01b\x18\x02 \x01(\tH\x00R\x01bB\x05\n" +
-	"\x03val\"2\n" +
+	"\x01b\x18\x02 \x01(\tH\x00R\x01b:c\x82\xa6\x1d_\x125\n" +
+	"'proto3/oneof/other_member/ignore_alwaysB\bb: \"foo\"\x18\x01\x12&\n" +
+	" proto3/oneof/unset/ignore_alwaysB\x00\x18\x01B\x05\n" +
+	"\x03val\"\x92\x01\n" +
 	"\x16RequiredProto3Repeated\x12\x18\n" +
-	"\x03val\x18\x01 \x03(\tB\x06\xbaH\x03\xc8\x01\x01R\x03val\"A\n" +
+	"\x03val\x18\x01 \x03(\tB\x06\xbaH\x03\xc8\x01\x01R\x03val:^\x82\xa6\x1dZ\x12*\n" +
+	"\x18proto3/repeated/nonemptyB\fval: [\"foo\"]\x18\x01\x12,\n" +
+	"\x15proto3/repeated/emptyB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"r\n" +
 	"\"RequiredProto3RepeatedIgnoreAlways\x12\x1b\n" +
-	"\x03val\x18\x01 \x03(\tB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03R\x03val\"\xa1\x01\n" +
+	"\x03val\x18\x01 \x03(\tB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03R\x03val:/\x82\xa6\x1d+\x12)\n" +
+	"#proto3/repeated/empty/ignore_alwaysB\x00\x18\x01\"\x89\x02\n" +
 	"\x11RequiredProto3Map\x12T\n" +
 	"\x03val\x18\x01 \x03(\v2:.buf.validate.conformance.cases.RequiredProto3Map.ValEntryB\x06\xbaH\x03\xc8\x01\x01R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xbc\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:f\x82\xa6\x1db\x127\n" +
+	"\x13proto3/map/nonemptyB\x1eval: {key: \"foo\" value: \"bar\"}\x18\x01\x12'\n" +
+	"\x10proto3/map/emptyB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"\xe8\x01\n" +
 	"\x1dRequiredProto3MapIgnoreAlways\x12c\n" +
 	"\x03val\x18\x01 \x03(\v2F.buf.validate.conformance.cases.RequiredProto3MapIgnoreAlways.ValEntryB\t\xbaH\x06\xc8\x01\x01\xd8\x01\x03R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xac\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:*\x82\xa6\x1d&\x12$\n" +
+	"\x1eproto3/map/empty/ignore_alwaysB\x00\x18\x01\"\xed\x01\n" +
 	"\x14RequiredProto3MapKey\x12\\\n" +
 	"\x03val\x18\x01 \x03(\v2=.buf.validate.conformance.cases.RequiredProto3MapKey.ValEntryB\v\xbaH\b\x9a\x01\x05\"\x03\xc8\x01\x01R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb0\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:?\x82\xa6\x1d;\x129\n" +
+	"\x18proto3/map/keys/requiredB\x1bval: {key: \"\" value: \"val\"}\x18\x01\"\xf3\x01\n" +
 	"\x16RequiredProto3MapValue\x12^\n" +
 	"\x03val\x18\x01 \x03(\v2?.buf.validate.conformance.cases.RequiredProto3MapValue.ValEntryB\v\xbaH\b\x9a\x01\x05*\x03\xc8\x01\x01R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\";\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:A\x82\xa6\x1d=\x12;\n" +
+	"\x1aproto3/map/values/requiredB\x1bval: {key: \"key\" value: \"\"}\x18\x01\"p\n" +
 	"\x1aRequiredProto3RepeatedItem\x12\x1d\n" +
-	"\x03val\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\"\x03\xc8\x01\x01R\x03val\">\n" +
+	"\x03val\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\"\x03\xc8\x01\x01R\x03val:3\x82\xa6\x1d/\x12-\n" +
+	"\x1eproto3/repeated/items/requiredB\tval: [\"\"]\x18\x01\"\xfd\x01\n" +
 	"\x1cRequiredImplicitProto3Scalar\x12\x1e\n" +
-	"\x03val\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x02R\x03val\"A\n" +
+	"\x03val\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x02R\x03val:\xbc\x01\x82\xa6\x1d\xb7\x01\x12:\n" +
+	"#implicit/proto3/scalar/zero/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\x12.\n" +
+	"\x1fimplicit/proto3/scalar/ab/validB\tval: \"ab\"\x18\x01\x12I\n" +
+	"\"implicit/proto3/scalar/abc/invalidB\n" +
+	"val: \"abc\"\"\x17\n" +
+	"\x15\n" +
+	"\x0estring.max_len\x12\x03val\"\x9d\x02\n" +
 	"\x1eRequiredImplicitProto3Repeated\x12\x1f\n" +
 	"\x03val\x18\x01 \x03(\tB\r\xbaH\n" +
-	"\xc8\x01\x01\x92\x01\x04\b\x01\x10\x02R\x03val\"\xb8\x01\n" +
+	"\xc8\x01\x01\x92\x01\x04\b\x01\x10\x02R\x03val:\xd9\x01\x82\xa6\x1d\xd4\x01\x12<\n" +
+	"%implicit/proto3/repeated/zero/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\x125\n" +
+	"%implicit/proto3/repeated/1_item/validB\n" +
+	"val: [\"a\"]\x18\x01\x12]\n" +
+	"(implicit/proto3/repeated/3_items/invalidB\x14val: [\"a\", \"b\", \"c\"]\"\x1b\n" +
+	"\x19\n" +
+	"\x12repeated.max_items\x12\x03val\"\xcd\x03\n" +
 	"\x19RequiredImplicitProto3Map\x12c\n" +
 	"\x03val\x18\x01 \x03(\v2B.buf.validate.conformance.cases.RequiredImplicitProto3Map.ValEntryB\r\xbaH\n" +
 	"\xc8\x01\x01\x9a\x01\x04\b\x01\x10\x02R\x03val\x1a6\n" +
 	"\bValEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\xaf\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\x92\x02\x82\xa6\x1d\x8d\x02\x127\n" +
+	" implicit/proto3/map/zero/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\x12@\n" +
+	" implicit/proto3/map/1_pair/validB\x1aval: {key: \"a\" value: \"a\"}\x18\x01\x12\x8f\x01\n" +
+	"#implicit/proto3/map/3_pairs/invalidBPval: {key: \"a\" value: \"a\"} val: {key: \"b\" value: \"b\"} val: {key: \"c\" value: \"c\"}\"\x16\n" +
+	"\x14\n" +
+	"\rmap.max_pairs\x12\x03valB\xca\x02\x8a\xa6\x1d\x17standard_rules/required\n" +
 	"\"com.buf.validate.conformance.casesB\x18RequiredFieldProto3ProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

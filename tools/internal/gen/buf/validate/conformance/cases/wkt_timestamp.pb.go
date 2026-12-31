@@ -22,6 +22,7 @@ package cases
 
 import (
 	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
+	_ "github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -1100,60 +1101,188 @@ var File_buf_validate_conformance_cases_wkt_timestamp_proto protoreflect.FileDes
 
 const file_buf_validate_conformance_cases_wkt_timestamp_proto_rawDesc = "" +
 	"\n" +
-	"2buf/validate/conformance/cases/wkt_timestamp.proto\x12\x1ebuf.validate.conformance.cases\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"=\n" +
+	"2buf/validate/conformance/cases/wkt_timestamp.proto\x12\x1ebuf.validate.conformance.cases\x1a)buf/validate/conformance/test_cases.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"h\n" +
 	"\rTimestampNone\x12,\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x03val\"I\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x03val:)\x82\xa6\x1d%\x12#\n" +
+	"\n" +
+	"none/validB\x13val: {seconds: 123}\x18\x01\"\x95\x01\n" +
 	"\x11TimestampRequired\x124\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xbaH\x03\xc8\x01\x01R\x03val\"J\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xbaH\x03\xc8\x01\x01R\x03val:J\x82\xa6\x1dF\x12\x1b\n" +
+	"\x0erequired/validB\aval: {}\x18\x01\x12'\n" +
+	"\x10required/invalidB\x00\"\x11\n" +
+	"\x0f\n" +
+	"\brequired\x12\x03val\"\xc9\x01\n" +
 	"\x0eTimestampConst\x128\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\n" +
-	"\xbaH\a\xb2\x01\x04\x12\x02\b\x03R\x03val\"E\n" +
+	"\xbaH\a\xb2\x01\x04\x12\x02\b\x03R\x03val:}\x82\xa6\x1dy\x12\"\n" +
+	"\vconst/validB\x11val: {seconds: 3}\x18\x01\x12\x17\n" +
+	"\x11const/valid/emptyB\x00\x18\x01\x12:\n" +
+	"\rconst/invalidB\x0fval: {nanos: 3}\"\x18\n" +
+	"\x16\n" +
+	"\x0ftimestamp.const\x12\x03val\"\xf1\x01\n" +
 	"\vTimestampLT\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02\x1a\x00R\x03val\"H\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02\x1a\x00R\x03val:\xa9\x01\x82\xa6\x1d\xa4\x01\x12 \n" +
+	"\blt/validB\x12val: {seconds: -1}\x18\x01\x12\x14\n" +
+	"\x0elt/valid/emptyB\x00\x18\x01\x122\n" +
+	"\x10lt/invalid/equalB\aval: {}\"\x15\n" +
+	"\x13\n" +
+	"\ftimestamp.lt\x12\x03val\x126\n" +
+	"\n" +
+	"lt/invalidB\x11val: {seconds: 1}\"\x15\n" +
+	"\x13\n" +
+	"\ftimestamp.lt\x12\x03val\"\xea\x01\n" +
 	"\fTimestampLTE\x128\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\n" +
-	"\xbaH\a\xb2\x01\x04\"\x02\b\x01R\x03val\"H\n" +
+	"\xbaH\a\xb2\x01\x04\"\x02\b\x01R\x03val:\x9f\x01\x82\xa6\x1d\x9a\x01\x12\x16\n" +
+	"\tlte/validB\aval: {}\x18\x01\x12\x15\n" +
+	"\x0flte/valid/emptyB\x00\x18\x01\x12&\n" +
+	"\x0flte/valid/equalB\x11val: {seconds: 1}\x18\x01\x12A\n" +
+	"\vlte/invalidB\x1aval: {seconds: 1 nanos: 1}\"\x16\n" +
+	"\x14\n" +
+	"\rtimestamp.lte\x12\x03val\"\xf4\x01\n" +
 	"\vTimestampGT\x129\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05*\x03\x10\xe8\aR\x03val\"J\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05*\x03\x10\xe8\aR\x03val:\xa9\x01\x82\xa6\x1d\xa4\x01\x12\x1f\n" +
+	"\bgt/validB\x11val: {seconds: 1}\x18\x01\x12\x14\n" +
+	"\x0egt/valid/emptyB\x00\x18\x01\x12=\n" +
+	"\x10gt/invalid/equalB\x12val: {nanos: 1000}\"\x15\n" +
+	"\x13\n" +
+	"\ftimestamp.gt\x12\x03val\x12,\n" +
+	"\n" +
+	"gt/invalidB\aval: {}\"\x15\n" +
+	"\x13\n" +
+	"\ftimestamp.gt\x12\x03val\"\xf2\x01\n" +
 	"\fTimestampGTE\x12:\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\f\xbaH\t\xb2\x01\x062\x04\x10\xc0\x84=R\x03val\"K\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\f\xbaH\t\xb2\x01\x062\x04\x10\xc0\x84=R\x03val:\xa5\x01\x82\xa6\x1d\xa0\x01\x12 \n" +
+	"\tgte/validB\x11val: {seconds: 3}\x18\x01\x12\x15\n" +
+	"\x0fgte/valid/emptyB\x00\x18\x01\x12*\n" +
+	"\x0fgte/valid/equalB\x15val: {nanos: 1000000}\x18\x01\x129\n" +
+	"\vgte/invalidB\x12val: {seconds: -1}\"\x16\n" +
+	"\x14\n" +
+	"\rtimestamp.gte\x12\x03val\"\x9a\x03\n" +
 	"\rTimestampGTLT\x12:\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\f\xbaH\t\xb2\x01\x06\x1a\x02\b\x01*\x00R\x03val\"M\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\f\xbaH\t\xb2\x01\x06\x1a\x02\b\x01*\x00R\x03val:\xcc\x02\x82\xa6\x1d\xc7\x02\x12#\n" +
+	"\vgt_lt/validB\x12val: {nanos: 1000}\x18\x01\x12\x17\n" +
+	"\x11gt_lt/valid/emptyB\x00\x18\x01\x12E\n" +
+	"\x13gt_lt/invalid/aboveB\x14val: {seconds: 1000}\"\x18\n" +
+	"\x16\n" +
+	"\x0ftimestamp.gt_lt\x12\x03val\x12F\n" +
+	"\x13gt_lt/invalid/belowB\x15val: {seconds: -1000}\"\x18\n" +
+	"\x16\n" +
+	"\x0ftimestamp.gt_lt\x12\x03val\x12@\n" +
+	"\x11gt_lt/invalid/maxB\x11val: {seconds: 1}\"\x18\n" +
+	"\x16\n" +
+	"\x0ftimestamp.gt_lt\x12\x03val\x126\n" +
+	"\x11gt_lt/invalid/minB\aval: {}\"\x18\n" +
+	"\x16\n" +
+	"\x0ftimestamp.gt_lt\x12\x03val\"\xd6\x03\n" +
 	"\x0fTimestampExLTGT\x12:\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\f\xbaH\t\xb2\x01\x06\x1a\x00*\x02\b\x01R\x03val\"P\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\f\xbaH\t\xb2\x01\x06\x1a\x00*\x02\b\x01R\x03val:\x86\x03\x82\xa6\x1d\x81\x03\x12!\n" +
+	"\x1bexclusive/gt_lt/valid/emptyB\x00\x18\x01\x122\n" +
+	"\x1bexclusive/gt_lt/valid/aboveB\x11val: {seconds: 2}\x18\x01\x123\n" +
+	"\x1bexclusive/gt_lt/valid/belowB\x12val: {seconds: -1}\x18\x01\x12Q\n" +
+	"\x17exclusive/gt_lt/invalidB\x12val: {nanos: 1000}\"\"\n" +
+	" \n" +
+	"\x19timestamp.gt_lt_exclusive\x12\x03val\x12T\n" +
+	"\x1bexclusive/gt_lt/invalid/maxB\x11val: {seconds: 1}\"\"\n" +
+	" \n" +
+	"\x19timestamp.gt_lt_exclusive\x12\x03val\x12J\n" +
+	"\x1bexclusive/gt_lt/invalid/minB\aval: {}\"\"\n" +
+	" \n" +
+	"\x19timestamp.gt_lt_exclusive\x12\x03val\"\x98\x03\n" +
 	"\x0fTimestampGTELTE\x12=\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x0f\xbaH\f\xb2\x01\t\"\x03\b\x90\x1c2\x02\b<R\x03val\"R\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x0f\xbaH\f\xb2\x01\t\"\x03\b\x90\x1c2\x02\b<R\x03val:\xc5\x02\x82\xa6\x1d\xc0\x02\x12.\n" +
+	"\rgte_lte/validB\x1bval: {seconds: 60 nanos: 1}\x18\x01\x12\x19\n" +
+	"\x13gte_lte/valid/emptyB\x00\x18\x01\x12+\n" +
+	"\x11gte_lte/valid/maxB\x14val: {seconds: 3600}\x18\x01\x12)\n" +
+	"\x11gte_lte/valid/minB\x12val: {seconds: 60}\x18\x01\x12R\n" +
+	"\x15gte_lte/invalid/aboveB\x1dval: {seconds: 3600 nanos: 1}\"\x1a\n" +
+	"\x18\n" +
+	"\x11timestamp.gte_lte\x12\x03val\x12G\n" +
+	"\x15gte_lte/invalid/belowB\x12val: {seconds: 59}\"\x1a\n" +
+	"\x18\n" +
+	"\x11timestamp.gte_lte\x12\x03val\"\xa7\x03\n" +
 	"\x11TimestampExGTELTE\x12=\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x0f\xbaH\f\xb2\x01\t\"\x02\b<2\x03\b\x90\x1cR\x03val\"H\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x0f\xbaH\f\xb2\x01\t\"\x02\b<2\x03\b\x90\x1cR\x03val:\xd2\x02\x82\xa6\x1d\xcd\x02\x12#\n" +
+	"\x1dexclusive/gte_lte/valid/emptyB\x00\x18\x01\x127\n" +
+	"\x1dexclusive/gte_lte/valid/aboveB\x14val: {seconds: 3601}\x18\x01\x12*\n" +
+	"\x1dexclusive/gte_lte/valid/belowB\aval: {}\x18\x01\x125\n" +
+	"\x1bexclusive/gte_lte/valid/maxB\x14val: {seconds: 3600}\x18\x01\x123\n" +
+	"\x1bexclusive/gte_lte/valid/minB\x12val: {seconds: 60}\x18\x01\x12U\n" +
+	"\x19exclusive/gte_lte/invalidB\x12val: {seconds: 61}\"$\n" +
+	"\"\n" +
+	"\x1btimestamp.gte_lte_exclusive\x12\x03val\"\xc8\x01\n" +
 	"\x0eTimestampLTNow\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\x03val\"K\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\x03val:~\x82\xa6\x1dz\x12\x19\n" +
+	"\flt_now/validB\aval: {}\x18\x01\x12\x18\n" +
+	"\x12lt_now/valid/emptyB\x00\x18\x01\x12C\n" +
+	"\x0elt_now/invalid8\x01B\x14val: {seconds: 7200}\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.lt_now\x12\x03val\"\x89\x01\n" +
 	"\x11TimestampNotLTNow\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x00R\x03val\"H\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x00R\x03val:<\x82\xa6\x1d8\x126\n" +
+	"\x1alt_now/invalid/not_checked8\x01B\x14val: {seconds: 7200}\x18\x01\"\xc8\x01\n" +
 	"\x0eTimestampGTNow\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x01R\x03val\"K\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x01R\x03val:~\x82\xa6\x1dz\x12(\n" +
+	"\fgt_now/valid8\x01B\x14val: {seconds: 7200}\x18\x01\x12\x18\n" +
+	"\x12gt_now/valid/emptyB\x00\x18\x01\x124\n" +
+	"\x0egt_now/invalidB\aval: {}\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.gt_now\x12\x03val\"z\n" +
 	"\x11TimestampNotGTNow\x126\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x00R\x03val\"L\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x02@\x00R\x03val:-\x82\xa6\x1d)\x12'\n" +
+	"\x1agt_now/invalid/not_checkedB\aval: {}\x18\x01\"\x92\x02\n" +
 	"\x0fTimestampWithin\x129\n" +
-	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05J\x03\b\x90\x1cR\x03val\"S\n" +
+	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\v\xbaH\b\xb2\x01\x05J\x03\b\x90\x1cR\x03val:\xc3\x01\x82\xa6\x1d\xbe\x01\x12\x1b\n" +
+	"\fwithin/valid8\x01B\aval: {}\x18\x01\x12\x18\n" +
+	"\x12within/valid/emptyB\x00\x18\x01\x12:\n" +
+	"\x14within/invalid/belowB\aval: {}\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.within\x12\x03val\x12I\n" +
+	"\x14within/invalid/above8\x01B\x14val: {seconds: 7200}\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.within\x12\x03val\"\xcf\x02\n" +
 	"\x14TimestampLTNowWithin\x12;\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\r\xbaH\n" +
-	"\xb2\x01\aJ\x03\b\x90\x1c8\x01R\x03val\"S\n" +
+	"\xb2\x01\aJ\x03\b\x90\x1c8\x01R\x03val:\xf9\x01\x82\xa6\x1d\xf4\x01\x120\n" +
+	"\x13lt_now/within/valid8\x01B\x15val: {seconds: -1800}\x18\x01\x12\x1f\n" +
+	"\x19lt_now/within/valid/emptyB\x00\x18\x01\x12M\n" +
+	"\x18lt_now/within/invalid/lt8\x01B\x14val: {seconds: 1800}\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.lt_now\x12\x03val\x12P\n" +
+	"\x1clt_now/within/invalid/withinB\x15val: {seconds: 86400}\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.within\x12\x03val\"\xe7\x02\n" +
 	"\x14TimestampGTNowWithin\x12;\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\r\xbaH\n" +
-	"\xb2\x01\aJ\x03\b\x90\x1c@\x01R\x03val\"L\n" +
+	"\xb2\x01\aJ\x03\b\x90\x1c@\x01R\x03val:\x91\x02\x82\xa6\x1d\x8c\x02\x12/\n" +
+	"\x13gt_now/within/valid8\x01B\x14val: {seconds: 1800}\x18\x01\x12\x1f\n" +
+	"\x19gt_now/within/valid/emptyB\x00\x18\x01\x12e\n" +
+	"\x18gt_now/within/invalid/gtB\x15val: {seconds: 86400}\"2\n" +
+	"\x17\n" +
+	"\x10timestamp.gt_now\x12\x03val\n" +
+	"\x17\n" +
+	"\x10timestamp.within\x12\x03val\x12Q\n" +
+	"\x1cgt_now/within/invalid/within8\x01B\x14val: {seconds: 7200}\"\x19\n" +
+	"\x17\n" +
+	"\x10timestamp.within\x12\x03val\"x\n" +
 	"\x10TimestampExample\x128\n" +
 	"\x03val\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\n" +
-	"\xbaH\a\xb2\x01\x04R\x02\b\x03R\x03val\"6\n" +
+	"\xbaH\a\xb2\x01\x04R\x02\b\x03R\x03val:*\x82\xa6\x1d&\x12$\n" +
+	"\rexample/validB\x11val: {seconds: 3}\x18\x01\"\x84\x01\n" +
 	"\x18TimestampWrongTypeScalar\x12\x1a\n" +
-	"\x03val\x18\x01 \x01(\x05B\b\xbaH\x05\xb2\x01\x028\x01R\x03val\"\x9b\x01\n" +
+	"\x03val\x18\x01 \x01(\x05B\b\xbaH\x05\xb2\x01\x028\x01R\x03val:L\x82\xa6\x1dH\x12F\n" +
+	"\x1dcompilation/wrong_type/scalarB\x00*#mismatched rule type and field type\"\xea\x01\n" +
 	"\x19TimestampWrongTypeMessage\x12_\n" +
 	"\x03val\x18\x01 \x01(\v2C.buf.validate.conformance.cases.TimestampWrongTypeMessage.WrongTypeB\b\xbaH\x05\xb2\x01\x028\x01R\x03val\x1a\x1d\n" +
 	"\tWrongType\x12\x10\n" +
-	"\x03val\x18\x01 \x01(\x05R\x03val\"T\n" +
+	"\x03val\x18\x01 \x01(\x05R\x03val:M\x82\xa6\x1dI\x12G\n" +
+	"\x1ecompilation/wrong_type/messageB\x00*#mismatched rule type and field type\"\xa3\x01\n" +
 	"\x19TimestampWrongTypeWrapper\x127\n" +
-	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\b\xbaH\x05\xb2\x01\x028\x01R\x03val\"N\n" +
+	"\x03val\x18\x01 \x01(\v2\x1b.google.protobuf.Int32ValueB\b\xbaH\x05\xb2\x01\x028\x01R\x03val:M\x82\xa6\x1dI\x12G\n" +
+	"\x1ecompilation/wrong_type/wrapperB\x00*#mismatched rule type and field type\"\x99\x01\n" +
 	"\x15TimestampWrongTypeWKT\x125\n" +
-	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xb2\x01\x028\x01R\x03valB\xa8\x02\n" +
+	"\x03val\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xb2\x01\x028\x01R\x03val:I\x82\xa6\x1dE\x12C\n" +
+	"\x1acompilation/wrong_type/wktB\x00*#mismatched rule type and field typeB\xd5\x02\x8a\xa6\x1d)standard_rules/well_known_types/timestamp\n" +
 	"\"com.buf.validate.conformance.casesB\x11WktTimestampProtoP\x01ZSgithub.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
 var (

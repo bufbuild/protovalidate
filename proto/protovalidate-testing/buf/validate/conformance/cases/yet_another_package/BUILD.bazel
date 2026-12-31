@@ -21,7 +21,10 @@ proto_library(
     srcs = ["embed2.proto"],
     strip_import_prefix = "/proto/protovalidate-testing",
     visibility = ["//visibility:public"],
-    deps = ["//proto/protovalidate/buf/validate:validate_proto"],
+    deps = [
+        "//proto/protovalidate-testing/buf/validate/conformance:buf_validate_conformance_proto",
+        "//proto/protovalidate/buf/validate:validate_proto",
+    ],
 )
 
 buf_lint_test(
