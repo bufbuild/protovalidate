@@ -17,22 +17,96 @@ package results
 import (
 	"testing"
 
+	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate"
 	"github.com/bufbuild/protovalidate/tools/internal/gen/buf/validate/conformance/harness"
 	"github.com/stretchr/testify/assert"
+	"google.golang.org/protobuf/proto"
 )
+
+func TestViolationsMatchInAnyOrder(t *testing.T) {
+	t.Parallel()
+	newViolations := func() (*validate.Violation, *validate.Violation) {
+		keyViolation := &validate.Violation{
+			RuleId: proto.String("string.min_len"),
+			Field:  FieldPath(`m[""]`),
+			Rule:   FieldPath("map.keys.string.min_len"),
+			ForKey: proto.Bool(true),
+		}
+		valueViolation := &validate.Violation{
+			RuleId: proto.String("string.min_len"),
+			Field:  FieldPath(`m[""]`),
+			Rule:   FieldPath("map.values.string.min_len"),
+		}
+		return keyViolation, valueViolation
+	}
+	wantKey, wantValue := newViolations()
+	want := Violations(wantKey, wantValue)
+	gotKey, gotValue := newViolations()
+	got := FromProto(&harness.TestResult{Result: &harness.TestResult_ValidationError{
+		ValidationError: &validate.Violations{Violations: []*validate.Violation{gotValue, gotKey}},
+	}})
+	assert.True(t, want.IsSuccessWith(got, &harness.ResultOptions{}))
+	assert.False(t, want.IsSuccessWith(FromProto(&harness.TestResult{Result: &harness.TestResult_ValidationError{
+		ValidationError: &validate.Violations{Violations: []*validate.Violation{gotValue}},
+	}}), &harness.ResultOptions{}), "a missing violation fails")
+}
 
 func TestUnexpectedErrorNeverSucceeds(t *testing.T) {
 	t.Parallel()
-	unexpected := UnexpectedError("missing results on response")
-	assert.Equal(t, "unexpected error: missing results on response", unexpected.String())
-	for _, other := range []Result{
+	want := UnexpectedError("annotated case load: %s", "bad annotation")
+	assert.Equal(t, "unexpected error: annotated case load: bad annotation", want.String())
+	for _, got := range []Result{
 		Success(true),
 		Success(false),
 		CompilationError("bad rules"),
 		RuntimeError("eval failed"),
 		UnexpectedError("missing results on response"),
 	} {
-		assert.False(t, unexpected.IsSuccessWith(other, &harness.ResultOptions{}), "actual %s", other)
-		assert.False(t, other.IsSuccessWith(unexpected, &harness.ResultOptions{}), "expected %s", other)
+		assert.False(t, want.IsSuccessWith(got, &harness.ResultOptions{}), "actual %s", got)
+		assert.False(t, got.IsSuccessWith(want, &harness.ResultOptions{}), "expected %s", want)
 	}
+}
+
+func TestViolationsAcceptAlternateMessages(t *testing.T) {
+	t.Parallel()
+	const (
+		derivedMessage   = "must equal 1.2300000190734863"
+		alternateMessage = "must equal 1.23"
+		listMessage      = "must be in list [1, 2]"
+	)
+	// Declared out of sorted order, so the alternate has to follow its
+	// violation when the violations are sorted.
+	want := ViolationsWithAlternates(
+		ExpectedViolation{
+			Violation: &validate.Violation{
+				RuleId:  proto.String("float.const"),
+				Field:   FieldPath("val"),
+				Message: proto.String(derivedMessage),
+			},
+			AlternateMessages: []string{alternateMessage},
+		},
+		ExpectedViolation{
+			Violation: &validate.Violation{
+				RuleId:  proto.String("double.in"),
+				Field:   FieldPath("dval"),
+				Message: proto.String(listMessage),
+			},
+		},
+	)
+	got := func(floatMessage, doubleMessage string) Result {
+		return FromProto(&harness.TestResult{Result: &harness.TestResult_ValidationError{
+			ValidationError: &validate.Violations{Violations: []*validate.Violation{
+				{RuleId: proto.String("float.const"), Field: FieldPath("val"), Message: proto.String(floatMessage)},
+				{RuleId: proto.String("double.in"), Field: FieldPath("dval"), Message: proto.String(doubleMessage)},
+			}},
+		}})
+	}
+	strict := &harness.ResultOptions{StrictMessage: true}
+	assert.True(t, want.IsSuccessWith(got(derivedMessage, listMessage), strict), "the derived message")
+	assert.True(t, want.IsSuccessWith(got(alternateMessage, listMessage), strict), "an alternate message")
+	assert.False(t, want.IsSuccessWith(got("must equal 1.2", listMessage), strict), "another message")
+	assert.False(t, want.IsSuccessWith(got(derivedMessage, alternateMessage), strict),
+		"another violation's alternate message")
+	assert.True(t, want.IsSuccessWith(got("must equal 1.2", listMessage), &harness.ResultOptions{}),
+		"any message without strict_message")
 }
